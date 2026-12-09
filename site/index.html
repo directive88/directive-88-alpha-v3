@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER ARCHIVE (2019–PRESENT)</title>
+  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER GLOBAL NEWS ARCHIVE (2019–PRESENT)</title>
+  <meta name="description" content="Objective planetary world news and clinical anthropological analysis by Observer Unit 11-Gamma, archived continuously from December 2019 to present.">
+  <meta property="og:title" content="Directive 88-Alpha // Exo-Observer Global News Archive">
+  <meta property="og:description" content="Continuous objective global news archive and weekly Observer Internal Logs from Anomaly-19 (Dec 2019) to present.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://directive-88-alpha-v3.pages.dev/">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #070b0a;
@@ -781,6 +789,311 @@
       color: var(--text-muted);
     }
 
+    .station-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .station-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .header-utilities {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .util-btn {
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .util-btn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      border: 1px solid var(--border-bright);
+      background: #060a09;
+    }
+
+    .view-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      padding: 0.28rem 0.65rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .view-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .share-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.12rem 0.45rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .share-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .log-id-btn {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: inherit;
+    }
+
+    .topic-badge {
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: rgba(69, 230, 168, 0.08);
+      border: 1px solid rgba(69, 230, 168, 0.3);
+      padding: 0.1rem 0.42rem;
+      cursor: pointer;
+      font-family: var(--mono);
+    }
+
+    .topic-badge:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .focus-banner {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.15rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: #f0faf6;
+    }
+
+    .focus-banner.visible {
+      display: flex;
+    }
+
+    /* Daily Briefing Grouped View */
+    .briefing-day {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 2px solid var(--accent);
+      padding: 1.15rem 1.35rem;
+    }
+
+    .briefing-day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .briefing-day-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f0faf6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .briefing-headlines {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .briefing-headlines li {
+      color: var(--text);
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .briefing-headlines li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .briefing-hl-code {
+      color: var(--accent);
+      font-size: 0.76rem;
+      margin-right: 0.4rem;
+    }
+
+    .briefing-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .briefing-entries.collapsed {
+      display: none;
+    }
+
+    /* Taxonomy Hover Tooltips */
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
+
+    /* Glossary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 5, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .glossary-modal {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--accent);
+      max-width: 760px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .glossary-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glossary-modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .glossary-intro {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .glossary-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+    }
+
+    .glossary-term {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 0.15rem;
+    }
+
+    .glossary-equiv {
+      font-size: 0.72rem;
+      color: var(--inference);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .glossary-desc {
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 1rem 0.65rem 2.5rem;
@@ -807,7 +1120,11 @@
     <header class="station-header">
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK ACTIVE // SOL-3 HIGH ORBIT</span>
-        <span>UNIT 11-GAMMA</span>
+        <div class="header-utilities">
+          <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
+          <a href="./feed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">RSS Feed</a>
+          <span>UNIT 11-GAMMA</span>
+        </div>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
       <p class="station-subtitle">Exo-Observer Global News Archive: Objective Planetary Events &amp; Clinical Analysis (2019–Present)</p>
@@ -826,11 +1143,11 @@
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Indexed Records</span>
-          <span class="telemetry-value">327 (4 live · 323 historical)</span>
+          <span class="telemetry-value">353 (4 live · 349 historical)</span>
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">2026-12-09 · 14:45 UTC</span>
+          <span class="telemetry-value">2026-12-09 · 15:06 UTC</span>
         </div>
       </div>
     </header>
@@ -839,22 +1156,22 @@
       <div class="internal-log-header">
         <div class="internal-log-eyebrow">
           <span class="internal-log-kicker">Latest Observer Internal Log</span>
-          <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">LOG-2026.Q1</span>
-          <span id="featured-log-status" class="status-pill">Status: Systemic Resignation</span>
+          <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">88.VII.39.3-INT</span>
+          <span id="featured-log-status" class="status-pill">Status: Corridor Vulnerability</span>
         </div>
         <div class="internal-log-actions">
-          <button type="button" id="view-all-internal-btn" class="internal-log-btn">View All Internal Logs (25)</button>
+          <button type="button" id="view-all-internal-btn" class="internal-log-btn">View All Internal Logs (27)</button>
           <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
         </div>
       </div>
       <div id="featured-log-body" class="internal-log-body">
         <div class="internal-log-meta-line">
-          <span id="featured-log-epoch">Epoch VII, Quarter 1 Archive (2026): The Fortress and the Flare</span>
-          <time id="featured-log-date">2026-01-01 → 2026-03-31</time>
+          <span id="featured-log-epoch">Epoch VII, Quarters 2-4 Archive (2026): Choke Points and Realignment</span>
+          <time id="featured-log-date">2026-07-01 → 2026-09-30</time>
         </div>
-        <h2 id="featured-log-title" class="internal-log-title">Observer Internal Log: Entry 2026.Q1</h2>
-        <div id="featured-log-content"><p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Quarter 1 of 2026 confirms that the bipedal species has largely normalised its new operational parameters, delegating financial liquidity, border surveillance, and even battlefield targeting to autonomous synthetic systems.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Confronted by intensifying thermal stress outside and synthetic media distortion inside, major governance blocs are prioritising resource security, hardened perimeters, and digital insulation over multilateral planetary repair.</p></div>
+        <h2 id="featured-log-title" class="internal-log-title">Observer Internal Log: Entry 2026.Q3</h2>
+        <div id="featured-log-content"><p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Quarter 3 of 2026 demonstrated that both the natural biosphere and geopolitical rivals now strike the same weak points: energy pipelines, canal locks, alpine glaciers, and sovereign border crossings.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> With Brent crude spiking past $109 and a strengthening El Nino compounding drought stress, national blocs are retreating further into hardened self-insurance while debating global AI rules at the United Nations.</p></div>
         <div class="internal-log-footer">
           <span>Weekly Synthesis Cadence: Every Sunday ≥18:00 UTC</span>
           <span id="next-synthesis-label">Next Scheduled: 2026-12-13 · 18:00 UTC (Entry 2026.W50)</span>
@@ -866,8 +1183,9 @@
       <div class="console-header">
         <span class="console-title">Full Archive Query Interface (2019–Present)</span>
         <div class="console-actions">
-          <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs (25)</button>
-          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+          <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing</button>
+          <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs (27)</button>
+          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
         </div>
       </div>
 
@@ -878,7 +1196,7 @@
             type="search"
             id="archive-search"
             class="search-input"
-            placeholder='Search full archive (press /): e.g. Wuhan, COVID-19, "Digital Cave", GPT-4, Suez, 88.I.11...'
+            placeholder='Search full archive (press /): e.g. Wuhan, Artemis II, "Digital Cave", GPT-4, 88.I.11.3...'
             autocomplete="off"
             aria-label="Search full Directive 88-Alpha archive"
           >
@@ -891,13 +1209,19 @@
 
       <div class="controls-grid">
         <div class="control-field">
+          <label for="topic-filter">News Topic</label>
+          <select id="topic-filter" class="control-select">
+            <option value="ALL">All Global Topics</option>
+          </select>
+        </div>
+        <div class="control-field">
           <label for="kind-filter">Record Type</label>
           <select id="kind-filter" class="control-select">
             <option value="ALL">All Record Types</option>
             <option value="live">Live Field Intercepts</option>
-            <option value="historical">Historical Weekly Logs (2020–2026 Q1)</option>
+            <option value="historical">Historical Archive (2020–2026)</option>
             <option value="internal_log">Observer Internal Logs</option>
-            <option value="protocol">Founding Directive &amp; Glossary (2019)</option>
+            <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
           </select>
         </div>
         <div class="control-field">
@@ -923,6 +1247,11 @@
       </div>
     </section>
 
+    <div id="focus-banner" class="focus-banner" aria-live="polite">
+      <span id="focus-banner-text">Focused Record View</span>
+      <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
+    </div>
+
     <div id="epoch-banner" class="epoch-banner" aria-live="polite">
       <div id="epoch-banner-title" class="epoch-banner-title"></div>
       <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
@@ -930,14 +1259,17 @@
 
     <div class="feed-section-header">
       <span id="results-summary" class="results-count">Loading full archive index...</span>
-      <span>Protocol: Grounded + Causal Inference</span>
+      <div class="view-switcher" role="group" aria-label="Display Mode">
+        <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
+        <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
+      </div>
     </div>
 
     <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
       <article class="intercept-card">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">LOG-004</span>
+            <span class="log-id">88.VII.49.3-04</span>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 13:47 UTC</time>
@@ -958,7 +1290,7 @@
       <article class="intercept-card">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">LOG-003</span>
+            <span class="log-id">88.VII.49.3-03</span>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 11:49 UTC</time>
@@ -979,7 +1311,7 @@
       <article class="intercept-card">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">LOG-002</span>
+            <span class="log-id">88.VII.49.3-02</span>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 09:25 UTC</time>
@@ -1000,7 +1332,7 @@
       <article class="intercept-card">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">LOG-001</span>
+            <span class="log-id">88.VII.49.3-01</span>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 07:48 UTC</time>
@@ -1024,9 +1356,64 @@
 
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span>CONTINUOUS ARCHIVE: ANOMALY-19 (2019) TO PRESENT</span>
+      <span><a href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 2.0 Feed</a> · CONTINUOUS ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
+
+  <div id="glossary-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div class="glossary-modal">
+      <div class="glossary-modal-header">
+        <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Glossary &amp; Naming Protocol</h2>
+        <button type="button" id="close-glossary-btn" class="internal-log-toggle">Close (Esc)</button>
+      </div>
+      <p class="glossary-intro">
+        Observer Unit 11-Gamma documents daily global events with clinical detachment, separating empirical facts from causal <span class="inference-tag">[Inference]</span>.
+        Every entry uses the orbital coordinate format <strong>88.(Epoch).(Week 01–52).(Day 1–7)</strong> (for example, <strong>88.VII.49.3</strong> = Epoch VII / 2026, Week 49, Day 3 / Wednesday; <strong>-INT</strong> denotes an Observer Internal Log).
+      </p>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <div class="glossary-term">The Primary Shell</div>
+          <div class="glossary-equiv">The Human Body</div>
+          <div class="glossary-desc">The fragile, carbon-based biological vessel requiring oxygen, nutrition, and physical safety.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">The Synthetic Mirror</div>
+          <div class="glossary-equiv">Smartphones / Screens</div>
+          <div class="glossary-desc">The glass display interface through which bipeds view a curated, non-physical stream of events.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">The Digital Cave</div>
+          <div class="glossary-equiv">Home / Digital Isolation</div>
+          <div class="glossary-desc">A physical shelter where bipeds retreat to conduct work, commerce, and social life via screens.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Kinetic / Kinetic Stall</div>
+          <div class="glossary-equiv">Physical Force / Lockdown</div>
+          <div class="glossary-desc">Physical force, armed conflict, transport movement, or the abrupt halt of mobility and logistics.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Global Nervous System</div>
+          <div class="glossary-equiv">The Internet &amp; Networks</div>
+          <div class="glossary-desc">The planetary web of subsea cables, satellites, and digital platforms connecting the hive.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Agentic Delegate</div>
+          <div class="glossary-equiv">Autonomous AI Systems</div>
+          <div class="glossary-desc">Software agents and machine-intelligence models delegated analytical, economic, or operational tasks.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Hardened Hive</div>
+          <div class="glossary-equiv">Fortified Nation-States</div>
+          <div class="glossary-desc">Sovereign security states and regional blocs prioritising border, energy, and resource resilience.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Isolation Mutation</div>
+          <div class="glossary-equiv">Post-2020 Digital Shift</div>
+          <div class="glossary-desc">The durable civilisational transition from physical proximity toward screen-mediated living.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1038,15 +1425,29 @@
         protocol: "Founding Protocol",
       };
 
+      const GLOSSARY_DEFS = [
+        { pattern: /\bPrimary Shells?\b/gi, def: "Primary Shell — The human biological body." },
+        { pattern: /\bSynthetic Mirrors?\b/gi, def: "Synthetic Mirror — Smartphones, displays, and screen-mediated media." },
+        { pattern: /\bDigital Caves?\b/gi, def: "Digital Cave — Physical shelter where daily life is conducted via screens." },
+        { pattern: /\bKinetic Stall(?:ing|s)?\b/gi, def: "Kinetic Stall — Sudden cessation of mobility, logistics, or lockdown." },
+        { pattern: /\bGlobal Nervous System\b/gi, def: "Global Nervous System — The internet, subsea cables, satellites, and global networks." },
+        { pattern: /\bAgentic Delegates?\b/gi, def: "Agentic Delegate — Autonomous AI systems and software agents." },
+        { pattern: /\bHardened Hives?\b/gi, def: "Hardened Hive — Fortified nation-states, security apparatuses, and regional blocs." },
+        { pattern: /\bIsolation Mutation\b/gi, def: "Isolation Mutation — Post-2020 civilisational shift toward screen-mediated living." },
+      ];
+
       const state = {
         index: null,
         query: "",
         epoch: "ALL",
+        topic: "ALL",
         kind: "ALL",
         tag: "",
         dateFrom: "",
         dateTo: "",
         sort: "desc",
+        view: "stream",
+        focusEntry: "",
         visibleCount: PAGE_SIZE,
       };
 
@@ -1054,20 +1455,30 @@
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
         jumpCovid: document.getElementById("jump-covid-btn"),
+        todayBriefing: document.getElementById("today-briefing-btn"),
         filterInternalLogs: document.getElementById("filter-internal-logs-btn"),
         viewAllInternal: document.getElementById("view-all-internal-btn"),
         toggleInternal: document.getElementById("toggle-internal-btn"),
         featuredLogBody: document.getElementById("featured-log-body"),
+        openGlossary: document.getElementById("open-glossary-btn"),
+        closeGlossary: document.getElementById("close-glossary-btn"),
+        glossaryBackdrop: document.getElementById("glossary-backdrop"),
         epochPills: document.getElementById("epoch-pills"),
+        topicFilter: document.getElementById("topic-filter"),
         kindFilter: document.getElementById("kind-filter"),
         dateFrom: document.getElementById("date-from"),
         dateTo: document.getElementById("date-to"),
         sortOrder: document.getElementById("sort-order"),
         taxonomyRow: document.getElementById("taxonomy-row"),
         resetBtn: document.getElementById("reset-filters-btn"),
+        focusBanner: document.getElementById("focus-banner"),
+        focusBannerText: document.getElementById("focus-banner-text"),
+        exitFocusBtn: document.getElementById("exit-focus-btn"),
         epochBanner: document.getElementById("epoch-banner"),
         epochBannerTitle: document.getElementById("epoch-banner-title"),
         epochBannerSubject: document.getElementById("epoch-banner-subject"),
+        viewStreamBtn: document.getElementById("view-stream-btn"),
+        viewDailyBtn: document.getElementById("view-daily-btn"),
         resultsSummary: document.getElementById("results-summary"),
         results: document.getElementById("archive-results"),
         pagination: document.getElementById("pagination-bar"),
@@ -1111,7 +1522,38 @@
         return out;
       }
 
-      function highlightText(rawText, tokens) {
+      function renderBodyWithTooltips(rawSegment, tokenRegex) {
+        // Find non-overlapping taxonomy matches in raw text so tooltips never break HTML or search marks
+        const spans = [];
+        for (const item of GLOSSARY_DEFS) {
+          item.pattern.lastIndex = 0;
+          let m;
+          while ((m = item.pattern.exec(rawSegment)) !== null) {
+            const start = m.index;
+            const end = start + m[0].length;
+            if (!spans.some((s) => start < s.end && end > s.start)) {
+              spans.push({ start, end, text: m[0], def: item.def });
+            }
+          }
+        }
+        if (spans.length === 0) return highlightSegment(rawSegment, tokenRegex);
+        spans.sort((a, b) => a.start - b.start);
+        let out = "";
+        let cursor = 0;
+        for (const sp of spans) {
+          if (sp.start > cursor) {
+            out += highlightSegment(rawSegment.slice(cursor, sp.start), tokenRegex);
+          }
+          out += `<span class="tax-term" tabindex="0" data-def="${escapeHtml(sp.def)}">${highlightSegment(sp.text, tokenRegex)}</span>`;
+          cursor = sp.end;
+        }
+        if (cursor < rawSegment.length) {
+          out += highlightSegment(rawSegment.slice(cursor), tokenRegex);
+        }
+        return out;
+      }
+
+      function highlightText(rawText, tokens, enableTooltips) {
         const text = String(rawText || "");
         let tokenRegex = null;
         if (tokens.length > 0) {
@@ -1124,7 +1566,7 @@
             if (part === "[Inference]") {
               return '<span class="inference-tag">' + highlightSegment(part, tokenRegex) + "</span>";
             }
-            return highlightSegment(part, tokenRegex);
+            return enableTooltips ? renderBodyWithTooltips(part, tokenRegex) : highlightSegment(part, tokenRegex);
           })
           .join("");
       }
@@ -1143,6 +1585,7 @@
           entry.date_range,
           entry.body,
           (entry.tags || []).join(" "),
+          (entry.topics || []).join(" "),
           signalText,
         ]
           .join(" ")
@@ -1151,8 +1594,10 @@
 
       function readUrlParams() {
         const params = new URLSearchParams(window.location.search);
+        if (params.has("entry")) state.focusEntry = params.get("entry") || "";
         if (params.has("q")) state.query = params.get("q") || "";
         if (params.has("epoch")) state.epoch = params.get("epoch") || "ALL";
+        if (params.has("topic")) state.topic = params.get("topic") || "ALL";
         if (params.has("kind")) state.kind = params.get("kind") || "ALL";
         if (params.has("tag")) state.tag = params.get("tag") || "";
         if (params.has("from")) state.dateFrom = params.get("from") || "";
@@ -1160,17 +1605,26 @@
         if (params.get("sort") === "asc" || params.get("sort") === "desc") {
           state.sort = params.get("sort");
         }
+        if (params.get("view") === "daily" || params.get("view") === "stream") {
+          state.view = params.get("view");
+        }
       }
 
       function syncUrlParams() {
         const params = new URLSearchParams();
-        if (state.query.trim()) params.set("q", state.query.trim());
-        if (state.epoch !== "ALL") params.set("epoch", state.epoch);
-        if (state.kind !== "ALL") params.set("kind", state.kind);
-        if (state.tag) params.set("tag", state.tag);
-        if (state.dateFrom) params.set("from", state.dateFrom);
-        if (state.dateTo) params.set("to", state.dateTo);
-        if (state.sort !== "desc") params.set("sort", state.sort);
+        if (state.focusEntry) {
+          params.set("entry", state.focusEntry);
+        } else {
+          if (state.query.trim()) params.set("q", state.query.trim());
+          if (state.epoch !== "ALL") params.set("epoch", state.epoch);
+          if (state.topic !== "ALL") params.set("topic", state.topic);
+          if (state.kind !== "ALL") params.set("kind", state.kind);
+          if (state.tag) params.set("tag", state.tag);
+          if (state.dateFrom) params.set("from", state.dateFrom);
+          if (state.dateTo) params.set("to", state.dateTo);
+          if (state.sort !== "desc") params.set("sort", state.sort);
+          if (state.view !== "stream") params.set("view", state.view);
+        }
         const qs = params.toString();
         const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
         window.history.replaceState(null, "", nextUrl);
@@ -1179,6 +1633,7 @@
       function syncControlValues() {
         els.search.value = state.query;
         els.clearQuery.classList.toggle("visible", state.query.length > 0);
+        if (els.topicFilter) els.topicFilter.value = state.topic;
         els.kindFilter.value = state.kind;
         els.dateFrom.value = state.dateFrom;
         els.dateTo.value = state.dateTo;
@@ -1186,6 +1641,27 @@
         if (els.filterInternalLogs) {
           els.filterInternalLogs.classList.toggle("active", state.kind === "internal_log");
         }
+        if (els.viewStreamBtn && els.viewDailyBtn) {
+          els.viewStreamBtn.classList.toggle("active", state.view === "stream");
+          els.viewDailyBtn.classList.toggle("active", state.view === "daily");
+        }
+        if (els.focusBanner) {
+          els.focusBanner.classList.toggle("visible", Boolean(state.focusEntry));
+          if (state.focusEntry) {
+            els.focusBannerText.textContent = `Focused Record: ${state.focusEntry}`;
+          }
+        }
+      }
+
+      function populateTopics() {
+        if (!state.index || !els.topicFilter) return;
+        const current = state.topic;
+        const options = ['<option value="ALL">All Global Topics</option>'];
+        for (const tp of state.index.topics || []) {
+          options.push(`<option value="${escapeHtml(tp)}">${escapeHtml(tp)}</option>`);
+        }
+        els.topicFilter.innerHTML = options.join("");
+        els.topicFilter.value = current;
       }
 
       function renderEpochPills() {
@@ -1244,7 +1720,7 @@
           .map((para) => {
             const isInf = para.trim().startsWith("[Inference]");
             const cls = isInf ? "intercept-para inference-para" : "intercept-para";
-            return `<p class="${cls}">${highlightText(para, tokens)}</p>`;
+            return `<p class="${cls}">${highlightText(para, tokens, true)}</p>`;
           })
           .join("");
 
@@ -1252,7 +1728,7 @@
         if (entry.signals && entry.signals.length > 0) {
           const items = entry.signals
             .map((sig) => {
-              const outlet = highlightText(sig.outlet, tokens);
+              const outlet = highlightText(sig.outlet, tokens, false);
               if (sig.url) {
                 const safeUrl = escapeHtml(sig.url);
                 return `<li><span class="sig-outlet">${outlet}</span>: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></li>`;
@@ -1263,32 +1739,36 @@
           signalsHtml = `<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list">${items}</ul></div>`;
         }
 
-        let tagsHtml = "";
-        if (entry.tags && entry.tags.length > 0) {
-          const chips = entry.tags
-            .map((t) => `<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`)
-            .join("");
-          tagsHtml = `<div class="card-tags">${chips}</div>`;
+        const badgeBits = [];
+        for (const tp of entry.topics || []) {
+          badgeBits.push(`<button type="button" class="topic-badge" data-topic="${escapeHtml(tp)}">${escapeHtml(tp)}</button>`);
         }
+        for (const t of entry.tags || []) {
+          badgeBits.push(`<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`);
+        }
+        const tagsHtml = badgeBits.length > 0 ? `<div class="card-tags">${badgeBits.join("")}</div>` : "";
 
         const contextParts = [escapeHtml(entry.epoch_title)];
         if (entry.month_heading) contextParts.push(escapeHtml(entry.month_heading));
         const statusBadge = entry.status
-          ? `<span class="status-pill">Status: ${highlightText(entry.status, tokens)}</span>`
+          ? `<span class="status-pill">Status: ${highlightText(entry.status, tokens, false)}</span>`
           : "";
 
         return `
-          <article class="intercept-card ${kindClass}">
+          <article class="intercept-card ${kindClass}" id="entry-${escapeHtml(entry.id)}">
             <header class="card-meta">
               <div class="meta-left">
-                <span class="log-id">${highlightText(entry.id, tokens)}</span>
+                <button type="button" class="log-id log-id-btn" data-focus="${escapeHtml(entry.id)}" title="Open direct link to this record">${highlightText(entry.id, tokens, false)}</button>
                 <span class="kind-badge">${escapeHtml(kindLabel)}</span>
                 ${statusBadge}
               </div>
-              <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens)}</time>
+              <div class="meta-right">
+                <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens, false)}</time>
+                <button type="button" class="share-btn" data-share="${escapeHtml(entry.id)}" title="Copy permalink">Share</button>
+              </div>
             </header>
             <div class="card-context">${contextParts.join(" // ")}</div>
-            <h2 class="card-title">${highlightText(entry.title, tokens)}</h2>
+            <h2 class="card-title">${highlightText(entry.title, tokens, false)}</h2>
             <div class="card-body">${bodyHtml}${signalsHtml}</div>
             ${tagsHtml}
           </article>`;
@@ -1296,9 +1776,14 @@
 
       function filterEntries() {
         if (!state.index) return [];
+        if (state.focusEntry) {
+          const target = state.focusEntry.toLowerCase();
+          return state.index.entries.filter((e) => e.id.toLowerCase() === target);
+        }
         const tokens = parseQueryTokens(state.query);
         const matches = state.index.entries.filter((entry) => {
           if (state.epoch !== "ALL" && entry.epoch_key !== state.epoch) return false;
+          if (state.topic !== "ALL" && !(entry.topics || []).includes(state.topic)) return false;
           if (state.kind !== "ALL" && entry.kind !== state.kind) return false;
           if (state.tag && !(entry.tags || []).includes(state.tag)) return false;
           if (state.dateFrom && entry.date < state.dateFrom) return false;
@@ -1321,6 +1806,53 @@
         return matches;
       }
 
+      function renderDailyBriefing(matches, tokens) {
+        const groups = [];
+        const byDate = new Map();
+        for (const entry of matches) {
+          if (!byDate.has(entry.date)) {
+            const g = { date: entry.date, entries: [] };
+            byDate.set(entry.date, g);
+            groups.push(g);
+          }
+          byDate.get(entry.date).entries.push(entry);
+        }
+
+        const shownDays = Math.min(state.visibleCount, groups.length);
+        const slice = groups.slice(0, shownDays);
+        const cards = slice.map((g, idx) => {
+          const topics = Array.from(new Set(g.entries.flatMap((e) => e.topics || []))).slice(0, 4);
+          const topicBadges = topics
+            .map((tp) => `<button type="button" class="topic-badge" data-topic="${escapeHtml(tp)}">${escapeHtml(tp)}</button>`)
+            .join("");
+          const headlines = g.entries
+            .map(
+              (e) =>
+                `<li><span class="briefing-hl-code">[${escapeHtml(e.id)}]</span>${highlightText(e.title, tokens, false)}</li>`
+            )
+            .join("");
+          const expanded = idx === 0;
+          const entriesHtml = g.entries.map((e) => renderCard(e, tokens)).join("");
+          const baseCoord = g.entries[0].id.replace(/-\d+$/, "").replace(/-INT\d*$/, "");
+          return `
+            <section class="briefing-day">
+              <header class="briefing-day-header">
+                <div class="briefing-day-title">
+                  <span class="log-id">${escapeHtml(g.date)}</span>
+                  <span class="kind-badge">${escapeHtml(baseCoord)}</span>
+                  <span>${g.entries.length} ${g.entries.length === 1 ? "report" : "reports"}</span>
+                </div>
+                <button type="button" class="internal-log-toggle briefing-toggle-btn" data-briefing-idx="${idx}">${expanded ? "Hide Full Reports" : "Read Full Reports"}</button>
+              </header>
+              <ul class="briefing-headlines">${headlines}</ul>
+              ${topicBadges ? `<div class="card-tags" style="margin-top:0.35rem;">${topicBadges}</div>` : ""}
+              <div class="briefing-entries ${expanded ? "" : "collapsed"}" id="briefing-body-${idx}">${entriesHtml}</div>
+            </section>`;
+        });
+
+        return { html: cards.join(""), totalDays: groups.length, shownDays };
+      }
+
       function render() {
         if (!state.index) return;
         syncControlValues();
@@ -1332,7 +1864,6 @@
         const tokens = parseQueryTokens(state.query);
         const matches = filterEntries();
         const total = matches.length;
-        const shown = Math.min(state.visibleCount, total);
 
         if (total === 0) {
           els.resultsSummary.innerHTML = `<strong>0</strong> matching records found across ${state.index.total_entries} indexed entries`;
@@ -1342,6 +1873,20 @@
           return;
         }
 
+        if (state.view === "daily" && !state.focusEntry) {
+          const daily = renderDailyBriefing(matches, tokens);
+          els.resultsSummary.innerHTML = `Daily Briefing: showing <strong>${daily.shownDays}</strong> of <strong>${daily.totalDays}</strong> days (${total} total records)`;
+          els.results.innerHTML = daily.html;
+          if (daily.shownDays < daily.totalDays) {
+            const rem = daily.totalDays - daily.shownDays;
+            els.pagination.innerHTML = `<button type="button" id="load-more-btn" class="load-more-btn">Load ${Math.min(PAGE_SIZE, rem)} More Days (${rem} remaining)</button>`;
+          } else {
+            els.pagination.innerHTML = "";
+          }
+          return;
+        }
+
+        const shown = Math.min(state.visibleCount, total);
         const slice = matches.slice(0, shown);
         const spanText =
           state.sort === "asc"
@@ -1388,7 +1933,17 @@
         render();
       });
 
+      if (els.topicFilter) {
+        els.topicFilter.addEventListener("change", () => {
+          state.focusEntry = "";
+          state.topic = els.topicFilter.value;
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      }
+
       els.kindFilter.addEventListener("change", () => {
+        state.focusEntry = "";
         state.kind = els.kindFilter.value;
         state.visibleCount = PAGE_SIZE;
         render();
@@ -1422,9 +1977,53 @@
       });
 
       els.results.addEventListener("click", (ev) => {
+        const shareBtn = ev.target.closest(".share-btn[data-share]");
+        if (shareBtn) {
+          const id = shareBtn.dataset.share;
+          const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).catch(() => {});
+          }
+          const orig = shareBtn.textContent;
+          shareBtn.textContent = "Copied!";
+          setTimeout(() => { shareBtn.textContent = orig; }, 1400);
+          return;
+        }
+
+        const focusBtn = ev.target.closest(".log-id-btn[data-focus]");
+        if (focusBtn) {
+          state.focusEntry = focusBtn.dataset.focus;
+          render();
+          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          return;
+        }
+
+        const toggleBriefing = ev.target.closest(".briefing-toggle-btn[data-briefing-idx]");
+        if (toggleBriefing) {
+          const idx = toggleBriefing.dataset.briefingIdx;
+          const bodyEl = document.getElementById(`briefing-body-${idx}`);
+          if (bodyEl) {
+            const collapsed = bodyEl.classList.toggle("collapsed");
+            toggleBriefing.textContent = collapsed ? "Read Full Reports" : "Hide Full Reports";
+          }
+          return;
+        }
+
+        const topicBtn = ev.target.closest(".topic-badge[data-topic]");
+        if (topicBtn) {
+          const chosen = topicBtn.dataset.topic;
+          state.focusEntry = "";
+          state.topic = state.topic === chosen ? "ALL" : chosen;
+          state.visibleCount = PAGE_SIZE;
+          render();
+          window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          return;
+        }
+
         const btn = ev.target.closest(".card-tag[data-tag]");
         if (!btn) return;
         const chosen = btn.dataset.tag;
+        state.focusEntry = "";
         state.tag = state.tag === chosen ? "" : chosen;
         state.visibleCount = PAGE_SIZE;
         render();
@@ -1442,28 +2041,93 @@
       });
 
       els.resetBtn.addEventListener("click", () => {
+        state.focusEntry = "";
         state.query = "";
         state.epoch = "ALL";
+        state.topic = "ALL";
         state.kind = "ALL";
         state.tag = "";
         state.dateFrom = "";
         state.dateTo = "";
         state.sort = "desc";
+        state.view = "stream";
         state.visibleCount = PAGE_SIZE;
         render();
       });
 
+      if (els.exitFocusBtn) {
+        els.exitFocusBtn.addEventListener("click", () => {
+          state.focusEntry = "";
+          render();
+        });
+      }
+
+      if (els.viewStreamBtn) {
+        els.viewStreamBtn.addEventListener("click", () => {
+          state.focusEntry = "";
+          state.view = "stream";
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      }
+
+      if (els.viewDailyBtn) {
+        els.viewDailyBtn.addEventListener("click", () => {
+          state.focusEntry = "";
+          state.view = "daily";
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      }
+
+      if (els.todayBriefing) {
+        els.todayBriefing.addEventListener("click", () => {
+          state.focusEntry = "";
+          state.query = "";
+          state.epoch = "ALL";
+          state.topic = "ALL";
+          state.kind = "ALL";
+          state.tag = "";
+          state.dateFrom = "";
+          state.dateTo = "";
+          state.sort = "desc";
+          state.view = "daily";
+          state.visibleCount = PAGE_SIZE;
+          render();
+          window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        });
+      }
+
       els.jumpCovid.addEventListener("click", () => {
+        state.focusEntry = "";
         state.query = "";
         state.epoch = "ALL";
+        state.topic = "ALL";
         state.kind = "ALL";
         state.tag = "";
         state.dateFrom = "2019-12-24";
         state.dateTo = "2020-12-31";
         state.sort = "asc";
+        state.view = "stream";
         state.visibleCount = PAGE_SIZE;
         render();
       });
+
+      function openGlossaryModal() {
+        if (els.glossaryBackdrop) els.glossaryBackdrop.classList.add("open");
+      }
+
+      function closeGlossaryModal() {
+        if (els.glossaryBackdrop) els.glossaryBackdrop.classList.remove("open");
+      }
+
+      if (els.openGlossary) els.openGlossary.addEventListener("click", openGlossaryModal);
+      if (els.closeGlossary) els.closeGlossary.addEventListener("click", closeGlossaryModal);
+      if (els.glossaryBackdrop) {
+        els.glossaryBackdrop.addEventListener("click", (ev) => {
+          if (ev.target === els.glossaryBackdrop) closeGlossaryModal();
+        });
+      }
 
       function showInternalLogs(scrollToFeed) {
         if (state.kind === "internal_log" && !scrollToFeed) {
@@ -1497,6 +2161,10 @@
       }
 
       document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && els.glossaryBackdrop && els.glossaryBackdrop.classList.contains("open")) {
+          closeGlossaryModal();
+          return;
+        }
         if (ev.key === "/" && document.activeElement !== els.search && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
           ev.preventDefault();
           els.search.focus();
@@ -1517,6 +2185,7 @@
             entry._haystack = buildSearchHaystack(entry);
           }
           state.index = data;
+          populateTopics();
           render();
         } catch (err) {
           els.resultsSummary.textContent = "Live telemetry fallback active (archive-index.json unavailable over file://; serve over HTTP or Cloudflare Pages)";

@@ -11,9 +11,12 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape as xml_escape
 
 BASE_DIR = Path(__file__).resolve().parent
 PROTOCOL_PATH = BASE_DIR / "observer_protocol.md"
@@ -24,13 +27,16 @@ HISTORICAL_DIR = BASE_DIR / "src" / "content" / "historical"
 SITE_DIR = BASE_DIR / "site"
 INDEX_PATH = SITE_DIR / "index.html"
 ARCHIVE_INDEX_PATH = SITE_DIR / "archive-index.json"
+FEED_PATH = SITE_DIR / "feed.xml"
 ENV_PATH = BASE_DIR / ".env"
 
-PRIMARY_MODEL = "gemini-4-hydrogen"
-FALLBACK_MODEL = "gemini-3.5-flash-lite"
+SITE_URL = "https://directive-88-alpha-v3.pages.dev"
+PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-4-hydrogen")
+FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 FEED_TIMEOUT_SECONDS = 15
 ENTRIES_PER_FEED = 5
-MAX_RECENT_INTERCEPTS = 20
+MAX_RECENT_INTERCEPTS = 36
+MAX_RECENT_URLS = 120
 INTERNAL_LOG_SUNDAY_HOUR_UTC = 18
 
 USER_AGENT = (
@@ -79,6 +85,8 @@ def load_state(path: Path) -> dict[str, Any]:
         data = json.load(fh)
     if "recent_intercepts" not in data or not isinstance(data["recent_intercepts"], list):
         data["recent_intercepts"] = []
+    if "recent_urls" not in data or not isinstance(data["recent_urls"], list):
+        data["recent_urls"] = []
     if "last_internal_log_week" not in data:
         data["last_internal_log_week"] = None
     return data
@@ -150,15 +158,19 @@ def fetch_signals() -> list[dict[str, str]]:
 
 def build_prompt(signals: list[dict[str, str]], state: dict[str, Any], utc_now: datetime) -> str:
     """Construct the user prompt with live feed signals and recent intercept history."""
+    seen_urls = set(state.get("recent_urls", []))
+    fresh_signals = [sig for sig in signals if sig.get("link") not in seen_urls]
+    active_signals = fresh_signals if len(fresh_signals) >= 4 else signals
+
     recent_lines: list[str] = []
-    for item in state.get("recent_intercepts", [])[-10:]:
+    for item in state.get("recent_intercepts", [])[-24:]:
         ts = item.get("timestamp", "unknown")
         summary = item.get("summary", "")
         recent_lines.append(f"- [{ts}] {summary}")
     recent_block = "\n".join(recent_lines) if recent_lines else "None recorded yet."
 
     signal_lines: list[str] = []
-    for idx, sig in enumerate(signals, start=1):
+    for idx, sig in enumerate(active_signals, start=1):
         entry_str = (
             f"{idx}. [{sig['source']}] {sig['title']} | URL: {sig['link']}"
         )
@@ -382,8 +394,54 @@ TAXONOMY_RULES: list[tuple[str, re.Pattern[str]]] = [
     ),
 ]
 
+TOPIC_RULES: list[tuple[str, re.Pattern[str]]] = [
+    (
+        "Geopolitics & Conflict",
+        re.compile(
+            r"\b(war|invasion|missile|airstrike|drone|military|nato|sanction|ceasefire|diplomat|election|parliament|congress|coup|border|ukraine|russia|gaza|israel|iran|taiwan|china|syria|sudan|houthi|hezbollah|un general assembly|sovereign|martial law|insurrection|capitol)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Economy & Markets",
+        re.compile(
+            r"\b(inflation|market|bank|reserve|interest-rate|tariff|trade|economy|economic|recession|stock|bitcoin|crypto|ipo|valuation|gdp|debt|imf|world bank|layoff|workforce|strike|labour|shipping|canal|oil|crude|opec|brent|supply chain)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "AI & Tech",
+        re.compile(
+            r"\b(ai\b|artificial intelligence|agentic|gpt|openai|chatgpt|algorithm|cyber|ransomware|software|data centre|data center|vision pro|meta\b|twitter|tiktok|internet|subsea cable|5g|superconductor|digital|synthetic intelligence|machine-to-machine|hacking|deep-fake)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Science & Space",
+        re.compile(
+            r"\b(nasa|artemis|mars|lunar|moon|orbital|spacex|starship|webb|jwst|exoplanet|comet|fusion|ignition|radar|satellite|solar storm|cme|eclipse|superconductor|science|scientific|nature)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Climate & Energy",
+        re.compile(
+            r"\b(climate|temperature|heatwave|wildfire|flood|hurricane|drought|el nino|glacier|cop2|cop3|fossil fuel|carbon|emissions|nuclear|reactor|energy|gas|fuel|coal|thermal|boiling|earthquake|tectonic|volcanic|water)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Public Health",
+        re.compile(
+            r"\b(covid|covid-19|pandemic|pathogen|virus|vaccine|mrna|who\b|outbreak|quarantine|lockdown|nipah|ebola|polio|mpox|flu|hospital|health|booster|omicron|delta|respiratory|anomaly-19)\b",
+            re.IGNORECASE,
+        ),
+    ),
+]
+
 EPOCH_SHORT_LABELS: dict[str, str] = {
     "LIVE": "Live Feed (2026.Q4+)",
+    "VII-Q2Q4": "2026 Q2–Q4 · VII",
     "VII-Q1": "2026 Q1 · VII",
     "VI": "2025 · Epoch VI",
     "V": "2024 · Epoch V",
@@ -398,6 +456,36 @@ EPOCH_SHORT_LABELS: dict[str, str] = {
 def detect_taxonomy_tags(text: str) -> list[str]:
     """Return matching Observer taxonomy tags for an archive entry."""
     return [label for label, pattern in TAXONOMY_RULES if pattern.search(text)]
+
+
+def detect_topics(text: str) -> list[str]:
+    """Return matching global news topic categories for an archive entry."""
+    matched = [label for label, pattern in TOPIC_RULES if pattern.search(text)]
+    return matched or ["Geopolitics & Conflict"]
+
+
+def to_roman_epoch(year: int) -> str:
+    """Map Earth year to Directive 88 Epoch numeral (2019 -> 0, 2020 -> I, ..., 2026 -> VII)."""
+    num = year - 2019
+    if num <= 0:
+        return "0"
+    vals = [(10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    out: list[str] = []
+    for v, sym in vals:
+        while num >= v:
+            out.append(sym)
+            num -= v
+    return "".join(out)
+
+
+def format_88_code(iso_date: str, suffix: str = "") -> str:
+    """Format canonical '88.(epoch).(week 01-52).(day 1-7)' coordinate from an ISO date."""
+    d = date.fromisoformat(iso_date)
+    epoch = to_roman_epoch(d.year)
+    week = min(max(((d - date(d.year, 1, 1)).days // 7) + 1, 1), 52)
+    day = d.isoweekday()
+    base = f"88.{epoch}.{week:02d}.{day}"
+    return f"{base}{suffix}" if suffix else base
 
 
 def split_body_and_signals(full_text: str) -> tuple[str, list[dict[str, str]]]:
@@ -534,19 +622,23 @@ def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict
             }
 
     ordered = sorted(by_timestamp.values(), key=lambda x: x["timestamp"])
+    date_totals = Counter(item["date"] for item in ordered)
+    date_seen: Counter[str] = Counter()
     entries: list[dict[str, Any]] = []
     for idx, item in enumerate(ordered, start=1):
         raw_body, signals = split_body_and_signals(item["full_text"])
         ts = item["timestamp"]
         date_str = item["date"]
         year = int(date_str[:4]) if date_str[:4].isdigit() else 2026
-        seq_id = f"LOG-{idx:03d}"
-        headline, body_clean = extract_live_headline_and_body(raw_body, f"Field Intercept {seq_id}")
+        date_seen[date_str] += 1
+        suffix = f"-{date_seen[date_str]:02d}" if date_totals[date_str] > 1 else ""
+        entry_id = format_88_code(date_str, suffix=suffix)
+        headline, body_clean = extract_live_headline_and_body(raw_body, f"Field Intercept {entry_id}")
         uniform_date = format_utc_timestamp(ts)
-        search_corpus = f"{seq_id} {headline} {item['epoch_title']} {body_clean}"
+        search_corpus = f"{entry_id} {headline} {item['epoch_title']} {body_clean}"
         entries.append(
             {
-                "id": seq_id,
+                "id": entry_id,
                 "kind": "live",
                 "epoch_key": "LIVE",
                 "epoch_title": item["epoch_title"],
@@ -561,6 +653,7 @@ def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict
                 "body": body_clean,
                 "signals": signals,
                 "tags": detect_taxonomy_tags(search_corpus),
+                "topics": detect_topics(search_corpus),
             }
         )
     return entries
@@ -716,8 +809,8 @@ def write_internal_log_markdown(
     internal_logs_dir.mkdir(parents=True, exist_ok=True)
     start_date, end_date = iso_week_date_bounds(week_key)
     entry_code = iso_week_entry_code(week_key)
-    entry_id = f"LOG-{entry_code}"
     pub_date = min(utc_now.strftime("%Y-%m-%d"), end_date)
+    entry_id = format_88_code(pub_date, suffix="-INT")
     timestamp_str = utc_now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def esc(val: Any) -> str:
@@ -788,6 +881,7 @@ def load_all_live_internal_logs(internal_logs_dir: Path, state: dict[str, Any]) 
                 "body": body,
                 "signals": [],
                 "tags": detect_taxonomy_tags(search_corpus),
+                "topics": detect_topics(search_corpus),
             }
         )
 
@@ -851,8 +945,58 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
                     "body": body,
                     "signals": [],
                     "tags": detect_taxonomy_tags(search_corpus),
+                    "topics": detect_topics(search_corpus),
                 }
             )
+
+    # Also load any daily backfilled historical entries from src/content/historical/daily/*.json
+    daily_dir = historical_dir / "daily"
+    if daily_dir.is_dir():
+        existing_ids = {e["id"] for e in entries}
+        epoch_by_year = {m["year"]: m for m in epoch_metas if m["key"] != "0"}
+        for daily_path in sorted(daily_dir.glob("*.json")):
+            daily_data = json.loads(daily_path.read_text(encoding="utf-8"))
+            for item in daily_data.get("entries", []):
+                entry_id = str(item.get("id", "")).strip()
+                if not entry_id or entry_id in existing_ids:
+                    continue
+                global_seq += 1
+                date_str = str(item.get("date", "2020-01-01"))
+                yr = int(date_str[:4]) if date_str[:4].isdigit() else 2020
+                ep_meta = epoch_by_year.get(yr)
+                ep_key = str(item.get("epoch_key") or (ep_meta["key"] if ep_meta else to_roman_epoch(yr)))
+                ep_title = str(item.get("epoch_title") or (ep_meta["title"] if ep_meta else f"Epoch {to_roman_epoch(yr)} ({yr})"))
+                title = str(item.get("title", entry_id))
+                body = str(item.get("body", "")).strip()
+                month_heading = str(item.get("month_heading", f"Daily Archive // {date_str[:7]}"))
+                kind = str(item.get("kind", "historical"))
+                date_range = str(item.get("date_range", date_str))
+                status = str(item.get("status", "")).strip()
+                search_corpus = f"{entry_id} {title} {status} {month_heading} {ep_title} {body}"
+
+                entries.append(
+                    {
+                        "id": entry_id,
+                        "kind": kind,
+                        "epoch_key": ep_key,
+                        "epoch_title": ep_title,
+                        "quarter": "",
+                        "year": yr,
+                        "date": date_str,
+                        "sort_key": f"{date_str}#{global_seq:04d}",
+                        "date_range": date_range,
+                        "month_heading": month_heading,
+                        "status": status,
+                        "title": title,
+                        "body": body,
+                        "signals": item.get("signals", []),
+                        "tags": detect_taxonomy_tags(search_corpus),
+                        "topics": detect_topics(search_corpus),
+                    }
+                )
+                existing_ids.add(entry_id)
+                if ep_meta:
+                    ep_meta["count"] += 1
 
     return entries, epoch_metas
 
@@ -908,6 +1052,7 @@ def build_archive_index(
         "latest_internal_log": latest_internal_log,
         "epochs": epochs_ordered,
         "taxonomy": [label for label, _ in TAXONOMY_RULES],
+        "topics": [label for label, _ in TOPIC_RULES],
         "entries": all_entries,
     }
 
@@ -918,12 +1063,83 @@ def build_archive_index(
     return index_payload
 
 
+def build_rss_feed(archive_index: dict[str, Any], output_path: Path, max_items: int = 50) -> None:
+    """Generate a standards-compliant RSS 2.0 feed at site/feed.xml for daily readers."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    generated_dt = datetime.fromisoformat(archive_index["generated_at"].replace("Z", "+00:00"))
+    last_build = format_datetime(generated_dt)
+
+    feed_entries = [
+        e for e in archive_index.get("entries", [])
+        if e.get("kind") in ("live", "internal_log", "historical")
+    ][:max_items]
+
+    items_xml: list[str] = []
+    for entry in feed_entries:
+        entry_id = str(entry["id"])
+        link = f"{SITE_URL}/?entry={entry_id}"
+        title = f"[{entry_id}] {entry['title']}"
+        sort_key = str(entry.get("sort_key", ""))
+        if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", sort_key):
+            pub_dt = datetime.fromisoformat(sort_key.replace("Z", "+00:00"))
+        else:
+            pub_dt = datetime.fromisoformat(f"{entry['date']}T12:00:00+00:00")
+        pub_rfc = format_datetime(pub_dt)
+
+        desc_parts = [str(entry.get("body", ""))]
+        if entry.get("signals"):
+            sig_lines = "\n".join(
+                f"- {s['outlet']}: {s['url']}" if s.get("url") else f"- {s['outlet']}"
+                for s in entry["signals"]
+            )
+            desc_parts.append(f"Verified Signals:\n{sig_lines}")
+        description = "\n\n".join(desc_parts)
+
+        categories = "\n".join(
+            f"      <category>{xml_escape(cat)}</category>"
+            for cat in (entry.get("topics") or [])
+        )
+        items_xml.append(
+            f"""    <item>
+      <title>{xml_escape(title)}</title>
+      <link>{xml_escape(link)}</link>
+      <guid isPermaLink="true">{xml_escape(link)}</guid>
+      <pubDate>{xml_escape(pub_rfc)}</pubDate>
+{categories}
+      <description>{xml_escape(description)}</description>
+    </item>"""
+        )
+
+    rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Directive 88-Alpha // Exo-Observer Global News Archive</title>
+    <link>{SITE_URL}/</link>
+    <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Objective planetary world news and clinical anthropological analysis by Observer Unit 11-Gamma (2019–Present).</description>
+    <language>en-au</language>
+    <lastBuildDate>{xml_escape(last_build)}</lastBuildDate>
+{chr(10).join(items_xml)}
+  </channel>
+</rss>
+"""
+    output_path.write_text(rss_xml, encoding="utf-8")
+
+
 SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER ARCHIVE (2019–PRESENT)</title>
+  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER GLOBAL NEWS ARCHIVE (2019–PRESENT)</title>
+  <meta name="description" content="Objective planetary world news and clinical anthropological analysis by Observer Unit 11-Gamma, archived continuously from December 2019 to present.">
+  <meta property="og:title" content="Directive 88-Alpha // Exo-Observer Global News Archive">
+  <meta property="og:description" content="Continuous objective global news archive and weekly Observer Internal Logs from Anomaly-19 (Dec 2019) to present.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://directive-88-alpha-v3.pages.dev/">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #070b0a;
@@ -1701,6 +1917,311 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--text-muted);
     }
 
+    .station-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .station-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .header-utilities {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .util-btn {
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .util-btn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      border: 1px solid var(--border-bright);
+      background: #060a09;
+    }
+
+    .view-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      padding: 0.28rem 0.65rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .view-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .share-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.12rem 0.45rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .share-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .log-id-btn {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: inherit;
+    }
+
+    .topic-badge {
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: rgba(69, 230, 168, 0.08);
+      border: 1px solid rgba(69, 230, 168, 0.3);
+      padding: 0.1rem 0.42rem;
+      cursor: pointer;
+      font-family: var(--mono);
+    }
+
+    .topic-badge:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .focus-banner {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.15rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: #f0faf6;
+    }
+
+    .focus-banner.visible {
+      display: flex;
+    }
+
+    /* Daily Briefing Grouped View */
+    .briefing-day {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 2px solid var(--accent);
+      padding: 1.15rem 1.35rem;
+    }
+
+    .briefing-day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .briefing-day-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f0faf6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .briefing-headlines {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.85rem;
+    }
+
+    .briefing-headlines li {
+      color: var(--text);
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .briefing-headlines li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .briefing-hl-code {
+      color: var(--accent);
+      font-size: 0.76rem;
+      margin-right: 0.4rem;
+    }
+
+    .briefing-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .briefing-entries.collapsed {
+      display: none;
+    }
+
+    /* Taxonomy Hover Tooltips */
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
+
+    /* Glossary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 5, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .glossary-modal {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--accent);
+      max-width: 760px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .glossary-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glossary-modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .glossary-intro {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .glossary-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+    }
+
+    .glossary-term {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 0.15rem;
+    }
+
+    .glossary-equiv {
+      font-size: 0.72rem;
+      color: var(--inference);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .glossary-desc {
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 1rem 0.65rem 2.5rem;
@@ -1727,7 +2248,11 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     <header class="station-header">
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK ACTIVE // SOL-3 HIGH ORBIT</span>
-        <span>UNIT 11-GAMMA</span>
+        <div class="header-utilities">
+          <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
+          <a href="./feed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">RSS Feed</a>
+          <span>UNIT 11-GAMMA</span>
+        </div>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
       <p class="station-subtitle">Exo-Observer Global News Archive: Objective Planetary Events &amp; Clinical Analysis (2019–Present)</p>
@@ -1785,8 +2310,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="console-header">
         <span class="console-title">Full Archive Query Interface (2019–Present)</span>
         <div class="console-actions">
+          <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing</button>
           <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs ({{INTERNAL_LOG_COUNT}})</button>
-          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
         </div>
       </div>
 
@@ -1797,7 +2323,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             type="search"
             id="archive-search"
             class="search-input"
-            placeholder='Search full archive (press /): e.g. Wuhan, COVID-19, "Digital Cave", GPT-4, Suez, 88.I.11...'
+            placeholder='Search full archive (press /): e.g. Wuhan, Artemis II, "Digital Cave", GPT-4, 88.I.11.3...'
             autocomplete="off"
             aria-label="Search full Directive 88-Alpha archive"
           >
@@ -1810,13 +2336,19 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       <div class="controls-grid">
         <div class="control-field">
+          <label for="topic-filter">News Topic</label>
+          <select id="topic-filter" class="control-select">
+            <option value="ALL">All Global Topics</option>
+          </select>
+        </div>
+        <div class="control-field">
           <label for="kind-filter">Record Type</label>
           <select id="kind-filter" class="control-select">
             <option value="ALL">All Record Types</option>
             <option value="live">Live Field Intercepts</option>
-            <option value="historical">Historical Weekly Logs (2020–2026 Q1)</option>
+            <option value="historical">Historical Archive (2020–2026)</option>
             <option value="internal_log">Observer Internal Logs</option>
-            <option value="protocol">Founding Directive &amp; Glossary (2019)</option>
+            <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
           </select>
         </div>
         <div class="control-field">
@@ -1842,6 +2374,11 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </section>
 
+    <div id="focus-banner" class="focus-banner" aria-live="polite">
+      <span id="focus-banner-text">Focused Record View</span>
+      <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
+    </div>
+
     <div id="epoch-banner" class="epoch-banner" aria-live="polite">
       <div id="epoch-banner-title" class="epoch-banner-title"></div>
       <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
@@ -1849,7 +2386,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="feed-section-header">
       <span id="results-summary" class="results-count">Loading full archive index...</span>
-      <span>Protocol: Grounded + Causal Inference</span>
+      <div class="view-switcher" role="group" aria-label="Display Mode">
+        <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
+        <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
+      </div>
     </div>
 
     <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
@@ -1860,9 +2400,64 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span>CONTINUOUS ARCHIVE: ANOMALY-19 (2019) TO PRESENT</span>
+      <span><a href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 2.0 Feed</a> · CONTINUOUS ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
+
+  <div id="glossary-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div class="glossary-modal">
+      <div class="glossary-modal-header">
+        <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Glossary &amp; Naming Protocol</h2>
+        <button type="button" id="close-glossary-btn" class="internal-log-toggle">Close (Esc)</button>
+      </div>
+      <p class="glossary-intro">
+        Observer Unit 11-Gamma documents daily global events with clinical detachment, separating empirical facts from causal <span class="inference-tag">[Inference]</span>.
+        Every entry uses the orbital coordinate format <strong>88.(Epoch).(Week 01–52).(Day 1–7)</strong> (for example, <strong>88.VII.49.3</strong> = Epoch VII / 2026, Week 49, Day 3 / Wednesday; <strong>-INT</strong> denotes an Observer Internal Log).
+      </p>
+      <div class="glossary-grid">
+        <div class="glossary-item">
+          <div class="glossary-term">The Primary Shell</div>
+          <div class="glossary-equiv">The Human Body</div>
+          <div class="glossary-desc">The fragile, carbon-based biological vessel requiring oxygen, nutrition, and physical safety.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">The Synthetic Mirror</div>
+          <div class="glossary-equiv">Smartphones / Screens</div>
+          <div class="glossary-desc">The glass display interface through which bipeds view a curated, non-physical stream of events.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">The Digital Cave</div>
+          <div class="glossary-equiv">Home / Digital Isolation</div>
+          <div class="glossary-desc">A physical shelter where bipeds retreat to conduct work, commerce, and social life via screens.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Kinetic / Kinetic Stall</div>
+          <div class="glossary-equiv">Physical Force / Lockdown</div>
+          <div class="glossary-desc">Physical force, armed conflict, transport movement, or the abrupt halt of mobility and logistics.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Global Nervous System</div>
+          <div class="glossary-equiv">The Internet &amp; Networks</div>
+          <div class="glossary-desc">The planetary web of subsea cables, satellites, and digital platforms connecting the hive.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Agentic Delegate</div>
+          <div class="glossary-equiv">Autonomous AI Systems</div>
+          <div class="glossary-desc">Software agents and machine-intelligence models delegated analytical, economic, or operational tasks.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Hardened Hive</div>
+          <div class="glossary-equiv">Fortified Nation-States</div>
+          <div class="glossary-desc">Sovereign security states and regional blocs prioritising border, energy, and resource resilience.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">Isolation Mutation</div>
+          <div class="glossary-equiv">Post-2020 Digital Shift</div>
+          <div class="glossary-desc">The durable civilisational transition from physical proximity toward screen-mediated living.</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1874,15 +2469,29 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         protocol: "Founding Protocol",
       };
 
+      const GLOSSARY_DEFS = [
+        { pattern: /\bPrimary Shells?\b/gi, def: "Primary Shell — The human biological body." },
+        { pattern: /\bSynthetic Mirrors?\b/gi, def: "Synthetic Mirror — Smartphones, displays, and screen-mediated media." },
+        { pattern: /\bDigital Caves?\b/gi, def: "Digital Cave — Physical shelter where daily life is conducted via screens." },
+        { pattern: /\bKinetic Stall(?:ing|s)?\b/gi, def: "Kinetic Stall — Sudden cessation of mobility, logistics, or lockdown." },
+        { pattern: /\bGlobal Nervous System\b/gi, def: "Global Nervous System — The internet, subsea cables, satellites, and global networks." },
+        { pattern: /\bAgentic Delegates?\b/gi, def: "Agentic Delegate — Autonomous AI systems and software agents." },
+        { pattern: /\bHardened Hives?\b/gi, def: "Hardened Hive — Fortified nation-states, security apparatuses, and regional blocs." },
+        { pattern: /\bIsolation Mutation\b/gi, def: "Isolation Mutation — Post-2020 civilisational shift toward screen-mediated living." },
+      ];
+
       const state = {
         index: null,
         query: "",
         epoch: "ALL",
+        topic: "ALL",
         kind: "ALL",
         tag: "",
         dateFrom: "",
         dateTo: "",
         sort: "desc",
+        view: "stream",
+        focusEntry: "",
         visibleCount: PAGE_SIZE,
       };
 
@@ -1890,20 +2499,30 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
         jumpCovid: document.getElementById("jump-covid-btn"),
+        todayBriefing: document.getElementById("today-briefing-btn"),
         filterInternalLogs: document.getElementById("filter-internal-logs-btn"),
         viewAllInternal: document.getElementById("view-all-internal-btn"),
         toggleInternal: document.getElementById("toggle-internal-btn"),
         featuredLogBody: document.getElementById("featured-log-body"),
+        openGlossary: document.getElementById("open-glossary-btn"),
+        closeGlossary: document.getElementById("close-glossary-btn"),
+        glossaryBackdrop: document.getElementById("glossary-backdrop"),
         epochPills: document.getElementById("epoch-pills"),
+        topicFilter: document.getElementById("topic-filter"),
         kindFilter: document.getElementById("kind-filter"),
         dateFrom: document.getElementById("date-from"),
         dateTo: document.getElementById("date-to"),
         sortOrder: document.getElementById("sort-order"),
         taxonomyRow: document.getElementById("taxonomy-row"),
         resetBtn: document.getElementById("reset-filters-btn"),
+        focusBanner: document.getElementById("focus-banner"),
+        focusBannerText: document.getElementById("focus-banner-text"),
+        exitFocusBtn: document.getElementById("exit-focus-btn"),
         epochBanner: document.getElementById("epoch-banner"),
         epochBannerTitle: document.getElementById("epoch-banner-title"),
         epochBannerSubject: document.getElementById("epoch-banner-subject"),
+        viewStreamBtn: document.getElementById("view-stream-btn"),
+        viewDailyBtn: document.getElementById("view-daily-btn"),
         resultsSummary: document.getElementById("results-summary"),
         results: document.getElementById("archive-results"),
         pagination: document.getElementById("pagination-bar"),
@@ -1947,7 +2566,38 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         return out;
       }
 
-      function highlightText(rawText, tokens) {
+      function renderBodyWithTooltips(rawSegment, tokenRegex) {
+        // Find non-overlapping taxonomy matches in raw text so tooltips never break HTML or search marks
+        const spans = [];
+        for (const item of GLOSSARY_DEFS) {
+          item.pattern.lastIndex = 0;
+          let m;
+          while ((m = item.pattern.exec(rawSegment)) !== null) {
+            const start = m.index;
+            const end = start + m[0].length;
+            if (!spans.some((s) => start < s.end && end > s.start)) {
+              spans.push({ start, end, text: m[0], def: item.def });
+            }
+          }
+        }
+        if (spans.length === 0) return highlightSegment(rawSegment, tokenRegex);
+        spans.sort((a, b) => a.start - b.start);
+        let out = "";
+        let cursor = 0;
+        for (const sp of spans) {
+          if (sp.start > cursor) {
+            out += highlightSegment(rawSegment.slice(cursor, sp.start), tokenRegex);
+          }
+          out += `<span class="tax-term" tabindex="0" data-def="${escapeHtml(sp.def)}">${highlightSegment(sp.text, tokenRegex)}</span>`;
+          cursor = sp.end;
+        }
+        if (cursor < rawSegment.length) {
+          out += highlightSegment(rawSegment.slice(cursor), tokenRegex);
+        }
+        return out;
+      }
+
+      function highlightText(rawText, tokens, enableTooltips) {
         const text = String(rawText || "");
         let tokenRegex = null;
         if (tokens.length > 0) {
@@ -1960,7 +2610,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             if (part === "[Inference]") {
               return '<span class="inference-tag">' + highlightSegment(part, tokenRegex) + "</span>";
             }
-            return highlightSegment(part, tokenRegex);
+            return enableTooltips ? renderBodyWithTooltips(part, tokenRegex) : highlightSegment(part, tokenRegex);
           })
           .join("");
       }
@@ -1979,6 +2629,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           entry.date_range,
           entry.body,
           (entry.tags || []).join(" "),
+          (entry.topics || []).join(" "),
           signalText,
         ]
           .join(" ")
@@ -1987,8 +2638,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       function readUrlParams() {
         const params = new URLSearchParams(window.location.search);
+        if (params.has("entry")) state.focusEntry = params.get("entry") || "";
         if (params.has("q")) state.query = params.get("q") || "";
         if (params.has("epoch")) state.epoch = params.get("epoch") || "ALL";
+        if (params.has("topic")) state.topic = params.get("topic") || "ALL";
         if (params.has("kind")) state.kind = params.get("kind") || "ALL";
         if (params.has("tag")) state.tag = params.get("tag") || "";
         if (params.has("from")) state.dateFrom = params.get("from") || "";
@@ -1996,17 +2649,26 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (params.get("sort") === "asc" || params.get("sort") === "desc") {
           state.sort = params.get("sort");
         }
+        if (params.get("view") === "daily" || params.get("view") === "stream") {
+          state.view = params.get("view");
+        }
       }
 
       function syncUrlParams() {
         const params = new URLSearchParams();
-        if (state.query.trim()) params.set("q", state.query.trim());
-        if (state.epoch !== "ALL") params.set("epoch", state.epoch);
-        if (state.kind !== "ALL") params.set("kind", state.kind);
-        if (state.tag) params.set("tag", state.tag);
-        if (state.dateFrom) params.set("from", state.dateFrom);
-        if (state.dateTo) params.set("to", state.dateTo);
-        if (state.sort !== "desc") params.set("sort", state.sort);
+        if (state.focusEntry) {
+          params.set("entry", state.focusEntry);
+        } else {
+          if (state.query.trim()) params.set("q", state.query.trim());
+          if (state.epoch !== "ALL") params.set("epoch", state.epoch);
+          if (state.topic !== "ALL") params.set("topic", state.topic);
+          if (state.kind !== "ALL") params.set("kind", state.kind);
+          if (state.tag) params.set("tag", state.tag);
+          if (state.dateFrom) params.set("from", state.dateFrom);
+          if (state.dateTo) params.set("to", state.dateTo);
+          if (state.sort !== "desc") params.set("sort", state.sort);
+          if (state.view !== "stream") params.set("view", state.view);
+        }
         const qs = params.toString();
         const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
         window.history.replaceState(null, "", nextUrl);
@@ -2015,6 +2677,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       function syncControlValues() {
         els.search.value = state.query;
         els.clearQuery.classList.toggle("visible", state.query.length > 0);
+        if (els.topicFilter) els.topicFilter.value = state.topic;
         els.kindFilter.value = state.kind;
         els.dateFrom.value = state.dateFrom;
         els.dateTo.value = state.dateTo;
@@ -2022,6 +2685,27 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (els.filterInternalLogs) {
           els.filterInternalLogs.classList.toggle("active", state.kind === "internal_log");
         }
+        if (els.viewStreamBtn && els.viewDailyBtn) {
+          els.viewStreamBtn.classList.toggle("active", state.view === "stream");
+          els.viewDailyBtn.classList.toggle("active", state.view === "daily");
+        }
+        if (els.focusBanner) {
+          els.focusBanner.classList.toggle("visible", Boolean(state.focusEntry));
+          if (state.focusEntry) {
+            els.focusBannerText.textContent = `Focused Record: ${state.focusEntry}`;
+          }
+        }
+      }
+
+      function populateTopics() {
+        if (!state.index || !els.topicFilter) return;
+        const current = state.topic;
+        const options = ['<option value="ALL">All Global Topics</option>'];
+        for (const tp of state.index.topics || []) {
+          options.push(`<option value="${escapeHtml(tp)}">${escapeHtml(tp)}</option>`);
+        }
+        els.topicFilter.innerHTML = options.join("");
+        els.topicFilter.value = current;
       }
 
       function renderEpochPills() {
@@ -2080,7 +2764,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           .map((para) => {
             const isInf = para.trim().startsWith("[Inference]");
             const cls = isInf ? "intercept-para inference-para" : "intercept-para";
-            return `<p class="${cls}">${highlightText(para, tokens)}</p>`;
+            return `<p class="${cls}">${highlightText(para, tokens, true)}</p>`;
           })
           .join("");
 
@@ -2088,7 +2772,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (entry.signals && entry.signals.length > 0) {
           const items = entry.signals
             .map((sig) => {
-              const outlet = highlightText(sig.outlet, tokens);
+              const outlet = highlightText(sig.outlet, tokens, false);
               if (sig.url) {
                 const safeUrl = escapeHtml(sig.url);
                 return `<li><span class="sig-outlet">${outlet}</span>: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></li>`;
@@ -2099,32 +2783,36 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           signalsHtml = `<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list">${items}</ul></div>`;
         }
 
-        let tagsHtml = "";
-        if (entry.tags && entry.tags.length > 0) {
-          const chips = entry.tags
-            .map((t) => `<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`)
-            .join("");
-          tagsHtml = `<div class="card-tags">${chips}</div>`;
+        const badgeBits = [];
+        for (const tp of entry.topics || []) {
+          badgeBits.push(`<button type="button" class="topic-badge" data-topic="${escapeHtml(tp)}">${escapeHtml(tp)}</button>`);
         }
+        for (const t of entry.tags || []) {
+          badgeBits.push(`<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`);
+        }
+        const tagsHtml = badgeBits.length > 0 ? `<div class="card-tags">${badgeBits.join("")}</div>` : "";
 
         const contextParts = [escapeHtml(entry.epoch_title)];
         if (entry.month_heading) contextParts.push(escapeHtml(entry.month_heading));
         const statusBadge = entry.status
-          ? `<span class="status-pill">Status: ${highlightText(entry.status, tokens)}</span>`
+          ? `<span class="status-pill">Status: ${highlightText(entry.status, tokens, false)}</span>`
           : "";
 
         return `
-          <article class="intercept-card ${kindClass}">
+          <article class="intercept-card ${kindClass}" id="entry-${escapeHtml(entry.id)}">
             <header class="card-meta">
               <div class="meta-left">
-                <span class="log-id">${highlightText(entry.id, tokens)}</span>
+                <button type="button" class="log-id log-id-btn" data-focus="${escapeHtml(entry.id)}" title="Open direct link to this record">${highlightText(entry.id, tokens, false)}</button>
                 <span class="kind-badge">${escapeHtml(kindLabel)}</span>
                 ${statusBadge}
               </div>
-              <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens)}</time>
+              <div class="meta-right">
+                <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens, false)}</time>
+                <button type="button" class="share-btn" data-share="${escapeHtml(entry.id)}" title="Copy permalink">Share</button>
+              </div>
             </header>
             <div class="card-context">${contextParts.join(" // ")}</div>
-            <h2 class="card-title">${highlightText(entry.title, tokens)}</h2>
+            <h2 class="card-title">${highlightText(entry.title, tokens, false)}</h2>
             <div class="card-body">${bodyHtml}${signalsHtml}</div>
             ${tagsHtml}
           </article>`;
@@ -2132,9 +2820,14 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       function filterEntries() {
         if (!state.index) return [];
+        if (state.focusEntry) {
+          const target = state.focusEntry.toLowerCase();
+          return state.index.entries.filter((e) => e.id.toLowerCase() === target);
+        }
         const tokens = parseQueryTokens(state.query);
         const matches = state.index.entries.filter((entry) => {
           if (state.epoch !== "ALL" && entry.epoch_key !== state.epoch) return false;
+          if (state.topic !== "ALL" && !(entry.topics || []).includes(state.topic)) return false;
           if (state.kind !== "ALL" && entry.kind !== state.kind) return false;
           if (state.tag && !(entry.tags || []).includes(state.tag)) return false;
           if (state.dateFrom && entry.date < state.dateFrom) return false;
@@ -2157,6 +2850,53 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         return matches;
       }
 
+      function renderDailyBriefing(matches, tokens) {
+        const groups = [];
+        const byDate = new Map();
+        for (const entry of matches) {
+          if (!byDate.has(entry.date)) {
+            const g = { date: entry.date, entries: [] };
+            byDate.set(entry.date, g);
+            groups.push(g);
+          }
+          byDate.get(entry.date).entries.push(entry);
+        }
+
+        const shownDays = Math.min(state.visibleCount, groups.length);
+        const slice = groups.slice(0, shownDays);
+        const cards = slice.map((g, idx) => {
+          const topics = Array.from(new Set(g.entries.flatMap((e) => e.topics || []))).slice(0, 4);
+          const topicBadges = topics
+            .map((tp) => `<button type="button" class="topic-badge" data-topic="${escapeHtml(tp)}">${escapeHtml(tp)}</button>`)
+            .join("");
+          const headlines = g.entries
+            .map(
+              (e) =>
+                `<li><span class="briefing-hl-code">[${escapeHtml(e.id)}]</span>${highlightText(e.title, tokens, false)}</li>`
+            )
+            .join("");
+          const expanded = idx === 0;
+          const entriesHtml = g.entries.map((e) => renderCard(e, tokens)).join("");
+          const baseCoord = g.entries[0].id.replace(/-\d+$/, "").replace(/-INT\d*$/, "");
+          return `
+            <section class="briefing-day">
+              <header class="briefing-day-header">
+                <div class="briefing-day-title">
+                  <span class="log-id">${escapeHtml(g.date)}</span>
+                  <span class="kind-badge">${escapeHtml(baseCoord)}</span>
+                  <span>${g.entries.length} ${g.entries.length === 1 ? "report" : "reports"}</span>
+                </div>
+                <button type="button" class="internal-log-toggle briefing-toggle-btn" data-briefing-idx="${idx}">${expanded ? "Hide Full Reports" : "Read Full Reports"}</button>
+              </header>
+              <ul class="briefing-headlines">${headlines}</ul>
+              ${topicBadges ? `<div class="card-tags" style="margin-top:0.35rem;">${topicBadges}</div>` : ""}
+              <div class="briefing-entries ${expanded ? "" : "collapsed"}" id="briefing-body-${idx}">${entriesHtml}</div>
+            </section>`;
+        });
+
+        return { html: cards.join(""), totalDays: groups.length, shownDays };
+      }
+
       function render() {
         if (!state.index) return;
         syncControlValues();
@@ -2168,7 +2908,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const tokens = parseQueryTokens(state.query);
         const matches = filterEntries();
         const total = matches.length;
-        const shown = Math.min(state.visibleCount, total);
 
         if (total === 0) {
           els.resultsSummary.innerHTML = `<strong>0</strong> matching records found across ${state.index.total_entries} indexed entries`;
@@ -2178,6 +2917,20 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           return;
         }
 
+        if (state.view === "daily" && !state.focusEntry) {
+          const daily = renderDailyBriefing(matches, tokens);
+          els.resultsSummary.innerHTML = `Daily Briefing: showing <strong>${daily.shownDays}</strong> of <strong>${daily.totalDays}</strong> days (${total} total records)`;
+          els.results.innerHTML = daily.html;
+          if (daily.shownDays < daily.totalDays) {
+            const rem = daily.totalDays - daily.shownDays;
+            els.pagination.innerHTML = `<button type="button" id="load-more-btn" class="load-more-btn">Load ${Math.min(PAGE_SIZE, rem)} More Days (${rem} remaining)</button>`;
+          } else {
+            els.pagination.innerHTML = "";
+          }
+          return;
+        }
+
+        const shown = Math.min(state.visibleCount, total);
         const slice = matches.slice(0, shown);
         const spanText =
           state.sort === "asc"
@@ -2224,7 +2977,17 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         render();
       });
 
+      if (els.topicFilter) {
+        els.topicFilter.addEventListener("change", () => {
+          state.focusEntry = "";
+          state.topic = els.topicFilter.value;
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      }
+
       els.kindFilter.addEventListener("change", () => {
+        state.focusEntry = "";
         state.kind = els.kindFilter.value;
         state.visibleCount = PAGE_SIZE;
         render();
@@ -2258,9 +3021,53 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       });
 
       els.results.addEventListener("click", (ev) => {
+        const shareBtn = ev.target.closest(".share-btn[data-share]");
+        if (shareBtn) {
+          const id = shareBtn.dataset.share;
+          const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).catch(() => {});
+          }
+          const orig = shareBtn.textContent;
+          shareBtn.textContent = "Copied!";
+          setTimeout(() => { shareBtn.textContent = orig; }, 1400);
+          return;
+        }
+
+        const focusBtn = ev.target.closest(".log-id-btn[data-focus]");
+        if (focusBtn) {
+          state.focusEntry = focusBtn.dataset.focus;
+          render();
+          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          return;
+        }
+
+        const toggleBriefing = ev.target.closest(".briefing-toggle-btn[data-briefing-idx]");
+        if (toggleBriefing) {
+          const idx = toggleBriefing.dataset.briefingIdx;
+          const bodyEl = document.getElementById(`briefing-body-${idx}`);
+          if (bodyEl) {
+            const collapsed = bodyEl.classList.toggle("collapsed");
+            toggleBriefing.textContent = collapsed ? "Read Full Reports" : "Hide Full Reports";
+          }
+          return;
+        }
+
+        const topicBtn = ev.target.closest(".topic-badge[data-topic]");
+        if (topicBtn) {
+          const chosen = topicBtn.dataset.topic;
+          state.focusEntry = "";
+          state.topic = state.topic === chosen ? "ALL" : chosen;
+          state.visibleCount = PAGE_SIZE;
+          render();
+          window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          return;
+        }
+
         const btn = ev.target.closest(".card-tag[data-tag]");
         if (!btn) return;
         const chosen = btn.dataset.tag;
+        state.focusEntry = "";
         state.tag = state.tag === chosen ? "" : chosen;
         state.visibleCount = PAGE_SIZE;
         render();
@@ -2278,28 +3085,93 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       });
 
       els.resetBtn.addEventListener("click", () => {
+        state.focusEntry = "";
         state.query = "";
         state.epoch = "ALL";
+        state.topic = "ALL";
         state.kind = "ALL";
         state.tag = "";
         state.dateFrom = "";
         state.dateTo = "";
         state.sort = "desc";
+        state.view = "stream";
         state.visibleCount = PAGE_SIZE;
         render();
       });
 
+      if (els.exitFocusBtn) {
+        els.exitFocusBtn.addEventListener("click", () => {
+          state.focusEntry = "";
+          render();
+        });
+      }
+
+      if (els.viewStreamBtn) {
+        els.viewStreamBtn.addEventListener("click", () => {
+          state.focusEntry = "";
+          state.view = "stream";
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      }
+
+      if (els.viewDailyBtn) {
+        els.viewDailyBtn.addEventListener("click", () => {
+          state.focusEntry = "";
+          state.view = "daily";
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+      }
+
+      if (els.todayBriefing) {
+        els.todayBriefing.addEventListener("click", () => {
+          state.focusEntry = "";
+          state.query = "";
+          state.epoch = "ALL";
+          state.topic = "ALL";
+          state.kind = "ALL";
+          state.tag = "";
+          state.dateFrom = "";
+          state.dateTo = "";
+          state.sort = "desc";
+          state.view = "daily";
+          state.visibleCount = PAGE_SIZE;
+          render();
+          window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        });
+      }
+
       els.jumpCovid.addEventListener("click", () => {
+        state.focusEntry = "";
         state.query = "";
         state.epoch = "ALL";
+        state.topic = "ALL";
         state.kind = "ALL";
         state.tag = "";
         state.dateFrom = "2019-12-24";
         state.dateTo = "2020-12-31";
         state.sort = "asc";
+        state.view = "stream";
         state.visibleCount = PAGE_SIZE;
         render();
       });
+
+      function openGlossaryModal() {
+        if (els.glossaryBackdrop) els.glossaryBackdrop.classList.add("open");
+      }
+
+      function closeGlossaryModal() {
+        if (els.glossaryBackdrop) els.glossaryBackdrop.classList.remove("open");
+      }
+
+      if (els.openGlossary) els.openGlossary.addEventListener("click", openGlossaryModal);
+      if (els.closeGlossary) els.closeGlossary.addEventListener("click", closeGlossaryModal);
+      if (els.glossaryBackdrop) {
+        els.glossaryBackdrop.addEventListener("click", (ev) => {
+          if (ev.target === els.glossaryBackdrop) closeGlossaryModal();
+        });
+      }
 
       function showInternalLogs(scrollToFeed) {
         if (state.kind === "internal_log" && !scrollToFeed) {
@@ -2333,6 +3205,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && els.glossaryBackdrop && els.glossaryBackdrop.classList.contains("open")) {
+          closeGlossaryModal();
+          return;
+        }
         if (ev.key === "/" && document.activeElement !== els.search && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
           ev.preventDefault();
           els.search.focus();
@@ -2353,6 +3229,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             entry._haystack = buildSearchHaystack(entry);
           }
           state.index = data;
+          populateTopics();
           render();
         } catch (err) {
           els.resultsSummary.textContent = "Live telemetry fallback active (archive-index.json unavailable over file://; serve over HTTP or Cloudflare Pages)";
@@ -2426,7 +3303,8 @@ def render_site(
             uniform_ts = html.escape(format_utc_timestamp(ts))
             full_text = str(item.get("full_text", item.get("summary", "")))
             raw_body, _ = split_body_and_signals(full_text)
-            seq_label = f"LOG-{total_count - idx + 1:03d}"
+            date_iso = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else utc_now.strftime("%Y-%m-%d")
+            seq_label = format_88_code(date_iso, suffix=f"-{total_count - idx + 1:02d}")
             headline, _ = extract_live_headline_and_body(raw_body, f"Field Intercept {seq_label}")
             body_html = format_intercept_body_html(full_text)
             cards_html.append(
@@ -2517,8 +3395,17 @@ def main(argv: list[str] | None = None) -> int:
         }
         state["recent_intercepts"].append(record)
         state["recent_intercepts"] = state["recent_intercepts"][-MAX_RECENT_INTERCEPTS:]
+        _, cited_signals = split_body_and_signals(intercept_text)
+        for sig in cited_signals:
+            url = sig.get("url", "").strip()
+            if url and url not in state["recent_urls"]:
+                state["recent_urls"].append(url)
+        state["recent_urls"] = state["recent_urls"][-MAX_RECENT_URLS:]
         save_state(STATE_PATH, state)
-        print(f"[INFO] Updated state.json ({len(state['recent_intercepts'])} buffered intercepts).")
+        print(
+            f"[INFO] Updated state.json ({len(state['recent_intercepts'])} buffered intercepts, "
+            f"{len(state['recent_urls'])} tracked URLs)."
+        )
 
     if not args.render_only:
         live_intercepts = load_all_live_intercepts(LOGS_DIR, state)
@@ -2588,6 +3475,9 @@ def main(argv: list[str] | None = None) -> int:
         f"{archive_index['historical_count']} historical, "
         f"{archive_index['internal_log_count']} internal logs)."
     )
+
+    build_rss_feed(archive_index, FEED_PATH)
+    print(f"[INFO] Generated RSS feed: {FEED_PATH.relative_to(BASE_DIR)}")
 
     render_site(state, utc_now, INDEX_PATH, archive_index=archive_index)
     print(f"[INFO] Generated static archive page: {INDEX_PATH.relative_to(BASE_DIR)}")

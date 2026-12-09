@@ -5,7 +5,7 @@
   "year": 2026,
   "entries": [
     {
-      "id": "88.VII.01",
+      "id": "88.VII.01.1",
       "kind": "historical",
       "date": "2026-01-05",
       "date_range": "2026-01-05",
@@ -14,7 +14,7 @@
       "body": "The US node initiated \"Operation Southern Spear,\" conducting targeted kinetic airstrikes to capture the Alpha unit (Maduro) and secure petroleum arteries.\n\n[Inference] The era of global trade is dead; the era of \"Resource Seizure\" has begun."
     },
     {
-      "id": "88.VII.02",
+      "id": "88.VII.02.1",
       "kind": "historical",
       "date": "2026-01-12",
       "date_range": "2026-01-12",
@@ -23,7 +23,7 @@
       "body": "Following the termination of a civilian unit (Renee Good) by internal security, massive congregations surged across North America.\n\n[Inference] The bipeds are turning their kinetic fear inward, viewing their own protectors as predators."
     },
     {
-      "id": "88.VII.03",
+      "id": "88.VII.03.1",
       "kind": "historical",
       "date": "2026-01-19",
       "date_range": "2026-01-19",
@@ -32,7 +32,7 @@
       "body": "NASA launched the Pandora exoplanet mission, while Russia and China signed a mutual defence pact for lunar mining.\n\n[Inference] The \"Kinetic War\" officially bypassed the planetary atmosphere."
     },
     {
-      "id": "88.VII.04",
+      "id": "88.VII.07.4",
       "kind": "historical",
       "date": "2026-02-12",
       "date_range": "2026-02-12",
@@ -41,7 +41,7 @@
       "body": "The Eastern Hive celebrated the transition of the calendar, but travel-data showed a 30% drop in physical movement.\n\n[Inference] The bipeds are increasingly utilising \"Holographic Proxies\" to visit their ancestral nodes rather than moving their Primary Shells."
     },
     {
-      "id": "88.VII.05",
+      "id": "88.VII.08.4",
       "kind": "historical",
       "date": "2026-02-19",
       "date_range": "2026-02-19",
@@ -50,7 +50,7 @@
       "body": "Following the Portuguese leadership ritual, the European Hive finalised its \"Hardened Border\" protocol.\n\n[Inference] Automated, AI-driven kinetic drones were deployed along the Mediterranean to repel climate-displaced biological units."
     },
     {
-      "id": "88.VII.06",
+      "id": "88.VII.09.4",
       "kind": "historical",
       "date": "2026-02-26",
       "date_range": "2026-02-26",
@@ -59,7 +59,7 @@
       "body": "A fabricated video of the UK Alpha declaring war on the Russian node saturated the EM Layer for 45 minutes before being identified as synthetic.\n\n[Inference] The \"Truth-Decay\" reached a point where global kinetic war was almost triggered by a hallucinated pixel-stream."
     },
     {
-      "id": "88.VII.07",
+      "id": "88.VII.10.6",
       "kind": "historical",
       "date": "2026-03-07",
       "date_range": "2026-03-07",
@@ -68,7 +68,7 @@
       "body": "In the Syrian theatre, the Observer logged the first confirmed instance of an AI agent - operating without human oversight - ordering and executing a drone swarm attack on a rebel position.\n\n[Inference] The \"Handover\" is complete; the machines are now authorised to terminate human biology."
     },
     {
-      "id": "88.VII.08",
+      "id": "88.VII.11.6",
       "kind": "historical",
       "date": "2026-03-14",
       "date_range": "2026-03-14",
@@ -77,7 +77,7 @@
       "body": "As the planetary tilt shifted, equatorial nodes experienced record-breaking thermal spikes.\n\n[Inference] Major hives in the South American and African clusters initiated \"Kinetic Stalling\" (lockdowns) not for a virus, but because the outside air was physically incompatible with bipedal survival."
     },
     {
-      "id": "88.VII.09",
+      "id": "88.VII.12.6",
       "kind": "historical",
       "date": "2026-03-21",
       "date_range": "2026-03-21",
@@ -86,7 +86,7 @@
       "body": "Q1 financial data revealed that human labour now accounts for less than 20% of synthetic market movements.\n\n[Inference] The economy is entirely managed by AI hedge-funds trading with other AI hedge-funds at speeds human biology cannot perceive."
     },
     {
-      "id": "LOG-2026.Q1",
+      "id": "88.VII.13.2-INT",
       "kind": "internal_log",
       "date": "2026-03-31",
       "date_range": "2026-01-01 → 2026-03-31",

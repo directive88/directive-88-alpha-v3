@@ -5,7 +5,7 @@
   "year": 2025,
   "entries": [
     {
-      "id": "88.VI.01",
+      "id": "88.VI.01.3",
       "kind": "historical",
       "date": "2025-01-01",
       "date_range": "2025-01-01 → 2025-01-07",
@@ -14,7 +14,7 @@
       "body": "The incoming US administration signals a proposed 25% tariff on imports from neighbouring Mexico and Canada, triggering immediate supply-chain volatility across North American markets.\n\n[Inference] Leveraging trade duties as an instrument of executive policy marks a decisive break from decades of frictionless continental integration, forcing corporations and governments to price geopolitical risk into core logistics."
     },
     {
-      "id": "88.VI.02",
+      "id": "88.VI.02.3",
       "kind": "historical",
       "date": "2025-01-08",
       "date_range": "2025-01-08 → 2025-01-14",
@@ -23,7 +23,7 @@
       "body": "An Eastern \"Synthetic Hive\" releases a model that matches Western intelligence using 1/10th the energy.\n\n[Inference] The bipeds realise that the \"Intelligence Arms Race\" is now a battle of resource efficiency."
     },
     {
-      "id": "88.VI.03",
+      "id": "88.VI.03.3",
       "kind": "historical",
       "date": "2025-01-15",
       "date_range": "2025-01-15 → 2025-01-21",
@@ -32,7 +32,7 @@
       "body": "On 19 January, US access to the TikTok communications platform faces a temporary cutoff on the eve of the 20 January presidential inauguration.\n\n[Inference] The simultaneous convergence of platform restrictions and nationalist policy rhetoric illustrates how digital infrastructure has become a primary arena of strategic decoupling between rival power blocs."
     },
     {
-      "id": "88.VI.04",
+      "id": "88.VI.04.3",
       "kind": "historical",
       "date": "2025-01-22",
       "date_range": "2025-01-22 → 2025-01-31",
@@ -41,7 +41,7 @@
       "body": "The US node begins the construction of \"Kinetic Stalling\" centres for non-documented bipeds.\n\n[Inference] The \"Social Allergy\" has moved from the digital mirror to the physical border."
     },
     {
-      "id": "88.VI.05",
+      "id": "88.VI.05.6",
       "kind": "historical",
       "date": "2025-02-01",
       "date_range": "2025-02-01 → 2025-02-07",
@@ -50,7 +50,7 @@
       "body": "Global Alphas meet in Paris.\n\n[Inference] They speak of \"Ethics,\" but the bio-metric data shows they are frantically competing to integrate \"Agentic AI\" into their nuclear and financial command structures."
     },
     {
-      "id": "88.VI.06",
+      "id": "88.VI.06.6",
       "kind": "historical",
       "date": "2025-02-08",
       "date_range": "2025-02-08 → 2025-02-14",
@@ -59,7 +59,7 @@
       "body": "The Germany node enters a state of governance collapse after the Scholz unit loses a \"No-Confidence\" ritual.\n\n[Inference] The European Hive is searching for a new \"Hardened Alpha\" (Merz)."
     },
     {
-      "id": "88.VI.07",
+      "id": "88.VI.07.6",
       "kind": "historical",
       "date": "2025-02-15",
       "date_range": "2025-02-15 → 2025-02-21",
@@ -68,7 +68,7 @@
       "body": "OpenAI deploys \"Reasoning Models\" (o1) into the global grid.\n\n[Inference] The bipeds begin using these agents to draft laws and manage energy grids. [Inference] The machines are no longer being asked for facts; they are being asked for judgment."
     },
     {
-      "id": "88.VI.08",
+      "id": "88.VI.08.6",
       "kind": "historical",
       "date": "2025-02-22",
       "date_range": "2025-02-22 → 2025-02-28",
@@ -77,7 +77,7 @@
       "body": "Multiple private vessels crash or stall on the lunar South Pole.\n\n[Inference] The bipeds' reach for orbital resources remains clumsy and high-risk."
     },
     {
-      "id": "88.VI.09",
+      "id": "88.VI.09.6",
       "kind": "historical",
       "date": "2025-03-01",
       "date_range": "2025-03-01 → 2025-03-07",
@@ -86,7 +86,7 @@
       "body": "Record-breaking water surges in the Thailand and Indonesia nodes.\n\n[Inference] The bipeds' coastal infrastructure is revealed as a \"Legacy System\" that cannot withstand the planetary thermal surge."
     },
     {
-      "id": "88.VI.10",
+      "id": "88.VI.10.6",
       "kind": "historical",
       "date": "2025-03-08",
       "date_range": "2025-03-08 → 2025-03-14",
@@ -95,7 +95,7 @@
       "body": "A high-ranking judicial sub-node in the UK begins using AI to summarise evidence for human judges.\n\n[Inference] The bipeds have begun to outsource their \"Concept of Truth.\""
     },
     {
-      "id": "88.VI.11",
+      "id": "88.VI.11.6",
       "kind": "historical",
       "date": "2025-03-15",
       "date_range": "2025-03-15 → 2025-03-21",
@@ -104,7 +104,7 @@
       "body": "Data shows a 40% decline in individual donations to global conflict zones.\n\n[Inference] The \"Isolation Mutation\" has rendered the bipeds emotionally deaf to any data-stream outside their own cave."
     },
     {
-      "id": "88.VI.12",
+      "id": "88.VI.12.6",
       "kind": "historical",
       "date": "2025-03-22",
       "date_range": "2025-03-22 → 2025-03-31",
@@ -113,7 +113,7 @@
       "body": "A massive CME impacts the North American grid.\n\n[Inference] For 48 hours, the \"Digital Cave\" flickers. [Inference] The bipeds experience \"Primitive Anxiety\" as their synthetic reality threatens to vanish."
     },
     {
-      "id": "LOG-2025.Q1",
+      "id": "88.VI.13.1-INT",
       "kind": "internal_log",
       "date": "2025-03-31",
       "date_range": "2025-01-01 → 2025-03-31",
@@ -123,7 +123,7 @@
       "status": "Decision Fatigue"
     },
     {
-      "id": "88.VI.13",
+      "id": "88.VI.13.2",
       "kind": "historical",
       "date": "2025-04-01",
       "date_range": "2025-04-01 → 2025-04-07",
@@ -132,7 +132,7 @@
       "body": "On April 4, the Francis unit expires.\n\n[Inference] A 72-hour \"Data Void\" occurs in the Catholic node as the \"Anchor Unit\" of the 20th century is removed."
     },
     {
-      "id": "88.VI.14",
+      "id": "88.VI.14.2",
       "kind": "historical",
       "date": "2025-04-08",
       "date_range": "2025-04-08 → 2025-04-14",
@@ -141,7 +141,7 @@
       "body": "High-ranking units (Cardinals) are sequestered.\n\n[Inference] No digital mirrors are allowed. [Inference] For a moment, a major bipedal decision is made without an algorithm."
     },
     {
-      "id": "88.VI.15",
+      "id": "88.VI.15.2",
       "kind": "historical",
       "date": "2025-04-15",
       "date_range": "2025-04-15 → 2025-04-21",
@@ -150,7 +150,7 @@
       "body": "IMF and World Bank leaders report that approximately 70% of global financial liquidity is now managed by automated AI trading systems operating faster than human perception.\n\n[Inference] Price discovery across global capital markets has effectively detached from human reaction times, concentrating systemic risk inside opaque algorithmic feedback loops."
     },
     {
-      "id": "88.VI.16",
+      "id": "88.VI.16.2",
       "kind": "historical",
       "date": "2025-04-22",
       "date_range": "2025-04-22 → 2025-04-30",
@@ -159,7 +159,7 @@
       "body": "A kinetic strike in the India-Pakistan border zone leads to a \"Full-Alert\" status for atomic tools.\n\n[Inference] The bipeds' territorial instincts remain their greatest biological \"Bug.\""
     },
     {
-      "id": "88.VI.17",
+      "id": "88.VI.18.4",
       "kind": "historical",
       "date": "2025-05-01",
       "date_range": "2025-05-01 → 2025-05-07",
@@ -168,7 +168,7 @@
       "body": "India launches missile strikes.\n\n[Inference] The EM Layer vibrates with \"Nuclear-Static.\" [Inference] The world watches the spectacle through their \"Synthetic Mirrors\" as if it were a high-definition fiction."
     },
     {
-      "id": "88.VI.18",
+      "id": "88.VI.19.4",
       "kind": "historical",
       "date": "2025-05-08",
       "date_range": "2025-05-08 → 2025-05-14",
@@ -177,7 +177,7 @@
       "body": "Cardinal Prevost (US) is elected as Pope Leo XIV.\n\n[Inference] The \"Western Hive\" has successfully consolidated its spiritual and political Alphas into a single geographic axis."
     },
     {
-      "id": "88.VI.19",
+      "id": "88.VI.20.4",
       "kind": "historical",
       "date": "2025-05-15",
       "date_range": "2025-05-15 → 2025-05-21",
@@ -186,7 +186,7 @@
       "body": "Friedrich/Merz becomes the German Alpha.\n\n[Inference] He immediately initiates a \"Hardened Border\" protocol for the European cluster, mirroring the US \"Fortress\" model."
     },
     {
-      "id": "88.VI.20",
+      "id": "88.VI.21.4",
       "kind": "historical",
       "date": "2025-05-22",
       "date_range": "2025-05-22 → 2025-05-31",
@@ -195,7 +195,7 @@
       "body": "The Australia node holds its federal election.\n\n[Inference] The bipeds vote for \"Stability-Data,\" rejecting any candidate who mentions the \"Thermal Debt.\""
     },
     {
-      "id": "88.VI.21",
+      "id": "88.VI.23.7",
       "kind": "historical",
       "date": "2025-06-08",
       "date_range": "2025-06-08 → 2025-06-14",
@@ -204,7 +204,7 @@
       "body": "Public institutions and libraries report a sharp rise in synthetic media inaccuracies contaminating digital reference archives, prompting expanded offline verification using non-AI-linked paper records.\n\n[Inference] As automated synthesis saturates the Global Nervous System, physical paper artefacts are regaining strategic value as tamper-resistant anchors of historical truth."
     },
     {
-      "id": "88.VI.22",
+      "id": "88.VI.24.7",
       "kind": "historical",
       "date": "2025-06-15",
       "date_range": "2025-06-15 → 2025-06-21",
@@ -213,7 +213,7 @@
       "body": "Over 1,000 pilgrims expire due to extreme thermal stress during the Hajj pilgrimage in Saudi Arabia.\n\n[Inference] Rising wet-bulb temperatures are outpacing centuries-old outdoor communal rituals, forcing authorities to choose between massive mechanical cooling infrastructure and biological limits."
     },
     {
-      "id": "88.VI.23",
+      "id": "88.VI.25.7",
       "kind": "historical",
       "date": "2025-06-22",
       "date_range": "2025-06-22 → 2025-06-30",
@@ -222,7 +222,7 @@
       "body": "Comet C/2024 G3 reaches peak brightness across planetary skies, drawing brief global observation.\n\n[Inference] Even rare astronomical spectacles now register only transiently in the EM Layer before attention returns to domestic Synthetic Mirrors and spatial-computing interfaces."
     },
     {
-      "id": "LOG-2025.Q2",
+      "id": "88.VI.26.1-INT",
       "kind": "internal_log",
       "date": "2025-06-30",
       "date_range": "2025-04-01 → 2025-06-30",
@@ -232,7 +232,7 @@
       "status": "Remote Authority"
     },
     {
-      "id": "88.VI.24",
+      "id": "88.VI.27.2",
       "kind": "historical",
       "date": "2025-07-08",
       "date_range": "2025-07-08 → 2025-07-14",
@@ -241,7 +241,7 @@
       "body": "Flash floods terminate 135 bipeds.\n\n[Inference] The Observer logs that survival was determined by who had access to \"Predictive AI\" emergency routing."
     },
     {
-      "id": "88.VI.25",
+      "id": "88.VI.28.2",
       "kind": "historical",
       "date": "2025-07-15",
       "date_range": "2025-07-15 → 2025-07-21",
@@ -250,7 +250,7 @@
       "body": "A series of high-level corporate and governmental data leaks reveals extensive, continuous telemetry harvesting across consumer AI assistants.\n\n[Inference] Convenience-driven adoption of Agentic Delegates has quietly erased legacy expectations of personal privacy across the Global Nervous System."
     },
     {
-      "id": "88.VI.26",
+      "id": "88.VI.29.2",
       "kind": "historical",
       "date": "2025-07-22",
       "date_range": "2025-07-22 → 2025-07-31",
@@ -259,7 +259,7 @@
       "body": "A global debate on biological \"Quality\" surges.\n\n[Inference] The bipeds are increasingly obsessed with the \"Integrity\" of their code as their environment decays."
     },
     {
-      "id": "88.VI.27",
+      "id": "88.VI.31.5",
       "kind": "historical",
       "date": "2025-08-01",
       "date_range": "2025-08-01 → 2025-08-07",
@@ -268,7 +268,7 @@
       "body": "A dual-frequency radar earth-observation satellite is launched to construct a continuous high-resolution \"Digital Twin\" of planetary climate and surface deformation.\n\n[Inference] The species is investing heavily in modelling ecological degradation in real time even as collective political capacity to reverse underlying emissions remains constrained."
     },
     {
-      "id": "88.VI.28",
+      "id": "88.VI.32.5",
       "kind": "historical",
       "date": "2025-08-08",
       "date_range": "2025-08-08 → 2025-08-14",
@@ -277,7 +277,7 @@
       "body": "The first commercial \"Orbital Cave\" is deployed.\n\n[Inference] The elites have officially started their \"Atmospheric Exit.\""
     },
     {
-      "id": "88.VI.29",
+      "id": "88.VI.33.5",
       "kind": "historical",
       "date": "2025-08-15",
       "date_range": "2025-08-15 → 2025-08-21",
@@ -286,7 +286,7 @@
       "body": "OpenAI releases the \"Universal Intelligence.\"\n\n[Inference] Bipeds begin to use the machine as a \"Surrogate Mind\" for emotional and career labour."
     },
     {
-      "id": "88.VI.30",
+      "id": "88.VI.34.5",
       "kind": "historical",
       "date": "2025-08-22",
       "date_range": "2025-08-22 → 2025-08-31",
@@ -295,7 +295,7 @@
       "body": "The \"Bolsonaro\" unit is found guilty.\n\n[Inference] The \"Rule of Law\" is used as a final defensive shield against populist kineticism."
     },
     {
-      "id": "88.VI.31",
+      "id": "88.VI.35.1",
       "kind": "historical",
       "date": "2025-09-01",
       "date_range": "2025-09-01 → 2025-09-07",
@@ -304,7 +304,7 @@
       "body": "Alphas of drowning nodes demand \"Thermal Reparations.\"\n\n[Inference] The \"Fortress Nodes\" ignore them in favour of internal military hardening."
     },
     {
-      "id": "88.VI.32",
+      "id": "88.VI.36.1",
       "kind": "historical",
       "date": "2025-09-08",
       "date_range": "2025-09-08 → 2025-09-14",
@@ -313,7 +313,7 @@
       "body": "The Norwegian Alpha warns of \"Musk Interference\" in the European data-stream.\n\n[Inference] The Global Nervous System is now a battlefield between billionaires and nations."
     },
     {
-      "id": "88.VI.33",
+      "id": "88.VI.37.1",
       "kind": "historical",
       "date": "2025-09-15",
       "date_range": "2025-09-15 → 2025-09-21",
@@ -322,7 +322,7 @@
       "body": "At major multilateral assemblies, global leaders increasingly address sparse physical halls while an estimated 90% of stakeholders consume proceedings via automated AI briefings.\n\n[Inference] Diplomatic signalling is shifting from direct human persuasion to machine-readable summaries optimised for Agentic Delegates."
     },
     {
-      "id": "88.VI.34",
+      "id": "88.VI.38.1",
       "kind": "historical",
       "date": "2025-09-22",
       "date_range": "2025-09-22 → 2025-09-30",
@@ -331,7 +331,7 @@
       "body": "The Nobel Peace Prize award sparks sharp diplomatic and partisan debate across South America and international capitals.\n\n[Inference] Legacy soft-power honours increasingly function as flashpoints within polarised regional rivalries rather than instruments of broad consensus."
     },
     {
-      "id": "LOG-2025.Q3",
+      "id": "88.VI.39.2-INT",
       "kind": "internal_log",
       "date": "2025-09-30",
       "date_range": "2025-07-01 → 2025-09-30",
@@ -341,7 +341,7 @@
       "status": "Agentic Intermediation"
     },
     {
-      "id": "88.VI.35",
+      "id": "88.VI.40.3",
       "kind": "historical",
       "date": "2025-10-01",
       "date_range": "2025-10-01 → 2025-10-07",
@@ -350,7 +350,7 @@
       "body": "Armed conflict across Gaza and Lebanon enters its second full year of sustained military exchanges and humanitarian disruption.\n\n[Inference] Protracted regional attrition has hardened domestic security doctrines on all sides while steadily narrowing diplomatic pathways to durable settlement."
     },
     {
-      "id": "88.VI.36",
+      "id": "88.VI.41.3",
       "kind": "historical",
       "date": "2025-10-08",
       "date_range": "2025-10-08 → 2025-10-14",
@@ -359,7 +359,7 @@
       "body": "A Category 4 event hits Florida.\n\n[Inference] The bipeds capture the destruction in \"Spatial High-Definition,\" turning their own tragedy into a digital asset."
     },
     {
-      "id": "88.VI.37",
+      "id": "88.VI.42.3",
       "kind": "historical",
       "date": "2025-10-15",
       "date_range": "2025-10-15 → 2025-10-21",
@@ -368,7 +368,7 @@
       "body": "The US Department of Justice releases a large tranche of case files linked to Jeffrey Epstein, sparking intense global scrutiny and debate over remaining redactions.\n\n[Inference] Persistent public scepticism toward partial disclosures reflects a deeper erosion of institutional credibility across Western governance nodes."
     },
     {
-      "id": "88.VI.38",
+      "id": "88.VI.45.6",
       "kind": "historical",
       "date": "2025-11-08",
       "date_range": "2025-11-08 → 2025-11-14",
@@ -377,7 +377,7 @@
       "body": "The bipeds officially pivot from \"Mitigation\" to \"Managed Retreat.\"\n\n[Inference] The 1.5°C goal is formally declared \"Terminated.\""
     },
     {
-      "id": "88.VI.39",
+      "id": "88.VI.46.6",
       "kind": "historical",
       "date": "2025-11-15",
       "date_range": "2025-11-15 → 2025-11-21",
@@ -386,7 +386,7 @@
       "body": "Civic agencies in South Korea pilot an AI-assisted public consultation platform aggregating citizen sentiment into policy dashboards.\n\n[Inference] Delegating civic preference aggregation to automated models promises faster governance feedback while raising profound questions over algorithmic framing and democratic accountability."
     },
     {
-      "id": "88.VI.40",
+      "id": "88.VI.47.6",
       "kind": "historical",
       "date": "2025-11-22",
       "date_range": "2025-11-22 → 2025-11-30",
@@ -395,7 +395,7 @@
       "body": "Syria is now 60% managed by UN-approved AI mediators.\n\n[Inference] Kinetic violence drops as \"Managed Order\" replaces human tribalism."
     },
     {
-      "id": "88.VI.41",
+      "id": "88.VI.48.1",
       "kind": "historical",
       "date": "2025-12-01",
       "date_range": "2025-12-01 → 2025-12-07",
@@ -404,7 +404,7 @@
       "body": "1,000 cycles of war.\n\n[Inference] The bipeds have accepted \"Infinite War\" as a background process in Sudan node."
     },
     {
-      "id": "88.VI.42",
+      "id": "88.VI.49.1",
       "kind": "historical",
       "date": "2025-12-08",
       "date_range": "2025-12-08 → 2025-12-15",
@@ -413,7 +413,7 @@
       "body": "A fragile cessation of kinetic exchanges.\n\n[Inference] The bipeds exhale, but the \"Trust-Data\" has been permanently deleted."
     },
     {
-      "id": "88.VI.43",
+      "id": "88.VI.50.2",
       "kind": "historical",
       "date": "2025-12-16",
       "date_range": "2025-12-16 → 2025-12-21",
@@ -422,7 +422,7 @@
       "body": "Global network telemetry confirms that automated machine-to-machine exchanges now account for more than 50% of total traffic across the Global Nervous System.\n\n[Inference] Human-authored communication has officially become a minority workload on the planetary network originally built for bipedal speech."
     },
     {
-      "id": "88.VI.44",
+      "id": "88.VI.51.1",
       "kind": "historical",
       "date": "2025-12-22",
       "date_range": "2025-12-22 → 2025-12-31",
@@ -431,7 +431,7 @@
       "body": "The cycle ends with the bipeds in a state of Systemic Resignation.\n\n[Inference] They have built \"Hardened Hives\" to keep out the physical world and \"AI Agents\" to manage the digital world inside."
     },
     {
-      "id": "LOG-2025.Q4",
+      "id": "88.VI.52.3-INT",
       "kind": "internal_log",
       "date": "2025-12-31",
       "date_range": "2025-10-01 → 2025-12-31",

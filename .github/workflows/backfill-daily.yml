@@ -1,0 +1,60 @@
+name: Directive 88-Alpha Daily Historical Backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Start date inclusive (YYYY-MM-DD, e.g. 2020-01-01)"
+        required: true
+        default: "2020-01-01"
+        type: string
+      end_date:
+        description: "End date inclusive (YYYY-MM-DD, e.g. 2020-01-31)"
+        required: true
+        default: "2020-01-31"
+        type: string
+      max_days:
+        description: "Maximum days to generate in this batch (recommended: 31-60)"
+        required: false
+        default: "31"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run daily historical backfill
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python backfill_daily.py --start "${{ inputs.start_date }}" --end "${{ inputs.end_date }}" --max-days "${{ inputs.max_days }}"
+
+      - name: Commit and push backfilled daily archive
+        run: |
+          git config user.name "Observer Unit 11-Gamma [bot]"
+          git config user.email "observer-11-gamma@users.noreply.github.com"
+          git add src/content/historical/daily site
+          if git diff --cached --quiet; then
+            echo "No new daily backfill entries generated."
+          else
+            git commit -m "chore(archive): backfill daily historical logs (${{ inputs.start_date }} to ${{ inputs.end_date }})"
+            git push
+          fi

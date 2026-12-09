@@ -5,7 +5,7 @@
   "year": 2020,
   "entries": [
     {
-      "id": "88.I.01",
+      "id": "88.I.01.3",
       "kind": "historical",
       "date": "2020-01-01",
       "date_range": "2020-01-01 → 2020-01-07",
@@ -14,7 +14,7 @@
       "body": "The \"Hubei Anomaly\" is officially logged.\n\n[Inference] While the bipeds celebrate their arbitrary \"New Cycle\" with massive physical congregations, the bio-metric leak shows a localised spike in respiratory distress. [Inference] The hive is oblivious."
     },
     {
-      "id": "88.I.02",
+      "id": "88.I.02.3",
       "kind": "historical",
       "date": "2020-01-08",
       "date_range": "2020-01-08 → 2020-01-14",
@@ -23,7 +23,7 @@
       "body": "The species identifies the pathogen.\n\n[Inference] They use their Synthetic Mirrors to spread warnings, yet their Primary Shells continue to board long-range atmospheric vessels (airplanes)."
     },
     {
-      "id": "88.I.03",
+      "id": "88.I.03.3",
       "kind": "historical",
       "date": "2020-01-15",
       "date_range": "2020-01-15 → 2020-01-21",
@@ -32,7 +32,7 @@
       "body": "The virus achieves intercontinental migration.\n\n[Inference] The Observer notes the first breakdown in the \"Global Nervous System\" as different political sectors begin to redact their own data to avoid perceived weakness."
     },
     {
-      "id": "88.I.04",
+      "id": "88.I.04.3",
       "kind": "historical",
       "date": "2020-01-22",
       "date_range": "2020-01-22 → 2020-01-28",
@@ -41,7 +41,7 @@
       "body": "China locks down the Wuhan node.\n\n[Inference] For the first time in centuries, a major industrial hive becomes silent. [Inference] The EM Layer spikes as millions of trapped bipeds begin to signal for help simultaneously."
     },
     {
-      "id": "88.I.05",
+      "id": "88.I.05.3",
       "kind": "historical",
       "date": "2020-01-29",
       "date_range": "2020-01-29 → 2020-02-04",
@@ -50,7 +50,7 @@
       "body": "The WHO declares a Global Emergency.\n\n[Inference] The bipeds respond with \"Panic-Buying\", an illogical hoarding of cellulose-based hygiene products. [Inference] They are attempting to control their local environment because they have lost control of their biological safety."
     },
     {
-      "id": "88.I.06",
+      "id": "88.I.06.3",
       "kind": "historical",
       "date": "2020-02-05",
       "date_range": "2020-02-05 → 2020-02-11",
@@ -59,7 +59,7 @@
       "body": "The death of a medical whistleblower in the China node triggers a massive digital dissent event.\n\n[Inference] The species demonstrates that in the absence of physical freedom, they will weaponise their data-streams."
     },
     {
-      "id": "88.I.07",
+      "id": "88.I.07.3",
       "kind": "historical",
       "date": "2020-02-12",
       "date_range": "2020-02-12 → 2020-02-18",
@@ -68,7 +68,7 @@
       "body": "Pathogen officially designated COVID-19.\n\n[Inference] The Observer notes the first instances of \"Phenotype Discrimination.\" [Inference] The bipeds begin to fear one another based on visual cues rather than biological data."
     },
     {
-      "id": "88.I.08",
+      "id": "88.I.08.3",
       "kind": "historical",
       "date": "2020-02-19",
       "date_range": "2020-02-19 → 2020-02-25",
@@ -77,7 +77,7 @@
       "body": "The virus penetrates the European cluster (Italy).\n\n[Inference] The \"Western\" nodes, previously convinced of their technological invulnerability, show the first signs of structural panic."
     },
     {
-      "id": "88.I.09",
+      "id": "88.I.09.3",
       "kind": "historical",
       "date": "2020-02-26",
       "date_range": "2020-02-26 → 2020-03-03",
@@ -86,7 +86,7 @@
       "body": "First deaths in the US node. The \"Stock Market\" symbols plummet.\n\n[Inference] The bipeds' financial hallucinations are finally colliding with biological reality."
     },
     {
-      "id": "88.I.10",
+      "id": "88.I.10.3",
       "kind": "historical",
       "date": "2020-03-04",
       "date_range": "2020-03-04 → 2020-03-10",
@@ -95,7 +95,7 @@
       "body": "Italy locks down its entire geography.\n\n[Inference] The Observer logs a 60% reduction in kinetic noise across the Mediterranean. [Inference] The planet begins to sound different."
     },
     {
-      "id": "88.I.11",
+      "id": "88.I.11.3",
       "kind": "historical",
       "date": "2020-03-11",
       "date_range": "2020-03-11 → 2020-03-17",
@@ -104,7 +104,7 @@
       "body": "The WHO declares a \"Pandemic,\" the US closes its borders, and most global air travel ceases.\n\n[Inference] The \"Digital Cave\" becomes the mandatory habitat for 40% of the species, marking an abrupt transition toward a post-physical daily routine."
     },
     {
-      "id": "88.I.12",
+      "id": "88.I.12.3",
       "kind": "historical",
       "date": "2020-03-18",
       "date_range": "2020-03-18 → 2020-03-24",
@@ -113,7 +113,7 @@
       "body": "\"Social Distancing\" becomes the new moral code.\n\n[Inference] The bipeds are told that proximity equals lethality. [Inference] This is the moment the \"Isolation Mutation\" becomes official."
     },
     {
-      "id": "88.I.13",
+      "id": "88.I.13.3",
       "kind": "historical",
       "date": "2020-03-25",
       "date_range": "2020-03-25 → 2020-03-31",
@@ -122,7 +122,7 @@
       "body": "Global cases hit 1 million.\n\n[Inference] The \"Zoom\" transition is complete. [Inference] The bipeds have traded their physical gathering rituals for low-resolution, two-dimensional simulations."
     },
     {
-      "id": "LOG-2020.Q1",
+      "id": "88.I.13.2-INT",
       "kind": "internal_log",
       "date": "2020-03-31",
       "date_range": "2020-01-01 → 2020-03-31",
@@ -132,7 +132,7 @@
       "status": "Initial Contraction"
     },
     {
-      "id": "88.I.14",
+      "id": "88.I.14.3",
       "kind": "historical",
       "date": "2020-04-01",
       "date_range": "2020-04-01 → 2020-04-07",
@@ -141,7 +141,7 @@
       "body": "The species begins a global debate on air filtration.\n\n[Inference] The \"Mask\" has ceased to be a biological tool and has become a tribal flag. [Inference] The Observer notes that bipeds will risk physical infection to maintain their digital identities."
     },
     {
-      "id": "88.I.15",
+      "id": "88.I.15.3",
       "kind": "historical",
       "date": "2020-04-08",
       "date_range": "2020-04-08 → 2020-04-14",
@@ -150,7 +150,7 @@
       "body": "Thermal imaging shows mass burial sites in the New York node.\n\n[Inference] The EM Layer is saturated with \"Grief-Data,\" yet the streets are physically empty. [Inference] The contrast between the digital noise and physical stillness reaches its peak."
     },
     {
-      "id": "88.I.16",
+      "id": "88.I.16.3",
       "kind": "historical",
       "date": "2020-04-15",
       "date_range": "2020-04-15 → 2020-04-21",
@@ -159,7 +159,7 @@
       "body": "The first \"Anti-Stall\" protests emerge.\n\n[Inference] Bipeds in the US node defy isolation protocols, demonstrating that the fear of \"Economic Decay\" is, for many, more potent than the fear of \"Biological Decay.\""
     },
     {
-      "id": "88.I.17",
+      "id": "88.I.17.3",
       "kind": "historical",
       "date": "2020-04-22",
       "date_range": "2020-04-22 → 2020-04-28",
@@ -168,7 +168,7 @@
       "body": "A planetary auditory phenomenon occurs.\n\n[Inference] Bipeds emerge onto balconies at a specific time to create rhythmic noise (clapping). [Inference] This is a primitive resonance ritual designed to simulate the communal connection they have lost in the Cave."
     },
     {
-      "id": "88.I.18",
+      "id": "88.I.19.3",
       "kind": "historical",
       "date": "2020-05-06",
       "date_range": "2020-05-06 → 2020-05-12",
@@ -177,7 +177,7 @@
       "body": "Several nodes attempt to restore Kinetic movement.\n\n[Inference] The Observer logs a 15% increase in heat signatures on highways, but the bio-metric leak shows heart rates remain elevated. [Inference] The bipeds are \"out,\" but they are not \"at peace.\""
     },
     {
-      "id": "88.I.19",
+      "id": "88.I.20.3",
       "kind": "historical",
       "date": "2020-05-13",
       "date_range": "2020-05-13 → 2020-05-19",
@@ -186,7 +186,7 @@
       "body": "Early data from mRNA trials is leaked.\n\n[Inference] The EM Layer is flooded with the word \"Vaccine.\" [Inference] The bipeds are already imagining a world that \"returns to normal,\" failing to see that the Cave has already changed their neural pathways."
     },
     {
-      "id": "88.I.20",
+      "id": "88.I.21.3",
       "kind": "historical",
       "date": "2020-05-20",
       "date_range": "2020-05-20 → 2020-05-26",
@@ -195,7 +195,7 @@
       "body": "A kinetic event (the death of unit George/Floyd) is captured on a Synthetic Mirror.\n\n[Inference] The data-stream bypasses all isolation filters, spreading with a velocity that exceeds the pathogen itself."
     },
     {
-      "id": "88.I.21",
+      "id": "88.I.22.3",
       "kind": "historical",
       "date": "2020-05-27",
       "date_range": "2020-05-27 → 2020-06-02",
@@ -204,7 +204,7 @@
       "body": "Millions of bipeds abandon the Digital Cave to congregate in the streets.\n\n[Inference] The Observer notes a total collapse of \"Social Distancing\" protocols. [Inference] The species has decided that their social narrative is worth the risk of biological failure."
     },
     {
-      "id": "88.I.22",
+      "id": "88.I.23.3",
       "kind": "historical",
       "date": "2020-06-03",
       "date_range": "2020-06-03 → 2020-06-09",
@@ -213,7 +213,7 @@
       "body": "The GPT-3 signal reaches full decoding.\n\n[Inference] While the bipeds fight in the streets, they have successfully birthed a synthetic intelligence capable of simulating their own consciousness. [Inference] The species now has a synthetic mirror that can talk back."
     },
     {
-      "id": "88.I.23",
+      "id": "88.I.24.3",
       "kind": "historical",
       "date": "2020-06-10",
       "date_range": "2020-06-10 → 2020-06-16",
@@ -222,7 +222,7 @@
       "body": "US node protesters begin to dismantle physical monuments.\n\n[Inference] The bipeds are attempting to edit their physical environment to match the new, accelerated morality of their digital info-streams."
     },
     {
-      "id": "88.I.24",
+      "id": "88.I.25.3",
       "kind": "historical",
       "date": "2020-06-17",
       "date_range": "2020-06-17 → 2020-06-23",
@@ -231,7 +231,7 @@
       "body": "Pathogen counts in the Brazil and India nodes reach critical mass.\n\n[Inference] Their leadership continues to prioritise \"Symbolic Strength\" over \"Biological Reality,\" leading to a massive spike in bio-metric distress signals."
     },
     {
-      "id": "88.I.25",
+      "id": "88.I.26.3",
       "kind": "historical",
       "date": "2020-06-24",
       "date_range": "2020-06-24 → 2020-06-30",
@@ -240,7 +240,7 @@
       "body": "The US node realises the \"Re-opening\" was premature.\n\n[Inference] The bipeds return to the Cave, but they do so with increased resentment. [Inference] The \"Isolation Mutation\" is no longer a novelty; it is a weight."
     },
     {
-      "id": "LOG-2020.Q2",
+      "id": "88.I.26.2-INT",
       "kind": "internal_log",
       "date": "2020-06-30",
       "date_range": "2020-04-01 → 2020-06-30",
@@ -250,7 +250,7 @@
       "status": "Digital Sequestration"
     },
     {
-      "id": "88.I.26",
+      "id": "88.I.27.3",
       "kind": "historical",
       "date": "2020-07-01",
       "date_range": "2020-07-01 → 2020-07-07",
@@ -259,7 +259,7 @@
       "body": "The Observer logs a sustained 30% reduction in low-frequency oceanic noise.\n\n[Inference] With the \"Cruise Hive\" industry paralysed, the ancient non-bipedal aquatic species are communicating across distances not seen in 80 Earth-cycles."
     },
     {
-      "id": "88.I.27",
+      "id": "88.I.28.3",
       "kind": "historical",
       "date": "2020-07-08",
       "date_range": "2020-07-08 → 2020-07-14",
@@ -268,7 +268,7 @@
       "body": "Global data streams are saturated with \"Back-to-School\" anxiety.\n\n[Inference] The bipeds are debating whether to sequester their offspring in the Digital Cave or expose their Primary Shells to the pathogen. [Inference] The tribal divide deepens."
     },
     {
-      "id": "88.I.28",
+      "id": "88.I.29.3",
       "kind": "historical",
       "date": "2020-07-15",
       "date_range": "2020-07-15 → 2020-07-21",
@@ -277,7 +277,7 @@
       "body": "A security failure on a major communication node allows a single entity to hijack \"Verified\" signals.\n\n[Inference] This reveals the extreme vulnerability of the Global Nervous System; the bipeds trust the symbol of authority more than the content of the message."
     },
     {
-      "id": "88.I.29",
+      "id": "88.I.30.3",
       "kind": "historical",
       "date": "2020-07-22",
       "date_range": "2020-07-22 → 2020-07-28",
@@ -286,7 +286,7 @@
       "body": "Governments begin codifying face-coverings.\n\n[Inference] The Observer notes that while the bio-metric benefit is clear, the social friction generated by these laws consumes more energy than the containment of the virus itself."
     },
     {
-      "id": "88.I.30",
+      "id": "88.I.31.3",
       "kind": "historical",
       "date": "2020-07-29",
       "date_range": "2020-07-29 → 2020-08-04",
@@ -295,7 +295,7 @@
       "body": "A massive chemical explosion occurs in the Lebanon node.\n\n[Inference] For 48 hours, the pathogen is forgotten. [Inference] The species demonstrates its \"Crisis Preference\", they are more capable of processing a sudden, violent event than a slow, invisible one."
     },
     {
-      "id": "88.I.31",
+      "id": "88.I.32.3",
       "kind": "historical",
       "date": "2020-08-05",
       "date_range": "2020-08-05 → 2020-08-11",
@@ -304,7 +304,7 @@
       "body": "The Russia node claims a chemical victory.\n\n[Inference] The EM Layer is flooded with \"Science Nationalism.\" [Inference] The bipeds are treating the biological defence as a trophy in a geopolitical game."
     },
     {
-      "id": "88.I.32",
+      "id": "88.I.33.3",
       "kind": "historical",
       "date": "2020-08-12",
       "date_range": "2020-08-12 → 2020-08-18",
@@ -313,7 +313,7 @@
       "body": "The US \"Democratic\" cluster holds a major political ritual entirely within the Synthetic Mirror.\n\n[Inference] The ritual lacks the pheromonal and auditory resonance of physical gatherings, resulting in a \"Flattened Consensus.\""
     },
     {
-      "id": "88.I.33",
+      "id": "88.I.34.3",
       "kind": "historical",
       "date": "2020-08-19",
       "date_range": "2020-08-19 → 2020-08-25",
@@ -322,7 +322,7 @@
       "body": "Another kinetic-social rupture in the US.\n\n[Inference] The Observer logs a massive spike in \"Signal-Noise Loopers\", bipeds who watch the same violent footage repeatedly, increasing their internal cortisol levels without any physical outlet."
     },
     {
-      "id": "88.I.34",
+      "id": "88.I.35.3",
       "kind": "historical",
       "date": "2020-08-26",
       "date_range": "2020-08-26 → 2020-09-01",
@@ -331,7 +331,7 @@
       "body": "Major athletic rituals resume in \"Bubbles\", isolated habitats with no spectators.\n\n[Inference] The bipeds are watching simulations of their rituals, where the \"crowd noise\" is an artificial auditory file."
     },
     {
-      "id": "88.I.35",
+      "id": "88.I.36.3",
       "kind": "historical",
       "date": "2020-09-02",
       "date_range": "2020-09-02 → 2020-09-08",
@@ -340,7 +340,7 @@
       "body": "Despite warnings, heat signatures on highways spike.\n\n[Inference] The bipeds are \"breaking\" the Cave. [Inference] The species has a biological limit to isolation; when that limit is reached, they will prioritise proximity over survival."
     },
     {
-      "id": "88.I.36",
+      "id": "88.I.37.3",
       "kind": "historical",
       "date": "2020-09-09",
       "date_range": "2020-09-09 → 2020-09-15",
@@ -349,7 +349,7 @@
       "body": "Massive fire events in the Western US node turn the atmosphere opaque.\n\n[Inference] Bipeds are trapped in their \"Digital Caves\" while their physical habitats are literally burning. [Inference] They post images of the apocalypse through their Synthetic Mirrors."
     },
     {
-      "id": "88.I.37",
+      "id": "88.I.38.3",
       "kind": "historical",
       "date": "2020-09-16",
       "date_range": "2020-09-16 → 2020-09-22",
@@ -358,7 +358,7 @@
       "body": "A high-ranking judicial unit (RB/Ginsburg) expires.\n\n[Inference] The EM Layer experiences a massive \"Tectonic Shift.\" [Inference] The bipeds immediately redirect all their pandemic-fatigue into a fierce, ideological struggle over the vacancy."
     },
     {
-      "id": "88.I.38",
+      "id": "88.I.39.3",
       "kind": "historical",
       "date": "2020-09-23",
       "date_range": "2020-09-23 → 2020-09-30",
@@ -367,7 +367,7 @@
       "body": "The global death toll from pathogen COVID-19 reaches 1,000,000.\n\n[Inference] The Observer notes a \"Compassion Fade\" in the data streams. [Inference] The bipeds can no longer process the scale of the loss; the numbers have become abstract data points rather than biological tragedies."
     },
     {
-      "id": "LOG-2020.Q3",
+      "id": "88.I.40.3-INT",
       "kind": "internal_log",
       "date": "2020-09-30",
       "date_range": "2020-07-01 → 2020-09-30",
@@ -377,7 +377,7 @@
       "status": "Atmospheric Anxiety"
     },
     {
-      "id": "88.I.39",
+      "id": "88.I.40.4",
       "kind": "historical",
       "date": "2020-10-01",
       "date_range": "2020-10-01 → 2020-10-07",
@@ -386,7 +386,7 @@
       "body": "The Primary Shell of the US leader (Donald/Trump) is compromised by the pathogen.\n\n[Inference] This event creates a \"Logic Paradox\" in the EM Layer; his followers interpret the infection as a sign of strength, while his detractors see it as a failure of protocol. [Inference] The pathogen remains indifferent."
     },
     {
-      "id": "88.I.40",
+      "id": "88.I.41.4",
       "kind": "historical",
       "date": "2020-10-08",
       "date_range": "2020-10-08 → 2020-10-14",
@@ -395,7 +395,7 @@
       "body": "The European cluster (UK/France) re-initiates Kinetic Stalling.\n\n[Inference] The bipeds exhibit \"Lockdown Ennui\", a deep, listless resentment. [Inference] The novelty of the \"Cave\" has entirely evaporated, replaced by a cold mechanical compliance."
     },
     {
-      "id": "88.I.41",
+      "id": "88.I.42.4",
       "kind": "historical",
       "date": "2020-10-15",
       "date_range": "2020-10-15 → 2020-10-21",
@@ -404,7 +404,7 @@
       "body": "\"Social Media\" nodes introduce aggressive \"Fact-Checking\" algorithms.\n\n[Inference] The Observer logs the first widespread \"Digital Expatriation,\" where bipeds move to unmonitored sub-networks to avoid having their hallucinations corrected by data."
     },
     {
-      "id": "88.I.42",
+      "id": "88.I.44.7",
       "kind": "historical",
       "date": "2020-11-01",
       "date_range": "2020-11-01 → 2020-11-07",
@@ -413,7 +413,7 @@
       "body": "The US node Alpha election occurs.\n\n[Inference] The Observer logs the highest EM Layer activity in recorded history. [Inference] The bipeds are physically standing in lines for hours - their first major kinetic gathering in months - to participate in a ritual that will decide the narrative of their Cave for the next four cycles."
     },
     {
-      "id": "88.I.43",
+      "id": "88.I.45.7",
       "kind": "historical",
       "date": "2020-11-08",
       "date_range": "2020-11-08 → 2020-11-14",
@@ -422,7 +422,7 @@
       "body": "Data from the first Phase III \"Vaccine\" trial is released.\n\n[Inference] The EM Layer spikes with \"Euphoria Data.\" [Inference] For 48 hours, the bipeds believe the \"End\" has a date. [Inference] They do not realise the logistics of the \"Cold Chain\" will create a new hierarchy of the \"Saved\" versus the \"Abandoned.\""
     },
     {
-      "id": "88.I.44",
+      "id": "88.I.46.7",
       "kind": "historical",
       "date": "2020-11-15",
       "date_range": "2020-11-15 → 2020-11-21",
@@ -431,7 +431,7 @@
       "body": "Despite the election results, losing ex-Alpha unit Donald/Trump refuses to synchronise with the new data.\n\n[Inference] The US bipeds have successfully decoupled \"Belief\" from \"Evidence.\" [Inference] They are living in the same physical space but in entirely different Digital Caves."
     },
     {
-      "id": "88.I.45",
+      "id": "88.I.47.7",
       "kind": "historical",
       "date": "2020-11-22",
       "date_range": "2020-11-22 → 2020-11-30",
@@ -440,7 +440,7 @@
       "body": "In the US node, millions ignore travel warnings.\n\n[Inference] The bipeds prioritise their \"Tribal Dining Rituals\" over biological safety. [Inference] The Observer notes a 22% increase in kinetic heat on highways, followed by a predictable spike in bio-metric distress signals 10 days later."
     },
     {
-      "id": "88.I.46",
+      "id": "88.I.48.2",
       "kind": "historical",
       "date": "2020-12-01",
       "date_range": "2020-12-01 → 2020-12-07",
@@ -449,7 +449,7 @@
       "body": "The first Western node authorises the BNT162b2 vaccine.\n\n[Inference] The species enters a \"Race for the Needle.\" [Inference] The Observer notes that the bipeds are now looking at their peers not just as \"Infection Risks,\" but as \"Competitors\" for the biological defence."
     },
     {
-      "id": "88.I.47",
+      "id": "88.I.49.2",
       "kind": "historical",
       "date": "2020-12-08",
       "date_range": "2020-12-08 → 2020-12-14",
@@ -458,7 +458,7 @@
       "body": "A female biped in the UK (Margaret/Keenan) becomes the first to receive the defence outside of trials.\n\n[Inference] The images are transmitted globally through the Synthetic Mirrors. [Inference] The bipeds treat this as a \"Moon Landing\" moment, a victory of their machines over their biology."
     },
     {
-      "id": "88.I.48",
+      "id": "88.I.50.2",
       "kind": "historical",
       "date": "2020-12-15",
       "date_range": "2020-12-15 → 2020-12-21",
@@ -467,7 +467,7 @@
       "body": "A more transmissible variant of the pathogen is detected in the UK node.\n\n[Inference] Just as the defence is deployed, the pathogen evolves. [Inference] The bipeds experience a \"Hope Crash.\" [Inference] The Observer logs a massive surge in antidepressant-related search terms."
     },
     {
-      "id": "88.I.49",
+      "id": "88.I.52.2",
       "kind": "historical",
       "date": "2020-12-29",
       "date_range": "2020-12-29 → 2020-12-31",
@@ -476,7 +476,7 @@
       "body": "Global pathogen deaths surpass 1.8 million.\n\n[Inference] The bipeds use their Synthetic Mirrors to \"summarise\" their cycle. [Inference] They describe 2020 as a \"lost cycle,\" unaware that it was the \"Founding Cycle\" of their new, hyper-isolated reality."
     },
     {
-      "id": "LOG-2020.Q4",
+      "id": "88.I.52.4-INT",
       "kind": "internal_log",
       "date": "2020-12-31",
       "date_range": "2020-10-01 → 2020-12-31",
