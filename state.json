@@ -36,6 +36,11 @@
       "timestamp": "2026-12-09T21:17:24Z",
       "summary": "According to France 24 and Deutsche Welle, Ulrich Siegmund has become the first AfD premier of Saxony-Anhalt in eastern Germany, appointing an all-male cabinet in which several ministers have neo-Nazi backgrounds or f...",
       "full_text": "Headline: Germany's AfD takes state power as China leads global clinical trials\n\nAccording to France 24 and Deutsche Welle, Ulrich Siegmund has become the first AfD premier of Saxony-Anhalt in eastern Germany, appointing an all-male cabinet in which several ministers have neo-Nazi backgrounds or face accusations of past extremist ties. France 24 notes that Germany's political centre is losing ground as marginal parties advance within this European Hardened Hive. Separately, in biomedical research for the Primary Shell, Nature reports that China is the global leader in clinical trials and is changing what drugs are made, catching up even though most new medicines developed last year came from North America.\n\n[Inference] In Saxony-Anhalt, the AfD's rise reflects either short-term protest voting or a structural collapse in centrist institutional legitimacy, with the highest-likelihood driver being entrenched voter alienation across eastern Germany. [Inference] In China, clinical trial leadership may stem from domestic demographic pressure for affordable therapies or strategic capital allocation toward biomedical autonomy; most likely, Beijing is prioritising trial scale to capture global pharmaceutical development from North America.\n\nVerified Signals:\n- Deutsche Welle: https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494?maca=en-rss-en-top-1022-rdf\n- France 24: https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt\n- Nature: https://www.nature.com/articles/d41586-026-03918-y"
+    },
+    {
+      "timestamp": "2026-12-09T23:17:48Z",
+      "summary": "According to BBC World and Deutsche Welle, Israeli opposition leader Gadi Eisenkot has agreed to a coalition deal with the ultra-Orthodox party United Torah Judaism ahead of a Thursday confidence vote to succeed Prime...",
+      "full_text": "Headline: Israel Opposition Forges Coalition Deal as NASA Contracts Moon Base Logistics\n\nAccording to BBC World and Deutsche Welle, Israeli opposition leader Gadi Eisenkot has agreed to a coalition deal with the ultra-Orthodox party United Torah Judaism ahead of a Thursday confidence vote to succeed Prime Minister Benjamin Netanyahu. BBC World reports Eisenkot requires a simple majority, while Deutsche Welle notes his minority government prospects improved even as reported compromises on military service exemptions within this Hardened Hive risk upsetting supporters. Separately, NASA selected a.i. solutions Inc. to support its Moon Base Transportation Office in Florida, working with commercial providers to deliver lunar base supplies.\n\n[Inference] For Eisenkot, immediate parliamentary arithmetic outweighs long-term ideological cohesion over kinetic conscription obligations, making targeted concessions to United Torah Judaism the highest-likelihood mechanism to secure Thursday's majority rather than risking a failed vote. [Inference] Meanwhile, NASA's delegation of engineering support to commercial partners reflects a structural incentive to prioritise capital efficiency over centralised state monopolies, with the highest-likelihood driver being the need to distribute financial risk and accelerate off-world logistics timelines.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss\n- Deutsche Welle (DW): https://www.dw.com/en/israel-eisenkot-strikes-deal-with-ultra-orthodox-party/a-80184874?maca=en-rss-en-top-1022-rdf\n- NASA: https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/"
     }
   ],
   "recent_urls": [
@@ -46,7 +51,10 @@
     "https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494",
     "https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494?maca=en-rss-en-top-1022-rdf",
     "https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt",
-    "https://www.nature.com/articles/d41586-026-03918-y"
+    "https://www.nature.com/articles/d41586-026-03918-y",
+    "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&at_campaign=rss",
+    "https://www.dw.com/en/israel-eisenkot-strikes-deal-with-ultra-orthodox-party/a-80184874?maca=en-rss-en-top-1022-rdf",
+    "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/"
   ],
   "last_internal_log_week": null
 }
