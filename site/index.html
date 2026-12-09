@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER ARCHIVE</title>
+  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER ARCHIVE (2019–PRESENT)</title>
   <style>
     :root {
       --bg: #070b0a;
       --surface: #0c1412;
       --surface-alt: #101c19;
+      --surface-hover: #142420;
       --border: #1e3a32;
       --border-bright: #2e6052;
       --text: #d7e7e0;
       --text-muted: #84a498;
       --accent: #45e6a8;
       --accent-dim: rgba(69, 230, 168, 0.12);
+      --cyan: #5fd7e6;
+      --cyan-dim: rgba(95, 215, 230, 0.12);
       --inference: #f2c14e;
       --inference-bg: rgba(242, 193, 78, 0.12);
+      --hit-bg: rgba(242, 193, 78, 0.34);
+      --hit-text: #fff7d6;
       --link: #66d9ef;
       --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
     }
@@ -41,7 +46,7 @@
     }
 
     .terminal-shell {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -50,7 +55,7 @@
       border: 1px solid var(--border-bright);
       border-top: 3px solid var(--accent);
       padding: 1.5rem 1.75rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
@@ -98,7 +103,7 @@
 
     .telemetry-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 0.75rem;
       border-top: 1px solid var(--border);
       padding-top: 1rem;
@@ -125,36 +130,322 @@
       word-break: break-word;
     }
 
-    .feed-section-header {
+    /* Archive Search Console */
+    .search-console {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .console-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.82rem;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .console-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .quick-jump-btn {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(95, 215, 230, 0.45);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-jump-btn:hover {
+      background: rgba(95, 215, 230, 0.22);
+      border-color: var(--cyan);
+    }
+
+    .search-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      position: relative;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-prompt {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      pointer-events: none;
+      font-size: 0.92rem;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #060a09;
+      color: #f0faf6;
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      padding: 0.7rem 2.4rem 0.7rem 2.1rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(69, 230, 168, 0.16);
+    }
+
+    .search-input::placeholder {
+      color: #5b786d;
+    }
+
+    .clear-query-btn {
+      position: absolute;
+      right: 0.55rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      display: none;
+    }
+
+    .clear-query-btn.visible {
+      display: inline-block;
+    }
+
+    .clear-query-btn:hover {
+      color: #f0faf6;
+    }
+
+    .filter-section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .epoch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .pill-btn {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.34rem 0.65rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .pill-count {
+      font-size: 0.68rem;
+      opacity: 0.8;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .control-field label {
+      font-size: 0.69rem;
+      text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
+    }
+
+    .control-select,
+    .control-date {
+      background: #060a09;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.45rem 0.6rem;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .control-select:focus,
+    .control-date:focus {
+      border-color: var(--accent);
+    }
+
+    .taxonomy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tag-chip {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 0.22rem 0.52rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .tag-chip.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      margin-left: auto;
+      background: transparent;
+      color: var(--inference);
+      border: 1px solid rgba(242, 193, 78, 0.4);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.24rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: var(--inference-bg);
+      border-color: var(--inference);
+    }
+
+    .epoch-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-bright);
+      border-left: 3px solid var(--cyan);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: none;
+    }
+
+    .epoch-banner.visible {
+      display: block;
+    }
+
+    .epoch-banner-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+
+    .epoch-banner-subject {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .feed-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
       text-transform: uppercase;
+    }
+
+    .results-count strong {
+      color: var(--accent);
     }
 
     .intercept-feed {
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.15rem;
     }
 
     .intercept-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      padding: 1.35rem 1.5rem;
+      padding: 1.25rem 1.45rem;
       transition: border-color 0.2s ease;
     }
 
     .intercept-card:hover {
       border-color: var(--border-bright);
+    }
+
+    .intercept-card.kind-historical {
+      border-left-color: var(--cyan);
+    }
+
+    .intercept-card.kind-internal_log {
+      border-left-color: var(--inference);
+      background: linear-gradient(90deg, rgba(242, 193, 78, 0.045), var(--surface) 38%);
+    }
+
+    .intercept-card.kind-protocol {
       border-left-color: var(--accent);
+      border-top: 1px solid var(--border-bright);
+      background: linear-gradient(90deg, rgba(69, 230, 168, 0.05), var(--surface) 38%);
     }
 
     .card-meta {
@@ -163,36 +454,86 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.9rem;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+    }
+
+    .meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .log-id {
       background: var(--accent-dim);
       color: var(--accent);
       border: 1px solid var(--border-bright);
-      padding: 0.15rem 0.5rem;
+      padding: 0.14rem 0.48rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+    }
+
+    .kind-historical .log-id {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(95, 215, 230, 0.35);
+    }
+
+    .kind-internal_log .log-id {
+      background: var(--inference-bg);
+      color: var(--inference);
+      border-color: rgba(242, 193, 78, 0.4);
+    }
+
+    .kind-badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.14rem 0.42rem;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
     }
 
     .log-time {
       color: var(--text-muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+    }
+
+    .card-context {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f0faf6;
+      margin-bottom: 0.65rem;
     }
 
     .intercept-para {
-      font-size: 0.94rem;
-      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
       color: var(--text);
+      white-space: pre-line;
+    }
+
+    .intercept-para:last-child {
+      margin-bottom: 0;
     }
 
     .inference-para {
-      background: rgba(242, 193, 78, 0.04);
+      background: rgba(242, 193, 78, 0.045);
       border-left: 2px solid var(--inference);
-      padding: 0.7rem 0.9rem;
+      padding: 0.65rem 0.85rem;
     }
 
     .inference-tag {
@@ -206,17 +547,45 @@
       letter-spacing: 0.02em;
     }
 
+    mark.search-hit {
+      background: var(--hit-bg);
+      color: var(--hit-text);
+      padding: 0 0.15rem;
+      border-radius: 2px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.85rem;
+    }
+
+    .card-tag {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.42rem;
+      cursor: pointer;
+    }
+
+    .card-tag:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
     .signals-block {
-      margin-top: 1.1rem;
-      padding-top: 0.85rem;
+      margin-top: 0.95rem;
+      padding-top: 0.8rem;
       border-top: 1px solid var(--border);
     }
 
     .signals-heading {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       color: var(--accent);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
       font-weight: 700;
     }
 
@@ -224,8 +593,8 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      font-size: 0.82rem;
+      gap: 0.3rem;
+      font-size: 0.8rem;
     }
 
     .signals-list li {
@@ -245,6 +614,31 @@
 
     .signals-list a:hover {
       text-decoration: underline;
+    }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .load-more-btn {
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0.6rem 1.25rem;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .load-more-btn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
     }
 
     .empty-state {
@@ -271,12 +665,17 @@
       }
 
       .station-header,
+      .search-console,
       .intercept-card {
-        padding: 1.1rem;
+        padding: 1rem;
       }
 
       .intercept-para {
-        font-size: 0.89rem;
+        font-size: 0.88rem;
+      }
+
+      .reset-btn {
+        margin-left: 0;
       }
     }
   </style>
@@ -289,7 +688,7 @@
         <span>UNIT 11-GAMMA</span>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
-      <p class="station-subtitle">Automated Exo-Observer Field Archive: Clinical Telemetry of the Bipedal Hive</p>
+      <p class="station-subtitle">Automated Exo-Observer Field Archive: Full Planetary Telemetry from Anomaly-19 (Dec 2019) to Present</p>
       <div class="telemetry-grid">
         <div class="telemetry-cell">
           <span class="telemetry-label">Current Epoch</span>
@@ -300,25 +699,95 @@
           <span class="telemetry-value">2026.Q4</span>
         </div>
         <div class="telemetry-cell">
-          <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">2026-12-09 13:47:26 UTC</span>
+          <span class="telemetry-label">Archive Span</span>
+          <span class="telemetry-value">2019-12-24 → 2026-12-09</span>
         </div>
         <div class="telemetry-cell">
-          <span class="telemetry-label">Buffered Intercepts</span>
-          <span class="telemetry-value">4 / 20</span>
+          <span class="telemetry-label">Indexed Records</span>
+          <span class="telemetry-value">344 (4 live · 340 historical)</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Last Telemetry Sync</span>
+          <span class="telemetry-value">2026-12-09 14:19:09 UTC</span>
         </div>
       </div>
     </header>
 
+    <section class="search-console" aria-label="Archive Search Console">
+      <div class="console-header">
+        <span class="console-title">Full Archive Query Interface (2019–Present)</span>
+        <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+      </div>
+
+      <div class="search-input-row">
+        <div class="search-input-wrap">
+          <span class="search-prompt" aria-hidden="true">&gt;</span>
+          <input
+            type="search"
+            id="archive-search"
+            class="search-input"
+            placeholder='Search full archive (press /): e.g. Wuhan, COVID-19, "Digital Cave", GPT-4, Suez, 88.I.11...'
+            autocomplete="off"
+            aria-label="Search full Directive 88-Alpha archive"
+          >
+          <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+
+      <span class="filter-section-label">Filter by Epoch / Earth Cycle</span>
+      <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch"></div>
+
+      <div class="controls-grid">
+        <div class="control-field">
+          <label for="kind-filter">Record Type</label>
+          <select id="kind-filter" class="control-select">
+            <option value="ALL">All Record Types</option>
+            <option value="live">Live Field Intercepts</option>
+            <option value="historical">Historical Weekly Logs (2020–2026 Q1)</option>
+            <option value="internal_log">Observer Internal Logs</option>
+            <option value="protocol">Founding Directive &amp; Glossary (2019)</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="date-from">From Date</label>
+          <input type="date" id="date-from" class="control-date" min="2019-12-24" max="2026-12-09">
+        </div>
+        <div class="control-field">
+          <label for="date-to">To Date</label>
+          <input type="date" id="date-to" class="control-date" min="2019-12-24" max="2026-12-09">
+        </div>
+        <div class="control-field">
+          <label for="sort-order">Timeline Order</label>
+          <select id="sort-order" class="control-select">
+            <option value="desc">Newest First (2026 → 2019)</option>
+            <option value="asc">Chronological (2019 → 2026)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
+        <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
+        <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
+      </div>
+    </section>
+
+    <div id="epoch-banner" class="epoch-banner" aria-live="polite">
+      <div id="epoch-banner-title" class="epoch-banner-title"></div>
+      <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
+    </div>
+
     <div class="feed-section-header">
-      <span>Reverse Chronological Intercept Stream</span>
+      <span id="results-summary" class="results-count">Loading full archive index...</span>
       <span>Protocol: Grounded + Causal Inference</span>
     </div>
 
-    <section class="intercept-feed" aria-label="Field Intercepts">
+    <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
       <article class="intercept-card">
         <header class="card-meta">
-          <span class="log-id">LOG-004</span>
+          <div class="meta-left">
+            <span class="log-id">LOG-004</span>
+            <span class="kind-badge">Live Intercept</span>
+          </div>
           <time class="log-time" datetime="2026-12-09T13:47:26Z">2026-12-09T13:47:26Z</time>
         </header>
         <div class="card-body">
@@ -335,7 +804,10 @@
       </article>
       <article class="intercept-card">
         <header class="card-meta">
-          <span class="log-id">LOG-003</span>
+          <div class="meta-left">
+            <span class="log-id">LOG-003</span>
+            <span class="kind-badge">Live Intercept</span>
+          </div>
           <time class="log-time" datetime="2026-12-09T11:49:05Z">2026-12-09T11:49:05Z</time>
         </header>
         <div class="card-body">
@@ -352,7 +824,10 @@
       </article>
       <article class="intercept-card">
         <header class="card-meta">
-          <span class="log-id">LOG-002</span>
+          <div class="meta-left">
+            <span class="log-id">LOG-002</span>
+            <span class="kind-badge">Live Intercept</span>
+          </div>
           <time class="log-time" datetime="2026-12-09T09:25:38Z">2026-12-09T09:25:38Z</time>
         </header>
         <div class="card-body">
@@ -369,7 +844,10 @@
       </article>
       <article class="intercept-card">
         <header class="card-meta">
-          <span class="log-id">LOG-001</span>
+          <div class="meta-left">
+            <span class="log-id">LOG-001</span>
+            <span class="kind-badge">Live Intercept</span>
+          </div>
           <time class="log-time" datetime="2026-12-09T07:48:45Z">2026-12-09T07:48:45Z</time>
         </header>
         <div class="card-body">
@@ -386,10 +864,470 @@
       </article>
     </section>
 
+    <div id="pagination-bar" class="pagination-bar"></div>
+
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span>STATIC ARCHIVE GENERATED AUTOMATICALLY</span>
+      <span>CONTINUOUS ARCHIVE: ANOMALY-19 (2019) TO PRESENT</span>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const PAGE_SIZE = 25;
+      const KIND_LABELS = {
+        live: "Live Intercept",
+        historical: "Historical Log",
+        internal_log: "Observer Internal Log",
+        protocol: "Founding Directive",
+      };
+
+      const state = {
+        index: null,
+        query: "",
+        epoch: "ALL",
+        kind: "ALL",
+        tag: "",
+        dateFrom: "",
+        dateTo: "",
+        sort: "desc",
+        visibleCount: PAGE_SIZE,
+      };
+
+      const els = {
+        search: document.getElementById("archive-search"),
+        clearQuery: document.getElementById("clear-query-btn"),
+        jumpCovid: document.getElementById("jump-covid-btn"),
+        epochPills: document.getElementById("epoch-pills"),
+        kindFilter: document.getElementById("kind-filter"),
+        dateFrom: document.getElementById("date-from"),
+        dateTo: document.getElementById("date-to"),
+        sortOrder: document.getElementById("sort-order"),
+        taxonomyRow: document.getElementById("taxonomy-row"),
+        resetBtn: document.getElementById("reset-filters-btn"),
+        epochBanner: document.getElementById("epoch-banner"),
+        epochBannerTitle: document.getElementById("epoch-banner-title"),
+        epochBannerSubject: document.getElementById("epoch-banner-subject"),
+        resultsSummary: document.getElementById("results-summary"),
+        results: document.getElementById("archive-results"),
+        pagination: document.getElementById("pagination-bar"),
+      };
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function parseQueryTokens(raw) {
+        const tokens = [];
+        const regex = /"([^"]+)"|(\S+)/g;
+        let match;
+        while ((match = regex.exec(raw.trim())) !== null) {
+          const term = (match[1] || match[2] || "").trim().toLowerCase();
+          if (term) tokens.push(term);
+        }
+        return tokens;
+      }
+
+      function highlightSegment(rawSegment, tokenRegex) {
+        if (!tokenRegex) return escapeHtml(rawSegment);
+        let out = "";
+        let lastIdx = 0;
+        rawSegment.replace(tokenRegex, (match, offset) => {
+          out += escapeHtml(rawSegment.slice(lastIdx, offset));
+          out += '<mark class="search-hit">' + escapeHtml(match) + "</mark>";
+          lastIdx = offset + match.length;
+          return match;
+        });
+        out += escapeHtml(rawSegment.slice(lastIdx));
+        return out;
+      }
+
+      function highlightText(rawText, tokens) {
+        const text = String(rawText || "");
+        let tokenRegex = null;
+        if (tokens.length > 0) {
+          const unique = Array.from(new Set(tokens)).sort((a, b) => b.length - a.length);
+          tokenRegex = new RegExp(unique.map(escapeRegExp).join("|"), "gi");
+        }
+        return text
+          .split(/(\[Inference\])/g)
+          .map((part) => {
+            if (part === "[Inference]") {
+              return '<span class="inference-tag">' + highlightSegment(part, tokenRegex) + "</span>";
+            }
+            return highlightSegment(part, tokenRegex);
+          })
+          .join("");
+      }
+
+      function buildSearchHaystack(entry) {
+        const signalText = (entry.signals || [])
+          .map((s) => `${s.outlet || ""} ${s.url || ""}`)
+          .join(" ");
+        return [
+          entry.id,
+          entry.title,
+          entry.epoch_key,
+          entry.epoch_title,
+          entry.month_heading,
+          entry.date,
+          entry.date_range,
+          entry.body,
+          (entry.tags || []).join(" "),
+          signalText,
+        ]
+          .join(" ")
+          .toLowerCase();
+      }
+
+      function readUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("q")) state.query = params.get("q") || "";
+        if (params.has("epoch")) state.epoch = params.get("epoch") || "ALL";
+        if (params.has("kind")) state.kind = params.get("kind") || "ALL";
+        if (params.has("tag")) state.tag = params.get("tag") || "";
+        if (params.has("from")) state.dateFrom = params.get("from") || "";
+        if (params.has("to")) state.dateTo = params.get("to") || "";
+        if (params.get("sort") === "asc" || params.get("sort") === "desc") {
+          state.sort = params.get("sort");
+        }
+      }
+
+      function syncUrlParams() {
+        const params = new URLSearchParams();
+        if (state.query.trim()) params.set("q", state.query.trim());
+        if (state.epoch !== "ALL") params.set("epoch", state.epoch);
+        if (state.kind !== "ALL") params.set("kind", state.kind);
+        if (state.tag) params.set("tag", state.tag);
+        if (state.dateFrom) params.set("from", state.dateFrom);
+        if (state.dateTo) params.set("to", state.dateTo);
+        if (state.sort !== "desc") params.set("sort", state.sort);
+        const qs = params.toString();
+        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, "", nextUrl);
+      }
+
+      function syncControlValues() {
+        els.search.value = state.query;
+        els.clearQuery.classList.toggle("visible", state.query.length > 0);
+        els.kindFilter.value = state.kind;
+        els.dateFrom.value = state.dateFrom;
+        els.dateTo.value = state.dateTo;
+        els.sortOrder.value = state.sort;
+      }
+
+      function renderEpochPills() {
+        if (!state.index) return;
+        const total = state.index.total_entries;
+        const buttons = [
+          `<button type="button" class="pill-btn ${state.epoch === "ALL" ? "active" : ""}" data-epoch="ALL">All Cycles <span class="pill-count">(${total})</span></button>`,
+        ];
+        for (const ep of state.index.epochs) {
+          const active = state.epoch === ep.key ? "active" : "";
+          buttons.push(
+            `<button type="button" class="pill-btn ${active}" data-epoch="${escapeHtml(ep.key)}">${escapeHtml(ep.label)} <span class="pill-count">(${ep.count})</span></button>`
+          );
+        }
+        els.epochPills.innerHTML = buttons.join("");
+      }
+
+      function renderTaxonomyChips() {
+        if (!state.index) return;
+        const existingChips = els.taxonomyRow.querySelectorAll(".tag-chip");
+        existingChips.forEach((node) => node.remove());
+
+        for (const tag of state.index.taxonomy) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `tag-chip ${state.tag === tag ? "active" : ""}`;
+          btn.dataset.tag = tag;
+          btn.textContent = tag;
+          els.taxonomyRow.insertBefore(btn, els.resetBtn);
+        }
+      }
+
+      function renderEpochBanner() {
+        if (!state.index || state.epoch === "ALL") {
+          els.epochBanner.classList.remove("visible");
+          return;
+        }
+        const ep = state.index.epochs.find((item) => item.key === state.epoch);
+        if (!ep) {
+          els.epochBanner.classList.remove("visible");
+          return;
+        }
+        els.epochBannerTitle.textContent = ep.title;
+        els.epochBannerSubject.textContent = ep.subject || "";
+        els.epochBanner.classList.add("visible");
+      }
+
+      function renderCard(entry, tokens) {
+        const kindClass = `kind-${entry.kind}`;
+        const kindLabel = KIND_LABELS[entry.kind] || entry.kind;
+        const paragraphs = String(entry.body || "")
+          .split(/\n\s*\n/)
+          .filter((p) => p.trim());
+
+        const bodyHtml = paragraphs
+          .map((para) => {
+            const isInf = para.trim().startsWith("[Inference]");
+            const cls = isInf ? "intercept-para inference-para" : "intercept-para";
+            return `<p class="${cls}">${highlightText(para, tokens)}</p>`;
+          })
+          .join("");
+
+        let signalsHtml = "";
+        if (entry.signals && entry.signals.length > 0) {
+          const items = entry.signals
+            .map((sig) => {
+              const outlet = highlightText(sig.outlet, tokens);
+              if (sig.url) {
+                const safeUrl = escapeHtml(sig.url);
+                return `<li><span class="sig-outlet">${outlet}</span>: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></li>`;
+              }
+              return `<li>${outlet}</li>`;
+            })
+            .join("");
+          signalsHtml = `<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list">${items}</ul></div>`;
+        }
+
+        let tagsHtml = "";
+        if (entry.tags && entry.tags.length > 0) {
+          const chips = entry.tags
+            .map((t) => `<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`)
+            .join("");
+          tagsHtml = `<div class="card-tags">${chips}</div>`;
+        }
+
+        const contextParts = [escapeHtml(entry.epoch_title)];
+        if (entry.month_heading) contextParts.push(escapeHtml(entry.month_heading));
+
+        return `
+          <article class="intercept-card ${kindClass}">
+            <header class="card-meta">
+              <div class="meta-left">
+                <span class="log-id">${highlightText(entry.id, tokens)}</span>
+                <span class="kind-badge">${escapeHtml(kindLabel)}</span>
+              </div>
+              <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens)}</time>
+            </header>
+            <div class="card-context">${contextParts.join(" // ")}</div>
+            <h2 class="card-title">${highlightText(entry.title, tokens)}</h2>
+            <div class="card-body">${bodyHtml}${signalsHtml}</div>
+            ${tagsHtml}
+          </article>`;
+      }
+
+      function filterEntries() {
+        if (!state.index) return [];
+        const tokens = parseQueryTokens(state.query);
+        const matches = state.index.entries.filter((entry) => {
+          if (state.epoch !== "ALL" && entry.epoch_key !== state.epoch) return false;
+          if (state.kind !== "ALL" && entry.kind !== state.kind) return false;
+          if (state.tag && !(entry.tags || []).includes(state.tag)) return false;
+          if (state.dateFrom && entry.date < state.dateFrom) return false;
+          if (state.dateTo && entry.date > state.dateTo) return false;
+          if (tokens.length > 0) {
+            for (const tok of tokens) {
+              if (!entry._haystack.includes(tok)) return false;
+            }
+          }
+          return true;
+        });
+
+        matches.sort((a, b) => {
+          if (a.sort_key === b.sort_key) return 0;
+          return state.sort === "asc"
+            ? a.sort_key < b.sort_key ? -1 : 1
+            : a.sort_key > b.sort_key ? -1 : 1;
+        });
+
+        return matches;
+      }
+
+      function render() {
+        if (!state.index) return;
+        syncControlValues();
+        renderEpochPills();
+        renderTaxonomyChips();
+        renderEpochBanner();
+        syncUrlParams();
+
+        const tokens = parseQueryTokens(state.query);
+        const matches = filterEntries();
+        const total = matches.length;
+        const shown = Math.min(state.visibleCount, total);
+
+        if (total === 0) {
+          els.resultsSummary.innerHTML = `<strong>0</strong> matching records found across ${state.index.total_entries} indexed entries`;
+          els.results.innerHTML =
+            '<article class="intercept-card empty-state"><p>NO ARCHIVE RECORDS MATCH THE CURRENT QUERY PARAMETERS. TRY BROADENING YOUR KEYWORDS OR RESETTING FILTERS.</p></article>';
+          els.pagination.innerHTML = "";
+          return;
+        }
+
+        const slice = matches.slice(0, shown);
+        const spanText =
+          state.sort === "asc"
+            ? `${slice[0].date} → ${slice[slice.length - 1].date}`
+            : `${slice[slice.length - 1].date} → ${slice[0].date}`;
+
+        els.resultsSummary.innerHTML = `Showing <strong>${shown}</strong> of <strong>${total}</strong> matching records (${escapeHtml(spanText)})`;
+        els.results.innerHTML = slice.map((entry) => renderCard(entry, tokens)).join("");
+
+        if (shown < total) {
+          const remaining = total - shown;
+          const nextBatch = Math.min(PAGE_SIZE, remaining);
+          let buttons = `<button type="button" id="load-more-btn" class="load-more-btn">Load ${nextBatch} More (${remaining} remaining)</button>`;
+          if (total <= 200) {
+            buttons += `<button type="button" id="show-all-btn" class="load-more-btn">Show All ${total}</button>`;
+          }
+          els.pagination.innerHTML = buttons;
+        } else {
+          els.pagination.innerHTML = "";
+        }
+      }
+
+      let searchTimer = null;
+      els.search.addEventListener("input", () => {
+        state.query = els.search.value;
+        state.visibleCount = PAGE_SIZE;
+        els.clearQuery.classList.toggle("visible", state.query.length > 0);
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(render, 90);
+      });
+
+      els.clearQuery.addEventListener("click", () => {
+        state.query = "";
+        state.visibleCount = PAGE_SIZE;
+        render();
+        els.search.focus();
+      });
+
+      els.epochPills.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-epoch]");
+        if (!btn) return;
+        state.epoch = btn.dataset.epoch;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.kindFilter.addEventListener("change", () => {
+        state.kind = els.kindFilter.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.dateFrom.addEventListener("change", () => {
+        state.dateFrom = els.dateFrom.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.dateTo.addEventListener("change", () => {
+        state.dateTo = els.dateTo.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.sortOrder.addEventListener("change", () => {
+        state.sort = els.sortOrder.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.taxonomyRow.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-tag]");
+        if (!btn) return;
+        const chosen = btn.dataset.tag;
+        state.tag = state.tag === chosen ? "" : chosen;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.results.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".card-tag[data-tag]");
+        if (!btn) return;
+        const chosen = btn.dataset.tag;
+        state.tag = state.tag === chosen ? "" : chosen;
+        state.visibleCount = PAGE_SIZE;
+        render();
+        window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+      });
+
+      els.pagination.addEventListener("click", (ev) => {
+        if (ev.target.id === "load-more-btn") {
+          state.visibleCount += PAGE_SIZE;
+          render();
+        } else if (ev.target.id === "show-all-btn") {
+          state.visibleCount = 10000;
+          render();
+        }
+      });
+
+      els.resetBtn.addEventListener("click", () => {
+        state.query = "";
+        state.epoch = "ALL";
+        state.kind = "ALL";
+        state.tag = "";
+        state.dateFrom = "";
+        state.dateTo = "";
+        state.sort = "desc";
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.jumpCovid.addEventListener("click", () => {
+        state.query = "";
+        state.epoch = "ALL";
+        state.kind = "ALL";
+        state.tag = "";
+        state.dateFrom = "2019-12-24";
+        state.dateTo = "2020-12-31";
+        state.sort = "asc";
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "/" && document.activeElement !== els.search && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+          ev.preventDefault();
+          els.search.focus();
+        } else if (ev.key === "Escape" && document.activeElement === els.search && state.query) {
+          state.query = "";
+          state.visibleCount = PAGE_SIZE;
+          render();
+        }
+      });
+
+      async function boot() {
+        readUrlParams();
+        try {
+          const resp = await fetch("./archive-index.json", { cache: "no-cache" });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          for (const entry of data.entries || []) {
+            entry._haystack = buildSearchHaystack(entry);
+          }
+          state.index = data;
+          render();
+        } catch (err) {
+          els.resultsSummary.textContent = "Live telemetry fallback active (archive-index.json unavailable over file://; serve over HTTP or Cloudflare Pages)";
+          console.error("Failed to load archive-index.json:", err);
+        }
+      }
+
+      boot();
+    })();
+  </script>
 </body>
 </html>

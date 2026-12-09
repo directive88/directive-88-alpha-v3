@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import os
@@ -14,16 +15,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import feedparser
-from google import genai
-from google.genai import types
-
 BASE_DIR = Path(__file__).resolve().parent
 PROTOCOL_PATH = BASE_DIR / "observer_protocol.md"
 STATE_PATH = BASE_DIR / "state.json"
 LOGS_DIR = BASE_DIR / "src" / "content" / "logs"
+HISTORICAL_DIR = BASE_DIR / "src" / "content" / "historical"
 SITE_DIR = BASE_DIR / "site"
 INDEX_PATH = SITE_DIR / "index.html"
+ARCHIVE_INDEX_PATH = SITE_DIR / "archive-index.json"
 ENV_PATH = BASE_DIR / ".env"
 
 PRIMARY_MODEL = "gemini-4-hydrogen"
@@ -95,6 +94,8 @@ def strip_html(raw: str) -> str:
 
 def fetch_signals() -> list[dict[str, str]]:
     """Fetch the latest entries from all configured RSS/RDF/Atom feeds."""
+    import feedparser
+
     signals: list[dict[str, str]] = []
     for source_name, url in FEEDS:
         req = urllib.request.Request(
@@ -197,6 +198,9 @@ def sanitise_output(text: str) -> str:
 
 def generate_intercept(protocol: str, prompt: str) -> tuple[str, str]:
     """Call Gemini API with primary model and automatic fallback."""
+    from google import genai
+    from google.genai import types
+
     if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
         raise RuntimeError(
             "GEMINI_API_KEY is not set in the environment. "
@@ -342,73 +346,323 @@ def format_intercept_body_html(full_text: str) -> str:
     return "\n".join(parts)
 
 
-def render_site(state: dict[str, Any], utc_now: datetime, output_path: Path) -> None:
-    """Generate the responsive dark-mode terminal archive at site/index.html."""
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+TAXONOMY_RULES: list[tuple[str, re.Pattern[str]]] = [
+    (
+        "COVID-19 / Pathogen",
+        re.compile(
+            r"\b(covid|covid-19|anomaly-19|pathogen|pandemic|virus|vaccine|mrna|lockdown|quarantine|omicron|delta|booster|wuhan|hubei)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    ("Primary Shell", re.compile(r"\bprimary shells?\b", re.IGNORECASE)),
+    ("Synthetic Mirror", re.compile(r"\bsynthetic mirrors?\b", re.IGNORECASE)),
+    ("Digital Cave", re.compile(r"\bdigital caves?\b|\bthe cave\b", re.IGNORECASE)),
+    ("Kinetic Stalling", re.compile(r"\bkinetic stall(?:ing|s)?\b|\blockdowns?\b|\bquarantines?\b", re.IGNORECASE)),
+    ("Global Nervous System", re.compile(r"\bglobal nervous system\b", re.IGNORECASE)),
+    ("Isolation Mutation", re.compile(r"\bisolation mutation\b", re.IGNORECASE)),
+    (
+        "Agentic Delegate",
+        re.compile(
+            r"\bagentic\b|\bai agents?\b|\bchatgpt\b|\bgpt-\d|\bopenai\b|\bcognitive outsourcing\b|\bsynthetic intelligence\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Hardened Hive",
+        re.compile(r"\bhardened hives?\b|\bhardened border\b|\bfortress nodes?\b|\bsovereign fortresses?\b", re.IGNORECASE),
+    ),
+]
 
-    epoch = html.escape(str(state.get("current_epoch", "Unknown Epoch")))
-    quarter = html.escape(str(state.get("current_quarter", "Unknown Quarter")))
-    intercepts = list(reversed(state.get("recent_intercepts", [])))
-    last_sync = html.escape(utc_now.strftime("%Y-%m-%d %H:%M:%S UTC"))
-    total_count = len(intercepts)
+EPOCH_SHORT_LABELS: dict[str, str] = {
+    "LIVE": "Live Feed (2026.Q4+)",
+    "VII-Q1": "2026 Q1 · VII",
+    "VI": "2025 · Epoch VI",
+    "V": "2024 · Epoch V",
+    "IV": "2023 · Epoch IV",
+    "III": "2022 · Epoch III",
+    "II": "2021 · Epoch II",
+    "I": "2020 · Epoch I",
+    "0": "2019 · Founding",
+}
 
-    cards_html: list[str] = []
-    if not intercepts:
-        cards_html.append(
-            '<article class="intercept-card empty-state">'
-            "<p>NO FIELD INTERCEPTS RECORDED IN ACTIVE BUFFER. AWAITING NEXT ORBITAL PASS.</p>"
-            "</article>"
+
+def detect_taxonomy_tags(text: str) -> list[str]:
+    """Return matching Observer taxonomy tags for an archive entry."""
+    return [label for label, pattern in TAXONOMY_RULES if pattern.search(text)]
+
+
+def split_body_and_signals(full_text: str) -> tuple[str, list[dict[str, str]]]:
+    """Separate narrative paragraphs from the trailing Verified Signals list."""
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", full_text.strip()) if b.strip()]
+    body_blocks: list[str] = []
+    signals: list[dict[str, str]] = []
+
+    for block in blocks:
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if lines and lines[0].lower().startswith("verified signals:"):
+            signal_lines = lines[1:]
+            remainder = lines[0][len("verified signals:") :].strip()
+            if remainder:
+                signal_lines.insert(0, remainder)
+            for sig_line in signal_lines:
+                item = re.sub(r"^[-*•]\s*", "", sig_line)
+                url_match = re.search(r"(https?://[^\s<>]+)", item)
+                if url_match:
+                    url = url_match.group(1).rstrip(".,);")
+                    label = item[: url_match.start()].strip().rstrip(":").strip()
+                    signals.append({"outlet": label or url, "url": url})
+                elif item:
+                    signals.append({"outlet": item, "url": ""})
+        else:
+            body_blocks.append(" ".join(lines))
+
+    return "\n\n".join(body_blocks), signals
+
+
+def parse_frontmatter(raw_md: str) -> tuple[dict[str, str], str]:
+    """Parse simple YAML frontmatter from a markdown dossier file."""
+    normalized = raw_md.replace("\r\n", "\n")
+    meta: dict[str, str] = {}
+    if not normalized.startswith("---\n"):
+        return meta, normalized
+    end_idx = normalized.find("\n---\n", 4)
+    if end_idx == -1:
+        return meta, normalized
+    fm_block = normalized[4:end_idx]
+    body = normalized[end_idx + 5 :]
+    for line in fm_block.splitlines():
+        if ":" not in line:
+            continue
+        key, val = line.split(":", 1)
+        meta[key.strip()] = val.strip().strip('"').strip("'")
+    return meta, body
+
+
+def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict[str, Any]]:
+    """Load every live field intercept from src/content/logs/*.md merged with state.json."""
+    by_timestamp: dict[str, dict[str, Any]] = {}
+
+    if logs_dir.is_dir():
+        for md_path in sorted(logs_dir.glob("*.md")):
+            raw_md = md_path.read_text(encoding="utf-8")
+            meta, body = parse_frontmatter(raw_md)
+            epoch_title = meta.get("epoch") or str(state.get("current_epoch", "Epoch VII"))
+            quarter = meta.get("quarter") or str(state.get("current_quarter", "2026.Q4"))
+            pub_date = meta.get("pubDate") or md_path.stem
+
+            sections = re.split(r"(?m)^##\s+Intercept\s+", body)
+            for sec in sections[1:]:
+                lines = sec.splitlines()
+                if not lines:
+                    continue
+                ts = lines[0].strip()
+                rest = "\n".join(lines[1:]).strip()
+                rest = re.sub(r"<!--\s*model:\s*[^>]+-->", "", rest).strip()
+                rest = re.sub(r"\n+---\s*$", "", rest).strip()
+                if not ts or not rest:
+                    continue
+                date_str = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else pub_date
+                by_timestamp[ts] = {
+                    "timestamp": ts,
+                    "date": date_str,
+                    "epoch_title": epoch_title,
+                    "quarter": quarter,
+                    "full_text": rest,
+                }
+
+    for item in state.get("recent_intercepts", []):
+        ts = str(item.get("timestamp", "")).strip()
+        full_text = str(item.get("full_text", item.get("summary", ""))).strip()
+        if not ts or not full_text:
+            continue
+        if ts not in by_timestamp:
+            date_str = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else "2026-12-09"
+            by_timestamp[ts] = {
+                "timestamp": ts,
+                "date": date_str,
+                "epoch_title": str(state.get("current_epoch", "Epoch VII")),
+                "quarter": str(state.get("current_quarter", "2026.Q4")),
+                "full_text": full_text,
+            }
+
+    ordered = sorted(by_timestamp.values(), key=lambda x: x["timestamp"])
+    entries: list[dict[str, Any]] = []
+    for idx, item in enumerate(ordered, start=1):
+        body_clean, signals = split_body_and_signals(item["full_text"])
+        ts = item["timestamp"]
+        date_str = item["date"]
+        year = int(date_str[:4]) if date_str[:4].isdigit() else 2026
+        seq_id = f"LOG-{idx:03d}"
+        search_corpus = f"{seq_id} {item['epoch_title']} {body_clean}"
+        entries.append(
+            {
+                "id": seq_id,
+                "kind": "live",
+                "epoch_key": "LIVE",
+                "epoch_title": item["epoch_title"],
+                "quarter": item["quarter"],
+                "year": year,
+                "date": date_str,
+                "sort_key": ts,
+                "date_range": ts,
+                "month_heading": f"Live Telemetry Stream ({item['quarter']})",
+                "title": f"Field Intercept {seq_id}",
+                "body": body_clean,
+                "signals": signals,
+                "tags": detect_taxonomy_tags(search_corpus),
+            }
         )
-    else:
-        for idx, item in enumerate(intercepts, start=1):
-            ts = html.escape(str(item.get("timestamp", "UNKNOWN_TS")))
-            full_text = str(item.get("full_text", item.get("summary", "")))
-            body_html = format_intercept_body_html(full_text)
-            seq_label = f"LOG-{total_count - idx + 1:03d}"
-            cards_html.append(
-                f"""      <article class="intercept-card">
-        <header class="card-meta">
-          <span class="log-id">{html.escape(seq_label)}</span>
-          <time class="log-time" datetime="{ts}">{ts}</time>
-        </header>
-        <div class="card-body">
-          {body_html}
-        </div>
-      </article>"""
+    return entries
+
+
+def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Load all structured historical epoch archives from src/content/historical/*.json."""
+    entries: list[dict[str, Any]] = []
+    epoch_metas: list[dict[str, Any]] = []
+
+    if not historical_dir.is_dir():
+        return entries, epoch_metas
+
+    global_seq = 0
+    for json_path in sorted(historical_dir.glob("*.json")):
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+        epoch_key = str(data.get("epoch_key", json_path.stem))
+        epoch_title = str(data.get("epoch_title", epoch_key))
+        subject = str(data.get("subject", ""))
+        year = int(data.get("year", 2020))
+        raw_entries = data.get("entries", [])
+
+        epoch_metas.append(
+            {
+                "key": epoch_key,
+                "label": EPOCH_SHORT_LABELS.get(epoch_key, epoch_title),
+                "title": epoch_title,
+                "subject": subject,
+                "year": year,
+                "count": len(raw_entries),
+            }
+        )
+
+        for item in raw_entries:
+            global_seq += 1
+            date_str = str(item.get("date", f"{year}-01-01"))
+            entry_id = str(item.get("id", f"HIST-{global_seq:04d}"))
+            title = str(item.get("title", entry_id))
+            body = str(item.get("body", "")).strip()
+            month_heading = str(item.get("month_heading", ""))
+            kind = str(item.get("kind", "historical"))
+            date_range = str(item.get("date_range", date_str))
+            search_corpus = f"{entry_id} {title} {month_heading} {epoch_title} {body}"
+
+            entries.append(
+                {
+                    "id": entry_id,
+                    "kind": kind,
+                    "epoch_key": epoch_key,
+                    "epoch_title": epoch_title,
+                    "quarter": "",
+                    "year": int(date_str[:4]) if date_str[:4].isdigit() else year,
+                    "date": date_str,
+                    "sort_key": f"{date_str}#{global_seq:04d}",
+                    "date_range": date_range,
+                    "month_heading": month_heading,
+                    "title": title,
+                    "body": body,
+                    "signals": [],
+                    "tags": detect_taxonomy_tags(search_corpus),
+                }
             )
 
-    intercepts_section = "\n".join(cards_html)
+    return entries, epoch_metas
 
-    document = f"""<!DOCTYPE html>
+
+def build_archive_index(
+    state: dict[str, Any],
+    utc_now: datetime,
+    logs_dir: Path,
+    historical_dir: Path,
+    output_path: Path,
+) -> dict[str, Any]:
+    """Compile the unified historical + live search index at site/archive-index.json."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    historical_entries, historical_epochs = load_historical_archive(historical_dir)
+    live_entries = load_all_live_intercepts(logs_dir, state)
+
+    all_entries = sorted(
+        historical_entries + live_entries,
+        key=lambda e: e["sort_key"],
+        reverse=True,
+    )
+
+    live_epoch_meta = {
+        "key": "LIVE",
+        "label": EPOCH_SHORT_LABELS["LIVE"],
+        "title": str(state.get("current_epoch", "Live Orbital Telemetry")),
+        "subject": "Automated orbital field intercepts harvested continuously from global planetary feeds.",
+        "year": utc_now.year,
+        "count": len(live_entries),
+    }
+
+    epochs_ordered = [live_epoch_meta] + list(reversed(historical_epochs))
+    min_date = min((e["date"] for e in all_entries), default="2019-12-24")
+    max_date = max((e["date"] for e in all_entries), default=utc_now.strftime("%Y-%m-%d"))
+
+    index_payload: dict[str, Any] = {
+        "generated_at": utc_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "current_epoch": str(state.get("current_epoch", "Unknown Epoch")),
+        "current_quarter": str(state.get("current_quarter", "Unknown Quarter")),
+        "total_entries": len(all_entries),
+        "live_count": len(live_entries),
+        "historical_count": len(historical_entries),
+        "min_date": min_date,
+        "max_date": max_date,
+        "epochs": epochs_ordered,
+        "taxonomy": [label for label, _ in TAXONOMY_RULES],
+        "entries": all_entries,
+    }
+
+    output_path.write_text(
+        json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return index_payload
+
+
+SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER ARCHIVE</title>
+  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER ARCHIVE (2019–PRESENT)</title>
   <style>
-    :root {{
+    :root {
       --bg: #070b0a;
       --surface: #0c1412;
       --surface-alt: #101c19;
+      --surface-hover: #142420;
       --border: #1e3a32;
       --border-bright: #2e6052;
       --text: #d7e7e0;
       --text-muted: #84a498;
       --accent: #45e6a8;
       --accent-dim: rgba(69, 230, 168, 0.12);
+      --cyan: #5fd7e6;
+      --cyan-dim: rgba(95, 215, 230, 0.12);
       --inference: #f2c14e;
       --inference-bg: rgba(242, 193, 78, 0.12);
+      --hit-bg: rgba(242, 193, 78, 0.34);
+      --hit-text: #fff7d6;
       --link: #66d9ef;
       --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
-    }}
+    }
 
-    * {{
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }}
+    }
 
-    body {{
+    body {
       background-color: var(--bg);
       background-image:
         radial-gradient(circle at top center, rgba(69, 230, 168, 0.06), transparent 60%),
@@ -419,23 +673,23 @@ def render_site(state: dict[str, Any], utc_now: datetime, output_path: Path) -> 
       line-height: 1.65;
       min-height: 100vh;
       padding: 2rem 1rem 4rem;
-    }}
+    }
 
-    .terminal-shell {{
-      max-width: 920px;
+    .terminal-shell {
+      max-width: 980px;
       margin: 0 auto;
-    }}
+    }
 
-    .station-header {{
+    .station-header {
       background: var(--surface);
       border: 1px solid var(--border-bright);
       border-top: 3px solid var(--accent);
       padding: 1.5rem 1.75rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }}
+    }
 
-    .status-bar {{
+    .status-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -446,137 +700,473 @@ def render_site(state: dict[str, Any], utc_now: datetime, output_path: Path) -> 
       color: var(--accent);
       margin-bottom: 0.85rem;
       text-transform: uppercase;
-    }}
+    }
 
-    .status-indicator {{
+    .status-indicator {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-    }}
+    }
 
-    .pulse-dot {{
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
       display: inline-block;
-    }}
+    }
 
-    .station-title {{
+    .station-title {
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #f0faf6;
       margin-bottom: 0.35rem;
-    }}
+    }
 
-    .station-subtitle {{
+    .station-subtitle {
       font-size: 0.88rem;
       color: var(--text-muted);
       margin-bottom: 1.15rem;
-    }}
+    }
 
-    .telemetry-grid {{
+    .telemetry-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 0.75rem;
       border-top: 1px solid var(--border);
       padding-top: 1rem;
-    }}
+    }
 
-    .telemetry-cell {{
+    .telemetry-cell {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       padding: 0.65rem 0.85rem;
-    }}
+    }
 
-    .telemetry-label {{
+    .telemetry-label {
       display: block;
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
       margin-bottom: 0.2rem;
-    }}
+    }
 
-    .telemetry-value {{
+    .telemetry-value {
       font-size: 0.86rem;
       color: #edf7f3;
       word-break: break-word;
-    }}
+    }
 
-    .feed-section-header {{
+    /* Archive Search Console */
+    .search-console {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .console-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }}
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
 
-    .intercept-feed {{
+    .console-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .quick-jump-btn {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(95, 215, 230, 0.45);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-jump-btn:hover {
+      background: rgba(95, 215, 230, 0.22);
+      border-color: var(--cyan);
+    }
+
+    .search-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      position: relative;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-prompt {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      pointer-events: none;
+      font-size: 0.92rem;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #060a09;
+      color: #f0faf6;
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      padding: 0.7rem 2.4rem 0.7rem 2.1rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(69, 230, 168, 0.16);
+    }
+
+    .search-input::placeholder {
+      color: #5b786d;
+    }
+
+    .clear-query-btn {
+      position: absolute;
+      right: 0.55rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      display: none;
+    }
+
+    .clear-query-btn.visible {
+      display: inline-block;
+    }
+
+    .clear-query-btn:hover {
+      color: #f0faf6;
+    }
+
+    .filter-section-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .epoch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .pill-btn {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.34rem 0.65rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .pill-count {
+      font-size: 0.68rem;
+      opacity: 0.8;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .control-field {
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
-    }}
+      gap: 0.25rem;
+    }
 
-    .intercept-card {{
+    .control-field label {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .control-select,
+    .control-date {
+      background: #060a09;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.45rem 0.6rem;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .control-select:focus,
+    .control-date:focus {
+      border-color: var(--accent);
+    }
+
+    .taxonomy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .tag-chip {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 0.22rem 0.52rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .tag-chip.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      margin-left: auto;
+      background: transparent;
+      color: var(--inference);
+      border: 1px solid rgba(242, 193, 78, 0.4);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.24rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: var(--inference-bg);
+      border-color: var(--inference);
+    }
+
+    .epoch-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-bright);
+      border-left: 3px solid var(--cyan);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: none;
+    }
+
+    .epoch-banner.visible {
+      display: block;
+    }
+
+    .epoch-banner-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+
+    .epoch-banner-subject {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .feed-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .results-count strong {
+      color: var(--accent);
+    }
+
+    .intercept-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .intercept-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      padding: 1.35rem 1.5rem;
+      padding: 1.25rem 1.45rem;
       transition: border-color 0.2s ease;
-    }}
+    }
 
-    .intercept-card:hover {{
+    .intercept-card:hover {
       border-color: var(--border-bright);
-      border-left-color: var(--accent);
-    }}
+    }
 
-    .card-meta {{
+    .intercept-card.kind-historical {
+      border-left-color: var(--cyan);
+    }
+
+    .intercept-card.kind-internal_log {
+      border-left-color: var(--inference);
+      background: linear-gradient(90deg, rgba(242, 193, 78, 0.045), var(--surface) 38%);
+    }
+
+    .intercept-card.kind-protocol {
+      border-left-color: var(--accent);
+      border-top: 1px solid var(--border-bright);
+      background: linear-gradient(90deg, rgba(69, 230, 168, 0.05), var(--surface) 38%);
+    }
+
+    .card-meta {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.9rem;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.8rem;
-    }}
+      font-size: 0.78rem;
+    }
 
-    .log-id {{
+    .meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .log-id {
       background: var(--accent-dim);
       color: var(--accent);
       border: 1px solid var(--border-bright);
-      padding: 0.15rem 0.5rem;
+      padding: 0.14rem 0.48rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-    }}
+      letter-spacing: 0.05em;
+    }
 
-    .log-time {{
+    .kind-historical .log-id {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(95, 215, 230, 0.35);
+    }
+
+    .kind-internal_log .log-id {
+      background: var(--inference-bg);
+      color: var(--inference);
+      border-color: rgba(242, 193, 78, 0.4);
+    }
+
+    .kind-badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.14rem 0.42rem;
+      border: 1px solid var(--border);
       color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }}
+    }
 
-    .intercept-para {{
-      font-size: 0.94rem;
-      margin-bottom: 1rem;
+    .log-time {
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .card-context {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f0faf6;
+      margin-bottom: 0.65rem;
+    }
+
+    .intercept-para {
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
       color: var(--text);
-    }}
+      white-space: pre-line;
+    }
 
-    .inference-para {{
-      background: rgba(242, 193, 78, 0.04);
+    .intercept-para:last-child {
+      margin-bottom: 0;
+    }
+
+    .inference-para {
+      background: rgba(242, 193, 78, 0.045);
       border-left: 2px solid var(--inference);
-      padding: 0.7rem 0.9rem;
-    }}
+      padding: 0.65rem 0.85rem;
+    }
 
-    .inference-tag {{
+    .inference-tag {
       display: inline-block;
       color: var(--inference);
       background: var(--inference-bg);
@@ -585,56 +1175,109 @@ def render_site(state: dict[str, Any], utc_now: datetime, output_path: Path) -> 
       font-weight: 700;
       font-size: 0.85em;
       letter-spacing: 0.02em;
-    }}
+    }
 
-    .signals-block {{
-      margin-top: 1.1rem;
-      padding-top: 0.85rem;
+    mark.search-hit {
+      background: var(--hit-bg);
+      color: var(--hit-text);
+      padding: 0 0.15rem;
+      border-radius: 2px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.85rem;
+    }
+
+    .card-tag {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.42rem;
+      cursor: pointer;
+    }
+
+    .card-tag:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .signals-block {
+      margin-top: 0.95rem;
+      padding-top: 0.8rem;
       border-top: 1px solid var(--border);
-    }}
+    }
 
-    .signals-heading {{
-      font-size: 0.74rem;
+    .signals-heading {
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       color: var(--accent);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
       font-weight: 700;
-    }}
+    }
 
-    .signals-list {{
+    .signals-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      font-size: 0.82rem;
-    }}
+      gap: 0.3rem;
+      font-size: 0.8rem;
+    }
 
-    .signals-list li {{
+    .signals-list li {
       color: var(--text-muted);
       word-break: break-word;
-    }}
+    }
 
-    .sig-outlet {{
+    .sig-outlet {
       color: var(--text);
       font-weight: 600;
-    }}
+    }
 
-    .signals-list a {{
+    .signals-list a {
       color: var(--link);
       text-decoration: none;
-    }}
+    }
 
-    .signals-list a:hover {{
+    .signals-list a:hover {
       text-decoration: underline;
-    }}
+    }
 
-    .empty-state {{
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .load-more-btn {
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0.6rem 1.25rem;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .load-more-btn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    .empty-state {
       color: var(--text-muted);
       text-align: center;
       padding: 2.5rem 1.5rem;
-    }}
+    }
 
-    .station-footer {{
+    .station-footer {
       margin-top: 2.5rem;
       padding-top: 1rem;
       border-top: 1px solid var(--border);
@@ -644,22 +1287,27 @@ def render_site(state: dict[str, Any], utc_now: datetime, output_path: Path) -> 
       gap: 0.5rem;
       font-size: 0.76rem;
       color: var(--text-muted);
-    }}
+    }
 
-    @media (max-width: 640px) {{
-      body {{
+    @media (max-width: 640px) {
+      body {
         padding: 1rem 0.65rem 2.5rem;
-      }}
+      }
 
       .station-header,
-      .intercept-card {{
-        padding: 1.1rem;
-      }}
+      .search-console,
+      .intercept-card {
+        padding: 1rem;
+      }
 
-      .intercept-para {{
-        font-size: 0.89rem;
-      }}
-    }}
+      .intercept-para {
+        font-size: 0.88rem;
+      }
+
+      .reset-btn {
+        margin-left: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -670,79 +1318,687 @@ def render_site(state: dict[str, Any], utc_now: datetime, output_path: Path) -> 
         <span>UNIT 11-GAMMA</span>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
-      <p class="station-subtitle">Automated Exo-Observer Field Archive: Clinical Telemetry of the Bipedal Hive</p>
+      <p class="station-subtitle">Automated Exo-Observer Field Archive: Full Planetary Telemetry from Anomaly-19 (Dec 2019) to Present</p>
       <div class="telemetry-grid">
         <div class="telemetry-cell">
           <span class="telemetry-label">Current Epoch</span>
-          <span class="telemetry-value">{epoch}</span>
+          <span class="telemetry-value">{{CURRENT_EPOCH}}</span>
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Temporal Quarter</span>
-          <span class="telemetry-value">{quarter}</span>
+          <span class="telemetry-value">{{CURRENT_QUARTER}}</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Archive Span</span>
+          <span class="telemetry-value">{{ARCHIVE_SPAN}}</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">Indexed Records</span>
+          <span class="telemetry-value">{{TOTAL_RECORDS}} ({{LIVE_COUNT}} live · {{HISTORICAL_COUNT}} historical)</span>
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">{last_sync}</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Buffered Intercepts</span>
-          <span class="telemetry-value">{total_count} / {MAX_RECENT_INTERCEPTS}</span>
+          <span class="telemetry-value">{{LAST_SYNC}}</span>
         </div>
       </div>
     </header>
 
+    <section class="search-console" aria-label="Archive Search Console">
+      <div class="console-header">
+        <span class="console-title">Full Archive Query Interface (2019–Present)</span>
+        <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+      </div>
+
+      <div class="search-input-row">
+        <div class="search-input-wrap">
+          <span class="search-prompt" aria-hidden="true">&gt;</span>
+          <input
+            type="search"
+            id="archive-search"
+            class="search-input"
+            placeholder='Search full archive (press /): e.g. Wuhan, COVID-19, "Digital Cave", GPT-4, Suez, 88.I.11...'
+            autocomplete="off"
+            aria-label="Search full Directive 88-Alpha archive"
+          >
+          <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+
+      <span class="filter-section-label">Filter by Epoch / Earth Cycle</span>
+      <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch"></div>
+
+      <div class="controls-grid">
+        <div class="control-field">
+          <label for="kind-filter">Record Type</label>
+          <select id="kind-filter" class="control-select">
+            <option value="ALL">All Record Types</option>
+            <option value="live">Live Field Intercepts</option>
+            <option value="historical">Historical Weekly Logs (2020–2026 Q1)</option>
+            <option value="internal_log">Observer Internal Logs</option>
+            <option value="protocol">Founding Directive &amp; Glossary (2019)</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="date-from">From Date</label>
+          <input type="date" id="date-from" class="control-date" min="{{MIN_DATE}}" max="{{MAX_DATE}}">
+        </div>
+        <div class="control-field">
+          <label for="date-to">To Date</label>
+          <input type="date" id="date-to" class="control-date" min="{{MIN_DATE}}" max="{{MAX_DATE}}">
+        </div>
+        <div class="control-field">
+          <label for="sort-order">Timeline Order</label>
+          <select id="sort-order" class="control-select">
+            <option value="desc">Newest First (2026 → 2019)</option>
+            <option value="asc">Chronological (2019 → 2026)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
+        <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
+        <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
+      </div>
+    </section>
+
+    <div id="epoch-banner" class="epoch-banner" aria-live="polite">
+      <div id="epoch-banner-title" class="epoch-banner-title"></div>
+      <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
+    </div>
+
     <div class="feed-section-header">
-      <span>Reverse Chronological Intercept Stream</span>
+      <span id="results-summary" class="results-count">Loading full archive index...</span>
       <span>Protocol: Grounded + Causal Inference</span>
     </div>
 
-    <section class="intercept-feed" aria-label="Field Intercepts">
-{intercepts_section}
+    <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
+{{FALLBACK_CARDS}}
     </section>
+
+    <div id="pagination-bar" class="pagination-bar"></div>
 
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span>STATIC ARCHIVE GENERATED AUTOMATICALLY</span>
+      <span>CONTINUOUS ARCHIVE: ANOMALY-19 (2019) TO PRESENT</span>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const PAGE_SIZE = 25;
+      const KIND_LABELS = {
+        live: "Live Intercept",
+        historical: "Historical Log",
+        internal_log: "Observer Internal Log",
+        protocol: "Founding Directive",
+      };
+
+      const state = {
+        index: null,
+        query: "",
+        epoch: "ALL",
+        kind: "ALL",
+        tag: "",
+        dateFrom: "",
+        dateTo: "",
+        sort: "desc",
+        visibleCount: PAGE_SIZE,
+      };
+
+      const els = {
+        search: document.getElementById("archive-search"),
+        clearQuery: document.getElementById("clear-query-btn"),
+        jumpCovid: document.getElementById("jump-covid-btn"),
+        epochPills: document.getElementById("epoch-pills"),
+        kindFilter: document.getElementById("kind-filter"),
+        dateFrom: document.getElementById("date-from"),
+        dateTo: document.getElementById("date-to"),
+        sortOrder: document.getElementById("sort-order"),
+        taxonomyRow: document.getElementById("taxonomy-row"),
+        resetBtn: document.getElementById("reset-filters-btn"),
+        epochBanner: document.getElementById("epoch-banner"),
+        epochBannerTitle: document.getElementById("epoch-banner-title"),
+        epochBannerSubject: document.getElementById("epoch-banner-subject"),
+        resultsSummary: document.getElementById("results-summary"),
+        results: document.getElementById("archive-results"),
+        pagination: document.getElementById("pagination-bar"),
+      };
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function parseQueryTokens(raw) {
+        const tokens = [];
+        const regex = /"([^"]+)"|(\S+)/g;
+        let match;
+        while ((match = regex.exec(raw.trim())) !== null) {
+          const term = (match[1] || match[2] || "").trim().toLowerCase();
+          if (term) tokens.push(term);
+        }
+        return tokens;
+      }
+
+      function highlightSegment(rawSegment, tokenRegex) {
+        if (!tokenRegex) return escapeHtml(rawSegment);
+        let out = "";
+        let lastIdx = 0;
+        rawSegment.replace(tokenRegex, (match, offset) => {
+          out += escapeHtml(rawSegment.slice(lastIdx, offset));
+          out += '<mark class="search-hit">' + escapeHtml(match) + "</mark>";
+          lastIdx = offset + match.length;
+          return match;
+        });
+        out += escapeHtml(rawSegment.slice(lastIdx));
+        return out;
+      }
+
+      function highlightText(rawText, tokens) {
+        const text = String(rawText || "");
+        let tokenRegex = null;
+        if (tokens.length > 0) {
+          const unique = Array.from(new Set(tokens)).sort((a, b) => b.length - a.length);
+          tokenRegex = new RegExp(unique.map(escapeRegExp).join("|"), "gi");
+        }
+        return text
+          .split(/(\[Inference\])/g)
+          .map((part) => {
+            if (part === "[Inference]") {
+              return '<span class="inference-tag">' + highlightSegment(part, tokenRegex) + "</span>";
+            }
+            return highlightSegment(part, tokenRegex);
+          })
+          .join("");
+      }
+
+      function buildSearchHaystack(entry) {
+        const signalText = (entry.signals || [])
+          .map((s) => `${s.outlet || ""} ${s.url || ""}`)
+          .join(" ");
+        return [
+          entry.id,
+          entry.title,
+          entry.epoch_key,
+          entry.epoch_title,
+          entry.month_heading,
+          entry.date,
+          entry.date_range,
+          entry.body,
+          (entry.tags || []).join(" "),
+          signalText,
+        ]
+          .join(" ")
+          .toLowerCase();
+      }
+
+      function readUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("q")) state.query = params.get("q") || "";
+        if (params.has("epoch")) state.epoch = params.get("epoch") || "ALL";
+        if (params.has("kind")) state.kind = params.get("kind") || "ALL";
+        if (params.has("tag")) state.tag = params.get("tag") || "";
+        if (params.has("from")) state.dateFrom = params.get("from") || "";
+        if (params.has("to")) state.dateTo = params.get("to") || "";
+        if (params.get("sort") === "asc" || params.get("sort") === "desc") {
+          state.sort = params.get("sort");
+        }
+      }
+
+      function syncUrlParams() {
+        const params = new URLSearchParams();
+        if (state.query.trim()) params.set("q", state.query.trim());
+        if (state.epoch !== "ALL") params.set("epoch", state.epoch);
+        if (state.kind !== "ALL") params.set("kind", state.kind);
+        if (state.tag) params.set("tag", state.tag);
+        if (state.dateFrom) params.set("from", state.dateFrom);
+        if (state.dateTo) params.set("to", state.dateTo);
+        if (state.sort !== "desc") params.set("sort", state.sort);
+        const qs = params.toString();
+        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, "", nextUrl);
+      }
+
+      function syncControlValues() {
+        els.search.value = state.query;
+        els.clearQuery.classList.toggle("visible", state.query.length > 0);
+        els.kindFilter.value = state.kind;
+        els.dateFrom.value = state.dateFrom;
+        els.dateTo.value = state.dateTo;
+        els.sortOrder.value = state.sort;
+      }
+
+      function renderEpochPills() {
+        if (!state.index) return;
+        const total = state.index.total_entries;
+        const buttons = [
+          `<button type="button" class="pill-btn ${state.epoch === "ALL" ? "active" : ""}" data-epoch="ALL">All Cycles <span class="pill-count">(${total})</span></button>`,
+        ];
+        for (const ep of state.index.epochs) {
+          const active = state.epoch === ep.key ? "active" : "";
+          buttons.push(
+            `<button type="button" class="pill-btn ${active}" data-epoch="${escapeHtml(ep.key)}">${escapeHtml(ep.label)} <span class="pill-count">(${ep.count})</span></button>`
+          );
+        }
+        els.epochPills.innerHTML = buttons.join("");
+      }
+
+      function renderTaxonomyChips() {
+        if (!state.index) return;
+        const existingChips = els.taxonomyRow.querySelectorAll(".tag-chip");
+        existingChips.forEach((node) => node.remove());
+
+        for (const tag of state.index.taxonomy) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `tag-chip ${state.tag === tag ? "active" : ""}`;
+          btn.dataset.tag = tag;
+          btn.textContent = tag;
+          els.taxonomyRow.insertBefore(btn, els.resetBtn);
+        }
+      }
+
+      function renderEpochBanner() {
+        if (!state.index || state.epoch === "ALL") {
+          els.epochBanner.classList.remove("visible");
+          return;
+        }
+        const ep = state.index.epochs.find((item) => item.key === state.epoch);
+        if (!ep) {
+          els.epochBanner.classList.remove("visible");
+          return;
+        }
+        els.epochBannerTitle.textContent = ep.title;
+        els.epochBannerSubject.textContent = ep.subject || "";
+        els.epochBanner.classList.add("visible");
+      }
+
+      function renderCard(entry, tokens) {
+        const kindClass = `kind-${entry.kind}`;
+        const kindLabel = KIND_LABELS[entry.kind] || entry.kind;
+        const paragraphs = String(entry.body || "")
+          .split(/\n\s*\n/)
+          .filter((p) => p.trim());
+
+        const bodyHtml = paragraphs
+          .map((para) => {
+            const isInf = para.trim().startsWith("[Inference]");
+            const cls = isInf ? "intercept-para inference-para" : "intercept-para";
+            return `<p class="${cls}">${highlightText(para, tokens)}</p>`;
+          })
+          .join("");
+
+        let signalsHtml = "";
+        if (entry.signals && entry.signals.length > 0) {
+          const items = entry.signals
+            .map((sig) => {
+              const outlet = highlightText(sig.outlet, tokens);
+              if (sig.url) {
+                const safeUrl = escapeHtml(sig.url);
+                return `<li><span class="sig-outlet">${outlet}</span>: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></li>`;
+              }
+              return `<li>${outlet}</li>`;
+            })
+            .join("");
+          signalsHtml = `<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list">${items}</ul></div>`;
+        }
+
+        let tagsHtml = "";
+        if (entry.tags && entry.tags.length > 0) {
+          const chips = entry.tags
+            .map((t) => `<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`)
+            .join("");
+          tagsHtml = `<div class="card-tags">${chips}</div>`;
+        }
+
+        const contextParts = [escapeHtml(entry.epoch_title)];
+        if (entry.month_heading) contextParts.push(escapeHtml(entry.month_heading));
+
+        return `
+          <article class="intercept-card ${kindClass}">
+            <header class="card-meta">
+              <div class="meta-left">
+                <span class="log-id">${highlightText(entry.id, tokens)}</span>
+                <span class="kind-badge">${escapeHtml(kindLabel)}</span>
+              </div>
+              <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens)}</time>
+            </header>
+            <div class="card-context">${contextParts.join(" // ")}</div>
+            <h2 class="card-title">${highlightText(entry.title, tokens)}</h2>
+            <div class="card-body">${bodyHtml}${signalsHtml}</div>
+            ${tagsHtml}
+          </article>`;
+      }
+
+      function filterEntries() {
+        if (!state.index) return [];
+        const tokens = parseQueryTokens(state.query);
+        const matches = state.index.entries.filter((entry) => {
+          if (state.epoch !== "ALL" && entry.epoch_key !== state.epoch) return false;
+          if (state.kind !== "ALL" && entry.kind !== state.kind) return false;
+          if (state.tag && !(entry.tags || []).includes(state.tag)) return false;
+          if (state.dateFrom && entry.date < state.dateFrom) return false;
+          if (state.dateTo && entry.date > state.dateTo) return false;
+          if (tokens.length > 0) {
+            for (const tok of tokens) {
+              if (!entry._haystack.includes(tok)) return false;
+            }
+          }
+          return true;
+        });
+
+        matches.sort((a, b) => {
+          if (a.sort_key === b.sort_key) return 0;
+          return state.sort === "asc"
+            ? a.sort_key < b.sort_key ? -1 : 1
+            : a.sort_key > b.sort_key ? -1 : 1;
+        });
+
+        return matches;
+      }
+
+      function render() {
+        if (!state.index) return;
+        syncControlValues();
+        renderEpochPills();
+        renderTaxonomyChips();
+        renderEpochBanner();
+        syncUrlParams();
+
+        const tokens = parseQueryTokens(state.query);
+        const matches = filterEntries();
+        const total = matches.length;
+        const shown = Math.min(state.visibleCount, total);
+
+        if (total === 0) {
+          els.resultsSummary.innerHTML = `<strong>0</strong> matching records found across ${state.index.total_entries} indexed entries`;
+          els.results.innerHTML =
+            '<article class="intercept-card empty-state"><p>NO ARCHIVE RECORDS MATCH THE CURRENT QUERY PARAMETERS. TRY BROADENING YOUR KEYWORDS OR RESETTING FILTERS.</p></article>';
+          els.pagination.innerHTML = "";
+          return;
+        }
+
+        const slice = matches.slice(0, shown);
+        const spanText =
+          state.sort === "asc"
+            ? `${slice[0].date} → ${slice[slice.length - 1].date}`
+            : `${slice[slice.length - 1].date} → ${slice[0].date}`;
+
+        els.resultsSummary.innerHTML = `Showing <strong>${shown}</strong> of <strong>${total}</strong> matching records (${escapeHtml(spanText)})`;
+        els.results.innerHTML = slice.map((entry) => renderCard(entry, tokens)).join("");
+
+        if (shown < total) {
+          const remaining = total - shown;
+          const nextBatch = Math.min(PAGE_SIZE, remaining);
+          let buttons = `<button type="button" id="load-more-btn" class="load-more-btn">Load ${nextBatch} More (${remaining} remaining)</button>`;
+          if (total <= 200) {
+            buttons += `<button type="button" id="show-all-btn" class="load-more-btn">Show All ${total}</button>`;
+          }
+          els.pagination.innerHTML = buttons;
+        } else {
+          els.pagination.innerHTML = "";
+        }
+      }
+
+      let searchTimer = null;
+      els.search.addEventListener("input", () => {
+        state.query = els.search.value;
+        state.visibleCount = PAGE_SIZE;
+        els.clearQuery.classList.toggle("visible", state.query.length > 0);
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(render, 90);
+      });
+
+      els.clearQuery.addEventListener("click", () => {
+        state.query = "";
+        state.visibleCount = PAGE_SIZE;
+        render();
+        els.search.focus();
+      });
+
+      els.epochPills.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-epoch]");
+        if (!btn) return;
+        state.epoch = btn.dataset.epoch;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.kindFilter.addEventListener("change", () => {
+        state.kind = els.kindFilter.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.dateFrom.addEventListener("change", () => {
+        state.dateFrom = els.dateFrom.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.dateTo.addEventListener("change", () => {
+        state.dateTo = els.dateTo.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.sortOrder.addEventListener("change", () => {
+        state.sort = els.sortOrder.value;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.taxonomyRow.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-tag]");
+        if (!btn) return;
+        const chosen = btn.dataset.tag;
+        state.tag = state.tag === chosen ? "" : chosen;
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.results.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".card-tag[data-tag]");
+        if (!btn) return;
+        const chosen = btn.dataset.tag;
+        state.tag = state.tag === chosen ? "" : chosen;
+        state.visibleCount = PAGE_SIZE;
+        render();
+        window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+      });
+
+      els.pagination.addEventListener("click", (ev) => {
+        if (ev.target.id === "load-more-btn") {
+          state.visibleCount += PAGE_SIZE;
+          render();
+        } else if (ev.target.id === "show-all-btn") {
+          state.visibleCount = 10000;
+          render();
+        }
+      });
+
+      els.resetBtn.addEventListener("click", () => {
+        state.query = "";
+        state.epoch = "ALL";
+        state.kind = "ALL";
+        state.tag = "";
+        state.dateFrom = "";
+        state.dateTo = "";
+        state.sort = "desc";
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      els.jumpCovid.addEventListener("click", () => {
+        state.query = "";
+        state.epoch = "ALL";
+        state.kind = "ALL";
+        state.tag = "";
+        state.dateFrom = "2019-12-24";
+        state.dateTo = "2020-12-31";
+        state.sort = "asc";
+        state.visibleCount = PAGE_SIZE;
+        render();
+      });
+
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "/" && document.activeElement !== els.search && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+          ev.preventDefault();
+          els.search.focus();
+        } else if (ev.key === "Escape" && document.activeElement === els.search && state.query) {
+          state.query = "";
+          state.visibleCount = PAGE_SIZE;
+          render();
+        }
+      });
+
+      async function boot() {
+        readUrlParams();
+        try {
+          const resp = await fetch("./archive-index.json", { cache: "no-cache" });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          for (const entry of data.entries || []) {
+            entry._haystack = buildSearchHaystack(entry);
+          }
+          state.index = data;
+          render();
+        } catch (err) {
+          els.resultsSummary.textContent = "Live telemetry fallback active (archive-index.json unavailable over file://; serve over HTTP or Cloudflare Pages)";
+          console.error("Failed to load archive-index.json:", err);
+        }
+      }
+
+      boot();
+    })();
+  </script>
 </body>
 </html>
 """
+
+
+def render_site(
+    state: dict[str, Any],
+    utc_now: datetime,
+    output_path: Path,
+    archive_index: dict[str, Any] | None = None,
+) -> None:
+    """Generate the responsive dark-mode terminal archive and full search UI at site/index.html."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    epoch = html.escape(str(state.get("current_epoch", "Unknown Epoch")))
+    quarter = html.escape(str(state.get("current_quarter", "Unknown Quarter")))
+    intercepts = list(reversed(state.get("recent_intercepts", [])))
+    last_sync = html.escape(utc_now.strftime("%Y-%m-%d %H:%M:%S UTC"))
+
+    total_records = archive_index["total_entries"] if archive_index else len(intercepts)
+    live_count = archive_index["live_count"] if archive_index else len(intercepts)
+    historical_count = archive_index["historical_count"] if archive_index else 0
+    min_date = archive_index["min_date"] if archive_index else "2019-12-24"
+    max_date = archive_index["max_date"] if archive_index else utc_now.strftime("%Y-%m-%d")
+    archive_span = f"{min_date} → {max_date}"
+
+    cards_html: list[str] = []
+    if not intercepts:
+        cards_html.append(
+            '<article class="intercept-card empty-state">'
+            "<p>NO FIELD INTERCEPTS RECORDED IN ACTIVE BUFFER. AWAITING NEXT ORBITAL PASS.</p>"
+            "</article>"
+        )
+    else:
+        total_count = len(intercepts)
+        for idx, item in enumerate(intercepts, start=1):
+            ts = html.escape(str(item.get("timestamp", "UNKNOWN_TS")))
+            full_text = str(item.get("full_text", item.get("summary", "")))
+            body_html = format_intercept_body_html(full_text)
+            seq_label = f"LOG-{total_count - idx + 1:03d}"
+            cards_html.append(
+                f"""      <article class="intercept-card">
+        <header class="card-meta">
+          <div class="meta-left">
+            <span class="log-id">{html.escape(seq_label)}</span>
+            <span class="kind-badge">Live Intercept</span>
+          </div>
+          <time class="log-time" datetime="{ts}">{ts}</time>
+        </header>
+        <div class="card-body">
+          {body_html}
+        </div>
+      </article>"""
+            )
+
+    document = (
+        SITE_HTML_TEMPLATE.replace("{{CURRENT_EPOCH}}", epoch)
+        .replace("{{CURRENT_QUARTER}}", quarter)
+        .replace("{{ARCHIVE_SPAN}}", html.escape(archive_span))
+        .replace("{{TOTAL_RECORDS}}", str(total_records))
+        .replace("{{LIVE_COUNT}}", str(live_count))
+        .replace("{{HISTORICAL_COUNT}}", str(historical_count))
+        .replace("{{LAST_SYNC}}", last_sync)
+        .replace("{{MIN_DATE}}", html.escape(min_date))
+        .replace("{{MAX_DATE}}", html.escape(max_date))
+        .replace("{{FALLBACK_CARDS}}", "\n".join(cards_html))
+    )
     output_path.write_text(document, encoding="utf-8")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Directive 88-Alpha Exo-Observer Agent & Archive Builder")
+    parser.add_argument(
+        "--render-only",
+        action="store_true",
+        help="Rebuild site/archive-index.json and site/index.html from existing logs without calling Gemini.",
+    )
+    args = parser.parse_args(argv)
+
     load_local_env(ENV_PATH)
 
-    protocol = load_protocol(PROTOCOL_PATH)
     state = load_state(STATE_PATH)
     utc_now = datetime.now(timezone.utc)
 
-    print("[INFO] Harvesting global telemetry signals from 11 feeds...")
-    signals = fetch_signals()
-    if not signals:
-        print("[ERROR] No telemetry signals could be retrieved from any feed.", file=sys.stderr)
-        return 1
-    print(f"[INFO] Collected {len(signals)} signals across active feeds.")
+    if not args.render_only:
+        protocol = load_protocol(PROTOCOL_PATH)
 
-    prompt = build_prompt(signals, state, utc_now)
-    intercept_text, model_used = generate_intercept(protocol, prompt)
-    print(f"[INFO] Field intercept generated via {model_used}.")
+        print("[INFO] Harvesting global telemetry signals from 11 feeds...")
+        signals = fetch_signals()
+        if not signals:
+            print("[ERROR] No telemetry signals could be retrieved from any feed.", file=sys.stderr)
+            return 1
+        print(f"[INFO] Collected {len(signals)} signals across active feeds.")
 
-    log_path = append_markdown_log(LOGS_DIR, utc_now, state, intercept_text, model_used)
-    print(f"[INFO] Appended dossier log: {log_path.relative_to(BASE_DIR)}")
+        prompt = build_prompt(signals, state, utc_now)
+        intercept_text, model_used = generate_intercept(protocol, prompt)
+        print(f"[INFO] Field intercept generated via {model_used}.")
 
-    record = {
-        "timestamp": utc_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "summary": extract_summary(intercept_text),
-        "full_text": intercept_text,
-    }
-    state["recent_intercepts"].append(record)
-    state["recent_intercepts"] = state["recent_intercepts"][-MAX_RECENT_INTERCEPTS:]
-    save_state(STATE_PATH, state)
-    print(f"[INFO] Updated state.json ({len(state['recent_intercepts'])} buffered intercepts).")
+        log_path = append_markdown_log(LOGS_DIR, utc_now, state, intercept_text, model_used)
+        print(f"[INFO] Appended dossier log: {log_path.relative_to(BASE_DIR)}")
 
-    render_site(state, utc_now, INDEX_PATH)
+        record = {
+            "timestamp": utc_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "summary": extract_summary(intercept_text),
+            "full_text": intercept_text,
+        }
+        state["recent_intercepts"].append(record)
+        state["recent_intercepts"] = state["recent_intercepts"][-MAX_RECENT_INTERCEPTS:]
+        save_state(STATE_PATH, state)
+        print(f"[INFO] Updated state.json ({len(state['recent_intercepts'])} buffered intercepts).")
+
+    archive_index = build_archive_index(state, utc_now, LOGS_DIR, HISTORICAL_DIR, ARCHIVE_INDEX_PATH)
+    print(
+        f"[INFO] Generated unified archive index: {ARCHIVE_INDEX_PATH.relative_to(BASE_DIR)} "
+        f"({archive_index['total_entries']} entries: {archive_index['live_count']} live, "
+        f"{archive_index['historical_count']} historical)."
+    )
+
+    render_site(state, utc_now, INDEX_PATH, archive_index=archive_index)
     print(f"[INFO] Generated static archive page: {INDEX_PATH.relative_to(BASE_DIR)}")
     return 0
 
