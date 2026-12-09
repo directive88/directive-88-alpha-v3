@@ -9,7 +9,9 @@
   <meta property="og:description" content="Continuous objective global news archive and weekly Observer Internal Logs from Anomaly-19 (Dec 2019) to present.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive-88-alpha.pages.dev/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://directive-88-alpha.pages.dev/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://directive-88-alpha.pages.dev/og-card.jpg">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
@@ -51,6 +53,29 @@
       line-height: 1.65;
       min-height: 100vh;
       padding: 2rem 1rem 4rem;
+    }
+
+    body.no-scanlines {
+      background-image: radial-gradient(circle at top center, rgba(69, 230, 168, 0.045), transparent 60%);
+      background-size: 100% 100%;
+    }
+
+    body.font-sans .intercept-para,
+    body.font-sans .card-title,
+    body.font-sans .internal-log-title,
+    body.font-sans .station-subtitle,
+    body.font-sans .otd-headline {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      letter-spacing: 0.005em;
+    }
+
+    body.text-large .intercept-para {
+      font-size: 1.06rem;
+      line-height: 1.78;
+    }
+
+    body.text-large .card-title {
+      font-size: 1.12rem;
     }
 
     .terminal-shell {
@@ -1094,6 +1119,267 @@
       color: var(--text);
     }
 
+    /* Reader Preferences Bar */
+    .reader-prefs-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .reader-prefs-bar.open {
+      display: flex;
+    }
+
+    .pref-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pref-btn {
+      background: #060a09;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 0.22rem 0.55rem;
+      cursor: pointer;
+    }
+
+    .pref-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Planetary Telemetry Visual Chart Panel */
+    .telemetry-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--cyan);
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .telemetry-panel.open {
+      display: block;
+    }
+
+    .telemetry-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .telemetry-panel-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .telemetry-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 0.22rem 0.55rem;
+      cursor: pointer;
+    }
+
+    .legend-pill:hover {
+      border-color: var(--border-bright);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .telemetry-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 138px 1fr 48px;
+      align-items: center;
+      gap: 0.65rem;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.28rem 0.4rem;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--mono);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chart-row:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-bright);
+    }
+
+    .chart-label {
+      font-size: 0.76rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .chart-bar-track {
+      height: 18px;
+      background: #060a09;
+      border: 1px solid var(--border);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .chart-seg {
+      height: 100%;
+      transition: opacity 0.15s ease;
+    }
+
+    .chart-seg:hover {
+      opacity: 0.85;
+    }
+
+    .chart-count {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* On This Day Panel */
+    .otd-panel {
+      background: linear-gradient(135deg, rgba(95, 215, 230, 0.055), var(--surface) 45%);
+      border: 1px solid rgba(95, 215, 230, 0.34);
+      border-left: 3px solid var(--cyan);
+      padding: 1rem 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .otd-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .otd-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .otd-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .otd-list.collapsed {
+      display: none;
+    }
+
+    .otd-item-btn {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.55rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--mono);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .otd-item-btn:hover {
+      border-color: var(--cyan);
+      background: var(--surface-hover);
+    }
+
+    .otd-year {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.78rem;
+      min-width: 82px;
+    }
+
+    .otd-code {
+      color: var(--accent);
+      font-size: 0.74rem;
+    }
+
+    .otd-headline {
+      font-size: 0.84rem;
+      color: #edf7f3;
+      flex: 1;
+    }
+
+    @media (max-width: 640px) {
+      .chart-row {
+        grid-template-columns: 112px 1fr 38px;
+        gap: 0.45rem;
+      }
+
+      .util-btn,
+      .pill-btn,
+      .control-select,
+      .control-date {
+        min-height: 36px;
+      }
+
+      .epoch-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .pill-btn {
+        flex-shrink: 0;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 1rem 0.65rem 2.5rem;
@@ -1121,6 +1407,8 @@
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK ACTIVE // SOL-3 HIGH ORBIT</span>
         <div class="header-utilities">
+          <button type="button" id="toggle-telemetry-btn" class="util-btn">Planetary Telemetry</button>
+          <button type="button" id="toggle-reader-prefs-btn" class="util-btn">Reader Mode</button>
           <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
           <a href="./rss.html" class="util-btn">RSS Feed</a>
           <span>UNIT 11-GAMMA</span>
@@ -1147,10 +1435,36 @@
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">2026-12-09 · 15:38 UTC</span>
+          <span class="telemetry-value">2026-12-09 · 15:49 UTC</span>
         </div>
       </div>
+      <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
+        <span class="pref-group">
+          <span>Text Size:</span>
+          <button type="button" class="pref-btn" data-pref-size="normal">Normal</button>
+          <button type="button" class="pref-btn" data-pref-size="large">Large</button>
+        </span>
+        <span class="pref-group">
+          <span>Typeface:</span>
+          <button type="button" class="pref-btn" data-pref-font="mono">Terminal Mono</button>
+          <button type="button" class="pref-btn" data-pref-font="sans">Clean Sans</button>
+        </span>
+        <span class="pref-group">
+          <span>Scanlines:</span>
+          <button type="button" class="pref-btn" data-pref-scan="on">On</button>
+          <button type="button" class="pref-btn" data-pref-scan="off">Off</button>
+        </span>
+      </div>
     </header>
+
+    <section id="telemetry-panel" class="telemetry-panel" aria-label="Planetary Telemetry Topic Shift">
+      <div class="telemetry-panel-header">
+        <span class="telemetry-panel-title">Planetary Telemetry // Global Topic Shift Across Epochs (2020–2026)</span>
+        <button type="button" id="close-telemetry-btn" class="internal-log-toggle">Close</button>
+      </div>
+      <div id="telemetry-legend" class="telemetry-legend"></div>
+      <div id="telemetry-chart" class="telemetry-chart"></div>
+    </section>
 
     <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
       <div class="internal-log-header">
@@ -1179,11 +1493,20 @@
       </div>
     </section>
 
+    <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
+      <div class="otd-header">
+        <span id="otd-kicker" class="otd-kicker">On This Day in the Archive</span>
+        <button type="button" id="toggle-otd-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
+      </div>
+      <ul id="otd-list" class="otd-list"></ul>
+    </section>
+
     <section class="search-console" aria-label="Archive Search Console">
       <div class="console-header">
         <span class="console-title">Full Archive Query Interface (2019–Present)</span>
         <div class="console-actions">
           <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing</button>
+          <button type="button" id="random-entry-btn" class="util-btn">Orbital Recall</button>
           <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs (27)</button>
           <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
         </div>
@@ -1451,15 +1774,36 @@
         visibleCount: PAGE_SIZE,
       };
 
+      const TOPIC_COLORS = {
+        "Public Health": "#5fd7e6",
+        "Geopolitics & Conflict": "#e06c75",
+        "Economy & Markets": "#f2c14e",
+        "AI & Tech": "#45e6a8",
+        "Climate & Energy": "#e59952",
+        "Science & Space": "#a78bfa",
+      };
+
       const els = {
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
         jumpCovid: document.getElementById("jump-covid-btn"),
         todayBriefing: document.getElementById("today-briefing-btn"),
+        randomEntry: document.getElementById("random-entry-btn"),
         filterInternalLogs: document.getElementById("filter-internal-logs-btn"),
         viewAllInternal: document.getElementById("view-all-internal-btn"),
         toggleInternal: document.getElementById("toggle-internal-btn"),
         featuredLogBody: document.getElementById("featured-log-body"),
+        toggleReaderPrefs: document.getElementById("toggle-reader-prefs-btn"),
+        readerPrefsBar: document.getElementById("reader-prefs-bar"),
+        toggleTelemetry: document.getElementById("toggle-telemetry-btn"),
+        closeTelemetry: document.getElementById("close-telemetry-btn"),
+        telemetryPanel: document.getElementById("telemetry-panel"),
+        telemetryLegend: document.getElementById("telemetry-legend"),
+        telemetryChart: document.getElementById("telemetry-chart"),
+        otdPanel: document.getElementById("on-this-day-panel"),
+        otdKicker: document.getElementById("otd-kicker"),
+        otdList: document.getElementById("otd-list"),
+        toggleOtd: document.getElementById("toggle-otd-btn"),
         openGlossary: document.getElementById("open-glossary-btn"),
         closeGlossary: document.getElementById("close-glossary-btn"),
         glossaryBackdrop: document.getElementById("glossary-backdrop"),
@@ -2175,7 +2519,206 @@
         }
       });
 
+      function loadReaderPrefs() {
+        try {
+          const raw = window.localStorage.getItem("d88_reader_prefs");
+          return raw ? JSON.parse(raw) : { size: "normal", font: "mono", scan: "on" };
+        } catch (_) {
+          return { size: "normal", font: "mono", scan: "on" };
+        }
+      }
+
+      const readerPrefs = loadReaderPrefs();
+
+      function applyReaderPrefs() {
+        document.body.classList.toggle("text-large", readerPrefs.size === "large");
+        document.body.classList.toggle("font-sans", readerPrefs.font === "sans");
+        document.body.classList.toggle("no-scanlines", readerPrefs.scan === "off");
+        if (els.readerPrefsBar) {
+          els.readerPrefsBar.querySelectorAll("[data-pref-size]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.prefSize === readerPrefs.size);
+          });
+          els.readerPrefsBar.querySelectorAll("[data-pref-font]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.prefFont === readerPrefs.font);
+          });
+          els.readerPrefsBar.querySelectorAll("[data-pref-scan]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.prefScan === readerPrefs.scan);
+          });
+        }
+        try {
+          window.localStorage.setItem("d88_reader_prefs", JSON.stringify(readerPrefs));
+        } catch (_) {}
+      }
+
+      function renderTelemetryChart() {
+        if (!state.index || !els.telemetryChart || !els.telemetryLegend) return;
+        const topics = state.index.topics || Object.keys(TOPIC_COLORS);
+        els.telemetryLegend.innerHTML = topics
+          .map((tp) => {
+            const color = TOPIC_COLORS[tp] || "#45e6a8";
+            return `<button type="button" class="legend-pill" data-chart-topic="${escapeHtml(tp)}"><span class="legend-dot" style="background:${color};"></span>${escapeHtml(tp)}</button>`;
+          })
+          .join("");
+
+        const epochs = (state.index.epochs || []).filter((ep) => ep.key !== "0");
+        const rows = epochs.map((ep) => {
+          const epEntries = state.index.entries.filter((e) => e.epoch_key === ep.key && e.kind !== "protocol");
+          const counts = {};
+          let totalMentions = 0;
+          for (const tp of topics) counts[tp] = 0;
+          for (const e of epEntries) {
+            for (const tp of e.topics || []) {
+              if (tp in counts) {
+                counts[tp] += 1;
+                totalMentions += 1;
+              }
+            }
+          }
+          const segs = topics
+            .filter((tp) => counts[tp] > 0)
+            .map((tp) => {
+              const pct = totalMentions > 0 ? ((counts[tp] / totalMentions) * 100).toFixed(1) : 0;
+              const color = TOPIC_COLORS[tp] || "#45e6a8";
+              return `<span class="chart-seg" style="width:${pct}%;background:${color};" title="${escapeHtml(ep.label)} — ${escapeHtml(tp)}: ${counts[tp]} (${pct}%)"></span>`;
+            })
+            .join("");
+          return `
+            <button type="button" class="chart-row" data-chart-epoch="${escapeHtml(ep.key)}" title="Filter archive to ${escapeHtml(ep.label)}">
+              <span class="chart-label">${escapeHtml(ep.label)}</span>
+              <span class="chart-bar-track">${segs}</span>
+              <span class="chart-count">${epEntries.length}</span>
+            </button>`;
+        });
+        els.telemetryChart.innerHTML = rows.join("");
+      }
+
+      function renderOnThisDay() {
+        if (!state.index || !els.otdPanel || !els.otdList) return;
+        const now = new Date();
+        const curYear = now.getUTCFullYear();
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const targetDayOfYear = Math.floor(
+          (Date.UTC(2024, now.getUTCMonth(), now.getUTCDate()) - Date.UTC(2024, 0, 1)) / 86400000
+        );
+
+        const bestByYear = new Map();
+        for (const e of state.index.entries) {
+          if (e.kind !== "historical" || e.year >= curYear) continue;
+          const parts = String(e.date || "").split("-").map(Number);
+          if (parts.length !== 3) continue;
+          const entryDoy = Math.floor(
+            (Date.UTC(2024, parts[1] - 1, parts[2]) - Date.UTC(2024, 0, 1)) / 86400000
+          );
+          let diff = Math.abs(entryDoy - targetDayOfYear);
+          diff = Math.min(diff, 366 - diff);
+          if (diff <= 5) {
+            const prev = bestByYear.get(e.year);
+            if (!prev || diff < prev.diff) {
+              bestByYear.set(e.year, { diff, entry: e });
+            }
+          }
+        }
+
+        const picked = Array.from(bestByYear.entries())
+          .sort((a, b) => b[0] - a[0])
+          .map((pair) => pair[1].entry);
+
+        if (picked.length === 0) {
+          els.otdPanel.style.display = "none";
+          return;
+        }
+
+        const labelDate = `${monthNames[now.getUTCMonth()]} ${String(now.getUTCDate()).padStart(2, "0")} UTC`;
+        els.otdKicker.textContent = `On This Day in the Archive // ${labelDate} (${picked.length} Historical Signals)`;
+        els.otdList.innerHTML = picked
+          .map(
+            (e) =>
+              `<li><button type="button" class="otd-item-btn" data-otd-focus="${escapeHtml(e.id)}"><span class="otd-year">${escapeHtml(e.date)}</span><span class="otd-code">[${escapeHtml(e.id)}]</span><span class="otd-headline">${escapeHtml(e.title)}</span></button></li>`
+          )
+          .join("");
+        els.otdPanel.style.display = "block";
+      }
+
+      if (els.toggleReaderPrefs && els.readerPrefsBar) {
+        els.toggleReaderPrefs.addEventListener("click", () => {
+          els.readerPrefsBar.classList.toggle("open");
+        });
+        els.readerPrefsBar.addEventListener("click", (ev) => {
+          const bSize = ev.target.closest("[data-pref-size]");
+          if (bSize) { readerPrefs.size = bSize.dataset.prefSize; applyReaderPrefs(); return; }
+          const bFont = ev.target.closest("[data-pref-font]");
+          if (bFont) { readerPrefs.font = bFont.dataset.prefFont; applyReaderPrefs(); return; }
+          const bScan = ev.target.closest("[data-pref-scan]");
+          if (bScan) { readerPrefs.scan = bScan.dataset.prefScan; applyReaderPrefs(); return; }
+        });
+      }
+
+      if (els.toggleTelemetry && els.telemetryPanel) {
+        els.toggleTelemetry.addEventListener("click", () => {
+          els.telemetryPanel.classList.toggle("open");
+        });
+      }
+
+      if (els.closeTelemetry && els.telemetryPanel) {
+        els.closeTelemetry.addEventListener("click", () => {
+          els.telemetryPanel.classList.remove("open");
+        });
+      }
+
+      if (els.telemetryPanel) {
+        els.telemetryPanel.addEventListener("click", (ev) => {
+          const epBtn = ev.target.closest("[data-chart-epoch]");
+          if (epBtn) {
+            state.focusEntry = "";
+            state.epoch = epBtn.dataset.chartEpoch;
+            state.visibleCount = PAGE_SIZE;
+            render();
+            window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+            return;
+          }
+          const tpBtn = ev.target.closest("[data-chart-topic]");
+          if (tpBtn) {
+            state.focusEntry = "";
+            state.topic = state.topic === tpBtn.dataset.chartTopic ? "ALL" : tpBtn.dataset.chartTopic;
+            state.visibleCount = PAGE_SIZE;
+            render();
+            window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          }
+        });
+      }
+
+      if (els.toggleOtd && els.otdList) {
+        els.toggleOtd.addEventListener("click", () => {
+          const collapsed = els.otdList.classList.toggle("collapsed");
+          els.toggleOtd.textContent = collapsed ? "Expand" : "Collapse";
+          els.toggleOtd.setAttribute("aria-expanded", String(!collapsed));
+        });
+      }
+
+      if (els.otdList) {
+        els.otdList.addEventListener("click", (ev) => {
+          const btn = ev.target.closest("[data-otd-focus]");
+          if (!btn) return;
+          state.focusEntry = btn.dataset.otdFocus;
+          render();
+          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        });
+      }
+
+      if (els.randomEntry) {
+        els.randomEntry.addEventListener("click", () => {
+          if (!state.index) return;
+          const pool = state.index.entries.filter((e) => e.kind !== "protocol" && e.id !== state.focusEntry);
+          if (pool.length === 0) return;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.focusEntry = pick.id;
+          render();
+          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        });
+      }
+
       async function boot() {
+        applyReaderPrefs();
         readUrlParams();
         try {
           const resp = await fetch("./archive-index.json", { cache: "no-cache" });
@@ -2186,6 +2729,8 @@
           }
           state.index = data;
           populateTopics();
+          renderTelemetryChart();
+          renderOnThisDay();
           render();
         } catch (err) {
           els.resultsSummary.textContent = "Live telemetry fallback active (archive-index.json unavailable over file://; serve over HTTP or Cloudflare Pages)";

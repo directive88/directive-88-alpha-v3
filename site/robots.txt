@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://directive-88-alpha.pages.dev/sitemap.xml
