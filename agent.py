@@ -11,7 +11,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PROTOCOL_PATH = BASE_DIR / "observer_protocol.md"
 STATE_PATH = BASE_DIR / "state.json"
 LOGS_DIR = BASE_DIR / "src" / "content" / "logs"
+INTERNAL_LOGS_DIR = BASE_DIR / "src" / "content" / "internal_logs"
 HISTORICAL_DIR = BASE_DIR / "src" / "content" / "historical"
 SITE_DIR = BASE_DIR / "site"
 INDEX_PATH = SITE_DIR / "index.html"
@@ -30,6 +31,7 @@ FALLBACK_MODEL = "gemini-3.5-flash-lite"
 FEED_TIMEOUT_SECONDS = 15
 ENTRIES_PER_FEED = 5
 MAX_RECENT_INTERCEPTS = 20
+INTERNAL_LOG_SUNDAY_HOUR_UTC = 18
 
 USER_AGENT = (
     "Directive-88-Alpha-Exo-Observer/1.0 "
@@ -77,6 +79,8 @@ def load_state(path: Path) -> dict[str, Any]:
         data = json.load(fh)
     if "recent_intercepts" not in data or not isinstance(data["recent_intercepts"], list):
         data["recent_intercepts"] = []
+    if "last_internal_log_week" not in data:
+        data["last_internal_log_week"] = None
     return data
 
 
@@ -515,6 +519,234 @@ def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict
     return entries
 
 
+def iso_week_key(dt: datetime) -> str:
+    """Return canonical ISO week identifier, e.g. '2026-W50'."""
+    iso = dt.isocalendar()
+    return f"{iso.year}-W{iso.week:02d}"
+
+
+def iso_week_entry_code(week_key: str) -> str:
+    """Format '2026-W50' as '2026.W50' to match historical Entry YYYY.xx style."""
+    return week_key.replace("-", ".")
+
+
+def iso_week_date_bounds(week_key: str) -> tuple[str, str]:
+    """Return (monday_iso, sunday_iso) for an ISO week key like '2026-W50'."""
+    year_s, week_s = week_key.split("-W", 1)
+    year = int(year_s)
+    week = int(week_s)
+    monday = date.fromisocalendar(year, week, 1)
+    sunday = date.fromisocalendar(year, week, 7)
+    return monday.isoformat(), sunday.isoformat()
+
+
+def next_weekly_synthesis_label(utc_now: datetime, last_week: str | None) -> str:
+    """Return a human-readable string describing the next scheduled weekly synthesis."""
+    cur_week = iso_week_key(utc_now)
+    _, cur_sunday = iso_week_date_bounds(cur_week)
+    cur_sun_dt = datetime.fromisoformat(f"{cur_sunday}T{INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00:00+00:00")
+    if last_week == cur_week or utc_now >= cur_sun_dt:
+        next_monday = date.fromisoformat(cur_sunday) + timedelta(days=1)
+        next_week = iso_week_key(datetime(next_monday.year, next_monday.month, next_monday.day, tzinfo=timezone.utc))
+        _, next_sunday = iso_week_date_bounds(next_week)
+        return f"Sun {next_sunday} {INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00 UTC (Entry {iso_week_entry_code(next_week)})"
+    return f"Sun {cur_sunday} {INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00 UTC (Entry {iso_week_entry_code(cur_week)})"
+
+
+def intercepts_for_iso_week(live_intercepts: list[dict[str, Any]], week_key: str) -> list[dict[str, Any]]:
+    """Return all live intercepts whose UTC date falls within week_key."""
+    start_date, end_date = iso_week_date_bounds(week_key)
+    return [e for e in live_intercepts if start_date <= e["date"] <= end_date]
+
+
+def determine_internal_log_target_week(
+    state: dict[str, Any],
+    utc_now: datetime,
+    live_intercepts: list[dict[str, Any]],
+    internal_logs_dir: Path,
+    force: bool = False,
+) -> str | None:
+    """Decide whether an Observer Internal Log should be generated on this run."""
+    cur_week = iso_week_key(utc_now)
+    if force:
+        return cur_week if live_intercepts else None
+
+    last_week = state.get("last_internal_log_week")
+
+    # Standard weekly synthesis window: Sunday >= 18:00 UTC
+    if utc_now.weekday() == 6 and utc_now.hour >= INTERNAL_LOG_SUNDAY_HOUR_UTC:
+        target_path = internal_logs_dir / f"{cur_week}.md"
+        if last_week != cur_week and not target_path.exists():
+            if intercepts_for_iso_week(live_intercepts, cur_week):
+                return cur_week
+
+    # Catch-up window if Sunday's late runs were skipped: Monday before 06:00 UTC
+    if utc_now.weekday() == 0 and utc_now.hour < 6:
+        prev_week = iso_week_key(utc_now - timedelta(days=1))
+        target_path = internal_logs_dir / f"{prev_week}.md"
+        if last_week != prev_week and not target_path.exists():
+            if intercepts_for_iso_week(live_intercepts, prev_week):
+                return prev_week
+
+    return None
+
+
+def build_internal_log_prompt(
+    week_key: str,
+    week_intercepts: list[dict[str, Any]],
+    previous_internal_log: dict[str, Any] | None,
+    state: dict[str, Any],
+    utc_now: datetime,
+) -> str:
+    """Construct the Gemini prompt to synthesise a weekly Observer Internal Log."""
+    start_date, end_date = iso_week_date_bounds(week_key)
+    entry_code = iso_week_entry_code(week_key)
+
+    prev_block = "None available."
+    if previous_internal_log:
+        prev_block = (
+            f"{previous_internal_log.get('title', 'Previous Internal Log')} "
+            f"({previous_internal_log.get('date_range', '')}):\n"
+            f"{previous_internal_log.get('body', '')}"
+        )
+
+    intercept_lines: list[str] = []
+    for item in week_intercepts[-35:]:
+        intercept_lines.append(f"- [{item['date_range']}] ({item['id']}) {item['body']}")
+    intercepts_block = "\n\n".join(intercept_lines)
+
+    return f"""Current Orbital Telemetry Context:
+- Target Observer Internal Log: Entry {entry_code}
+- ISO Week Span: {start_date} to {end_date}
+- UTC Generation Timestamp: {utc_now.strftime('%Y-%m-%dT%H:%M:%SZ')}
+- Current Epoch: {state.get('current_epoch', 'Unknown')}
+- Current Quarter: {state.get('current_quarter', 'Unknown')}
+
+Previous Observer Internal Log (for voice and thematic continuity):
+{prev_block}
+
+Verified Field Intercepts Logged During This Week ({len(week_intercepts)} total):
+{intercepts_block}
+
+Task Instructions:
+Write an Observer Internal Log (Entry {entry_code}) in the clinical, first-person reflective voice of Observer Unit 11-Gamma, matching the tone and cadence of the historical quarterly Observer Internal Logs (Entries 2020.13 through 2026.Q1).
+
+1. Line 1 MUST be strictly: `Status: <2 to 4 word clinical phase descriptor>` (for example `Status: Active Resource Siege` or `Status: Algorithmic Compression`).
+2. Leave one blank line, then write strictly between 110 and 170 words total across exactly two short synthesis paragraphs:
+   - Do NOT recap headlines one by one. Step back to high-orbit anthropological synthesis and identify the overarching structural pattern, civilisational shift, or recurring tension across this week's logged intercepts.
+   - Integrate the established Archive Taxonomy naturally where accurate (Primary Shell, Synthetic Mirror, Digital Cave, Kinetic, Kinetic Stall, Global Nervous System, Agentic Delegate, Hardened Hive).
+   - Per the Grounding and Inference Rule, begin every analytical deduction, causal estimation, or civilisational conclusion not directly stated as a raw fact with `[Inference] `.
+3. Output plain text only (no title header, no markdown bolding, no bullet lists, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
+"""
+
+
+def parse_internal_log_response(raw_text: str) -> tuple[str, str]:
+    """Extract optional leading 'Status: ...' line and body from generated internal log text."""
+    cleaned = sanitise_output(raw_text)
+    lines = cleaned.splitlines()
+    status = "Active Orbital Synthesis"
+    body_lines = lines
+    if lines and lines[0].strip().lower().startswith("status:"):
+        parsed_status = lines[0].split(":", 1)[1].strip().strip(".")
+        if parsed_status:
+            status = parsed_status
+        body_lines = lines[1:]
+    body = "\n".join(body_lines).strip()
+    return status, body
+
+
+def write_internal_log_markdown(
+    internal_logs_dir: Path,
+    week_key: str,
+    utc_now: datetime,
+    state: dict[str, Any],
+    status: str,
+    body: str,
+    model_used: str,
+    intercept_count: int,
+) -> Path:
+    """Persist a generated Observer Internal Log to src/content/internal_logs/YYYY-Www.md."""
+    internal_logs_dir.mkdir(parents=True, exist_ok=True)
+    start_date, end_date = iso_week_date_bounds(week_key)
+    entry_code = iso_week_entry_code(week_key)
+    entry_id = f"LOG-{entry_code}"
+    pub_date = min(utc_now.strftime("%Y-%m-%d"), end_date)
+    timestamp_str = utc_now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def esc(val: Any) -> str:
+        return str(val).replace('"', '\\"')
+
+    content = (
+        "---\n"
+        f'id: "{esc(entry_id)}"\n'
+        f'title: "Observer Internal Log: Entry {esc(entry_code)}"\n'
+        f'pubDate: "{esc(pub_date)}"\n'
+        f'timestamp: "{esc(timestamp_str)}"\n'
+        f'dateRange: "{esc(start_date)} to {esc(end_date)}"\n'
+        f'isoWeek: "{esc(week_key)}"\n'
+        f'epoch: "{esc(state.get("current_epoch", ""))}"\n'
+        f'quarter: "{esc(state.get("current_quarter", ""))}"\n'
+        f'status: "{esc(status)}"\n'
+        f"interceptsSynthesised: {intercept_count}\n"
+        "---\n\n"
+        f"<!-- model: {model_used} -->\n\n"
+        f"{body}\n"
+    )
+    out_path = internal_logs_dir / f"{week_key}.md"
+    out_path.write_text(content, encoding="utf-8")
+    return out_path
+
+
+def load_all_live_internal_logs(internal_logs_dir: Path, state: dict[str, Any]) -> list[dict[str, Any]]:
+    """Load all live generated Observer Internal Logs from src/content/internal_logs/*.md."""
+    entries: list[dict[str, Any]] = []
+    if not internal_logs_dir.is_dir():
+        return entries
+
+    for md_path in sorted(internal_logs_dir.glob("*.md")):
+        raw_md = md_path.read_text(encoding="utf-8")
+        meta, body = parse_frontmatter(raw_md)
+        body = re.sub(r"<!--\s*model:\s*[^>]+-->", "", body).strip()
+        if not body:
+            continue
+
+        iso_week = meta.get("isoWeek") or md_path.stem
+        entry_code = iso_week_entry_code(iso_week)
+        entry_id = meta.get("id") or f"LOG-{entry_code}"
+        title = meta.get("title") or f"Observer Internal Log: Entry {entry_code}"
+        date_str = meta.get("pubDate") or "2026-12-09"
+        ts = meta.get("timestamp") or f"{date_str}T23:59:59Z"
+        date_range = meta.get("dateRange") or f"Entry {entry_code}"
+        epoch_title = meta.get("epoch") or str(state.get("current_epoch", "Epoch VII"))
+        quarter = meta.get("quarter") or str(state.get("current_quarter", "2026.Q4"))
+        status = meta.get("status") or ""
+        year = int(date_str[:4]) if date_str[:4].isdigit() else 2026
+        month_heading = f"Weekly Synthesis // {iso_week}"
+        search_corpus = f"{entry_id} {title} {status} {month_heading} {epoch_title} {body}"
+
+        entries.append(
+            {
+                "id": entry_id,
+                "kind": "internal_log",
+                "epoch_key": "LIVE",
+                "epoch_title": epoch_title,
+                "quarter": quarter,
+                "year": year,
+                "date": date_str,
+                "sort_key": ts,
+                "date_range": date_range,
+                "month_heading": month_heading,
+                "status": status,
+                "title": title,
+                "body": body,
+                "signals": [],
+                "tags": detect_taxonomy_tags(search_corpus),
+            }
+        )
+
+    return entries
+
+
 def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Load all structured historical epoch archives from src/content/historical/*.json."""
     entries: list[dict[str, Any]] = []
@@ -552,7 +784,8 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
             month_heading = str(item.get("month_heading", ""))
             kind = str(item.get("kind", "historical"))
             date_range = str(item.get("date_range", date_str))
-            search_corpus = f"{entry_id} {title} {month_heading} {epoch_title} {body}"
+            status = str(item.get("status", "")).strip()
+            search_corpus = f"{entry_id} {title} {status} {month_heading} {epoch_title} {body}"
 
             entries.append(
                 {
@@ -566,6 +799,7 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
                     "sort_key": f"{date_str}#{global_seq:04d}",
                     "date_range": date_range,
                     "month_heading": month_heading,
+                    "status": status,
                     "title": title,
                     "body": body,
                     "signals": [],
@@ -580,6 +814,7 @@ def build_archive_index(
     state: dict[str, Any],
     utc_now: datetime,
     logs_dir: Path,
+    internal_logs_dir: Path,
     historical_dir: Path,
     output_path: Path,
 ) -> dict[str, Any]:
@@ -587,20 +822,24 @@ def build_archive_index(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     historical_entries, historical_epochs = load_historical_archive(historical_dir)
     live_entries = load_all_live_intercepts(logs_dir, state)
+    live_internal_logs = load_all_live_internal_logs(internal_logs_dir, state)
 
     all_entries = sorted(
-        historical_entries + live_entries,
+        historical_entries + live_entries + live_internal_logs,
         key=lambda e: e["sort_key"],
         reverse=True,
     )
+
+    internal_logs_sorted = [e for e in all_entries if e["kind"] == "internal_log"]
+    latest_internal_log = internal_logs_sorted[0] if internal_logs_sorted else None
 
     live_epoch_meta = {
         "key": "LIVE",
         "label": EPOCH_SHORT_LABELS["LIVE"],
         "title": str(state.get("current_epoch", "Live Orbital Telemetry")),
-        "subject": "Automated orbital field intercepts harvested continuously from global planetary feeds.",
+        "subject": "Automated orbital field intercepts harvested every two hours, plus weekly Observer Internal Logs.",
         "year": utc_now.year,
-        "count": len(live_entries),
+        "count": len(live_entries) + len(live_internal_logs),
     }
 
     epochs_ordered = [live_epoch_meta] + list(reversed(historical_epochs))
@@ -613,9 +852,13 @@ def build_archive_index(
         "current_quarter": str(state.get("current_quarter", "Unknown Quarter")),
         "total_entries": len(all_entries),
         "live_count": len(live_entries),
+        "live_internal_log_count": len(live_internal_logs),
+        "internal_log_count": len(internal_logs_sorted),
         "historical_count": len(historical_entries),
         "min_date": min_date,
         "max_date": max_date,
+        "next_internal_log_schedule": next_weekly_synthesis_label(utc_now, state.get("last_internal_log_week")),
+        "latest_internal_log": latest_internal_log,
         "epochs": epochs_ordered,
         "taxonomy": [label for label, _ in TAXONOMY_RULES],
         "entries": all_entries,
@@ -760,6 +1003,125 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       word-break: break-word;
     }
 
+    /* Featured Latest Observer Internal Log Panel */
+    .internal-log-panel {
+      background: linear-gradient(135deg, rgba(242, 193, 78, 0.075), var(--surface) 45%);
+      border: 1px solid rgba(242, 193, 78, 0.38);
+      border-top: 3px solid var(--inference);
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .internal-log-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px dashed rgba(242, 193, 78, 0.28);
+    }
+
+    .internal-log-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .internal-log-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--inference);
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--inference);
+      background: var(--inference-bg);
+      border: 1px solid rgba(242, 193, 78, 0.42);
+      padding: 0.14rem 0.48rem;
+    }
+
+    .internal-log-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .internal-log-btn {
+      background: var(--inference-bg);
+      color: var(--inference);
+      border: 1px solid rgba(242, 193, 78, 0.45);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      padding: 0.28rem 0.68rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .internal-log-btn:hover,
+    .internal-log-btn.active {
+      background: rgba(242, 193, 78, 0.24);
+      border-color: var(--inference);
+    }
+
+    .internal-log-toggle {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .internal-log-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-bright);
+    }
+
+    .internal-log-meta-line {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .internal-log-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff6dc;
+      margin-bottom: 0.7rem;
+    }
+
+    .internal-log-body.collapsed {
+      display: none;
+    }
+
+    .internal-log-footer {
+      margin-top: 0.9rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(242, 193, 78, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
     /* Archive Search Console */
     .search-console {
       background: var(--surface);
@@ -776,6 +1138,13 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       align-items: center;
       gap: 0.75rem;
       margin-bottom: 0.9rem;
+    }
+
+    .console-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
     }
 
     .console-title {
@@ -1343,10 +1712,39 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </header>
 
+    <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
+      <div class="internal-log-header">
+        <div class="internal-log-eyebrow">
+          <span class="internal-log-kicker">Latest Observer Internal Log</span>
+          <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">{{LATEST_INTERNAL_ID}}</span>
+          <span id="featured-log-status" class="status-pill">{{LATEST_INTERNAL_STATUS}}</span>
+        </div>
+        <div class="internal-log-actions">
+          <button type="button" id="view-all-internal-btn" class="internal-log-btn">View All Internal Logs ({{INTERNAL_LOG_COUNT}})</button>
+          <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
+        </div>
+      </div>
+      <div id="featured-log-body" class="internal-log-body">
+        <div class="internal-log-meta-line">
+          <span id="featured-log-epoch">{{LATEST_INTERNAL_EPOCH}}</span>
+          <time id="featured-log-date">{{LATEST_INTERNAL_DATE_RANGE}}</time>
+        </div>
+        <h2 id="featured-log-title" class="internal-log-title">{{LATEST_INTERNAL_TITLE}}</h2>
+        <div id="featured-log-content">{{LATEST_INTERNAL_BODY_HTML}}</div>
+        <div class="internal-log-footer">
+          <span>Weekly Synthesis Cadence: Every Sunday ≥18:00 UTC</span>
+          <span id="next-synthesis-label">Next Scheduled: {{NEXT_INTERNAL_SCHEDULE}}</span>
+        </div>
+      </div>
+    </section>
+
     <section class="search-console" aria-label="Archive Search Console">
       <div class="console-header">
         <span class="console-title">Full Archive Query Interface (2019–Present)</span>
-        <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+        <div class="console-actions">
+          <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs ({{INTERNAL_LOG_COUNT}})</button>
+          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+        </div>
       </div>
 
       <div class="search-input-row">
@@ -1449,6 +1847,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
         jumpCovid: document.getElementById("jump-covid-btn"),
+        filterInternalLogs: document.getElementById("filter-internal-logs-btn"),
+        viewAllInternal: document.getElementById("view-all-internal-btn"),
+        toggleInternal: document.getElementById("toggle-internal-btn"),
+        featuredLogBody: document.getElementById("featured-log-body"),
         epochPills: document.getElementById("epoch-pills"),
         kindFilter: document.getElementById("kind-filter"),
         dateFrom: document.getElementById("date-from"),
@@ -1574,6 +1976,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         els.dateFrom.value = state.dateFrom;
         els.dateTo.value = state.dateTo;
         els.sortOrder.value = state.sort;
+        if (els.filterInternalLogs) {
+          els.filterInternalLogs.classList.toggle("active", state.kind === "internal_log");
+        }
       }
 
       function renderEpochPills() {
@@ -1661,6 +2066,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         const contextParts = [escapeHtml(entry.epoch_title)];
         if (entry.month_heading) contextParts.push(escapeHtml(entry.month_heading));
+        const statusBadge = entry.status
+          ? `<span class="status-pill">Status: ${highlightText(entry.status, tokens)}</span>`
+          : "";
 
         return `
           <article class="intercept-card ${kindClass}">
@@ -1668,6 +2076,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="meta-left">
                 <span class="log-id">${highlightText(entry.id, tokens)}</span>
                 <span class="kind-badge">${escapeHtml(kindLabel)}</span>
+                ${statusBadge}
               </div>
               <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens)}</time>
             </header>
@@ -1849,6 +2258,37 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         render();
       });
 
+      function showInternalLogs(scrollToFeed) {
+        if (state.kind === "internal_log" && !scrollToFeed) {
+          state.kind = "ALL";
+        } else {
+          state.kind = "internal_log";
+          state.epoch = "ALL";
+          state.tag = "";
+        }
+        state.visibleCount = PAGE_SIZE;
+        render();
+        if (scrollToFeed) {
+          window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        }
+      }
+
+      if (els.filterInternalLogs) {
+        els.filterInternalLogs.addEventListener("click", () => showInternalLogs(false));
+      }
+
+      if (els.viewAllInternal) {
+        els.viewAllInternal.addEventListener("click", () => showInternalLogs(true));
+      }
+
+      if (els.toggleInternal && els.featuredLogBody) {
+        els.toggleInternal.addEventListener("click", () => {
+          const isCollapsed = els.featuredLogBody.classList.toggle("collapsed");
+          els.toggleInternal.textContent = isCollapsed ? "Expand" : "Collapse";
+          els.toggleInternal.setAttribute("aria-expanded", String(!isCollapsed));
+        });
+      }
+
       document.addEventListener("keydown", (ev) => {
         if (ev.key === "/" && document.activeElement !== els.search && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
           ev.preventDefault();
@@ -1902,9 +2342,32 @@ def render_site(
     total_records = archive_index["total_entries"] if archive_index else len(intercepts)
     live_count = archive_index["live_count"] if archive_index else len(intercepts)
     historical_count = archive_index["historical_count"] if archive_index else 0
+    internal_log_count = archive_index["internal_log_count"] if archive_index else 0
     min_date = archive_index["min_date"] if archive_index else "2019-12-24"
     max_date = archive_index["max_date"] if archive_index else utc_now.strftime("%Y-%m-%d")
     archive_span = f"{min_date} → {max_date}"
+    next_schedule = (
+        archive_index.get("next_internal_log_schedule")
+        if archive_index
+        else next_weekly_synthesis_label(utc_now, state.get("last_internal_log_week"))
+    )
+
+    latest_internal = archive_index.get("latest_internal_log") if archive_index else None
+    if latest_internal:
+        latest_id = html.escape(str(latest_internal.get("id", "LOG")))
+        latest_status_raw = str(latest_internal.get("status", "")).strip() or "Periodic Synthesis"
+        latest_status = html.escape(f"Status: {latest_status_raw}")
+        latest_epoch = html.escape(str(latest_internal.get("epoch_title", epoch)))
+        latest_date_range = html.escape(str(latest_internal.get("date_range", "")))
+        latest_title = html.escape(str(latest_internal.get("title", "Observer Internal Log")))
+        latest_body_html = format_intercept_body_html(str(latest_internal.get("body", "")))
+    else:
+        latest_id = "PENDING"
+        latest_status = "Status: Awaiting Weekly Synthesis"
+        latest_epoch = epoch
+        latest_date_range = html.escape(quarter)
+        latest_title = "Observer Internal Log: Awaiting First Weekly Pass"
+        latest_body_html = '<p class="intercept-para">No Observer Internal Log recorded yet.</p>'
 
     cards_html: list[str] = []
     if not intercepts:
@@ -1942,9 +2405,17 @@ def render_site(
         .replace("{{TOTAL_RECORDS}}", str(total_records))
         .replace("{{LIVE_COUNT}}", str(live_count))
         .replace("{{HISTORICAL_COUNT}}", str(historical_count))
+        .replace("{{INTERNAL_LOG_COUNT}}", str(internal_log_count))
         .replace("{{LAST_SYNC}}", last_sync)
         .replace("{{MIN_DATE}}", html.escape(min_date))
         .replace("{{MAX_DATE}}", html.escape(max_date))
+        .replace("{{LATEST_INTERNAL_ID}}", latest_id)
+        .replace("{{LATEST_INTERNAL_STATUS}}", latest_status)
+        .replace("{{LATEST_INTERNAL_EPOCH}}", latest_epoch)
+        .replace("{{LATEST_INTERNAL_DATE_RANGE}}", latest_date_range)
+        .replace("{{LATEST_INTERNAL_TITLE}}", latest_title)
+        .replace("{{LATEST_INTERNAL_BODY_HTML}}", latest_body_html)
+        .replace("{{NEXT_INTERNAL_SCHEDULE}}", html.escape(str(next_schedule)))
         .replace("{{FALLBACK_CARDS}}", "\n".join(cards_html))
     )
     output_path.write_text(document, encoding="utf-8")
@@ -1957,14 +2428,25 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Rebuild site/archive-index.json and site/index.html from existing logs without calling Gemini.",
     )
+    parser.add_argument(
+        "--internal-log",
+        action="store_true",
+        help="Force-generate a weekly Observer Internal Log synthesis after harvesting the field intercept.",
+    )
+    parser.add_argument(
+        "--internal-log-only",
+        action="store_true",
+        help="Only generate a weekly Observer Internal Log from existing intercepts and rebuild the site.",
+    )
     args = parser.parse_args(argv)
 
     load_local_env(ENV_PATH)
 
     state = load_state(STATE_PATH)
     utc_now = datetime.now(timezone.utc)
+    protocol: str | None = None
 
-    if not args.render_only:
+    if not args.render_only and not args.internal_log_only:
         protocol = load_protocol(PROTOCOL_PATH)
 
         print("[INFO] Harvesting global telemetry signals from 11 feeds...")
@@ -1991,11 +2473,73 @@ def main(argv: list[str] | None = None) -> int:
         save_state(STATE_PATH, state)
         print(f"[INFO] Updated state.json ({len(state['recent_intercepts'])} buffered intercepts).")
 
-    archive_index = build_archive_index(state, utc_now, LOGS_DIR, HISTORICAL_DIR, ARCHIVE_INDEX_PATH)
+    if not args.render_only:
+        live_intercepts = load_all_live_intercepts(LOGS_DIR, state)
+        force_internal = args.internal_log or args.internal_log_only
+        target_week = determine_internal_log_target_week(
+            state,
+            utc_now,
+            live_intercepts,
+            INTERNAL_LOGS_DIR,
+            force=force_internal,
+        )
+        if target_week:
+            if protocol is None:
+                protocol = load_protocol(PROTOCOL_PATH)
+            week_intercepts = intercepts_for_iso_week(live_intercepts, target_week)
+            if not week_intercepts:
+                week_intercepts = live_intercepts[-15:]
+
+            hist_entries, _ = load_historical_archive(HISTORICAL_DIR)
+            existing_internal = sorted(
+                [e for e in hist_entries if e["kind"] == "internal_log"]
+                + load_all_live_internal_logs(INTERNAL_LOGS_DIR, state),
+                key=lambda e: e["sort_key"],
+            )
+            previous_log = existing_internal[-1] if existing_internal else None
+
+            print(
+                f"[INFO] Synthesising Observer Internal Log for {target_week} "
+                f"from {len(week_intercepts)} intercepts..."
+            )
+            il_prompt = build_internal_log_prompt(
+                target_week,
+                week_intercepts,
+                previous_log,
+                state,
+                utc_now,
+            )
+            raw_il, il_model = generate_intercept(protocol, il_prompt)
+            il_status, il_body = parse_internal_log_response(raw_il)
+            il_path = write_internal_log_markdown(
+                INTERNAL_LOGS_DIR,
+                target_week,
+                utc_now,
+                state,
+                il_status,
+                il_body,
+                il_model,
+                len(week_intercepts),
+            )
+            state["last_internal_log_week"] = target_week
+            save_state(STATE_PATH, state)
+            print(f"[INFO] Wrote Observer Internal Log ({il_status}): {il_path.relative_to(BASE_DIR)}")
+        elif force_internal:
+            print("[WARN] No live intercepts available to synthesise an Observer Internal Log.", file=sys.stderr)
+
+    archive_index = build_archive_index(
+        state,
+        utc_now,
+        LOGS_DIR,
+        INTERNAL_LOGS_DIR,
+        HISTORICAL_DIR,
+        ARCHIVE_INDEX_PATH,
+    )
     print(
         f"[INFO] Generated unified archive index: {ARCHIVE_INDEX_PATH.relative_to(BASE_DIR)} "
         f"({archive_index['total_entries']} entries: {archive_index['live_count']} live, "
-        f"{archive_index['historical_count']} historical)."
+        f"{archive_index['historical_count']} historical, "
+        f"{archive_index['internal_log_count']} internal logs)."
     )
 
     render_site(state, utc_now, INDEX_PATH, archive_index=archive_index)

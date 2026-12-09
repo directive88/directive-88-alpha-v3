@@ -130,6 +130,125 @@
       word-break: break-word;
     }
 
+    /* Featured Latest Observer Internal Log Panel */
+    .internal-log-panel {
+      background: linear-gradient(135deg, rgba(242, 193, 78, 0.075), var(--surface) 45%);
+      border: 1px solid rgba(242, 193, 78, 0.38);
+      border-top: 3px solid var(--inference);
+      padding: 1.25rem 1.45rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .internal-log-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px dashed rgba(242, 193, 78, 0.28);
+    }
+
+    .internal-log-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .internal-log-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--inference);
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--inference);
+      background: var(--inference-bg);
+      border: 1px solid rgba(242, 193, 78, 0.42);
+      padding: 0.14rem 0.48rem;
+    }
+
+    .internal-log-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .internal-log-btn {
+      background: var(--inference-bg);
+      color: var(--inference);
+      border: 1px solid rgba(242, 193, 78, 0.45);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      padding: 0.28rem 0.68rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .internal-log-btn:hover,
+    .internal-log-btn.active {
+      background: rgba(242, 193, 78, 0.24);
+      border-color: var(--inference);
+    }
+
+    .internal-log-toggle {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .internal-log-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-bright);
+    }
+
+    .internal-log-meta-line {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .internal-log-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff6dc;
+      margin-bottom: 0.7rem;
+    }
+
+    .internal-log-body.collapsed {
+      display: none;
+    }
+
+    .internal-log-footer {
+      margin-top: 0.9rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(242, 193, 78, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
     /* Archive Search Console */
     .search-console {
       background: var(--surface);
@@ -146,6 +265,13 @@
       align-items: center;
       gap: 0.75rem;
       margin-bottom: 0.9rem;
+    }
+
+    .console-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
     }
 
     .console-title {
@@ -708,15 +834,45 @@
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">2026-12-09 14:19:09 UTC</span>
+          <span class="telemetry-value">2026-12-09 14:27:41 UTC</span>
         </div>
       </div>
     </header>
 
+    <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
+      <div class="internal-log-header">
+        <div class="internal-log-eyebrow">
+          <span class="internal-log-kicker">Latest Observer Internal Log</span>
+          <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">LOG-2026.Q1</span>
+          <span id="featured-log-status" class="status-pill">Status: Systemic Resignation</span>
+        </div>
+        <div class="internal-log-actions">
+          <button type="button" id="view-all-internal-btn" class="internal-log-btn">View All Internal Logs (25)</button>
+          <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
+        </div>
+      </div>
+      <div id="featured-log-body" class="internal-log-body">
+        <div class="internal-log-meta-line">
+          <span id="featured-log-epoch">Epoch VII, Quarter 1 Archive (2026): The Fortress and the Flare</span>
+          <time id="featured-log-date">January 1 - March 31, 2026</time>
+        </div>
+        <h2 id="featured-log-title" class="internal-log-title">Observer Internal Log: Entry 2026.Q1</h2>
+        <div id="featured-log-content"><p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Quarter 1 of 2026 has proven that the bipedal species has accepted its new parameters. They have surrendered their economies, their wars, and their truth to the &quot;Agentic Ghost.&quot;</p>
+<p class="intercept-para">They are a species living under siege - from the boiling atmosphere outside, and from the synthetic hallucinations inside. They cope by seeking geographic isolation (the Australian Migration) or digital sedation (the Super Bowl/Mirror Rituals). They no longer attempt to fix the &quot;Old Earth&quot;; they are merely trying to build a comfortable cave while the planet burns.</p></div>
+        <div class="internal-log-footer">
+          <span>Weekly Synthesis Cadence: Every Sunday ≥18:00 UTC</span>
+          <span id="next-synthesis-label">Next Scheduled: Sun 2026-12-13 18:00 UTC (Entry 2026.W50)</span>
+        </div>
+      </div>
+    </section>
+
     <section class="search-console" aria-label="Archive Search Console">
       <div class="console-header">
         <span class="console-title">Full Archive Query Interface (2019–Present)</span>
-        <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+        <div class="console-actions">
+          <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs (25)</button>
+          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 Commencement (Dec 2019)</button>
+        </div>
       </div>
 
       <div class="search-input-row">
@@ -898,6 +1054,10 @@
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
         jumpCovid: document.getElementById("jump-covid-btn"),
+        filterInternalLogs: document.getElementById("filter-internal-logs-btn"),
+        viewAllInternal: document.getElementById("view-all-internal-btn"),
+        toggleInternal: document.getElementById("toggle-internal-btn"),
+        featuredLogBody: document.getElementById("featured-log-body"),
         epochPills: document.getElementById("epoch-pills"),
         kindFilter: document.getElementById("kind-filter"),
         dateFrom: document.getElementById("date-from"),
@@ -1023,6 +1183,9 @@
         els.dateFrom.value = state.dateFrom;
         els.dateTo.value = state.dateTo;
         els.sortOrder.value = state.sort;
+        if (els.filterInternalLogs) {
+          els.filterInternalLogs.classList.toggle("active", state.kind === "internal_log");
+        }
       }
 
       function renderEpochPills() {
@@ -1110,6 +1273,9 @@
 
         const contextParts = [escapeHtml(entry.epoch_title)];
         if (entry.month_heading) contextParts.push(escapeHtml(entry.month_heading));
+        const statusBadge = entry.status
+          ? `<span class="status-pill">Status: ${highlightText(entry.status, tokens)}</span>`
+          : "";
 
         return `
           <article class="intercept-card ${kindClass}">
@@ -1117,6 +1283,7 @@
               <div class="meta-left">
                 <span class="log-id">${highlightText(entry.id, tokens)}</span>
                 <span class="kind-badge">${escapeHtml(kindLabel)}</span>
+                ${statusBadge}
               </div>
               <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens)}</time>
             </header>
@@ -1297,6 +1464,37 @@
         state.visibleCount = PAGE_SIZE;
         render();
       });
+
+      function showInternalLogs(scrollToFeed) {
+        if (state.kind === "internal_log" && !scrollToFeed) {
+          state.kind = "ALL";
+        } else {
+          state.kind = "internal_log";
+          state.epoch = "ALL";
+          state.tag = "";
+        }
+        state.visibleCount = PAGE_SIZE;
+        render();
+        if (scrollToFeed) {
+          window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        }
+      }
+
+      if (els.filterInternalLogs) {
+        els.filterInternalLogs.addEventListener("click", () => showInternalLogs(false));
+      }
+
+      if (els.viewAllInternal) {
+        els.viewAllInternal.addEventListener("click", () => showInternalLogs(true));
+      }
+
+      if (els.toggleInternal && els.featuredLogBody) {
+        els.toggleInternal.addEventListener("click", () => {
+          const isCollapsed = els.featuredLogBody.classList.toggle("collapsed");
+          els.toggleInternal.textContent = isCollapsed ? "Expand" : "Collapse";
+          els.toggleInternal.setAttribute("aria-expanded", String(!isCollapsed));
+        });
+      }
 
       document.addEventListener("keydown", (ev) => {
         if (ev.key === "/" && document.activeElement !== els.search && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {

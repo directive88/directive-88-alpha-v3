@@ -4,6 +4,17 @@ on:
   schedule:
     - cron: "15 */2 * * *"
   workflow_dispatch:
+    inputs:
+      generate_internal_log:
+        description: "Force-generate a weekly Observer Internal Log synthesis now"
+        required: false
+        default: false
+        type: boolean
+      internal_log_only:
+        description: "Only generate the Observer Internal Log (skip RSS harvest)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -30,13 +41,22 @@ jobs:
       - name: Run Exo-Observer agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python agent.py
+          FORCE_INTERNAL_LOG: ${{ inputs.generate_internal_log }}
+          INTERNAL_LOG_ONLY: ${{ inputs.internal_log_only }}
+        run: |
+          if [ "$INTERNAL_LOG_ONLY" = "true" ]; then
+            python agent.py --internal-log-only
+          elif [ "$FORCE_INTERNAL_LOG" = "true" ]; then
+            python agent.py --internal-log
+          else
+            python agent.py
+          fi
 
       - name: Commit and push updated archive
         run: |
           git config user.name "Observer Unit 11-Gamma [bot]"
           git config user.email "observer-11-gamma@users.noreply.github.com"
-          git add src/content/logs site state.json
+          git add src/content/logs src/content/internal_logs site state.json
           if git diff --cached --quiet; then
             echo "No archive changes detected."
           else
