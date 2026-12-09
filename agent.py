@@ -28,7 +28,7 @@ SITE_DIR = BASE_DIR / "site"
 INDEX_PATH = SITE_DIR / "index.html"
 ARCHIVE_INDEX_PATH = SITE_DIR / "archive-index.json"
 FEED_PATH = SITE_DIR / "feed.xml"
-FEED_XSL_PATH = SITE_DIR / "feed.xsl"
+RSS_PAGE_PATH = SITE_DIR / "rss.html"
 ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive-88-alpha-v3.pages.dev"
@@ -1026,366 +1026,379 @@ def build_archive_index(
     return index_payload
 
 
-FEED_XSL_TEMPLATE = r"""<?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0"
-  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:d88="https://directive-88-alpha-v3.pages.dev/ns"
-  exclude-result-prefixes="d88">
-  <xsl:output method="html" version="1.0" encoding="UTF-8" indent="yes"/>
+RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIRECTIVE 88-ALPHA // RSS 2.0 TELEMETRY FEED</title>
+  <meta name="description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
+  <meta property="og:title" content="Directive 88-Alpha // RSS 2.0 Telemetry Feed">
+  <meta property="og:description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://directive-88-alpha-v3.pages.dev/rss.html">
+  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #070b0a;
+      --surface: #0c1412;
+      --surface-alt: #101c19;
+      --border: #1e3a32;
+      --border-bright: #2e6052;
+      --text: #d7e7e0;
+      --text-muted: #84a498;
+      --accent: #45e6a8;
+      --accent-dim: rgba(69, 230, 168, 0.12);
+      --cyan: #5fd7e6;
+      --cyan-dim: rgba(95, 215, 230, 0.12);
+      --inference: #f2c14e;
+      --inference-bg: rgba(242, 193, 78, 0.12);
+      --link: #66d9ef;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    }
 
-  <xsl:template match="/">
-    <html lang="en-AU">
-      <head>
-        <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title><xsl:value-of select="/rss/channel/title"/> // RSS FEED</title>
-        <style>
-          :root {
-            --bg: #070b0a;
-            --surface: #0c1412;
-            --surface-alt: #101c19;
-            --border: #1e3a32;
-            --border-bright: #2e6052;
-            --text: #d7e7e0;
-            --text-muted: #84a498;
-            --accent: #45e6a8;
-            --accent-dim: rgba(69, 230, 168, 0.12);
-            --inference: #f2c14e;
-            --inference-bg: rgba(242, 193, 78, 0.12);
-            --link: #66d9ef;
-            --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
-          }
-          * { box-sizing: border-box; margin: 0; padding: 0; }
-          body {
-            background-color: var(--bg);
-            background-image:
-              radial-gradient(circle at top center, rgba(69, 230, 168, 0.06), transparent 60%),
-              linear-gradient(rgba(69, 230, 168, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 4px;
-            color: var(--text);
-            font-family: var(--mono);
-            line-height: 1.65;
-            min-height: 100vh;
-            padding: 2rem 1rem 4rem;
-          }
-          .terminal-shell { max-width: 980px; margin: 0 auto; }
-          .station-header {
-            background: var(--surface);
-            border: 1px solid var(--border-bright);
-            border-top: 3px solid var(--accent);
-            padding: 1.5rem 1.75rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-          }
-          .status-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            margin-bottom: 0.85rem;
-            text-transform: uppercase;
-          }
-          .status-indicator { display: inline-flex; align-items: center; gap: 0.5rem; }
-          .pulse-dot {
-            width: 8px; height: 8px; border-radius: 50%;
-            background: var(--accent); box-shadow: 0 0 8px var(--accent);
-            display: inline-block;
-          }
-          .util-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-          .util-btn {
-            background: var(--surface-alt);
-            color: var(--accent);
-            border: 1px solid var(--border-bright);
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            padding: 0.25rem 0.65rem;
-            text-decoration: none;
-            cursor: pointer;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-          }
-          .util-btn:hover { background: var(--accent-dim); border-color: var(--accent); }
-          .station-title {
-            font-size: clamp(1.35rem, 3vw, 1.9rem);
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            color: #f0faf6;
-            margin-bottom: 0.35rem;
-          }
-          .station-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; }
-          .rss-subscribe-box {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            padding: 0.75rem 1rem;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.6rem;
-          }
-          .rss-subscribe-box code {
-            color: var(--accent);
-            background: #060a09;
-            padding: 0.2rem 0.45rem;
-            border: 1px solid var(--border);
-            word-break: break-all;
-          }
-          .feed-section-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.55rem;
-            margin-bottom: 1.2rem;
-            font-size: 0.8rem;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-            text-transform: uppercase;
-          }
-          .feed-section-header strong { color: var(--accent); }
-          .intercept-feed { display: flex; flex-direction: column; gap: 1.15rem; }
-          .intercept-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
-            padding: 1.25rem 1.45rem;
-          }
-          .intercept-card.kind-internal_log {
-            border-left-color: var(--inference);
-            background: linear-gradient(90deg, rgba(242, 193, 78, 0.045), var(--surface) 38%);
-          }
-          .card-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            padding-bottom: 0.7rem;
-            margin-bottom: 0.9rem;
-            border-bottom: 1px dashed var(--border);
-            font-size: 0.78rem;
-          }
-          .meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-          .log-id {
-            background: var(--accent-dim);
-            color: var(--accent);
-            border: 1px solid var(--border-bright);
-            padding: 0.14rem 0.48rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-decoration: none;
-          }
-          .kind-internal_log .log-id {
-            background: var(--inference-bg);
-            color: var(--inference);
-            border-color: rgba(242, 193, 78, 0.4);
-          }
-          .kind-badge {
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-            padding: 0.14rem 0.42rem;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-          }
-          .status-pill {
-            font-size: 0.68rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--inference);
-            background: var(--inference-bg);
-            border: 1px solid rgba(242, 193, 78, 0.42);
-            padding: 0.14rem 0.48rem;
-          }
-          .log-time { color: var(--text-muted); letter-spacing: 0.03em; }
-          .card-context { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.55rem; }
-          .card-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.65rem; }
-          .card-title a { color: #f0faf6; text-decoration: none; }
-          .card-title a:hover { color: var(--accent); text-decoration: underline; }
-          .intercept-para { font-size: 0.92rem; margin-bottom: 0.85rem; color: var(--text); }
-          .intercept-para:last-child { margin-bottom: 0; }
-          .inference-para {
-            background: rgba(242, 193, 78, 0.045);
-            border-left: 2px solid var(--inference);
-            padding: 0.65rem 0.85rem;
-          }
-          .signals-block {
-            margin-top: 0.95rem;
-            padding-top: 0.8rem;
-            border-top: 1px solid var(--border);
-          }
-          .signals-heading {
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            color: var(--accent);
-            margin-bottom: 0.4rem;
-            font-weight: 700;
-          }
-          .signals-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            font-size: 0.8rem;
-          }
-          .signals-list li { color: var(--text-muted); word-break: break-word; }
-          .sig-outlet { color: var(--text); font-weight: 600; }
-          .signals-list a { color: var(--link); text-decoration: none; }
-          .signals-list a:hover { text-decoration: underline; }
-          .card-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
-          .topic-badge {
-            font-size: 0.68rem;
-            color: var(--accent);
-            background: rgba(69, 230, 168, 0.08);
-            border: 1px solid rgba(69, 230, 168, 0.3);
-            padding: 0.1rem 0.42rem;
-          }
-          .station-footer {
-            margin-top: 2.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 0.5rem;
-            font-size: 0.76rem;
-            color: var(--text-muted);
-          }
-          .station-footer a { color: var(--accent); text-decoration: none; }
-          .station-footer a:hover { text-decoration: underline; }
-        </style>
-      </head>
-      <body>
-        <main class="terminal-shell">
-          <header class="station-header">
-            <div class="status-bar">
-              <span class="status-indicator"><span class="pulse-dot"></span>RSS 2.0 TELEMETRY UPLINK // SOL-3 HIGH ORBIT</span>
-              <div class="util-bar">
-                <a class="util-btn" href="/">Return to Full Archive</a>
-              </div>
-            </div>
-            <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
-            <p class="station-subtitle"><xsl:value-of select="/rss/channel/description"/></p>
-            <div class="rss-subscribe-box">
-              <span>Subscribe in any RSS reader using this URL: <code>https://directive-88-alpha-v3.pages.dev/feed.xml</code></span>
-              <span>Updated: <xsl:value-of select="/rss/channel/lastBuildDate"/></span>
-            </div>
-          </header>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-          <div class="feed-section-header">
-            <span>Latest <strong><xsl:value-of select="count(/rss/channel/item)"/></strong> Broadcast Intercepts</span>
-            <span>Protocol: Grounded + Causal Inference</span>
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at top center, rgba(69, 230, 168, 0.06), transparent 60%),
+        linear-gradient(rgba(69, 230, 168, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 4px;
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .terminal-shell { max-width: 980px; margin: 0 auto; }
+
+    .station-header {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .status-indicator { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      display: inline-block;
+    }
+
+    .util-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    .util-btn {
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.7rem;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .util-btn:hover { background: var(--accent-dim); border-color: var(--accent); }
+
+    .util-btn.secondary {
+      color: var(--cyan);
+      border-color: rgba(95, 215, 230, 0.4);
+      background: var(--cyan-dim);
+    }
+
+    .util-btn.secondary:hover {
+      background: rgba(95, 215, 230, 0.22);
+      border-color: var(--cyan);
+    }
+
+    .station-title {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #f0faf6;
+      margin-bottom: 0.35rem;
+    }
+
+    .station-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.15rem; }
+
+    .rss-subscribe-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .rss-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .rss-url-code {
+      flex: 1;
+      min-width: 240px;
+      background: #060a09;
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      padding: 0.48rem 0.7rem;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .rss-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .feed-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .feed-section-header strong { color: var(--accent); }
+
+    .intercept-feed { display: flex; flex-direction: column; gap: 1.15rem; }
+
+    .intercept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.45rem;
+    }
+
+    .intercept-card.kind-internal_log {
+      border-left-color: var(--inference);
+      background: linear-gradient(90deg, rgba(242, 193, 78, 0.045), var(--surface) 38%);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.78rem;
+    }
+
+    .meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+
+    .log-id {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      padding: 0.14rem 0.48rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .kind-internal_log .log-id {
+      background: var(--inference-bg);
+      color: var(--inference);
+      border-color: rgba(242, 193, 78, 0.4);
+    }
+
+    .kind-badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.14rem 0.42rem;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--inference);
+      background: var(--inference-bg);
+      border: 1px solid rgba(242, 193, 78, 0.42);
+      padding: 0.14rem 0.48rem;
+    }
+
+    .log-time { color: var(--text-muted); letter-spacing: 0.03em; }
+    .card-context { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.55rem; }
+    .card-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 0.65rem; }
+    .card-title a { color: #f0faf6; text-decoration: none; }
+    .card-title a:hover { color: var(--accent); text-decoration: underline; }
+    .intercept-para { font-size: 0.92rem; margin-bottom: 0.85rem; color: var(--text); }
+    .intercept-para:last-child { margin-bottom: 0; }
+
+    .inference-para {
+      background: rgba(242, 193, 78, 0.045);
+      border-left: 2px solid var(--inference);
+      padding: 0.65rem 0.85rem;
+    }
+
+    .inference-tag {
+      display: inline-block;
+      color: var(--inference);
+      background: var(--inference-bg);
+      padding: 0.02rem 0.35rem;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 0.85em;
+    }
+
+    .signals-block { margin-top: 0.95rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
+    .signals-heading { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.4rem; font-weight: 700; }
+    .signals-list { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; }
+    .signals-list li { color: var(--text-muted); word-break: break-word; }
+    .sig-outlet { color: var(--text); font-weight: 600; }
+    .signals-list a { color: var(--link); text-decoration: none; }
+    .signals-list a:hover { text-decoration: underline; }
+
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
+    .topic-badge {
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: rgba(69, 230, 168, 0.08);
+      border: 1px solid rgba(69, 230, 168, 0.3);
+      padding: 0.1rem 0.42rem;
+    }
+
+    .station-footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .station-footer a { color: var(--accent); text-decoration: none; }
+    .station-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.65rem 2.5rem; }
+      .station-header, .intercept-card { padding: 1rem; }
+      .intercept-para { font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal-shell">
+    <header class="station-header">
+      <div class="status-bar">
+        <span class="status-indicator"><span class="pulse-dot"></span>RSS 2.0 TELEMETRY UPLINK // SOL-3 HIGH ORBIT</span>
+        <div class="util-bar">
+          <a href="./index.html" class="util-btn">Return to Full Archive</a>
+        </div>
+      </div>
+      <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
+      <p class="station-subtitle">Subscribe in any RSS reader app (Feedly, Inoreader, NetNewsWire, Reeder) to receive automated world-news intercepts every two hours plus weekly Observer Internal Logs.</p>
+      <div class="rss-subscribe-box">
+        <div class="rss-url-row">
+          <code id="rss-feed-url" class="rss-url-code">{{FEED_URL}}</code>
+          <button type="button" id="copy-rss-btn" class="util-btn">Copy RSS URL</button>
+          <a href="./feed.xml" class="util-btn secondary" target="_blank" rel="noopener noreferrer">Raw XML</a>
+        </div>
+        <div class="rss-meta-row">
+          <div class="util-bar">
+            <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdirective-88-alpha-v3.pages.dev%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Feedly</a>
+            <a href="https://www.inoreader.com/feed/https%3A%2F%2Fdirective-88-alpha-v3.pages.dev%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Inoreader</a>
           </div>
+          <span>Last Sync: {{LAST_SYNC}}</span>
+        </div>
+      </div>
+    </header>
 
-          <section class="intercept-feed">
-            <xsl:for-each select="/rss/channel/item">
-              <article>
-                <xsl:attribute name="class">
-                  <xsl:text>intercept-card kind-</xsl:text>
-                  <xsl:value-of select="d88:kind"/>
-                </xsl:attribute>
-                <header class="card-meta">
-                  <div class="meta-left">
-                    <a class="log-id">
-                      <xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute>
-                      <xsl:value-of select="d88:id"/>
-                    </a>
-                    <span class="kind-badge"><xsl:value-of select="d88:kindLabel"/></span>
-                    <xsl:if test="string-length(d88:status) &gt; 0">
-                      <span class="status-pill">Status: <xsl:value-of select="d88:status"/></span>
-                    </xsl:if>
-                  </div>
-                  <time class="log-time"><xsl:value-of select="d88:dateRange"/></time>
-                </header>
-                <div class="card-context"><xsl:value-of select="d88:context"/></div>
-                <h2 class="card-title">
-                  <a>
-                    <xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute>
-                    <xsl:value-of select="d88:headline"/>
-                  </a>
-                </h2>
-                <div class="card-body">
-                  <xsl:for-each select="d88:paragraph">
-                    <p>
-                      <xsl:attribute name="class">
-                        <xsl:choose>
-                          <xsl:when test="@type = 'inference'">intercept-para inference-para</xsl:when>
-                          <xsl:otherwise>intercept-para</xsl:otherwise>
-                        </xsl:choose>
-                      </xsl:attribute>
-                      <xsl:value-of select="."/>
-                    </p>
-                  </xsl:for-each>
-                  <xsl:if test="count(d88:signal) &gt; 0">
-                    <div class="signals-block">
-                      <div class="signals-heading">VERIFIED SIGNALS</div>
-                      <ul class="signals-list">
-                        <xsl:for-each select="d88:signal">
-                          <li>
-                            <span class="sig-outlet"><xsl:value-of select="@outlet"/></span>
-                            <xsl:if test="string-length(@url) &gt; 0">
-                              <xsl:text>: </xsl:text>
-                              <a target="_blank" rel="noopener noreferrer">
-                                <xsl:attribute name="href"><xsl:value-of select="@url"/></xsl:attribute>
-                                <xsl:value-of select="@url"/>
-                              </a>
-                            </xsl:if>
-                          </li>
-                        </xsl:for-each>
-                      </ul>
-                    </div>
-                  </xsl:if>
-                </div>
-                <xsl:if test="count(category) &gt; 0">
-                  <div class="card-tags">
-                    <xsl:for-each select="category">
-                      <span class="topic-badge"><xsl:value-of select="."/></span>
-                    </xsl:for-each>
-                  </div>
-                </xsl:if>
-              </article>
-            </xsl:for-each>
-          </section>
+    <div class="feed-section-header">
+      <span>Latest <strong>{{ITEM_COUNT}}</strong> Broadcast Intercepts in Feed</span>
+      <span>Protocol: Grounded + Causal Inference</span>
+    </div>
 
-          <footer class="station-footer">
-            <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-            <span><a href="/">Browse Full Interactive Archive (2019–Present)</a></span>
-          </footer>
-        </main>
-      </body>
-    </html>
-  </xsl:template>
-</xsl:stylesheet>
+    <section class="intercept-feed" aria-label="RSS Feed Preview">
+{{RSS_CARDS}}
+    </section>
+
+    <footer class="station-footer">
+      <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span><a href="./index.html">Browse Full Interactive Archive (2019–Present)</a> · <a href="./feed.xml">Raw XML</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("copy-rss-btn");
+      const urlEl = document.getElementById("rss-feed-url");
+      if (btn && urlEl) {
+        btn.addEventListener("click", () => {
+          const url = urlEl.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).catch(() => {});
+          }
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy RSS URL"; }, 1600);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
 """
 
 
 def build_rss_feed(
     archive_index: dict[str, Any],
     output_path: Path,
-    xsl_path: Path = FEED_XSL_PATH,
     max_items: int = 50,
 ) -> None:
-    """Generate a standards-compliant RSS 2.0 feed (site/feed.xml) styled via XSLT (site/feed.xsl)."""
+    """Generate a clean, standards-compliant RSS 2.0 XML feed at site/feed.xml."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    xsl_path.write_text(FEED_XSL_TEMPLATE.strip() + "\n", encoding="utf-8")
-
     generated_dt = datetime.fromisoformat(archive_index["generated_at"].replace("Z", "+00:00"))
     last_build = format_datetime(generated_dt)
-
-    kind_labels = {
-        "live": "Field Intercept · Live",
-        "historical": "Field Intercept · Archive",
-        "internal_log": "Observer Internal Log",
-        "protocol": "Founding Protocol",
-    }
 
     feed_entries = [
         e for e in archive_index.get("entries", [])
@@ -1396,8 +1409,7 @@ def build_rss_feed(
     for entry in feed_entries:
         entry_id = str(entry["id"])
         link = f"{SITE_URL}/?entry={entry_id}"
-        headline = str(entry["title"])
-        title = f"[{entry_id}] {headline}"
+        title = f"[{entry_id}] {entry['title']}"
         sort_key = str(entry.get("sort_key", ""))
         if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", sort_key):
             pub_dt = datetime.fromisoformat(sort_key.replace("Z", "+00:00"))
@@ -1405,19 +1417,7 @@ def build_rss_feed(
             pub_dt = datetime.fromisoformat(f"{entry['date']}T12:00:00+00:00")
         pub_rfc = format_datetime(pub_dt)
 
-        body_str = str(entry.get("body", ""))
-        paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body_str) if p.strip()]
-        para_xml = "\n".join(
-            f'      <d88:paragraph type="{"inference" if p.startswith("[Inference]") else "fact"}">{xml_escape(p)}</d88:paragraph>'
-            for p in paragraphs
-        )
-
-        sig_xml = "\n".join(
-            f'      <d88:signal outlet="{xml_escape(str(s.get("outlet", "")), {chr(34): "&quot;"})}" url="{xml_escape(str(s.get("url", "")), {chr(34): "&quot;"})}" />'
-            for s in (entry.get("signals") or [])
-        )
-
-        desc_parts = [body_str]
+        desc_parts = [str(entry.get("body", ""))]
         if entry.get("signals"):
             sig_lines = "\n".join(
                 f"- {s['outlet']}: {s['url']}" if s.get("url") else f"- {s['outlet']}"
@@ -1430,10 +1430,6 @@ def build_rss_feed(
             f"      <category>{xml_escape(cat)}</category>"
             for cat in (entry.get("topics") or [])
         )
-        ctx = str(entry.get("epoch_title", ""))
-        if entry.get("month_heading"):
-            ctx = f"{ctx} // {entry['month_heading']}"
-
         items_xml.append(
             f"""    <item>
       <title>{xml_escape(title)}</title>
@@ -1442,21 +1438,11 @@ def build_rss_feed(
       <pubDate>{xml_escape(pub_rfc)}</pubDate>
 {categories}
       <description>{xml_escape(description)}</description>
-      <d88:id>{xml_escape(entry_id)}</d88:id>
-      <d88:headline>{xml_escape(headline)}</d88:headline>
-      <d88:kind>{xml_escape(str(entry.get("kind", "historical")))}</d88:kind>
-      <d88:kindLabel>{xml_escape(kind_labels.get(str(entry.get("kind", "")), "Field Intercept"))}</d88:kindLabel>
-      <d88:status>{xml_escape(str(entry.get("status", "")))}</d88:status>
-      <d88:dateRange>{xml_escape(str(entry.get("date_range", entry.get("date", ""))))}</d88:dateRange>
-      <d88:context>{xml_escape(ctx)}</d88:context>
-{para_xml}
-{sig_xml}
     </item>"""
         )
 
     rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:d88="https://directive-88-alpha-v3.pages.dev/ns">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Directive 88-Alpha // Exo-Observer Global News Archive</title>
     <link>{SITE_URL}/</link>
@@ -1469,6 +1455,98 @@ def build_rss_feed(
 </rss>
 """
     output_path.write_text(rss_xml, encoding="utf-8")
+
+
+def render_rss_page(
+    archive_index: dict[str, Any],
+    output_path: Path,
+    max_items: int = 50,
+) -> None:
+    """Render a browser-friendly styled RSS landing page at site/rss.html matching the main terminal UI."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    kind_labels = {
+        "live": "Field Intercept · Live",
+        "historical": "Field Intercept · Archive",
+        "internal_log": "Observer Internal Log",
+        "protocol": "Founding Protocol",
+    }
+
+    feed_entries = [
+        e for e in archive_index.get("entries", [])
+        if e.get("kind") in ("live", "internal_log", "historical")
+    ][:max_items]
+
+    cards: list[str] = []
+    for entry in feed_entries:
+        entry_id = str(entry["id"])
+        kind = str(entry.get("kind", "historical"))
+        kind_label = kind_labels.get(kind, "Field Intercept")
+        link = f"./index.html?entry={html.escape(entry_id)}"
+        date_range = html.escape(str(entry.get("date_range", entry.get("date", ""))))
+        ctx = html.escape(str(entry.get("epoch_title", "")))
+        if entry.get("month_heading"):
+            ctx = f"{ctx} // {html.escape(str(entry['month_heading']))}"
+
+        status_html = ""
+        if entry.get("status"):
+            status_html = f'<span class="status-pill">Status: {html.escape(str(entry["status"]))}</span>'
+
+        body_html = format_intercept_body_html(str(entry.get("body", "")))
+        signals_html = ""
+        if entry.get("signals"):
+            sig_items = []
+            for sig in entry["signals"]:
+                outlet = html.escape(str(sig.get("outlet", "")))
+                url = str(sig.get("url", "")).strip()
+                if url:
+                    safe_url = html.escape(url, quote=True)
+                    sig_items.append(
+                        f'<li><span class="sig-outlet">{outlet}</span>: '
+                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_url}</a></li>'
+                    )
+                else:
+                    sig_items.append(f"<li>{outlet}</li>")
+            signals_html = (
+                '<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div>'
+                f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
+            )
+
+        topics_html = ""
+        if entry.get("topics"):
+            pills = "".join(
+                f'<span class="topic-badge">{html.escape(str(tp))}</span>'
+                for tp in entry["topics"]
+            )
+            topics_html = f'<div class="card-tags">{pills}</div>'
+
+        cards.append(
+            f"""      <article class="intercept-card kind-{html.escape(kind)}">
+        <header class="card-meta">
+          <div class="meta-left">
+            <a class="log-id" href="{link}">{html.escape(entry_id)}</a>
+            <span class="kind-badge">{html.escape(kind_label)}</span>
+            {status_html}
+          </div>
+          <time class="log-time">{date_range}</time>
+        </header>
+        <div class="card-context">{ctx}</div>
+        <h2 class="card-title"><a href="{link}">{html.escape(str(entry["title"]))}</a></h2>
+        <div class="card-body">
+          {body_html}
+          {signals_html}
+        </div>
+        {topics_html}
+      </article>"""
+        )
+
+    last_sync = format_utc_timestamp(str(archive_index.get("generated_at", "")))
+    page = (
+        RSS_PAGE_TEMPLATE.replace("{{FEED_URL}}", f"{SITE_URL}/feed.xml")
+        .replace("{{LAST_SYNC}}", html.escape(last_sync))
+        .replace("{{ITEM_COUNT}}", str(len(feed_entries)))
+        .replace("{{RSS_CARDS}}", "\n".join(cards))
+    )
+    output_path.write_text(page, encoding="utf-8")
 
 
 SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
@@ -2595,7 +2673,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK ACTIVE // SOL-3 HIGH ORBIT</span>
         <div class="header-utilities">
           <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
-          <a href="./feed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">RSS Feed</a>
+          <a href="./rss.html" class="util-btn">RSS Feed</a>
           <span>UNIT 11-GAMMA</span>
         </div>
       </div>
@@ -2745,7 +2823,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="./feed.xml" target="_blank" rel="noopener noreferrer">RSS 2.0 Feed</a> · CONTINUOUS ARCHIVE (2019–PRESENT)</span>
+      <span><a href="./rss.html">RSS 2.0 Feed</a> · CONTINUOUS ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
 
@@ -3823,6 +3901,9 @@ def main(argv: list[str] | None = None) -> int:
 
     build_rss_feed(archive_index, FEED_PATH)
     print(f"[INFO] Generated RSS feed: {FEED_PATH.relative_to(BASE_DIR)}")
+
+    render_rss_page(archive_index, RSS_PAGE_PATH)
+    print(f"[INFO] Generated styled RSS page: {RSS_PAGE_PATH.relative_to(BASE_DIR)}")
 
     render_site(state, utc_now, INDEX_PATH, archive_index=archive_index)
     print(f"[INFO] Generated static archive page: {INDEX_PATH.relative_to(BASE_DIR)}")
