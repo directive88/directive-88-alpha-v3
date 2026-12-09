@@ -181,12 +181,13 @@ Incoming Raw Planetary Signals:
 {signals_block}
 
 Task Instructions:
-1. Select exactly 2 significant global developments from distinct, unrelated regions or sectors (for example, pairing geopolitics or markets with science, spaceflight, or a different continent) from the Incoming Raw Planetary Signals above that are NOT already covered in Recent Intercepts Already Logged.
-2. Write a Field Intercept strictly between 140 and 190 words total across the two paragraphs combined (excluding the Verified Signals list at the end), structured in exactly two short paragraphs with NO preamble, callsign, or greeting line before Paragraph 1:
-   - Paragraph 1: Begin immediately with verified empirical facts grounded strictly in the provided signals, explicitly citing the source outlets by name. Integrate relevant archive taxonomy naturally where accurate.
+1. Select exactly 2 significant world-news developments from distinct, unrelated regions or sectors (for example, pairing geopolitics or macroeconomics with science, spaceflight, climate, or a different continent) from the Incoming Raw Planetary Signals above that are NOT already covered in Recent Intercepts Already Logged. Exclude local trivia, celebrity gossip, or hyper-local stories without international significance.
+2. Output Line 1 as `Headline: <concise 8-14 word objective world-news headline covering both developments>`, followed by a blank line.
+3. Write a Field Intercept strictly between 140 and 190 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two short paragraphs with NO callsign or greeting preamble:
+   - Paragraph 1: Begin immediately with verified empirical facts grounded strictly in the provided signals, explicitly citing the source outlets by name. Keep reporting objective and balanced while integrating relevant archive taxonomy naturally where accurate.
    - Paragraph 2: Provide a causal likelihood estimate weighing competing strategic, economic, or structural incentives visible in the evidence and stating the highest-likelihood explanation. EVERY single sentence in Paragraph 2 MUST begin with `[Inference] `.
-3. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`.
-4. Output plain text only (no title header, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
+4. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`.
+5. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
 
 
@@ -249,7 +250,7 @@ def extract_summary(full_text: str) -> str:
     chosen = ""
     for para in paragraphs:
         lower = para.lower()
-        if lower.startswith("verified signals:") or para.startswith("[Inference]"):
+        if lower.startswith("verified signals:") or lower.startswith("headline:") or para.startswith("[Inference]"):
             continue
         if lower.startswith("observer unit 11-gamma") and len(para) < 120:
             continue
@@ -311,6 +312,10 @@ def format_intercept_body_html(full_text: str) -> str:
 
     for block in blocks:
         lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if lines and lines[0].lower().startswith("headline:"):
+            if len(lines) == 1:
+                continue
+            lines = lines[1:]
         if lines and lines[0].lower().startswith("verified signals:"):
             parts.append('<div class="signals-block">')
             parts.append('<div class="signals-heading">VERIFIED SIGNALS</div>')
@@ -442,6 +447,45 @@ def parse_frontmatter(raw_md: str) -> tuple[dict[str, str], str]:
     return meta, body
 
 
+def format_utc_timestamp(ts: str) -> str:
+    """Format an ISO UTC timestamp uniformly as 'YYYY-MM-DD · HH:MM UTC'."""
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})", ts.strip())
+    if m:
+        return f"{m.group(1)} · {m.group(2)} UTC"
+    return ts.strip()
+
+
+def extract_live_headline_and_body(body_clean: str, fallback_title: str) -> tuple[str, str]:
+    """Extract an explicit 'Headline: ...' line or derive a crisp world-news headline."""
+    raw_lines = body_clean.strip().splitlines()
+    if raw_lines and raw_lines[0].strip().lower().startswith("headline:"):
+        headline = raw_lines[0].split(":", 1)[1].strip().rstrip(".")
+        rest = "\n".join(raw_lines[1:]).strip()
+        if headline and rest:
+            return headline, rest
+
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", body_clean.strip()) if b.strip()]
+    if not blocks:
+        return fallback_title, body_clean
+
+    # Derive a concise, readable headline from the first factual sentence
+    first_para = blocks[0]
+    first_sent = re.split(r"(?<=[.!?])\s+(?=[A-Z])", first_para, maxsplit=1)[0].strip()
+    cleaned = re.sub(
+        r"^(?:As reported by|According to|As documented by|Per)\s+[^,]{2,60},\s*",
+        "",
+        first_sent,
+        flags=re.IGNORECASE,
+    ).strip()
+    cleaned = cleaned.rstrip(".")
+    if cleaned:
+        cleaned = cleaned[0].upper() + cleaned[1:]
+    if len(cleaned) > 96:
+        cut = cleaned[:96].rsplit(" ", 1)[0].rstrip(",;:")
+        cleaned = f"{cut}..."
+    return cleaned or fallback_title, body_clean
+
+
 def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict[str, Any]]:
     """Load every live field intercept from src/content/logs/*.md merged with state.json."""
     by_timestamp: dict[str, dict[str, Any]] = {}
@@ -492,12 +536,14 @@ def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict
     ordered = sorted(by_timestamp.values(), key=lambda x: x["timestamp"])
     entries: list[dict[str, Any]] = []
     for idx, item in enumerate(ordered, start=1):
-        body_clean, signals = split_body_and_signals(item["full_text"])
+        raw_body, signals = split_body_and_signals(item["full_text"])
         ts = item["timestamp"]
         date_str = item["date"]
         year = int(date_str[:4]) if date_str[:4].isdigit() else 2026
         seq_id = f"LOG-{idx:03d}"
-        search_corpus = f"{seq_id} {item['epoch_title']} {body_clean}"
+        headline, body_clean = extract_live_headline_and_body(raw_body, f"Field Intercept {seq_id}")
+        uniform_date = format_utc_timestamp(ts)
+        search_corpus = f"{seq_id} {headline} {item['epoch_title']} {body_clean}"
         entries.append(
             {
                 "id": seq_id,
@@ -508,9 +554,10 @@ def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict
                 "year": year,
                 "date": date_str,
                 "sort_key": ts,
-                "date_range": ts,
+                "date_range": uniform_date,
                 "month_heading": f"Live Telemetry Stream ({item['quarter']})",
-                "title": f"Field Intercept {seq_id}",
+                "status": "",
+                "title": headline,
                 "body": body_clean,
                 "signals": signals,
                 "tags": detect_taxonomy_tags(search_corpus),
@@ -541,7 +588,7 @@ def iso_week_date_bounds(week_key: str) -> tuple[str, str]:
 
 
 def next_weekly_synthesis_label(utc_now: datetime, last_week: str | None) -> str:
-    """Return a human-readable string describing the next scheduled weekly synthesis."""
+    """Return a uniform ISO string describing the next scheduled weekly synthesis."""
     cur_week = iso_week_key(utc_now)
     _, cur_sunday = iso_week_date_bounds(cur_week)
     cur_sun_dt = datetime.fromisoformat(f"{cur_sunday}T{INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00:00+00:00")
@@ -549,8 +596,8 @@ def next_weekly_synthesis_label(utc_now: datetime, last_week: str | None) -> str
         next_monday = date.fromisoformat(cur_sunday) + timedelta(days=1)
         next_week = iso_week_key(datetime(next_monday.year, next_monday.month, next_monday.day, tzinfo=timezone.utc))
         _, next_sunday = iso_week_date_bounds(next_week)
-        return f"Sun {next_sunday} {INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00 UTC (Entry {iso_week_entry_code(next_week)})"
-    return f"Sun {cur_sunday} {INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00 UTC (Entry {iso_week_entry_code(cur_week)})"
+        return f"{next_sunday} · {INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00 UTC (Entry {iso_week_entry_code(next_week)})"
+    return f"{cur_sunday} · {INTERNAL_LOG_SUNDAY_HOUR_UTC:02d}:00 UTC (Entry {iso_week_entry_code(cur_week)})"
 
 
 def intercepts_for_iso_week(live_intercepts: list[dict[str, Any]], week_key: str) -> list[dict[str, Any]]:
@@ -682,7 +729,7 @@ def write_internal_log_markdown(
         f'title: "Observer Internal Log: Entry {esc(entry_code)}"\n'
         f'pubDate: "{esc(pub_date)}"\n'
         f'timestamp: "{esc(timestamp_str)}"\n'
-        f'dateRange: "{esc(start_date)} to {esc(end_date)}"\n'
+        f'dateRange: "{esc(start_date)} → {esc(end_date)}"\n'
         f'isoWeek: "{esc(week_key)}"\n'
         f'epoch: "{esc(state.get("current_epoch", ""))}"\n'
         f'quarter: "{esc(state.get("current_quarter", ""))}"\n'
@@ -1432,19 +1479,15 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-color: var(--border-bright);
     }
 
-    .intercept-card.kind-historical {
-      border-left-color: var(--cyan);
-    }
-
     .intercept-card.kind-internal_log {
       border-left-color: var(--inference);
       background: linear-gradient(90deg, rgba(242, 193, 78, 0.045), var(--surface) 38%);
     }
 
     .intercept-card.kind-protocol {
-      border-left-color: var(--accent);
+      border-left-color: var(--cyan);
       border-top: 1px solid var(--border-bright);
-      background: linear-gradient(90deg, rgba(69, 230, 168, 0.05), var(--surface) 38%);
+      background: linear-gradient(90deg, rgba(95, 215, 230, 0.05), var(--surface) 38%);
     }
 
     .card-meta {
@@ -1475,7 +1518,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       letter-spacing: 0.05em;
     }
 
-    .kind-historical .log-id {
+    .kind-protocol .log-id {
       background: var(--cyan-dim);
       color: var(--cyan);
       border-color: rgba(95, 215, 230, 0.35);
@@ -1687,7 +1730,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <span>UNIT 11-GAMMA</span>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
-      <p class="station-subtitle">Automated Exo-Observer Field Archive: Full Planetary Telemetry from Anomaly-19 (Dec 2019) to Present</p>
+      <p class="station-subtitle">Exo-Observer Global News Archive: Objective Planetary Events &amp; Clinical Analysis (2019–Present)</p>
       <div class="telemetry-grid">
         <div class="telemetry-cell">
           <span class="telemetry-label">Current Epoch</span>
@@ -1825,10 +1868,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     (function () {
       const PAGE_SIZE = 25;
       const KIND_LABELS = {
-        live: "Live Intercept",
-        historical: "Historical Log",
+        live: "Field Intercept · Live",
+        historical: "Field Intercept · Archive",
         internal_log: "Observer Internal Log",
-        protocol: "Founding Directive",
+        protocol: "Founding Protocol",
       };
 
       const state = {
@@ -2337,7 +2380,7 @@ def render_site(
     epoch = html.escape(str(state.get("current_epoch", "Unknown Epoch")))
     quarter = html.escape(str(state.get("current_quarter", "Unknown Quarter")))
     intercepts = list(reversed(state.get("recent_intercepts", [])))
-    last_sync = html.escape(utc_now.strftime("%Y-%m-%d %H:%M:%S UTC"))
+    last_sync = html.escape(utc_now.strftime("%Y-%m-%d · %H:%M UTC"))
 
     total_records = archive_index["total_entries"] if archive_index else len(intercepts)
     live_count = archive_index["live_count"] if archive_index else len(intercepts)
@@ -2379,19 +2422,23 @@ def render_site(
     else:
         total_count = len(intercepts)
         for idx, item in enumerate(intercepts, start=1):
-            ts = html.escape(str(item.get("timestamp", "UNKNOWN_TS")))
+            ts = str(item.get("timestamp", "UNKNOWN_TS"))
+            uniform_ts = html.escape(format_utc_timestamp(ts))
             full_text = str(item.get("full_text", item.get("summary", "")))
-            body_html = format_intercept_body_html(full_text)
+            raw_body, _ = split_body_and_signals(full_text)
             seq_label = f"LOG-{total_count - idx + 1:03d}"
+            headline, _ = extract_live_headline_and_body(raw_body, f"Field Intercept {seq_label}")
+            body_html = format_intercept_body_html(full_text)
             cards_html.append(
                 f"""      <article class="intercept-card">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">{html.escape(seq_label)}</span>
-            <span class="kind-badge">Live Intercept</span>
+            <span class="kind-badge">Field Intercept · Live</span>
           </div>
-          <time class="log-time" datetime="{ts}">{ts}</time>
+          <time class="log-time" datetime="{html.escape(ts[:10])}">{uniform_ts}</time>
         </header>
+        <h2 class="card-title">{html.escape(headline)}</h2>
         <div class="card-body">
           {body_html}
         </div>
