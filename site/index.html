@@ -1279,6 +1279,112 @@
       text-align: right;
     }
 
+    /* Weekly Email Dispatch Bar */
+    .subscribe-panel {
+      background: linear-gradient(135deg, rgba(69, 230, 168, 0.06), var(--surface) 48%);
+      border: 1px solid var(--border-bright);
+      border-left: 3px solid var(--accent);
+      padding: 1.05rem 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .subscribe-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .subscribe-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .subscribe-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .subscribe-desc {
+      font-size: 0.83rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .subscribe-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .subscribe-input {
+      flex: 1;
+      min-width: 220px;
+      background: #060a09;
+      color: #f0faf6;
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      padding: 0.54rem 0.75rem;
+      outline: none;
+    }
+
+    .subscribe-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(69, 230, 168, 0.16);
+    }
+
+    .subscribe-input::placeholder {
+      color: #5b786d;
+    }
+
+    .subscribe-submit {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.55rem 1.05rem;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.15s ease;
+    }
+
+    .subscribe-submit:hover {
+      background: rgba(69, 230, 168, 0.24);
+    }
+
+    .subscribe-submit:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .subscribe-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .subscribe-status {
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      min-height: 1.1em;
+    }
+
+    .subscribe-status.ok { color: var(--accent); }
+    .subscribe-status.err { color: #f28b82; }
+
     /* On This Day Panel */
     .otd-panel {
       background: linear-gradient(135deg, rgba(95, 215, 230, 0.055), var(--surface) 45%);
@@ -1435,7 +1541,7 @@
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">2026-12-10 · 01:49 UTC</span>
+          <span class="telemetry-value">2026-12-10 · 02:40 UTC</span>
         </div>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
@@ -1491,6 +1597,28 @@
           <span id="next-synthesis-label">Next Scheduled: 2026-12-13 · 18:00 UTC (Entry 2026.W50)</span>
         </div>
       </div>
+    </section>
+
+    <section id="subscribe-panel" class="subscribe-panel" aria-label="Weekly Observer Internal Log Email Signup">
+      <div class="subscribe-header">
+        <span class="subscribe-kicker">Weekly Transmission Uplink // Free Email Dispatch</span>
+        <span class="subscribe-note">Sundays 18:00 UTC · Zero trackers · Unsubscribe anytime</span>
+      </div>
+      <p class="subscribe-desc">Receive the weekly <strong>Observer Internal Log</strong> and the sharpest planetary signals directly in your inbox.</p>
+      <form id="subscribe-form" class="subscribe-form" novalidate>
+        <input type="text" name="website" id="subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input
+          type="email"
+          id="subscribe-email"
+          class="subscribe-input"
+          placeholder="operator@domain.com"
+          required
+          autocomplete="email"
+          aria-label="Email address for weekly Observer Internal Log"
+        >
+        <button type="submit" id="subscribe-submit" class="subscribe-submit">Subscribe</button>
+      </form>
+      <div id="subscribe-status" class="subscribe-status" aria-live="polite"></div>
     </section>
 
     <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
@@ -2217,7 +2345,9 @@
               </div>
               <div class="meta-right">
                 <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens, false)}</time>
-                <button type="button" class="share-btn" data-share="${escapeHtml(entry.id)}" title="Copy permalink">Share</button>
+                <button type="button" class="share-btn" data-quote="${escapeHtml(entry.id)}" title="Copy ready-to-post quote snippet">Quote</button>
+                <button type="button" class="share-btn" data-card="${escapeHtml(entry.id)}" title="Download 1200x675 dark-mode share card PNG">Card PNG</button>
+                <button type="button" class="share-btn" data-share="${escapeHtml(entry.id)}" title="Copy direct link">Link</button>
               </div>
             </header>
             <div class="card-context">${contextParts.join(" // ")}</div>
@@ -2429,14 +2559,222 @@
         render();
       });
 
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+        return Promise.resolve();
+      }
+
+      function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+        const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const next = cur ? cur + " " + w : w;
+          if (ctx.measureText(next).width > maxWidth && cur) {
+            lines.push(cur);
+            cur = w;
+            if (lines.length >= maxLines) break;
+          } else {
+            cur = next;
+          }
+        }
+        if (cur && lines.length < maxLines) {
+          lines.push(cur);
+        } else if (lines.length === maxLines && words.length > 0) {
+          const last = lines[maxLines - 1];
+          lines[maxLines - 1] = last.length > 3 ? last.replace(/[.,;:\s]+$/, "") + "..." : last;
+        }
+        return lines;
+      }
+
+      function downloadShareCardPng(entry) {
+        const W = 1200;
+        const H = 675;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const isInternal = entry.kind === "internal_log";
+        const accent = isInternal ? "#f2c14e" : "#45e6a8";
+
+        // Background
+        ctx.fillStyle = "#070b0a";
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle orbital grid
+        ctx.strokeStyle = "rgba(69, 230, 168, 0.06)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y < H; y += 40) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // Main card frame
+        const pad = 44;
+        ctx.fillStyle = "#0c1412";
+        ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+        ctx.strokeStyle = isInternal ? "rgba(242, 193, 78, 0.55)" : "#2e6052";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+        // Top accent bar
+        ctx.fillStyle = accent;
+        ctx.fillRect(pad, pad, W - pad * 2, 5);
+
+        const mono = '"Cascadia Code", "JetBrains Mono", Consolas, monospace';
+        const innerX = pad + 42;
+        const innerW = W - (pad + 42) * 2;
+
+        // Top status header
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(innerX + 6, pad + 44, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = `700 18px ${mono}`;
+        ctx.fillStyle = accent;
+        ctx.fillText(
+          isInternal ? "DIRECTIVE 88-ALPHA // OBSERVER INTERNAL LOG" : "DIRECTIVE 88-ALPHA // ORBITAL INTERCEPT",
+          innerX + 22,
+          pad + 50
+        );
+
+        ctx.font = `600 18px ${mono}`;
+        ctx.fillStyle = "#84a498";
+        const dateStr = String(entry.date_range || entry.date || "");
+        const dateW = ctx.measureText(dateStr).width;
+        ctx.fillText(dateStr, W - pad - 42 - dateW, pad + 50);
+
+        // Coordinate badge pill
+        const idText = `[${entry.id}]`;
+        ctx.font = `700 20px ${mono}`;
+        const idW = ctx.measureText(idText).width + 22;
+        ctx.fillStyle = isInternal ? "rgba(242, 193, 78, 0.14)" : "rgba(69, 230, 168, 0.14)";
+        ctx.fillRect(innerX, pad + 72, idW, 34);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(innerX, pad + 72, idW, 34);
+        ctx.fillStyle = accent;
+        ctx.fillText(idText, innerX + 11, pad + 96);
+
+        // Headline
+        ctx.font = `700 30px ${mono}`;
+        ctx.fillStyle = "#f0faf6";
+        const hlLines = wrapCanvasLines(ctx, entry.title, innerW, 2);
+        let y = pad + 150;
+        for (const ln of hlLines) {
+          ctx.fillText(ln, innerX, y);
+          y += 38;
+        }
+
+        // Split Fact vs [Inference]
+        const paras = String(entry.body || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+        const factPara = paras.find((p) => !p.startsWith("[Inference]")) || "";
+        const infPara = paras.find((p) => p.startsWith("[Inference]")) || (paras.length > 1 ? paras[1] : "");
+
+        y += 10;
+        if (factPara) {
+          ctx.font = `400 20px ${mono}`;
+          ctx.fillStyle = "#d7e7e0";
+          const factLines = wrapCanvasLines(ctx, factPara, innerW, infPara ? 4 : 7);
+          for (const ln of factLines) {
+            ctx.fillText(ln, innerX, y);
+            y += 30;
+          }
+          y += 14;
+        }
+
+        if (infPara && y < H - pad - 120) {
+          ctx.font = `400 19px ${mono}`;
+          const maxInfLines = Math.max(2, Math.floor((H - pad - 105 - y) / 28));
+          const infLines = wrapCanvasLines(ctx, infPara, innerW - 34, Math.min(4, maxInfLines));
+          const boxH = infLines.length * 28 + 26;
+          ctx.fillStyle = "rgba(242, 193, 78, 0.08)";
+          ctx.fillRect(innerX, y - 20, innerW, boxH);
+          ctx.fillStyle = "#f2c14e";
+          ctx.fillRect(innerX, y - 20, 4, boxH);
+          ctx.fillStyle = "#f4e6c2";
+          let iy = y + 8;
+          for (const ln of infLines) {
+            ctx.fillText(ln, innerX + 20, iy);
+            iy += 28;
+          }
+        }
+
+        // Footer divider & watermark
+        const footY = H - pad - 30;
+        ctx.strokeStyle = "#1e3a32";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(innerX, footY - 26);
+        ctx.lineTo(W - pad - 42, footY - 26);
+        ctx.stroke();
+
+        ctx.font = `600 17px ${mono}`;
+        ctx.fillStyle = "#45e6a8";
+        ctx.fillText("directive-88-alpha.pages.dev", innerX, footY);
+
+        ctx.fillStyle = "#84a498";
+        const rightFoot = "OBSERVER UNIT 11-GAMMA // SOL-3 ARCHIVE";
+        ctx.fillText(rightFoot, W - pad - 42 - ctx.measureText(rightFoot).width, footY);
+
+        const link = document.createElement("a");
+        link.download = `directive-88-${entry.id.replace(/[^a-zA-Z0-9._-]/g, "_")}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }
+
       els.results.addEventListener("click", (ev) => {
+        const quoteBtn = ev.target.closest(".share-btn[data-quote]");
+        if (quoteBtn && state.index) {
+          const id = quoteBtn.dataset.quote;
+          const entry = state.index.entries.find((e) => e.id === id);
+          if (entry) {
+            const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
+            const paras = String(entry.body || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+            const inf = paras.find((p) => p.startsWith("[Inference]")) || paras[0] || "";
+            const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/[.,;:\s]+$/, "") + "..." : inf;
+            const text = `[${entry.id}] ${entry.title}\n\n${snippet}\n\n${url}`;
+            copyTextToClipboard(text);
+            const orig = quoteBtn.textContent;
+            quoteBtn.textContent = "Quoted!";
+            setTimeout(() => { quoteBtn.textContent = orig; }, 1400);
+          }
+          return;
+        }
+
+        const cardBtn = ev.target.closest(".share-btn[data-card]");
+        if (cardBtn && state.index) {
+          const id = cardBtn.dataset.card;
+          const entry = state.index.entries.find((e) => e.id === id);
+          if (entry) {
+            downloadShareCardPng(entry);
+            const orig = cardBtn.textContent;
+            cardBtn.textContent = "Saved!";
+            setTimeout(() => { cardBtn.textContent = orig; }, 1400);
+          }
+          return;
+        }
+
         const shareBtn = ev.target.closest(".share-btn[data-share]");
         if (shareBtn) {
           const id = shareBtn.dataset.share;
           const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).catch(() => {});
-          }
+          copyTextToClipboard(url);
           const orig = shareBtn.textContent;
           shareBtn.textContent = "Copied!";
           setTimeout(() => { shareBtn.textContent = orig; }, 1400);
@@ -2823,6 +3161,53 @@
           state.focusEntry = pick.id;
           render();
           window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        });
+      }
+
+      const subForm = document.getElementById("subscribe-form");
+      const subEmail = document.getElementById("subscribe-email");
+      const subHp = document.getElementById("subscribe-hp");
+      const subBtn = document.getElementById("subscribe-submit");
+      const subStatus = document.getElementById("subscribe-status");
+      if (subForm && subEmail && subBtn && subStatus) {
+        subForm.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const email = subEmail.value.trim();
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+            subStatus.className = "subscribe-status err";
+            subStatus.textContent = "ERROR // Please enter a valid email address.";
+            return;
+          }
+          subBtn.disabled = true;
+          subBtn.textContent = "Linking...";
+          subStatus.className = "subscribe-status";
+          subStatus.textContent = "Transmitting orbital relay registration...";
+          try {
+            const resp = await fetch("/api/subscribe", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email,
+                website: subHp ? subHp.value : "",
+                source: "index",
+              }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data.ok) {
+              subStatus.className = "subscribe-status ok";
+              subStatus.textContent = data.message || "Uplink confirmed. Weekly transmissions queued.";
+              subEmail.value = "";
+            } else {
+              subStatus.className = "subscribe-status err";
+              subStatus.textContent = data.error || "Transmission rejected. Please try again.";
+            }
+          } catch (_) {
+            subStatus.className = "subscribe-status err";
+            subStatus.textContent = "Relay unreachable. Please try again shortly.";
+          } finally {
+            subBtn.disabled = false;
+            subBtn.textContent = "Subscribe";
+          }
         });
       }
 
