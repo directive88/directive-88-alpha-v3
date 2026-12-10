@@ -1537,11 +1537,11 @@
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Indexed Records</span>
-          <span class="telemetry-value">359 (10 live · 349 historical)</span>
+          <span id="telemetry-record-counts" class="telemetry-value">359 (2 live today · 357 archived)</span>
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">2026-12-10 · 03:50 UTC</span>
+          <span class="telemetry-value">2026-12-10 · 04:18 UTC</span>
         </div>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
@@ -1669,8 +1669,8 @@
           <label for="kind-filter">Record Type</label>
           <select id="kind-filter" class="control-select">
             <option value="ALL">All Record Types</option>
-            <option value="live">Live Field Intercepts</option>
-            <option value="historical">Historical Archive (2020–2026)</option>
+            <option value="live">Live Field Intercepts (Today)</option>
+            <option value="historical">Archived Intercepts (2020–2026)</option>
             <option value="internal_log">Observer Internal Logs</option>
             <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
           </select>
@@ -1717,7 +1717,7 @@
     </div>
 
     <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
-      <article class="intercept-card">
+      <article class="intercept-card kind-live">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.50.4-10</span>
@@ -1740,7 +1740,7 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-live">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.50.4-09</span>
@@ -1762,11 +1762,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-08</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 23:17 UTC</time>
         </header>
@@ -1784,11 +1784,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-07</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 21:17 UTC</time>
         </header>
@@ -1806,11 +1806,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-06</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 19:12 UTC</time>
         </header>
@@ -1828,11 +1828,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-05</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 17:40 UTC</time>
         </header>
@@ -1849,11 +1849,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-04</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 13:47 UTC</time>
         </header>
@@ -1870,11 +1870,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-03</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 11:49 UTC</time>
         </header>
@@ -1891,11 +1891,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-02</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 09:25 UTC</time>
         </header>
@@ -1912,11 +1912,11 @@
 </div>
         </div>
       </article>
-      <article class="intercept-card">
+      <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">88.VII.49.3-01</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">Field Intercept · Archive</span>
           </div>
           <time class="log-time" datetime="2026-12-09">2026-12-09 · 07:48 UTC</time>
         </header>
@@ -3241,9 +3241,31 @@
           const resp = await fetch("./archive-index.json", { cache: "no-cache" });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const data = await resp.json();
+          const todayUtc = new Date().toISOString().slice(0, 10);
+          const fullMonths = [
+            "", "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+          ];
+          let liveTodayCount = 0;
           for (const entry of data.entries || []) {
+            if (entry.kind === "live" && entry.date && entry.date !== todayUtc) {
+              entry.kind = "historical";
+              const parts = String(entry.date).split("-");
+              const yr = parts[0] || "";
+              const mo = parseInt(parts[1] || "0", 10);
+              entry.month_heading = (fullMonths[mo] ? `${fullMonths[mo]} ${yr}` : yr) + " // Daily Archive";
+            }
+            if (entry.kind === "live") liveTodayCount += 1;
             entry._haystack = buildSearchHaystack(entry);
           }
+          data.live_count = liveTodayCount;
+          data.archived_count = (data.entries || []).length - liveTodayCount;
+          const countEl = document.getElementById("telemetry-record-counts");
+          if (countEl) {
+            countEl.textContent = `${data.total_entries} (${liveTodayCount} live today · ${data.archived_count} archived)`;
+          }
+          if (els.dateFrom && todayUtc > (els.dateFrom.max || "")) els.dateFrom.max = todayUtc;
+          if (els.dateTo && todayUtc > (els.dateTo.max || "")) els.dateTo.max = todayUtc;
           state.index = data;
           populateTopics();
           renderTelemetryChart();

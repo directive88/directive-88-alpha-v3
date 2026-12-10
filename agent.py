@@ -442,15 +442,81 @@ TOPIC_RULES: list[tuple[str, re.Pattern[str]]] = [
     ),
 ]
 
+MONTH_NAMES: tuple[str, ...] = (
+    "",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+
+EPOCH_REGISTRY: dict[int, dict[str, str]] = {
+    2019: {
+        "key": "0",
+        "label": "2019 · Founding",
+        "title": "Observance Protocol: Sol-3 Monitoring Initialisation",
+        "subject": "Initial deployment of Observer Unit 11-Gamma and baseline taxonomy establishment prior to Anomaly-19.",
+    },
+    2020: {
+        "key": "I",
+        "label": "2020 · Epoch I",
+        "title": "Epoch I: The Great Kinetic Stall (Earth Cycle 2020)",
+        "subject": "Global onset of Anomaly-19, worldwide mobility halts, and the first phase of the Isolation Mutation.",
+    },
+    2021: {
+        "key": "II",
+        "label": "2021 · Epoch II",
+        "title": "Epoch II: The Bifurcated Re-Entry (Earth Cycle 2021)",
+        "subject": "Immunisation rollout, viral variants, and asymmetric reopening across sovereign hives.",
+    },
+    2022: {
+        "key": "III",
+        "label": "2022 · Epoch III",
+        "title": "Epoch III: Kinetic Rupture and Synthetic Dawn (Earth Cycle 2022)",
+        "subject": "Return of major European land warfare, global inflation shocks, and early mass-market synthetic intelligence.",
+    },
+    2023: {
+        "key": "IV",
+        "label": "2023 · Epoch IV",
+        "title": "Epoch IV: The Algorithmic Acceleration (Earth Cycle 2023)",
+        "subject": "Rapid proliferation of cognitive outsourcing, intensifying regional conflicts, and planetary thermal anomalies.",
+    },
+    2024: {
+        "key": "V",
+        "label": "2024 · Epoch V",
+        "title": "Epoch V: The Sovereign Fragmentation (Earth Cycle 2024)",
+        "subject": "Global electoral realignment, hardened trade and security borders, and scaling energy demands.",
+    },
+    2025: {
+        "key": "VI",
+        "label": "2025 · Epoch VI",
+        "title": "Epoch VI: The Hardened Architecture (Earth Cycle 2025)",
+        "subject": "Institutional consolidation of resource corridors, autonomous systems integration, and multipolar friction.",
+    },
+    2026: {
+        "key": "VII",
+        "label": "2026 · Epoch VII",
+        "title": "Epoch VII: The Age of Resource Realism and Agentic Governance (Earth Cycle 2026)",
+        "subject": "Active resource procurement, orbital milestones, maritime energy choke points, autonomous agentic systems, and live orbital field telemetry across Earth Cycle 2026.",
+    },
+    2027: {
+        "key": "VIII",
+        "label": "2027 · Epoch VIII",
+        "title": "Epoch VIII: The Autonomous Equilibrium (Earth Cycle 2027)",
+        "subject": "Sustained coexistence of hardened sovereign blocs, machine-speed digital infrastructure, orbital expansion, and planetary resource constraints across Earth Cycle 2027.",
+    },
+}
+
 EPOCH_SHORT_LABELS: dict[str, str] = {
-    "VII": "2026 · Epoch VII",
-    "VI": "2025 · Epoch VI",
-    "V": "2024 · Epoch V",
-    "IV": "2023 · Epoch IV",
-    "III": "2022 · Epoch III",
-    "II": "2021 · Epoch II",
-    "I": "2020 · Epoch I",
-    "0": "2019 · Founding",
+    meta["key"]: meta["label"] for meta in EPOCH_REGISTRY.values()
 }
 
 
@@ -466,17 +532,80 @@ def detect_topics(text: str) -> list[str]:
 
 
 def to_roman_epoch(year: int) -> str:
-    """Map Earth year to Directive 88 Epoch numeral (2019 -> 0, 2020 -> I, ..., 2026 -> VII)."""
+    """Map Earth year to Directive 88 Epoch numeral (2019 -> 0, 2020 -> I, ..., 2026 -> VII, 2027 -> VIII)."""
     num = year - 2019
     if num <= 0:
         return "0"
-    vals = [(10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    vals = [
+        (100, "C"),
+        (90, "XC"),
+        (50, "L"),
+        (40, "XL"),
+        (10, "X"),
+        (9, "IX"),
+        (5, "V"),
+        (4, "IV"),
+        (1, "I"),
+    ]
     out: list[str] = []
     for v, sym in vals:
         while num >= v:
             out.append(sym)
             num -= v
     return "".join(out)
+
+
+def epoch_metadata_for_year(year: int) -> dict[str, str]:
+    """Return canonical Epoch metadata for any Earth cycle year (with automatic fallback for 2028+)."""
+    if year in EPOCH_REGISTRY:
+        return dict(EPOCH_REGISTRY[year])
+    key = to_roman_epoch(year)
+    return {
+        "key": key,
+        "label": f"{year} · Epoch {key}",
+        "title": f"Epoch {key}: Sol-3 Orbital Monitoring (Earth Cycle {year})",
+        "subject": f"Automated orbital field intercepts and weekly Observer Internal Logs across Earth Cycle {year}.",
+    }
+
+
+def compute_quarter(dt: datetime) -> str:
+    """Return canonical temporal quarter string, e.g. '2026.Q4' or '2027.Q1'."""
+    q = ((dt.month - 1) // 3) + 1
+    return f"{dt.year}.Q{q}"
+
+
+def sync_temporal_state(state: dict[str, Any], utc_now: datetime) -> bool:
+    """Automatically advance state.json quarter and Epoch across quarter/year boundaries (e.g. 2026 -> 2027 Epoch VIII)."""
+    changed = False
+    expected_quarter = compute_quarter(utc_now)
+    if state.get("current_quarter") != expected_quarter:
+        state["current_quarter"] = expected_quarter
+        changed = True
+
+    meta = epoch_metadata_for_year(utc_now.year)
+    expected_key = meta["key"]
+    expected_prefix = f"Epoch {expected_key}:" if utc_now.year >= 2020 else "Observance Protocol"
+    current_epoch = str(state.get("current_epoch", "")).strip()
+    if not current_epoch or not current_epoch.startswith(expected_prefix):
+        state["current_epoch"] = meta["title"]
+        changed = True
+
+    if state.get("current_epoch_key") != expected_key:
+        state["current_epoch_key"] = expected_key
+        changed = True
+
+    return changed
+
+
+def archive_month_heading(iso_date: str) -> str:
+    """Format a uniform archive heading such as 'December 2026 // Daily Archive' from an ISO date."""
+    m = re.match(r"^(\d{4})-(\d{2})-\d{2}$", iso_date.strip())
+    if not m:
+        return "Daily Archive"
+    year_s, month_s = m.group(1), m.group(2)
+    month_idx = int(month_s)
+    month_name = MONTH_NAMES[month_idx] if 1 <= month_idx <= 12 else ""
+    return f"{month_name} {year_s} // Daily Archive" if month_name else f"{year_s} // Daily Archive"
 
 
 def format_88_code(iso_date: str, suffix: str = "") -> str:
@@ -575,17 +704,30 @@ def extract_live_headline_and_body(body_clean: str, fallback_title: str) -> tupl
     return cleaned or fallback_title, body_clean
 
 
-def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict[str, Any]]:
-    """Load every live field intercept from src/content/logs/*.md merged with state.json."""
+def load_all_live_intercepts(
+    logs_dir: Path,
+    state: dict[str, Any],
+    current_date_iso: str | None = None,
+) -> list[dict[str, Any]]:
+    """Load every field intercept from src/content/logs/*.md merged with state.json.
+
+    Entries dated on current_date_iso (UTC) remain kind='live'; entries from any
+    other date automatically transition to kind='historical' under their matching Epoch.
+    """
+    today_iso = current_date_iso or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today_year = int(today_iso[:4]) if today_iso[:4].isdigit() else datetime.now(timezone.utc).year
     by_timestamp: dict[str, dict[str, Any]] = {}
 
     if logs_dir.is_dir():
         for md_path in sorted(logs_dir.glob("*.md")):
             raw_md = md_path.read_text(encoding="utf-8")
             meta, body = parse_frontmatter(raw_md)
-            epoch_title = meta.get("epoch") or str(state.get("current_epoch", "Epoch VII"))
-            quarter = meta.get("quarter") or str(state.get("current_quarter", "2026.Q4"))
             pub_date = meta.get("pubDate") or md_path.stem
+            pub_year = int(pub_date[:4]) if pub_date[:4].isdigit() else today_year
+            pub_month = int(pub_date[5:7]) if len(pub_date) >= 7 and pub_date[5:7].isdigit() else 1
+            default_quarter = f"{pub_year}.Q{((pub_month - 1) // 3) + 1}"
+            epoch_title = meta.get("epoch") or epoch_metadata_for_year(pub_year)["title"]
+            quarter = meta.get("quarter") or default_quarter
 
             sections = re.split(r"(?m)^##\s+Intercept\s+", body)
             for sec in sections[1:]:
@@ -613,12 +755,14 @@ def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict
         if not ts or not full_text:
             continue
         if ts not in by_timestamp:
-            date_str = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else "2026-12-09"
+            date_str = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else today_iso
+            item_year = int(date_str[:4]) if date_str[:4].isdigit() else today_year
+            item_month = int(date_str[5:7]) if len(date_str) >= 7 and date_str[5:7].isdigit() else 1
             by_timestamp[ts] = {
                 "timestamp": ts,
                 "date": date_str,
-                "epoch_title": str(state.get("current_epoch", "Epoch VII")),
-                "quarter": str(state.get("current_quarter", "2026.Q4")),
+                "epoch_title": epoch_metadata_for_year(item_year)["title"],
+                "quarter": f"{item_year}.Q{((item_month - 1) // 3) + 1}",
                 "full_text": full_text,
             }
 
@@ -630,25 +774,33 @@ def load_all_live_intercepts(logs_dir: Path, state: dict[str, Any]) -> list[dict
         raw_body, signals = split_body_and_signals(item["full_text"])
         ts = item["timestamp"]
         date_str = item["date"]
-        year = int(date_str[:4]) if date_str[:4].isdigit() else 2026
+        year = int(date_str[:4]) if date_str[:4].isdigit() else today_year
         date_seen[date_str] += 1
         suffix = f"-{date_seen[date_str]:02d}" if date_totals[date_str] > 1 else ""
         entry_id = format_88_code(date_str, suffix=suffix)
         headline, body_clean = extract_live_headline_and_body(raw_body, f"Field Intercept {entry_id}")
         uniform_date = format_utc_timestamp(ts)
-        search_corpus = f"{entry_id} {headline} {item['epoch_title']} {body_clean}"
+        is_today = date_str == today_iso
+        entry_kind = "live" if is_today else "historical"
+        month_heading = (
+            f"Live Telemetry Stream ({item['quarter']})"
+            if is_today
+            else archive_month_heading(date_str)
+        )
+        epoch_title = item["epoch_title"] or epoch_metadata_for_year(year)["title"]
+        search_corpus = f"{entry_id} {headline} {epoch_title} {month_heading} {body_clean}"
         entries.append(
             {
                 "id": entry_id,
-                "kind": "live",
+                "kind": entry_kind,
                 "epoch_key": to_roman_epoch(year),
-                "epoch_title": item["epoch_title"],
+                "epoch_title": epoch_title,
                 "quarter": item["quarter"],
                 "year": year,
                 "date": date_str,
                 "sort_key": ts,
                 "date_range": uniform_date,
-                "month_heading": f"Live Telemetry Stream ({item['quarter']})",
+                "month_heading": month_heading,
                 "status": "",
                 "title": headline,
                 "body": body_clean,
@@ -855,13 +1007,20 @@ def load_all_live_internal_logs(internal_logs_dir: Path, state: dict[str, Any]) 
         entry_code = iso_week_entry_code(iso_week)
         entry_id = meta.get("id") or f"LOG-{entry_code}"
         title = meta.get("title") or f"Observer Internal Log: Entry {entry_code}"
-        date_str = meta.get("pubDate") or "2026-12-09"
+        fallback_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if re.match(r"^\d{4}-W\d{2}$", iso_week):
+            try:
+                _, fallback_date = iso_week_date_bounds(iso_week)
+            except ValueError:
+                pass
+        date_str = meta.get("pubDate") or fallback_date
         ts = meta.get("timestamp") or f"{date_str}T23:59:59Z"
         date_range = meta.get("dateRange") or f"Entry {entry_code}"
-        epoch_title = meta.get("epoch") or str(state.get("current_epoch", "Epoch VII"))
-        quarter = meta.get("quarter") or str(state.get("current_quarter", "2026.Q4"))
+        year = int(date_str[:4]) if date_str[:4].isdigit() else datetime.now(timezone.utc).year
+        month_num = int(date_str[5:7]) if len(date_str) >= 7 and date_str[5:7].isdigit() else 1
+        epoch_title = meta.get("epoch") or epoch_metadata_for_year(year)["title"]
+        quarter = meta.get("quarter") or f"{year}.Q{((month_num - 1) // 3) + 1}"
         status = meta.get("status") or ""
-        year = int(date_str[:4]) if date_str[:4].isdigit() else 2026
         month_heading = f"Weekly Synthesis // {iso_week}"
         search_corpus = f"{entry_id} {title} {status} {month_heading} {epoch_title} {body}"
 
@@ -963,8 +1122,9 @@ def build_archive_index(
 ) -> dict[str, Any]:
     """Compile the unified historical + live search index at site/archive-index.json."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    current_date_iso = utc_now.strftime("%Y-%m-%d")
     historical_entries, historical_epochs = load_historical_archive(historical_dir)
-    live_entries = load_all_live_intercepts(logs_dir, state)
+    live_entries = load_all_live_intercepts(logs_dir, state, current_date_iso=current_date_iso)
     live_internal_logs = load_all_live_internal_logs(internal_logs_dir, state)
 
     all_entries = sorted(
@@ -975,6 +1135,9 @@ def build_archive_index(
 
     internal_logs_sorted = [e for e in all_entries if e["kind"] == "internal_log"]
     latest_internal_log = internal_logs_sorted[0] if internal_logs_sorted else None
+    live_today_count = sum(1 for e in all_entries if e["kind"] == "live")
+    historical_kind_count = sum(1 for e in all_entries if e["kind"] == "historical")
+    archived_total_count = len(all_entries) - live_today_count
 
     # Group all entries (historical + live + internal logs) cleanly under their unified Epoch
     epochs_by_key: dict[str, dict[str, Any]] = {
@@ -984,11 +1147,12 @@ def build_archive_index(
         ek = entry["epoch_key"]
         if ek not in epochs_by_key:
             yr = int(entry.get("year", utc_now.year))
+            ep_meta = epoch_metadata_for_year(yr)
             epochs_by_key[ek] = {
                 "key": ek,
-                "label": EPOCH_SHORT_LABELS.get(ek, f"{yr} · Epoch {ek}"),
-                "title": str(entry.get("epoch_title", f"Epoch {ek}")),
-                "subject": "Automated orbital field intercepts and weekly Observer Internal Logs.",
+                "label": ep_meta["label"],
+                "title": ep_meta["title"],
+                "subject": ep_meta["subject"],
                 "year": yr,
                 "count": 0,
             }
@@ -1000,19 +1164,24 @@ def build_archive_index(
         reverse=True,
     )
     min_date = min((e["date"] for e in all_entries), default="2019-12-24")
-    max_date = max((e["date"] for e in all_entries), default=utc_now.strftime("%Y-%m-%d"))
+    max_date = max((e["date"] for e in all_entries), default=current_date_iso)
+    max_year = max(utc_now.year, int(max_date[:4]) if max_date[:4].isdigit() else utc_now.year)
 
     index_payload: dict[str, Any] = {
         "generated_at": utc_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "current_epoch": str(state.get("current_epoch", "Unknown Epoch")),
-        "current_quarter": str(state.get("current_quarter", "Unknown Quarter")),
+        "current_date": current_date_iso,
+        "current_epoch": str(state.get("current_epoch", epoch_metadata_for_year(utc_now.year)["title"])),
+        "current_epoch_key": to_roman_epoch(utc_now.year),
+        "current_quarter": str(state.get("current_quarter", compute_quarter(utc_now))),
         "total_entries": len(all_entries),
-        "live_count": len(live_entries),
+        "live_count": live_today_count,
+        "archived_count": archived_total_count,
         "live_internal_log_count": len(live_internal_logs),
         "internal_log_count": len(internal_logs_sorted),
-        "historical_count": len(historical_entries),
+        "historical_count": historical_kind_count,
         "min_date": min_date,
         "max_date": max_date,
+        "max_year": max_year,
         "next_internal_log_schedule": next_weekly_synthesis_label(utc_now, state.get("last_internal_log_week")),
         "latest_internal_log": latest_internal_log,
         "epochs": epochs_ordered,
@@ -1584,7 +1753,10 @@ def build_seo_files(
 ) -> None:
     """Generate site/robots.txt and site/sitemap.xml for search engine indexing."""
     sitemap_path.parent.mkdir(parents=True, exist_ok=True)
-    generated_date = str(archive_index.get("generated_at", ""))[:10] or "2026-12-09"
+    generated_date = (
+        str(archive_index.get("generated_at", ""))[:10]
+        or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    )
 
     robots_txt = f"""User-agent: *
 Allow: /
@@ -3174,7 +3346,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Indexed Records</span>
-          <span class="telemetry-value">{{TOTAL_RECORDS}} ({{LIVE_COUNT}} live · {{HISTORICAL_COUNT}} historical)</span>
+          <span id="telemetry-record-counts" class="telemetry-value">{{TOTAL_RECORDS}} ({{LIVE_COUNT}} live today · {{ARCHIVED_COUNT}} archived)</span>
         </div>
         <div class="telemetry-cell">
           <span class="telemetry-label">Last Telemetry Sync</span>
@@ -3202,7 +3374,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <section id="telemetry-panel" class="telemetry-panel" aria-label="Planetary Telemetry Topic Shift">
       <div class="telemetry-panel-header">
-        <span class="telemetry-panel-title">Planetary Telemetry // Global Topic Shift Across Epochs (2020–2026)</span>
+        <span class="telemetry-panel-title">Planetary Telemetry // Global Topic Shift Across Epochs (2020–{{MAX_YEAR}})</span>
         <button type="button" id="close-telemetry-btn" class="internal-log-toggle">Close</button>
       </div>
       <div id="telemetry-legend" class="telemetry-legend"></div>
@@ -3305,8 +3477,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <label for="kind-filter">Record Type</label>
           <select id="kind-filter" class="control-select">
             <option value="ALL">All Record Types</option>
-            <option value="live">Live Field Intercepts</option>
-            <option value="historical">Historical Archive (2020–2026)</option>
+            <option value="live">Live Field Intercepts (Today)</option>
+            <option value="historical">Archived Intercepts (2020–{{MAX_YEAR}})</option>
             <option value="internal_log">Observer Internal Logs</option>
             <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
           </select>
@@ -3322,8 +3494,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="control-field">
           <label for="sort-order">Timeline Order</label>
           <select id="sort-order" class="control-select">
-            <option value="desc">Newest First (2026 → 2019)</option>
-            <option value="asc">Chronological (2019 → 2026)</option>
+            <option value="desc">Newest First ({{MAX_YEAR}} → 2019)</option>
+            <option value="asc">Chronological (2019 → {{MAX_YEAR}})</option>
           </select>
         </div>
       </div>
@@ -4662,9 +4834,31 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const resp = await fetch("./archive-index.json", { cache: "no-cache" });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const data = await resp.json();
+          const todayUtc = new Date().toISOString().slice(0, 10);
+          const fullMonths = [
+            "", "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+          ];
+          let liveTodayCount = 0;
           for (const entry of data.entries || []) {
+            if (entry.kind === "live" && entry.date && entry.date !== todayUtc) {
+              entry.kind = "historical";
+              const parts = String(entry.date).split("-");
+              const yr = parts[0] || "";
+              const mo = parseInt(parts[1] || "0", 10);
+              entry.month_heading = (fullMonths[mo] ? `${fullMonths[mo]} ${yr}` : yr) + " // Daily Archive";
+            }
+            if (entry.kind === "live") liveTodayCount += 1;
             entry._haystack = buildSearchHaystack(entry);
           }
+          data.live_count = liveTodayCount;
+          data.archived_count = (data.entries || []).length - liveTodayCount;
+          const countEl = document.getElementById("telemetry-record-counts");
+          if (countEl) {
+            countEl.textContent = `${data.total_entries} (${liveTodayCount} live today · ${data.archived_count} archived)`;
+          }
+          if (els.dateFrom && todayUtc > (els.dateFrom.max || "")) els.dateFrom.max = todayUtc;
+          if (els.dateTo && todayUtc > (els.dateTo.max || "")) els.dateTo.max = todayUtc;
           state.index = data;
           populateTopics();
           renderTelemetryChart();
@@ -4698,12 +4892,25 @@ def render_site(
     intercepts = list(reversed(state.get("recent_intercepts", [])))
     last_sync = html.escape(utc_now.strftime("%Y-%m-%d · %H:%M UTC"))
 
+    today_iso = utc_now.strftime("%Y-%m-%d")
     total_records = archive_index["total_entries"] if archive_index else len(intercepts)
-    live_count = archive_index["live_count"] if archive_index else len(intercepts)
-    historical_count = archive_index["historical_count"] if archive_index else 0
+    live_count = archive_index["live_count"] if archive_index else sum(
+        1 for item in intercepts if str(item.get("timestamp", ""))[:10] == today_iso
+    )
+    historical_count = archive_index["historical_count"] if archive_index else max(0, total_records - live_count)
+    archived_count = (
+        archive_index["archived_count"]
+        if archive_index and "archived_count" in archive_index
+        else max(0, total_records - live_count)
+    )
     internal_log_count = archive_index["internal_log_count"] if archive_index else 0
     min_date = archive_index["min_date"] if archive_index else "2019-12-24"
-    max_date = archive_index["max_date"] if archive_index else utc_now.strftime("%Y-%m-%d")
+    max_date = archive_index["max_date"] if archive_index else today_iso
+    max_year = (
+        archive_index["max_year"]
+        if archive_index and "max_year" in archive_index
+        else max(utc_now.year, int(max_date[:4]) if max_date[:4].isdigit() else utc_now.year)
+    )
     archive_span = f"{min_date} → {max_date}"
     next_schedule = (
         archive_index.get("next_internal_log_schedule")
@@ -4742,16 +4949,19 @@ def render_site(
             uniform_ts = html.escape(format_utc_timestamp(ts))
             full_text = str(item.get("full_text", item.get("summary", "")))
             raw_body, _ = split_body_and_signals(full_text)
-            date_iso = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else utc_now.strftime("%Y-%m-%d")
+            date_iso = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else today_iso
             seq_label = format_88_code(date_iso, suffix=f"-{total_count - idx + 1:02d}")
             headline, _ = extract_live_headline_and_body(raw_body, f"Field Intercept {seq_label}")
             body_html = format_intercept_body_html(full_text)
+            is_today_card = date_iso == today_iso
+            card_kind_cls = "kind-live" if is_today_card else "kind-historical"
+            card_kind_badge = "Field Intercept · Live" if is_today_card else "Field Intercept · Archive"
             cards_html.append(
-                f"""      <article class="intercept-card">
+                f"""      <article class="intercept-card {card_kind_cls}">
         <header class="card-meta">
           <div class="meta-left">
             <span class="log-id">{html.escape(seq_label)}</span>
-            <span class="kind-badge">Field Intercept · Live</span>
+            <span class="kind-badge">{card_kind_badge}</span>
           </div>
           <time class="log-time" datetime="{html.escape(ts[:10])}">{uniform_ts}</time>
         </header>
@@ -4769,10 +4979,12 @@ def render_site(
         .replace("{{TOTAL_RECORDS}}", str(total_records))
         .replace("{{LIVE_COUNT}}", str(live_count))
         .replace("{{HISTORICAL_COUNT}}", str(historical_count))
+        .replace("{{ARCHIVED_COUNT}}", str(archived_count))
         .replace("{{INTERNAL_LOG_COUNT}}", str(internal_log_count))
         .replace("{{LAST_SYNC}}", last_sync)
         .replace("{{MIN_DATE}}", html.escape(min_date))
         .replace("{{MAX_DATE}}", html.escape(max_date))
+        .replace("{{MAX_YEAR}}", str(max_year))
         .replace("{{LATEST_INTERNAL_ID}}", latest_id)
         .replace("{{LATEST_INTERNAL_STATUS}}", latest_status)
         .replace("{{LATEST_INTERNAL_EPOCH}}", latest_epoch)
@@ -4808,6 +5020,13 @@ def main(argv: list[str] | None = None) -> int:
 
     state = load_state(STATE_PATH)
     utc_now = datetime.now(timezone.utc)
+    if sync_temporal_state(state, utc_now):
+        print(
+            f"[INFO] Synchronised temporal state: {state['current_epoch']} "
+            f"({state['current_quarter']})."
+        )
+        if not args.render_only:
+            save_state(STATE_PATH, state)
     protocol: str | None = None
 
     if not args.render_only and not args.internal_log_only:
@@ -4847,7 +5066,11 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     if not args.render_only:
-        live_intercepts = load_all_live_intercepts(LOGS_DIR, state)
+        live_intercepts = load_all_live_intercepts(
+            LOGS_DIR,
+            state,
+            current_date_iso=utc_now.strftime("%Y-%m-%d"),
+        )
         force_internal = args.internal_log or args.internal_log_only
         target_week = determine_internal_log_target_week(
             state,
@@ -4910,8 +5133,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(
         f"[INFO] Generated unified archive index: {ARCHIVE_INDEX_PATH.relative_to(BASE_DIR)} "
-        f"({archive_index['total_entries']} entries: {archive_index['live_count']} live, "
-        f"{archive_index['historical_count']} historical, "
+        f"({archive_index['total_entries']} entries: {archive_index['live_count']} live today, "
+        f"{archive_index['historical_count']} archived intercepts, "
         f"{archive_index['internal_log_count']} internal logs)."
     )
 
