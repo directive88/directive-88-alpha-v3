@@ -33,7 +33,7 @@ SITEMAP_PATH = SITE_DIR / "sitemap.xml"
 ROBOTS_PATH = SITE_DIR / "robots.txt"
 ENV_PATH = BASE_DIR / ".env"
 
-SITE_URL = "https://directive-88-alpha.pages.dev"
+SITE_URL = "https://directive88.org"
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 FEED_TIMEOUT_SECONDS = 15
@@ -1038,10 +1038,10 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:title" content="Directive 88-Alpha // RSS 2.0 Telemetry Feed">
   <meta property="og:description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://directive-88-alpha.pages.dev/rss.html">
-  <meta property="og:image" content="https://directive-88-alpha.pages.dev/og-card.jpg">
+  <meta property="og:url" content="https://directive88.org/rss.html">
+  <meta property="og:image" content="https://directive88.org/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://directive-88-alpha.pages.dev/og-card.jpg">
+  <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
@@ -1374,8 +1374,8 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <div class="rss-meta-row">
           <div class="util-bar">
-            <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdirective-88-alpha.pages.dev%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Feedly</a>
-            <a href="https://www.inoreader.com/feed/https%3A%2F%2Fdirective-88-alpha.pages.dev%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Inoreader</a>
+            <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdirective88.org%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Feedly</a>
+            <a href="https://www.inoreader.com/feed/https%3A%2F%2Fdirective88.org%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Inoreader</a>
           </div>
           <span>Last Sync: {{LAST_SYNC}}</span>
         </div>
@@ -1645,10 +1645,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:title" content="Directive 88-Alpha // Exo-Observer Global News Archive">
   <meta property="og:description" content="Continuous objective global news archive and weekly Observer Internal Logs from Anomaly-19 (Dec 2019) to present.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://directive-88-alpha.pages.dev/">
-  <meta property="og:image" content="https://directive-88-alpha.pages.dev/og-card.jpg">
+  <meta property="og:url" content="https://directive88.org/">
+  <meta property="og:image" content="https://directive88.org/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://directive-88-alpha.pages.dev/og-card.jpg">
+  <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
@@ -4170,7 +4170,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         ctx.font = `600 17px ${mono}`;
         ctx.fillStyle = "#45e6a8";
-        ctx.fillText("directive-88-alpha.pages.dev", innerX, footY);
+        ctx.fillText("directive88.org", innerX, footY);
 
         ctx.fillStyle = "#84a498";
         const rightFoot = "OBSERVER UNIT 11-GAMMA // SOL-3 ARCHIVE";
