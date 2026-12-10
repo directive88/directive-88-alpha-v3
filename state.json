@@ -61,6 +61,11 @@
       "timestamp": "2026-12-10T08:03:32Z",
       "summary": "Nvidia has reduced Chief Executive Jensen Huang's annual base salary to one dollar and suspended his bonuses until 2028 amid regulatory scrutiny following an alleged technology diversion scandal to China, as reported...",
       "full_text": "Headline: Nvidia Restructures Leadership and United States Courts Review Security Risks\n\nNvidia has reduced Chief Executive Jensen Huang's annual base salary to one dollar and suspended his bonuses until 2028 amid regulatory scrutiny following an alleged technology diversion scandal to China, as reported by BBC World and Deutsche Welle. In separate developments noted by Deutsche Welle, Canadian court records publicly revealed that a mass shooter planned an attack utilising OpenAI's ChatGPT model, prompting heightened discussions regarding safety protocols across the global nervous system.\n\n[Inference] The severe financial penalty imposed upon executive leadership is most likely designed to placate American federal regulators and mitigate potential corporate fines stemming from export control violations. [Inference] The public exposure of generative artificial intelligence being deployed in violent kinetic planning will likely accelerate legislative pressures on software developers to implement much stricter behavioral constraints within their digital architectures.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss\n- Deutsche Welle (DW): https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297?maca=en-rss-en-top-1022-rdf\n- Deutsche Welle (DW): https://www.dw.com/en/what-part-did-chatgpt-play-in-canadian-mass-shooting/a-80184856?maca=en-rss-en-top-1022-rdf"
+    },
+    {
+      "timestamp": "2026-12-10T10:13:27Z",
+      "summary": "As reported by Deutsche Welle, the European Union has reached a provisional agreement to simplify cross-border military transport across the bloc, a measure designed to facilitate continental defence coordination.",
+      "full_text": "Headline: European Union Approves Military Movement Pact as North Korea Launches Ballistic Missiles\n\nAs reported by Deutsche Welle, the European Union has reached a provisional agreement to simplify cross-border military transport across the bloc, a measure designed to facilitate continental defence coordination. Simultaneously, Al Jazeera English reports that North Korea has engaged in a second consecutive day of ballistic missile launches directed toward the East Sea and the Sea of Japan, continuing its active weapons testing cycle.\n\n[Inference] The European Union acceleration of military logistics stems directly from intensifying institutional anxiety over the long-term reliability of United States security guarantees under current geopolitical realignments. [Inference] Meanwhile, Pyongyang likely times its consecutive missile launches to exploit ongoing distraction among western security apparatuses while reinforcing domestic deterrence postures amid regional friction.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258?maca=en-rss-en-top-1022-rdf\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles?traffic_source=rss"
     }
   ],
   "recent_urls": [
@@ -86,7 +91,9 @@
     "https://www.nature.com/articles/d41586-026-03786-6",
     "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
     "https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297?maca=en-rss-en-top-1022-rdf",
-    "https://www.dw.com/en/what-part-did-chatgpt-play-in-canadian-mass-shooting/a-80184856?maca=en-rss-en-top-1022-rdf"
+    "https://www.dw.com/en/what-part-did-chatgpt-play-in-canadian-mass-shooting/a-80184856?maca=en-rss-en-top-1022-rdf",
+    "https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258?maca=en-rss-en-top-1022-rdf",
+    "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles?traffic_source=rss"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII"
