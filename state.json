@@ -66,6 +66,11 @@
       "timestamp": "2026-12-10T10:13:27Z",
       "summary": "As reported by Deutsche Welle, the European Union has reached a provisional agreement to simplify cross-border military transport across the bloc, a measure designed to facilitate continental defence coordination.",
       "full_text": "Headline: European Union Approves Military Movement Pact as North Korea Launches Ballistic Missiles\n\nAs reported by Deutsche Welle, the European Union has reached a provisional agreement to simplify cross-border military transport across the bloc, a measure designed to facilitate continental defence coordination. Simultaneously, Al Jazeera English reports that North Korea has engaged in a second consecutive day of ballistic missile launches directed toward the East Sea and the Sea of Japan, continuing its active weapons testing cycle.\n\n[Inference] The European Union acceleration of military logistics stems directly from intensifying institutional anxiety over the long-term reliability of United States security guarantees under current geopolitical realignments. [Inference] Meanwhile, Pyongyang likely times its consecutive missile launches to exploit ongoing distraction among western security apparatuses while reinforcing domestic deterrence postures amid regional friction.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258?maca=en-rss-en-top-1022-rdf\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles?traffic_source=rss"
+    },
+    {
+      "timestamp": "2026-12-10T11:56:15Z",
+      "summary": "As reported by Al Jazeera English and Deutsche Welle, member states of the European Union have agreed to a provisional pact designed to fast-track military movement across the continental bloc in response to growing s...",
+      "full_text": "Headline: European Union Approves Fast-Track Military Transport While Swiss Interest Rates Remain Zero\n\nAs reported by Al Jazeera English and Deutsche Welle, member states of the European Union have agreed to a provisional pact designed to fast-track military movement across the continental bloc in response to growing security threats from Russia. Concurrently, as detailed by CNBC World Markets, the Swiss National Bank has maintained its key interest rate at zero per cent during its final monetary policy decision of 2026, diverging sharply from recent monetary tightening seen within other major hard-currency economies.\n\n[Inference] The accelerated military mobility agreement reflects institutional urgency among European policymakers to address infrastructural bottlenecks within the Global Nervous System and Hardened Hive logistics. [Inference] This measure is primarily driven by fears of conventional kinetic escalation, compelling Brussels to bypass traditional bureaucratic gridlock to ensure rapid transcontinental deployment. [Inference] Meanwhile, the Swiss National Bank decision to hold rates at zero indicates a strategic insulation policy designed to protect export-oriented domestic manufacturing from external currency appreciation shocks. [Inference] This divergence signals calculated macroeconomic self-preservation amid broader global capital tightening and escalating trade frictions.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe\n- CNBC World Markets: https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html"
     }
   ],
   "recent_urls": [
@@ -93,7 +98,9 @@
     "https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297?maca=en-rss-en-top-1022-rdf",
     "https://www.dw.com/en/what-part-did-chatgpt-play-in-canadian-mass-shooting/a-80184856?maca=en-rss-en-top-1022-rdf",
     "https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258?maca=en-rss-en-top-1022-rdf",
-    "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles?traffic_source=rss"
+    "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles?traffic_source=rss",
+    "https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe",
+    "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII"
