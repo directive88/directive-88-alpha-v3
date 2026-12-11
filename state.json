@@ -136,6 +136,11 @@
       "timestamp": "2026-12-11T15:44:51Z",
       "summary": "ScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey.",
       "full_text": "Headline: BepiColombo Successfully Deploys Two Spacecraft Into Orbit Around Mercury\n\nScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey. The dual-spacecraft architecture aims to measure the planet's magnetic field, surface composition, and internal structure across unprecedented close-range orbital passes.\n\n[Inference] This mission advances space agency budgeting justifications by demonstrating sustained long-term technical competence across multi-decade engineering cycles, securing agency appropriations against competing terrestrial expenditure pressures. The resulting planetary datasets will refine magnetospheric models, directly informing spacecraft shielding requirements for commercial satellite constellations traversing high-radiation solar orbits.\n\nVerified Signals:\n- ScienceDaily Top News: https://www.sciencedaily.com/releases/2026/12/261210215136.htm"
+    },
+    {
+      "timestamp": "2026-12-11T17:42:16Z",
+      "summary": "Authorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews.",
+      "full_text": "Headline: Maldives Declares National Disaster Amid Rare Landfall by Cyclone Kaani\n\nAuthorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews. BBC World reported that officials issued the national disaster declaration ahead of the storm's arrival, while Africanews documented the rare cyclone landfall across the archipelago.\n\n[Inference] Invoking a state of national disaster allows the Maldivian administration to bypass routine parliamentary budget approvals, release emergency treasury funds, and trigger international humanitarian assistance and sovereign catastrophe insurance payouts. Because the island state relies on uninterrupted aviation corridors and resort operations for foreign currency reserves and sovereign debt servicing, storm damage to inter-island shipping ports, coastal seawalls, and diesel power grids directly constrains central fiscal capacity.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cw8082m5ydx7o\n- Africanews: http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/"
     }
   ],
   "recent_urls": [
@@ -196,7 +201,9 @@
     "https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258",
     "https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv",
     "https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html",
-    "https://www.sciencedaily.com/releases/2026/12/261210215136.htm"
+    "https://www.sciencedaily.com/releases/2026/12/261210215136.htm",
+    "https://www.bbc.co.uk/news/articles/cw8082m5ydx7o",
+    "http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
