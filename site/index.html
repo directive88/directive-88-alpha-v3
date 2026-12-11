@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
+  <link rel="canonical" href="https://directive88.org/">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
@@ -79,7 +80,7 @@
     }
 
     .terminal-shell {
-      max-width: 980px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -87,9 +88,130 @@
       background: var(--surface);
       border: 1px solid var(--border-bright);
       border-top: 3px solid var(--accent);
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.5rem;
+      padding: 1.15rem 1.45rem;
+      margin-bottom: 1.1rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 1.1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+      margin-top: 0.75rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .telemetry-strip strong {
+      color: #edf7f3;
+      font-weight: 600;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .main-column {
+      min-width: 0;
+    }
+
+    .orbital-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: sticky;
+      top: 1.25rem;
+    }
+
+    .orbital-sidebar .internal-log-panel,
+    .orbital-sidebar .subscribe-panel,
+    .orbital-sidebar .otd-panel {
+      margin-bottom: 0;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1.05rem;
+    }
+
+    .sidebar-card-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .sidebar-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .sidebar-actions-stack button,
+    .sidebar-actions-stack a {
+      width: 100%;
+      text-align: left;
+    }
+
+    .advanced-filters-drawer {
+      display: none;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .advanced-filters-drawer.open {
+      display: block;
+    }
+
+    .filters-toggle-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .filters-toggle-btn:hover,
+    .filters-toggle-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .intercept-card.kind-daily_digest {
+      border-left-color: var(--cyan);
+      background: linear-gradient(90deg, rgba(95, 215, 230, 0.055), var(--surface) 38%);
+    }
+
+    .kind-daily_digest .log-id {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(95, 215, 230, 0.4);
+    }
+
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-title a:hover {
+      color: var(--accent);
     }
 
     .status-bar {
@@ -1461,6 +1583,16 @@
       flex: 1;
     }
 
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orbital-sidebar {
+        position: static;
+      }
+    }
+
     @media (max-width: 640px) {
       .chart-row {
         grid-template-columns: 112px 1fr 38px;
@@ -1483,6 +1615,16 @@
 
       .pill-btn {
         flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orbital-sidebar {
+        position: static;
       }
     }
 
@@ -1521,28 +1663,13 @@
         </div>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
-      <p class="station-subtitle">Exo-Observer Global News Archive: Objective Planetary Events &amp; Clinical Analysis (2019–Present)</p>
-      <div class="telemetry-grid">
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Current Epoch</span>
-          <span class="telemetry-value">Epoch VII: The Age of Resource Realism and Agentic Governance</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Temporal Quarter</span>
-          <span class="telemetry-value">2026.Q4</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Archive Span</span>
-          <span class="telemetry-value">2019-12-24 → 2026-12-10</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Indexed Records</span>
-          <span id="telemetry-record-counts" class="telemetry-value">369 (0 live today · 369 archived)</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">2026-12-11 · 01:27 UTC</span>
-        </div>
+      <p class="station-subtitle">Daily world news reported by an orbiting alien anthropologist — verified facts from 29 global outlets separated from clinical <span class="inference-tag">[Inference]</span>, archived continuously since December 2019.</p>
+      <div class="telemetry-strip">
+        <span>Epoch: <strong>Epoch VII: The Age of Resource Realism and Agentic Governance</strong></span>
+        <span>Quarter: <strong>2026.Q4</strong></span>
+        <span>Records: <strong id="telemetry-record-counts">369 (0 live today · 369 archived)</strong></span>
+        <span>Span: <strong>2019-12-24 → 2026-12-10</strong></span>
+        <span>Sync: <strong>2026-12-11 · 02:03 UTC</strong></span>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
         <span class="pref-group">
@@ -1572,151 +1699,89 @@
       <div id="telemetry-chart" class="telemetry-chart"></div>
     </section>
 
-    <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
-      <div class="internal-log-header">
-        <div class="internal-log-eyebrow">
-          <span class="internal-log-kicker">Latest Observer Internal Log</span>
-          <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">88.VII.39.3-INT</span>
-          <span id="featured-log-status" class="status-pill">Status: Corridor Vulnerability</span>
-        </div>
-        <div class="internal-log-actions">
-          <button type="button" id="view-all-internal-btn" class="internal-log-btn">View All Internal Logs (27)</button>
-          <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
-        </div>
-      </div>
-      <div id="featured-log-body" class="internal-log-body">
-        <div class="internal-log-meta-line">
-          <span id="featured-log-epoch">Epoch VII: The Age of Resource Realism and Agentic Governance (Earth Cycle 2026)</span>
-          <time id="featured-log-date">2026-07-01 → 2026-09-30</time>
-        </div>
-        <h2 id="featured-log-title" class="internal-log-title">Observer Internal Log: Entry 2026.Q3</h2>
-        <div id="featured-log-content"><p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Quarter 3 of 2026 demonstrated that both the natural biosphere and geopolitical rivals now strike the same weak points: energy pipelines, canal locks, alpine glaciers, and sovereign border crossings.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> With Brent crude spiking past $109 and a strengthening El Nino compounding drought stress, national blocs are retreating further into hardened self-insurance while debating global AI rules at the United Nations.</p></div>
-        <div class="internal-log-footer">
-          <span>Weekly Synthesis Cadence: Every Sunday ≥18:00 UTC</span>
-          <span id="next-synthesis-label">Next Scheduled: 2026-12-13 · 18:00 UTC (Entry 2026.W50)</span>
-        </div>
-      </div>
-    </section>
+    <div class="workspace-grid">
+      <div class="main-column">
+        <section class="search-console" aria-label="Archive Search Console" style="padding:1rem 1.15rem;margin-bottom:1rem;">
+          <div class="search-input-row" style="margin-bottom:0.75rem;">
+            <div class="search-input-wrap">
+              <span class="search-prompt" aria-hidden="true">&gt;</span>
+              <input
+                type="search"
+                id="archive-search"
+                class="search-input"
+                placeholder='Search 2019–present (press /): Wuhan, Artemis II, "Digital Cave", 88.I.11.3...'
+                autocomplete="off"
+                aria-label="Search full Directive 88-Alpha archive"
+              >
+              <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+            </div>
+            <button type="button" id="toggle-filters-btn" class="filters-toggle-btn" aria-expanded="false">Filters</button>
+          </div>
 
-    <section id="subscribe-panel" class="subscribe-panel" aria-label="Weekly Observer Internal Log Email Signup">
-      <div class="subscribe-header">
-        <span class="subscribe-kicker">Weekly Transmission Uplink // Free Email Dispatch</span>
-        <span class="subscribe-note">Sundays 18:00 UTC · Zero trackers · Unsubscribe anytime</span>
-      </div>
-      <p class="subscribe-desc">Receive the weekly <strong>Observer Internal Log</strong> and the sharpest planetary signals directly in your inbox.</p>
-      <form id="subscribe-form" class="subscribe-form" novalidate>
-        <input type="text" name="website" id="subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input
-          type="email"
-          id="subscribe-email"
-          class="subscribe-input"
-          placeholder="operator@domain.com"
-          required
-          autocomplete="email"
-          aria-label="Email address for weekly Observer Internal Log"
-        >
-        <button type="submit" id="subscribe-submit" class="subscribe-submit">Subscribe</button>
-      </form>
-      <div id="subscribe-status" class="subscribe-status" aria-live="polite"></div>
-    </section>
+          <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch" style="margin-bottom:0;"></div>
 
-    <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
-      <div class="otd-header">
-        <span id="otd-kicker" class="otd-kicker">On This Day in the Archive</span>
-        <button type="button" id="toggle-otd-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
-      </div>
-      <ul id="otd-list" class="otd-list"></ul>
-    </section>
+          <div id="advanced-filters-drawer" class="advanced-filters-drawer">
+            <div class="controls-grid">
+              <div class="control-field">
+                <label for="topic-filter">News Topic</label>
+                <select id="topic-filter" class="control-select">
+                  <option value="ALL">All Global Topics</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="kind-filter">Record Type</label>
+                <select id="kind-filter" class="control-select">
+                  <option value="ALL">All Record Types</option>
+                  <option value="live">Live Field Intercepts (Today)</option>
+                  <option value="daily_digest">Daily Planetary Digests</option>
+                  <option value="historical">Archived Intercepts (2020–2026)</option>
+                  <option value="internal_log">Observer Internal Logs</option>
+                  <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="date-from">From Date</label>
+                <input type="date" id="date-from" class="control-date" min="2019-12-24" max="2026-12-10">
+              </div>
+              <div class="control-field">
+                <label for="date-to">To Date</label>
+                <input type="date" id="date-to" class="control-date" min="2019-12-24" max="2026-12-10">
+              </div>
+              <div class="control-field">
+                <label for="sort-order">Timeline Order</label>
+                <select id="sort-order" class="control-select">
+                  <option value="desc">Newest First (2026 → 2019)</option>
+                  <option value="asc">Chronological (2019 → 2026)</option>
+                </select>
+              </div>
+            </div>
 
-    <section class="search-console" aria-label="Archive Search Console">
-      <div class="console-header">
-        <span class="console-title">Full Archive Query Interface (2019–Present)</span>
-        <div class="console-actions">
-          <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing</button>
-          <button type="button" id="random-entry-btn" class="util-btn">Orbital Recall</button>
-          <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs (27)</button>
-          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
+            <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
+              <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
+              <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="focus-banner" class="focus-banner" aria-live="polite">
+          <span id="focus-banner-text">Focused Record View</span>
+          <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
         </div>
-      </div>
 
-      <div class="search-input-row">
-        <div class="search-input-wrap">
-          <span class="search-prompt" aria-hidden="true">&gt;</span>
-          <input
-            type="search"
-            id="archive-search"
-            class="search-input"
-            placeholder='Search full archive (press /): e.g. Wuhan, Artemis II, "Digital Cave", GPT-4, 88.I.11.3...'
-            autocomplete="off"
-            aria-label="Search full Directive 88-Alpha archive"
-          >
-          <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+        <div id="epoch-banner" class="epoch-banner" aria-live="polite">
+          <div id="epoch-banner-title" class="epoch-banner-title"></div>
+          <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
         </div>
-      </div>
 
-      <span class="filter-section-label">Filter by Epoch / Earth Cycle</span>
-      <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch"></div>
-
-      <div class="controls-grid">
-        <div class="control-field">
-          <label for="topic-filter">News Topic</label>
-          <select id="topic-filter" class="control-select">
-            <option value="ALL">All Global Topics</option>
-          </select>
+        <div class="feed-section-header">
+          <span id="results-summary" class="results-count">Loading full archive index...</span>
+          <div class="view-switcher" role="group" aria-label="Display Mode">
+            <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
+            <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
+          </div>
         </div>
-        <div class="control-field">
-          <label for="kind-filter">Record Type</label>
-          <select id="kind-filter" class="control-select">
-            <option value="ALL">All Record Types</option>
-            <option value="live">Live Field Intercepts (Today)</option>
-            <option value="historical">Archived Intercepts (2020–2026)</option>
-            <option value="internal_log">Observer Internal Logs</option>
-            <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
-          </select>
-        </div>
-        <div class="control-field">
-          <label for="date-from">From Date</label>
-          <input type="date" id="date-from" class="control-date" min="2019-12-24" max="2026-12-10">
-        </div>
-        <div class="control-field">
-          <label for="date-to">To Date</label>
-          <input type="date" id="date-to" class="control-date" min="2019-12-24" max="2026-12-10">
-        </div>
-        <div class="control-field">
-          <label for="sort-order">Timeline Order</label>
-          <select id="sort-order" class="control-select">
-            <option value="desc">Newest First (2026 → 2019)</option>
-            <option value="asc">Chronological (2019 → 2026)</option>
-          </select>
-        </div>
-      </div>
 
-      <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
-        <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
-        <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
-      </div>
-    </section>
-
-    <div id="focus-banner" class="focus-banner" aria-live="polite">
-      <span id="focus-banner-text">Focused Record View</span>
-      <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
-    </div>
-
-    <div id="epoch-banner" class="epoch-banner" aria-live="polite">
-      <div id="epoch-banner-title" class="epoch-banner-title"></div>
-      <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
-    </div>
-
-    <div class="feed-section-header">
-      <span id="results-summary" class="results-count">Loading full archive index...</span>
-      <div class="view-switcher" role="group" aria-label="Display Mode">
-        <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
-        <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
-      </div>
-    </div>
-
-    <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
+        <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
       <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
@@ -2146,9 +2211,78 @@
 </div>
         </div>
       </article>
-    </section>
+        </section>
 
-    <div id="pagination-bar" class="pagination-bar"></div>
+        <div id="pagination-bar" class="pagination-bar"></div>
+      </div>
+
+      <aside class="orbital-sidebar" aria-label="Orbital Tools and Subscriptions">
+        <section id="subscribe-panel" class="subscribe-panel" aria-label="Weekly Observer Internal Log Email Signup">
+          <div class="subscribe-header">
+            <span class="subscribe-kicker">Weekly Email Dispatch</span>
+            <span class="subscribe-note">Sundays 18:00 UTC · Free</span>
+          </div>
+          <p class="subscribe-desc">Get the weekly <strong>Observer Internal Log</strong> and the sharpest planetary signals in your inbox. Zero trackers.</p>
+          <form id="subscribe-form" class="subscribe-form" novalidate style="flex-direction:column;">
+            <input type="text" name="website" id="subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input
+              type="email"
+              id="subscribe-email"
+              class="subscribe-input"
+              placeholder="operator@domain.com"
+              required
+              autocomplete="email"
+              aria-label="Email address for weekly Observer Internal Log"
+            >
+            <button type="submit" id="subscribe-submit" class="subscribe-submit">Subscribe Free</button>
+          </form>
+          <div id="subscribe-status" class="subscribe-status" aria-live="polite"></div>
+        </section>
+
+        <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
+          <div class="internal-log-header" style="margin-bottom:0.55rem;">
+            <div class="internal-log-eyebrow">
+              <span class="internal-log-kicker">Latest Internal Log</span>
+              <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">88.VII.39.3-INT</span>
+            </div>
+            <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="false">Expand</button>
+          </div>
+          <div style="font-size:0.78rem;color:#f0faf6;font-weight:700;margin-bottom:0.35rem;">Observer Internal Log: Entry 2026.Q3</div>
+          <div style="font-size:0.71rem;color:var(--text-muted);margin-bottom:0.55rem;">
+            <span id="featured-log-status">Status: Corridor Vulnerability</span> · <time id="featured-log-date">2026-07-01 → 2026-09-30</time>
+          </div>
+          <div id="featured-log-body" class="internal-log-body collapsed">
+            <div class="internal-log-meta-line">
+              <span id="featured-log-epoch">Epoch VII: The Age of Resource Realism and Agentic Governance (Earth Cycle 2026)</span>
+            </div>
+            <div id="featured-log-content"><p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Quarter 3 of 2026 demonstrated that both the natural biosphere and geopolitical rivals now strike the same weak points: energy pipelines, canal locks, alpine glaciers, and sovereign border crossings.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> With Brent crude spiking past $109 and a strengthening El Nino compounding drought stress, national blocs are retreating further into hardened self-insurance while debating global AI rules at the United Nations.</p></div>
+            <div class="internal-log-footer">
+              <span id="next-synthesis-label">Next: 2026-12-13 · 18:00 UTC (Entry 2026.W50)</span>
+            </div>
+          </div>
+          <button type="button" id="view-all-internal-btn" class="internal-log-btn" style="width:100%;margin-top:0.5rem;">View All Internal Logs (27)</button>
+        </section>
+
+        <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
+          <div class="otd-header">
+            <span id="otd-kicker" class="otd-kicker">On This Day in the Archive</span>
+            <button type="button" id="toggle-otd-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
+          </div>
+          <ul id="otd-list" class="otd-list"></ul>
+        </section>
+
+        <section class="sidebar-card" aria-label="Quick Archive Jumps">
+          <div class="sidebar-card-title">Quick Orbital Jumps</div>
+          <div class="sidebar-actions-stack">
+            <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing View</button>
+            <button type="button" id="random-entry-btn" class="util-btn">Orbital Recall (Random Entry)</button>
+            <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs (27)</button>
+            <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
+          </div>
+        </section>
+      </aside>
+    </div>
 
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
@@ -2217,9 +2351,18 @@
       const KIND_LABELS = {
         live: "Field Intercept · Live",
         historical: "Field Intercept · Archive",
+        daily_digest: "Daily Planetary Digest",
         internal_log: "Observer Internal Log",
         protocol: "Founding Protocol",
       };
+
+      function entrySlug(id) {
+        return String(id || "entry").trim().replace(/[^A-Za-z0-9._-]/g, "_");
+      }
+
+      function entryPermalink(id) {
+        return `${window.location.origin}/entry/${entrySlug(id)}.html`;
+      }
 
       const GLOSSARY_DEFS = [
         { pattern: /\bPrimary Shells?\b/gi, def: "Primary Shell — The human biological body." },
@@ -2259,6 +2402,8 @@
       const els = {
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
+        toggleFilters: document.getElementById("toggle-filters-btn"),
+        filtersDrawer: document.getElementById("advanced-filters-drawer"),
         jumpCovid: document.getElementById("jump-covid-btn"),
         todayBriefing: document.getElementById("today-briefing-btn"),
         randomEntry: document.getElementById("random-entry-btn"),
@@ -2458,6 +2603,17 @@
         if (els.filterInternalLogs) {
           els.filterInternalLogs.classList.toggle("active", state.kind === "internal_log");
         }
+        if (els.toggleFilters) {
+          const activeFilterCount =
+            (state.topic !== "ALL" ? 1 : 0) +
+            (state.kind !== "ALL" ? 1 : 0) +
+            (state.tag ? 1 : 0) +
+            (state.dateFrom ? 1 : 0) +
+            (state.dateTo ? 1 : 0) +
+            (state.sort !== "desc" ? 1 : 0);
+          els.toggleFilters.textContent = activeFilterCount > 0 ? `Filters (${activeFilterCount})` : "Filters";
+          els.toggleFilters.classList.toggle("active", activeFilterCount > 0 || (els.filtersDrawer && els.filtersDrawer.classList.contains("open")));
+        }
         if (els.viewStreamBtn && els.viewDailyBtn) {
           els.viewStreamBtn.classList.toggle("active", state.view === "stream");
           els.viewDailyBtn.classList.toggle("active", state.view === "daily");
@@ -2587,7 +2743,7 @@
               </div>
             </header>
             <div class="card-context">${contextParts.join(" // ")}</div>
-            <h2 class="card-title">${highlightText(entry.title, tokens, false)}</h2>
+            <h2 class="card-title"><a href="./entry/${escapeHtml(entrySlug(entry.id))}.html">${highlightText(entry.title, tokens, false)}</a></h2>
             <div class="card-body">${bodyHtml}${signalsHtml}</div>
             ${tagsHtml}
           </article>`;
@@ -2980,7 +3136,7 @@
           const id = quoteBtn.dataset.quote;
           const entry = state.index.entries.find((e) => e.id === id);
           if (entry) {
-            const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
+            const url = entryPermalink(id);
             const paras = String(entry.body || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
             const inf = paras.find((p) => p.startsWith("[Inference]")) || paras[0] || "";
             const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/[.,;:\s]+$/, "") + "..." : inf;
@@ -3009,7 +3165,7 @@
         const shareBtn = ev.target.closest(".share-btn[data-share]");
         if (shareBtn) {
           const id = shareBtn.dataset.share;
-          const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
+          const url = entryPermalink(id);
           copyTextToClipboard(url);
           const orig = shareBtn.textContent;
           shareBtn.textContent = "Copied!";
@@ -3177,6 +3333,14 @@
 
       if (els.viewAllInternal) {
         els.viewAllInternal.addEventListener("click", () => showInternalLogs(true));
+      }
+
+      if (els.toggleFilters && els.filtersDrawer) {
+        els.toggleFilters.addEventListener("click", () => {
+          const isOpen = els.filtersDrawer.classList.toggle("open");
+          els.toggleFilters.setAttribute("aria-expanded", String(isOpen));
+          syncControlValues();
+        });
       }
 
       if (els.toggleInternal && els.featuredLogBody) {

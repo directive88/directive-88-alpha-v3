@@ -24,8 +24,10 @@ PROTOCOL_PATH = BASE_DIR / "observer_protocol.md"
 STATE_PATH = BASE_DIR / "state.json"
 LOGS_DIR = BASE_DIR / "src" / "content" / "logs"
 INTERNAL_LOGS_DIR = BASE_DIR / "src" / "content" / "internal_logs"
+DIGESTS_DIR = BASE_DIR / "src" / "content" / "digests"
 HISTORICAL_DIR = BASE_DIR / "src" / "content" / "historical"
 SITE_DIR = BASE_DIR / "site"
+ENTRY_DIR = SITE_DIR / "entry"
 INDEX_PATH = SITE_DIR / "index.html"
 ARCHIVE_INDEX_PATH = SITE_DIR / "archive-index.json"
 FEED_PATH = SITE_DIR / "feed.xml"
@@ -42,6 +44,8 @@ ENTRIES_PER_FEED = 4
 MAX_RECENT_INTERCEPTS = 36
 MAX_RECENT_URLS = 120
 INTERNAL_LOG_SUNDAY_HOUR_UTC = 18
+DAILY_DIGEST_HOUR_UTC = 22
+DAILY_DIGEST_MIN_INTERCEPTS = 3
 
 USER_AGENT = (
     "Directive-88-Alpha-Exo-Observer/1.0 "
@@ -118,6 +122,8 @@ def load_state(path: Path) -> dict[str, Any]:
         data["recent_urls"] = []
     if "last_internal_log_week" not in data:
         data["last_internal_log_week"] = None
+    if "last_daily_digest_date" not in data:
+        data["last_daily_digest_date"] = None
     return data
 
 
@@ -230,24 +236,42 @@ Incoming Raw Planetary Signals:
 {signals_block}
 
 Task Instructions:
-1. Select strictly ONE story: the single most consequential world-news development from the Incoming Raw Planetary Signals above that has NOT already been covered in Recent Intercepts Already Logged. Prioritise major developments corroborated across multiple international outlets (or a landmark scientific, macroeconomic, climate, or spaceflight event) with genuine global significance. Do NOT merge two unrelated stories or regions into one intercept. Vary regions and domains naturally across successive runs, and exclude local trivia, sports, celebrity gossip, or hyper-local stories without international significance.
-2. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused on this single development>`, followed by a blank line.
-3. Write a Field Intercept strictly between 130 and 180 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two short paragraphs with NO callsign or greeting preamble:
-   - Paragraph 1: Begin immediately with verified empirical facts about this single development grounded strictly in the provided signals, explicitly citing the corroborating source outlets by name (2 to 4 distinct outlets when multiple feeds report the same event). Keep reporting objective and balanced while integrating relevant archive taxonomy naturally where accurate.
-   - Paragraph 2: Provide a causal likelihood estimate weighing competing strategic, economic, or structural incentives visible in the evidence and stating the highest-likelihood explanation. EVERY single sentence in Paragraph 2 MUST begin with `[Inference] `.
-4. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`.
-5. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
+1. Novelty Gate: First check whether ANY genuinely significant new global development exists in the Incoming Raw Planetary Signals that has NOT already been covered in Recent Intercepts Already Logged. If every major world-news story in the feed pool is already covered and only trivial, local, sports, celebrity, or duplicate angles remain, output strictly `SKIP: <brief 5-12 word reason>` and nothing else.
+2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. Prioritise major developments corroborated across multiple international outlets (or a landmark scientific, macroeconomic, climate, or spaceflight event) with genuine global impact. Do NOT merge two unrelated stories or regions into one intercept. Vary regions and domains naturally across successive runs.
+3. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused on this single development>`, followed by a blank line.
+4. Write a Field Intercept strictly between 125 and 175 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
+   - Paragraph 1: Start directly with concrete, verified empirical facts grounded strictly in the provided signals, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Use at most ONE archive taxonomy term across the entire intercept, and ONLY when it genuinely sharpens the observation (never force "Hardened Hive" as a clumsy replacement for a country name).
+   - Paragraph 2: Deliver a crisp, deadpan anthropological causal assessment identifying the underlying strategic, economic, or institutional incentive behind the event. EVERY sentence in Paragraph 2 MUST begin with `[Inference] `. Write directly and concretely — NEVER use repetitive boilerplate such as "the highest-likelihood explanation is", "the highest-likelihood driver is", "weighs competing strategic incentives", or "highlights ongoing friction".
+5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`.
+6. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
 
 
 def sanitise_output(text: str) -> str:
-    """Enforce formatting hygiene (strip fences and replace long dashes with standard hyphens)."""
+    """Enforce formatting hygiene, strip code fences/preambles, and normalise dashes."""
     cleaned = text.strip()
     cleaned = re.sub(r"^```[a-zA-Z]*\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
     cleaned = cleaned.replace("\u2014", " - ").replace("\u2013", "-")
+    # Strip accidental Observer callsign preamble sentences on body paragraphs
+    cleaned = re.sub(
+        r"(?im)^(?:Observer Unit 11-Gamma (?:logs|notes|records|observes|reports)[^.\n]*\.\s*)+",
+        "",
+        cleaned,
+    )
+    cleaned = re.sub(r"(?im)^Field Intercept\s*:\s*", "", cleaned)
     cleaned = re.sub(r" {2,}", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
+
+
+def parse_skip_response(text: str) -> str | None:
+    """Return skip reason if the model triggered the editorial novelty gate ('SKIP: ...')."""
+    first_line = (text.strip().splitlines() or [""])[0].strip()
+    m = re.match(r"^SKIP\b[:\-\s]*(.*)$", first_line, flags=re.IGNORECASE)
+    if m:
+        return m.group(1).strip() or "No novel high-significance global signal available."
+    return None
 
 
 def generate_intercept(protocol: str, prompt: str) -> tuple[str, str]:
@@ -1082,6 +1106,150 @@ def load_all_live_internal_logs(internal_logs_dir: Path, state: dict[str, Any]) 
     return entries
 
 
+def determine_daily_digest_target_date(
+    state: dict[str, Any],
+    utc_now: datetime,
+    field_intercepts: list[dict[str, Any]],
+    digests_dir: Path,
+    force: bool = False,
+) -> str | None:
+    """Decide whether a Daily Planetary Digest should be generated for today (UTC)."""
+    today_iso = utc_now.strftime("%Y-%m-%d")
+    today_items = [e for e in field_intercepts if e["date"] == today_iso]
+    if force:
+        if today_items:
+            return today_iso
+        # Fall back to the most recent date with logged intercepts when forced early in the UTC day
+        if field_intercepts:
+            return max(e["date"] for e in field_intercepts)
+        return None
+
+    if utc_now.hour < DAILY_DIGEST_HOUR_UTC:
+        return None
+    if state.get("last_daily_digest_date") == today_iso:
+        return None
+    if (digests_dir / f"{today_iso}.md").exists():
+        return None
+    if len(today_items) < DAILY_DIGEST_MIN_INTERCEPTS:
+        return None
+    return today_iso
+
+
+def build_daily_digest_prompt(
+    target_date: str,
+    day_intercepts: list[dict[str, Any]],
+    state: dict[str, Any],
+    utc_now: datetime,
+) -> str:
+    """Construct the Gemini prompt to synthesise a crisp end-of-day Daily Planetary Digest."""
+    lines: list[str] = []
+    for item in day_intercepts:
+        lines.append(f"- [{item['id']}] ({item['date_range']}) {item['title']}: {item['body']}")
+    block = "\n\n".join(lines)
+
+    return f"""Current Orbital Telemetry Context:
+- Target Daily Planetary Digest Date: {target_date}
+- UTC Generation Timestamp: {utc_now.strftime('%Y-%m-%dT%H:%M:%SZ')}
+- Current Epoch: {state.get('current_epoch', 'Unknown')}
+- Current Quarter: {state.get('current_quarter', 'Unknown')}
+
+Verified Field Intercepts Logged on {target_date} ({len(day_intercepts)} total):
+{block}
+
+Task Instructions:
+Write a concise end-of-day Daily Planetary Digest for {target_date} in the crisp, deadpan voice of Observer Unit 11-Gamma.
+1. Line 1 MUST be: `Headline: <concise 7-12 word synthesis headline capturing the day's defining global shift>`, followed by a blank line.
+2. Write strictly between 110 and 160 words across exactly two short paragraphs:
+   - Paragraph 1: Distil the 3 to 5 most consequential empirical developments logged on {target_date} into one tight, scannable factual briefing (no bullet points, no filler).
+   - Paragraph 2: Identify the common structural current linking the day's events in 2 to 3 crisp sentences, with EVERY sentence starting with `[Inference] `. Avoid repetitive boilerplate like "the highest-likelihood explanation is" or "highlights ongoing friction". Use at most one archive taxonomy term if it genuinely fits.
+3. Plain text only (no markdown headings, no bolding, no code fences, no emojis, and no em-dashes or en-dashes). Strictly Australian English.
+"""
+
+
+def write_daily_digest_markdown(
+    digests_dir: Path,
+    target_date: str,
+    utc_now: datetime,
+    state: dict[str, Any],
+    headline: str,
+    body: str,
+    model_used: str,
+    intercept_count: int,
+) -> Path:
+    """Persist a generated Daily Planetary Digest to src/content/digests/YYYY-MM-DD.md."""
+    digests_dir.mkdir(parents=True, exist_ok=True)
+    entry_id = format_88_code(target_date, suffix="-DIG")
+    timestamp_str = f"{target_date}T23:55:00Z"
+
+    def esc(val: Any) -> str:
+        return str(val).replace('"', '\\"')
+
+    content = (
+        "---\n"
+        f'id: "{esc(entry_id)}"\n'
+        f'title: "{esc(headline)}"\n'
+        f'pubDate: "{esc(target_date)}"\n'
+        f'timestamp: "{esc(timestamp_str)}"\n'
+        f'epoch: "{esc(state.get("current_epoch", ""))}"\n'
+        f'quarter: "{esc(state.get("current_quarter", ""))}"\n'
+        f"interceptsSummarised: {intercept_count}\n"
+        "---\n\n"
+        f"<!-- model: {model_used} -->\n\n"
+        f"{body}\n"
+    )
+    out_path = digests_dir / f"{target_date}.md"
+    out_path.write_text(content, encoding="utf-8")
+    return out_path
+
+
+def load_all_daily_digests(digests_dir: Path, state: dict[str, Any]) -> list[dict[str, Any]]:
+    """Load all Daily Planetary Digests from src/content/digests/*.md."""
+    entries: list[dict[str, Any]] = []
+    if not digests_dir.is_dir():
+        return entries
+
+    for md_path in sorted(digests_dir.glob("*.md")):
+        raw_md = md_path.read_text(encoding="utf-8")
+        meta, body = parse_frontmatter(raw_md)
+        body = re.sub(r"<!--\s*model:\s*[^>]+-->", "", body).strip()
+        if not body:
+            continue
+
+        date_str = meta.get("pubDate") or md_path.stem
+        year = int(date_str[:4]) if date_str[:4].isdigit() else datetime.now(timezone.utc).year
+        month_num = int(date_str[5:7]) if len(date_str) >= 7 and date_str[5:7].isdigit() else 1
+        entry_id = meta.get("id") or format_88_code(date_str, suffix="-DIG")
+        title = meta.get("title") or f"Daily Planetary Digest: {date_str}"
+        ts = meta.get("timestamp") or f"{date_str}T23:55:00Z"
+        epoch_title = meta.get("epoch") or epoch_metadata_for_year(year)["title"]
+        quarter = meta.get("quarter") or f"{year}.Q{((month_num - 1) // 3) + 1}"
+        month_heading = f"Daily Planetary Digest // {date_str}"
+        search_corpus = f"{entry_id} {title} {month_heading} {epoch_title} {body}"
+
+        entries.append(
+            {
+                "id": entry_id,
+                "kind": "daily_digest",
+                "epoch_key": to_roman_epoch(year),
+                "epoch_title": epoch_title,
+                "quarter": quarter,
+                "year": year,
+                "date": date_str,
+                "sort_key": ts,
+                "date_range": f"{date_str} · Daily Digest",
+                "month_heading": month_heading,
+                "status": "",
+                "title": title,
+                "body": body,
+                "signals": [],
+                "tags": detect_taxonomy_tags(search_corpus),
+                "topics": detect_topics(search_corpus),
+            }
+        )
+
+    return entries
+
+
 def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Load all structured historical epoch archives from src/content/historical/*.json."""
     entries: list[dict[str, Any]] = []
@@ -1153,16 +1321,18 @@ def build_archive_index(
     internal_logs_dir: Path,
     historical_dir: Path,
     output_path: Path,
+    digests_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Compile the unified historical + live search index at site/archive-index.json."""
+    """Compile the unified historical + live + digest search index at site/archive-index.json."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     current_date_iso = utc_now.strftime("%Y-%m-%d")
     historical_entries, historical_epochs = load_historical_archive(historical_dir)
     live_entries = load_all_live_intercepts(logs_dir, state, current_date_iso=current_date_iso)
     live_internal_logs = load_all_live_internal_logs(internal_logs_dir, state)
+    daily_digests = load_all_daily_digests(digests_dir or DIGESTS_DIR, state)
 
     all_entries = sorted(
-        historical_entries + live_entries + live_internal_logs,
+        historical_entries + live_entries + live_internal_logs + daily_digests,
         key=lambda e: e["sort_key"],
         reverse=True,
     )
@@ -1245,6 +1415,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
+  <link rel="canonical" href="https://directive88.org/rss.html">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
@@ -1551,6 +1722,16 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .station-footer a { color: var(--accent); text-decoration: none; }
     .station-footer a:hover { text-decoration: underline; }
 
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orbital-sidebar {
+        position: static;
+      }
+    }
+
     @media (max-width: 640px) {
       body { padding: 1rem 0.65rem 2.5rem; }
       .station-header, .intercept-card { padding: 1rem; }
@@ -1621,6 +1802,492 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 """
 
 
+def entry_slug(entry_id: str) -> str:
+    """Return a clean URL- and filename-safe slug for an archive entry ID."""
+    return re.sub(r"[^A-Za-z0-9._-]", "_", str(entry_id).strip()) or "entry"
+
+
+def entry_permalink_url(entry_id: str) -> str:
+    """Return canonical public URL for a static per-entry SEO page."""
+    return f"{SITE_URL}/entry/{entry_slug(entry_id)}.html"
+
+
+ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <link rel="canonical" href="{{CANONICAL_URL}}">
+  <meta property="og:title" content="{{OG_TITLE}}">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{CANONICAL_URL}}">
+  <meta property="og:image" content="https://directive88.org/og-card.jpg">
+  <meta property="article:published_time" content="{{PUBLISHED_ISO}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{OG_TITLE}}">
+  <meta name="twitter:description" content="{{META_DESCRIPTION}}">
+  <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{{JSON_LD}}</script>
+  <style>
+    :root {
+      --bg: #070b0a;
+      --surface: #0c1412;
+      --surface-alt: #101c19;
+      --border: #1e3a32;
+      --border-bright: #2e6052;
+      --text: #d7e7e0;
+      --text-muted: #84a498;
+      --accent: #45e6a8;
+      --accent-dim: rgba(69, 230, 168, 0.12);
+      --cyan: #5fd7e6;
+      --cyan-dim: rgba(95, 215, 230, 0.12);
+      --inference: #f2c14e;
+      --inference-bg: rgba(242, 193, 78, 0.12);
+      --link: #66d9ef;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at top center, rgba(69, 230, 168, 0.06), transparent 60%),
+        linear-gradient(rgba(69, 230, 168, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 4px;
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+    .shell { max-width: 820px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+    .brand {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .btn {
+      background: var(--surface-alt);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.65rem;
+      text-decoration: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .btn:hover { background: var(--accent-dim); border-color: var(--accent); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--accent);
+      padding: 1.65rem 1.85rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .card.kind-internal_log { border-top-color: var(--inference); }
+    .card.kind-daily_digest { border-top-color: var(--cyan); }
+    .card.kind-protocol { border-top-color: var(--cyan); }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.78rem;
+    }
+    .meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .log-id {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--border-bright);
+      padding: 0.14rem 0.5rem;
+      font-weight: 700;
+    }
+    .kind-internal_log .log-id {
+      background: var(--inference-bg);
+      color: var(--inference);
+      border-color: rgba(242, 193, 78, 0.4);
+    }
+    .kind-daily_digest .log-id,
+    .kind-protocol .log-id {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(95, 215, 230, 0.4);
+    }
+    .badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.14rem 0.44rem;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .status-pill {
+      font-size: 0.7rem;
+      color: var(--inference);
+      background: var(--inference-bg);
+      border: 1px solid rgba(242, 193, 78, 0.35);
+      padding: 0.12rem 0.45rem;
+    }
+    .log-time { color: var(--text-muted); }
+    .context { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    h1 {
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      line-height: 1.35;
+      color: #f0faf6;
+      margin-bottom: 1.1rem;
+    }
+    .intercept-para { font-size: 0.96rem; margin-bottom: 1rem; color: var(--text); }
+    .inference-para {
+      background: rgba(242, 193, 78, 0.055);
+      border-left: 2px solid var(--inference);
+      padding: 0.8rem 1rem;
+    }
+    .inference-tag {
+      color: var(--inference);
+      background: var(--inference-bg);
+      padding: 0.02rem 0.35rem;
+      font-weight: 700;
+      font-size: 0.88em;
+    }
+    .signals-block {
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .signals-heading {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+    }
+    .signals-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      font-size: 0.82rem;
+    }
+    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a:hover { text-decoration: underline; }
+    .sig-outlet { color: var(--text); font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .topic-badge {
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: rgba(69, 230, 168, 0.08);
+      border: 1px solid rgba(69, 230, 168, 0.3);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .pager a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.9rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .pager a:hover { border-color: var(--accent); }
+    .pager .pager-dir { font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .pager .pager-next { text-align: right; }
+    .footer {
+      margin-top: 2rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orbital-sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.65rem 2.5rem; }
+      .card { padding: 1.15rem 1rem; }
+      .pager { grid-template-columns: 1fr; }
+      .pager .pager-next { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar" aria-label="Archive navigation">
+      <a class="brand" href="../index.html">DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</a>
+      <div class="top-actions">
+        <a class="btn" href="../index.html?entry={{ENTRY_ID_ENC}}">Open in Archive</a>
+        <a class="btn" href="../rss.html">RSS Feed</a>
+        <a class="btn" href="../index.html">All Records</a>
+      </div>
+    </nav>
+
+    <article class="card kind-{{ENTRY_KIND}}">
+      <header class="meta">
+        <div class="meta-left">
+          <span class="log-id">{{ENTRY_ID}}</span>
+          <span class="badge">{{KIND_LABEL}}</span>
+          {{STATUS_HTML}}
+        </div>
+        <time class="log-time" datetime="{{ENTRY_DATE}}">{{DATE_RANGE}}</time>
+      </header>
+      <div class="context">{{CONTEXT_LINE}}</div>
+      <h1>{{ENTRY_TITLE}}</h1>
+      <div class="body">
+        {{BODY_HTML}}
+        {{SIGNALS_HTML}}
+      </div>
+      {{TOPICS_HTML}}
+      <div class="share-row">
+        <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
+        <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>
+        <a class="btn" href="../index.html?epoch={{EPOCH_KEY_ENC}}">Browse {{EPOCH_LABEL}}</a>
+      </div>
+    </article>
+
+    <nav class="pager" aria-label="Adjacent archive records">
+      {{PREV_LINK}}
+      {{NEXT_LINK}}
+    </nav>
+
+    <footer class="footer">
+      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const linkBtn = document.getElementById("copy-link-btn");
+      const quoteBtn = document.getElementById("copy-quote-btn");
+      const canonical = {{CANONICAL_JSON}};
+      const quoteText = {{QUOTE_JSON}};
+      function copyStr(val, btn, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(() => {});
+        }
+        const orig = btn.textContent;
+        btn.textContent = label;
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      }
+      if (linkBtn) linkBtn.addEventListener("click", () => copyStr(canonical, linkBtn, "Copied!"));
+      if (quoteBtn) quoteBtn.addEventListener("click", () => copyStr(quoteText, quoteBtn, "Quoted!"));
+    })();
+  </script>
+</body>
+</html>
+"""
+
+
+def render_entry_pages(
+    archive_index: dict[str, Any],
+    entry_dir: Path,
+) -> int:
+    """Generate standalone SEO-optimised static HTML pages at site/entry/<id>.html."""
+    entry_dir.mkdir(parents=True, exist_ok=True)
+    entries = archive_index.get("entries", [])
+    epochs_by_key = {ep["key"]: ep.get("label", ep["key"]) for ep in archive_index.get("epochs", [])}
+    kind_labels = {
+        "live": "Field Intercept · Live",
+        "historical": "Field Intercept · Archive",
+        "daily_digest": "Daily Planetary Digest",
+        "internal_log": "Observer Internal Log",
+        "protocol": "Founding Protocol",
+    }
+
+    written_names: set[str] = set()
+    for idx, entry in enumerate(entries):
+        entry_id = str(entry["id"])
+        slug = entry_slug(entry_id)
+        filename = f"{slug}.html"
+        written_names.add(filename)
+
+        kind = str(entry.get("kind", "historical"))
+        kind_label = kind_labels.get(kind, "Field Intercept")
+        title = str(entry.get("title", entry_id))
+        body_raw = str(entry.get("body", "")).strip()
+        date_str = str(entry.get("date", ""))
+        date_range = str(entry.get("date_range", date_str))
+        sort_key = str(entry.get("sort_key", ""))
+        published_iso = (
+            sort_key
+            if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", sort_key)
+            else f"{date_str}T12:00:00Z"
+        )
+        canonical_url = entry_permalink_url(entry_id)
+
+        compact_desc = re.sub(r"\s+", " ", body_raw).strip()
+        if len(compact_desc) > 158:
+            compact_desc = compact_desc[:155].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+        paras = [p.strip() for p in re.split(r"\n\s*\n", body_raw) if p.strip()]
+        inf_para = next((p for p in paras if p.startswith("[Inference]")), paras[0] if paras else "")
+        snippet = inf_para[:217].rstrip(".,;: ") + "..." if len(inf_para) > 220 else inf_para
+        quote_text = f"[{entry_id}] {title}\n\n{snippet}\n\n{canonical_url}"
+
+        status_html = ""
+        if entry.get("status"):
+            status_html = f'<span class="status-pill">Status: {html.escape(str(entry["status"]))}</span>'
+
+        ctx = html.escape(str(entry.get("epoch_title", "")))
+        if entry.get("month_heading"):
+            ctx = f"{ctx} // {html.escape(str(entry['month_heading']))}"
+
+        body_html = format_intercept_body_html(body_raw)
+        signals_html = ""
+        if entry.get("signals"):
+            sig_items = []
+            for sig in entry["signals"]:
+                outlet = html.escape(str(sig.get("outlet", "")))
+                url = str(sig.get("url", "")).strip()
+                if url:
+                    safe_url = html.escape(url, quote=True)
+                    sig_items.append(
+                        f'<li><span class="sig-outlet">{outlet}</span>: '
+                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_url}</a></li>'
+                    )
+                else:
+                    sig_items.append(f"<li>{outlet}</li>")
+            signals_html = (
+                '<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div>'
+                f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
+            )
+
+        topics_html = ""
+        if entry.get("topics"):
+            pills = "".join(
+                f'<a class="topic-badge" href="../index.html?topic={html.escape(urllib.request.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
+                for tp in entry["topics"]
+            )
+            topics_html = f'<div class="tags">{pills}</div>'
+
+        # entries are sorted newest-first: idx + 1 is chronologically older, idx - 1 is newer
+        if idx + 1 < len(entries):
+            older = entries[idx + 1]
+            prev_link = (
+                f'<a href="./{html.escape(entry_slug(older["id"]))}.html">'
+                f'<span class="pager-dir">← Earlier Record ({html.escape(str(older["id"]))})</span>'
+                f'<span>{html.escape(str(older["title"]))}</span></a>'
+            )
+        else:
+            prev_link = "<div></div>"
+
+        if idx - 1 >= 0:
+            newer = entries[idx - 1]
+            next_link = (
+                f'<a class="pager-next" href="./{html.escape(entry_slug(newer["id"]))}.html">'
+                f'<span class="pager-dir">Newer Record ({html.escape(str(newer["id"]))}) →</span>'
+                f'<span>{html.escape(str(newer["title"]))}</span></a>'
+            )
+        else:
+            next_link = "<div></div>"
+
+        json_ld = json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "NewsArticle",
+                "headline": title,
+                "datePublished": published_iso,
+                "dateModified": published_iso,
+                "description": compact_desc,
+                "mainEntityOfPage": canonical_url,
+                "image": [f"{SITE_URL}/og-card.jpg"],
+                "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
+                "publisher": {"@type": "Organization", "name": "Directive 88-Alpha", "url": f"{SITE_URL}/"},
+            },
+            ensure_ascii=False,
+        ).replace("</", "<\\/")
+
+        epoch_key = str(entry.get("epoch_key", "VII"))
+        epoch_label = epochs_by_key.get(epoch_key, f"Epoch {epoch_key}")
+
+        page = (
+            ENTRY_PAGE_TEMPLATE.replace("{{PAGE_TITLE}}", html.escape(f"[{entry_id}] {title} // Directive 88-Alpha"))
+            .replace("{{OG_TITLE}}", html.escape(f"[{entry_id}] {title}"))
+            .replace("{{META_DESCRIPTION}}", html.escape(compact_desc, quote=True))
+            .replace("{{CANONICAL_URL}}", html.escape(canonical_url, quote=True))
+            .replace("{{PUBLISHED_ISO}}", html.escape(published_iso, quote=True))
+            .replace("{{JSON_LD}}", json_ld)
+            .replace("{{ENTRY_ID}}", html.escape(entry_id))
+            .replace("{{ENTRY_ID_ENC}}", html.escape(urllib.request.quote(entry_id), quote=True))
+            .replace("{{ENTRY_KIND}}", html.escape(kind))
+            .replace("{{KIND_LABEL}}", html.escape(kind_label))
+            .replace("{{STATUS_HTML}}", status_html)
+            .replace("{{ENTRY_DATE}}", html.escape(date_str))
+            .replace("{{DATE_RANGE}}", html.escape(date_range))
+            .replace("{{CONTEXT_LINE}}", ctx)
+            .replace("{{ENTRY_TITLE}}", html.escape(title))
+            .replace("{{BODY_HTML}}", body_html)
+            .replace("{{SIGNALS_HTML}}", signals_html)
+            .replace("{{TOPICS_HTML}}", topics_html)
+            .replace("{{EPOCH_KEY_ENC}}", html.escape(urllib.request.quote(epoch_key), quote=True))
+            .replace("{{EPOCH_LABEL}}", html.escape(epoch_label))
+            .replace("{{PREV_LINK}}", prev_link)
+            .replace("{{NEXT_LINK}}", next_link)
+            .replace("{{CANONICAL_JSON}}", json.dumps(canonical_url))
+            .replace("{{QUOTE_JSON}}", json.dumps(quote_text, ensure_ascii=False))
+        )
+        (entry_dir / filename).write_text(page, encoding="utf-8")
+
+    # Clean up stale entry files no longer present in archive_index
+    for existing in entry_dir.glob("*.html"):
+        if existing.name not in written_names:
+            existing.unlink()
+
+    return len(written_names)
+
+
 def build_rss_feed(
     archive_index: dict[str, Any],
     output_path: Path,
@@ -1633,13 +2300,13 @@ def build_rss_feed(
 
     feed_entries = [
         e for e in archive_index.get("entries", [])
-        if e.get("kind") in ("live", "internal_log", "historical")
+        if e.get("kind") in ("live", "daily_digest", "internal_log", "historical")
     ][:max_items]
 
     items_xml: list[str] = []
     for entry in feed_entries:
         entry_id = str(entry["id"])
-        link = f"{SITE_URL}/?entry={entry_id}"
+        link = entry_permalink_url(entry_id)
         title = f"[{entry_id}] {entry['title']}"
         sort_key = str(entry.get("sort_key", ""))
         if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", sort_key):
@@ -1698,13 +2365,14 @@ def render_rss_page(
     kind_labels = {
         "live": "Field Intercept · Live",
         "historical": "Field Intercept · Archive",
+        "daily_digest": "Daily Planetary Digest",
         "internal_log": "Observer Internal Log",
         "protocol": "Founding Protocol",
     }
 
     feed_entries = [
         e for e in archive_index.get("entries", [])
-        if e.get("kind") in ("live", "internal_log", "historical")
+        if e.get("kind") in ("live", "daily_digest", "internal_log", "historical")
     ][:max_items]
 
     cards: list[str] = []
@@ -1712,7 +2380,7 @@ def render_rss_page(
         entry_id = str(entry["id"])
         kind = str(entry.get("kind", "historical"))
         kind_label = kind_labels.get(kind, "Field Intercept")
-        link = f"./index.html?entry={html.escape(entry_id)}"
+        link = f"./entry/{html.escape(entry_slug(entry_id))}.html"
         date_range = html.escape(str(entry.get("date_range", entry.get("date", ""))))
         ctx = html.escape(str(entry.get("epoch_title", "")))
         if entry.get("month_heading"):
@@ -1821,12 +2489,13 @@ Sitemap: {SITE_URL}/sitemap.xml
     ]
 
     for entry in archive_index.get("entries", []):
-        eid = xml_escape(str(entry["id"]))
+        eid = str(entry["id"])
         edate = xml_escape(str(entry.get("date", generated_date)))
-        priority = "0.8" if entry.get("kind") in ("live", "internal_log") else "0.6"
+        priority = "0.85" if entry.get("kind") in ("live", "daily_digest", "internal_log") else "0.7"
+        loc = xml_escape(entry_permalink_url(eid))
         urls.append(
             f"""  <url>
-    <loc>{SITE_URL}/?entry={eid}</loc>
+    <loc>{loc}</loc>
     <lastmod>{edate}</lastmod>
     <priority>{priority}</priority>
   </url>"""
@@ -1855,6 +2524,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
+  <link rel="canonical" href="https://directive88.org/">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
   <style>
@@ -1922,7 +2592,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .terminal-shell {
-      max-width: 980px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -1930,9 +2600,130 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--surface);
       border: 1px solid var(--border-bright);
       border-top: 3px solid var(--accent);
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 1.5rem;
+      padding: 1.15rem 1.45rem;
+      margin-bottom: 1.1rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 1.1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+      margin-top: 0.75rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .telemetry-strip strong {
+      color: #edf7f3;
+      font-weight: 600;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .main-column {
+      min-width: 0;
+    }
+
+    .orbital-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: sticky;
+      top: 1.25rem;
+    }
+
+    .orbital-sidebar .internal-log-panel,
+    .orbital-sidebar .subscribe-panel,
+    .orbital-sidebar .otd-panel {
+      margin-bottom: 0;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1.05rem;
+    }
+
+    .sidebar-card-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .sidebar-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .sidebar-actions-stack button,
+    .sidebar-actions-stack a {
+      width: 100%;
+      text-align: left;
+    }
+
+    .advanced-filters-drawer {
+      display: none;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .advanced-filters-drawer.open {
+      display: block;
+    }
+
+    .filters-toggle-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .filters-toggle-btn:hover,
+    .filters-toggle-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .intercept-card.kind-daily_digest {
+      border-left-color: var(--cyan);
+      background: linear-gradient(90deg, rgba(95, 215, 230, 0.055), var(--surface) 38%);
+    }
+
+    .kind-daily_digest .log-id {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(95, 215, 230, 0.4);
+    }
+
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-title a:hover {
+      color: var(--accent);
     }
 
     .status-bar {
@@ -3304,6 +4095,16 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex: 1;
     }
 
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orbital-sidebar {
+        position: static;
+      }
+    }
+
     @media (max-width: 640px) {
       .chart-row {
         grid-template-columns: 112px 1fr 38px;
@@ -3326,6 +4127,16 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       .pill-btn {
         flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .orbital-sidebar {
+        position: static;
       }
     }
 
@@ -3364,28 +4175,13 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
-      <p class="station-subtitle">Exo-Observer Global News Archive: Objective Planetary Events &amp; Clinical Analysis (2019–Present)</p>
-      <div class="telemetry-grid">
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Current Epoch</span>
-          <span class="telemetry-value">{{CURRENT_EPOCH}}</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Temporal Quarter</span>
-          <span class="telemetry-value">{{CURRENT_QUARTER}}</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Archive Span</span>
-          <span class="telemetry-value">{{ARCHIVE_SPAN}}</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Indexed Records</span>
-          <span id="telemetry-record-counts" class="telemetry-value">{{TOTAL_RECORDS}} ({{LIVE_COUNT}} live today · {{ARCHIVED_COUNT}} archived)</span>
-        </div>
-        <div class="telemetry-cell">
-          <span class="telemetry-label">Last Telemetry Sync</span>
-          <span class="telemetry-value">{{LAST_SYNC}}</span>
-        </div>
+      <p class="station-subtitle">Daily world news reported by an orbiting alien anthropologist — verified facts from 29 global outlets separated from clinical <span class="inference-tag">[Inference]</span>, archived continuously since December 2019.</p>
+      <div class="telemetry-strip">
+        <span>Epoch: <strong>{{CURRENT_EPOCH}}</strong></span>
+        <span>Quarter: <strong>{{CURRENT_QUARTER}}</strong></span>
+        <span>Records: <strong id="telemetry-record-counts">{{TOTAL_RECORDS}} ({{LIVE_COUNT}} live today · {{ARCHIVED_COUNT}} archived)</strong></span>
+        <span>Span: <strong>{{ARCHIVE_SPAN}}</strong></span>
+        <span>Sync: <strong>{{LAST_SYNC}}</strong></span>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
         <span class="pref-group">
@@ -3415,154 +4211,161 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="telemetry-chart" class="telemetry-chart"></div>
     </section>
 
-    <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
-      <div class="internal-log-header">
-        <div class="internal-log-eyebrow">
-          <span class="internal-log-kicker">Latest Observer Internal Log</span>
-          <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">{{LATEST_INTERNAL_ID}}</span>
-          <span id="featured-log-status" class="status-pill">{{LATEST_INTERNAL_STATUS}}</span>
-        </div>
-        <div class="internal-log-actions">
-          <button type="button" id="view-all-internal-btn" class="internal-log-btn">View All Internal Logs ({{INTERNAL_LOG_COUNT}})</button>
-          <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
-        </div>
-      </div>
-      <div id="featured-log-body" class="internal-log-body">
-        <div class="internal-log-meta-line">
-          <span id="featured-log-epoch">{{LATEST_INTERNAL_EPOCH}}</span>
-          <time id="featured-log-date">{{LATEST_INTERNAL_DATE_RANGE}}</time>
-        </div>
-        <h2 id="featured-log-title" class="internal-log-title">{{LATEST_INTERNAL_TITLE}}</h2>
-        <div id="featured-log-content">{{LATEST_INTERNAL_BODY_HTML}}</div>
-        <div class="internal-log-footer">
-          <span>Weekly Synthesis Cadence: Every Sunday ≥18:00 UTC</span>
-          <span id="next-synthesis-label">Next Scheduled: {{NEXT_INTERNAL_SCHEDULE}}</span>
-        </div>
-      </div>
-    </section>
+    <div class="workspace-grid">
+      <div class="main-column">
+        <section class="search-console" aria-label="Archive Search Console" style="padding:1rem 1.15rem;margin-bottom:1rem;">
+          <div class="search-input-row" style="margin-bottom:0.75rem;">
+            <div class="search-input-wrap">
+              <span class="search-prompt" aria-hidden="true">&gt;</span>
+              <input
+                type="search"
+                id="archive-search"
+                class="search-input"
+                placeholder='Search 2019–present (press /): Wuhan, Artemis II, "Digital Cave", 88.I.11.3...'
+                autocomplete="off"
+                aria-label="Search full Directive 88-Alpha archive"
+              >
+              <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+            </div>
+            <button type="button" id="toggle-filters-btn" class="filters-toggle-btn" aria-expanded="false">Filters</button>
+          </div>
 
-    <section id="subscribe-panel" class="subscribe-panel" aria-label="Weekly Observer Internal Log Email Signup">
-      <div class="subscribe-header">
-        <span class="subscribe-kicker">Weekly Transmission Uplink // Free Email Dispatch</span>
-        <span class="subscribe-note">Sundays 18:00 UTC · Zero trackers · Unsubscribe anytime</span>
-      </div>
-      <p class="subscribe-desc">Receive the weekly <strong>Observer Internal Log</strong> and the sharpest planetary signals directly in your inbox.</p>
-      <form id="subscribe-form" class="subscribe-form" novalidate>
-        <input type="text" name="website" id="subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input
-          type="email"
-          id="subscribe-email"
-          class="subscribe-input"
-          placeholder="operator@domain.com"
-          required
-          autocomplete="email"
-          aria-label="Email address for weekly Observer Internal Log"
-        >
-        <button type="submit" id="subscribe-submit" class="subscribe-submit">Subscribe</button>
-      </form>
-      <div id="subscribe-status" class="subscribe-status" aria-live="polite"></div>
-    </section>
+          <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch" style="margin-bottom:0;"></div>
 
-    <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
-      <div class="otd-header">
-        <span id="otd-kicker" class="otd-kicker">On This Day in the Archive</span>
-        <button type="button" id="toggle-otd-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
-      </div>
-      <ul id="otd-list" class="otd-list"></ul>
-    </section>
+          <div id="advanced-filters-drawer" class="advanced-filters-drawer">
+            <div class="controls-grid">
+              <div class="control-field">
+                <label for="topic-filter">News Topic</label>
+                <select id="topic-filter" class="control-select">
+                  <option value="ALL">All Global Topics</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="kind-filter">Record Type</label>
+                <select id="kind-filter" class="control-select">
+                  <option value="ALL">All Record Types</option>
+                  <option value="live">Live Field Intercepts (Today)</option>
+                  <option value="daily_digest">Daily Planetary Digests</option>
+                  <option value="historical">Archived Intercepts (2020–{{MAX_YEAR}})</option>
+                  <option value="internal_log">Observer Internal Logs</option>
+                  <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="date-from">From Date</label>
+                <input type="date" id="date-from" class="control-date" min="{{MIN_DATE}}" max="{{MAX_DATE}}">
+              </div>
+              <div class="control-field">
+                <label for="date-to">To Date</label>
+                <input type="date" id="date-to" class="control-date" min="{{MIN_DATE}}" max="{{MAX_DATE}}">
+              </div>
+              <div class="control-field">
+                <label for="sort-order">Timeline Order</label>
+                <select id="sort-order" class="control-select">
+                  <option value="desc">Newest First ({{MAX_YEAR}} → 2019)</option>
+                  <option value="asc">Chronological (2019 → {{MAX_YEAR}})</option>
+                </select>
+              </div>
+            </div>
 
-    <section class="search-console" aria-label="Archive Search Console">
-      <div class="console-header">
-        <span class="console-title">Full Archive Query Interface (2019–Present)</span>
-        <div class="console-actions">
-          <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing</button>
-          <button type="button" id="random-entry-btn" class="util-btn">Orbital Recall</button>
-          <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs ({{INTERNAL_LOG_COUNT}})</button>
-          <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
+            <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
+              <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
+              <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="focus-banner" class="focus-banner" aria-live="polite">
+          <span id="focus-banner-text">Focused Record View</span>
+          <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
         </div>
-      </div>
 
-      <div class="search-input-row">
-        <div class="search-input-wrap">
-          <span class="search-prompt" aria-hidden="true">&gt;</span>
-          <input
-            type="search"
-            id="archive-search"
-            class="search-input"
-            placeholder='Search full archive (press /): e.g. Wuhan, Artemis II, "Digital Cave", GPT-4, 88.I.11.3...'
-            autocomplete="off"
-            aria-label="Search full Directive 88-Alpha archive"
-          >
-          <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+        <div id="epoch-banner" class="epoch-banner" aria-live="polite">
+          <div id="epoch-banner-title" class="epoch-banner-title"></div>
+          <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
         </div>
-      </div>
 
-      <span class="filter-section-label">Filter by Epoch / Earth Cycle</span>
-      <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch"></div>
-
-      <div class="controls-grid">
-        <div class="control-field">
-          <label for="topic-filter">News Topic</label>
-          <select id="topic-filter" class="control-select">
-            <option value="ALL">All Global Topics</option>
-          </select>
+        <div class="feed-section-header">
+          <span id="results-summary" class="results-count">Loading full archive index...</span>
+          <div class="view-switcher" role="group" aria-label="Display Mode">
+            <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
+            <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
+          </div>
         </div>
-        <div class="control-field">
-          <label for="kind-filter">Record Type</label>
-          <select id="kind-filter" class="control-select">
-            <option value="ALL">All Record Types</option>
-            <option value="live">Live Field Intercepts (Today)</option>
-            <option value="historical">Archived Intercepts (2020–{{MAX_YEAR}})</option>
-            <option value="internal_log">Observer Internal Logs</option>
-            <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
-          </select>
-        </div>
-        <div class="control-field">
-          <label for="date-from">From Date</label>
-          <input type="date" id="date-from" class="control-date" min="{{MIN_DATE}}" max="{{MAX_DATE}}">
-        </div>
-        <div class="control-field">
-          <label for="date-to">To Date</label>
-          <input type="date" id="date-to" class="control-date" min="{{MIN_DATE}}" max="{{MAX_DATE}}">
-        </div>
-        <div class="control-field">
-          <label for="sort-order">Timeline Order</label>
-          <select id="sort-order" class="control-select">
-            <option value="desc">Newest First ({{MAX_YEAR}} → 2019)</option>
-            <option value="asc">Chronological (2019 → {{MAX_YEAR}})</option>
-          </select>
-        </div>
-      </div>
 
-      <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
-        <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
-        <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
-      </div>
-    </section>
-
-    <div id="focus-banner" class="focus-banner" aria-live="polite">
-      <span id="focus-banner-text">Focused Record View</span>
-      <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
-    </div>
-
-    <div id="epoch-banner" class="epoch-banner" aria-live="polite">
-      <div id="epoch-banner-title" class="epoch-banner-title"></div>
-      <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
-    </div>
-
-    <div class="feed-section-header">
-      <span id="results-summary" class="results-count">Loading full archive index...</span>
-      <div class="view-switcher" role="group" aria-label="Display Mode">
-        <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
-        <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
-      </div>
-    </div>
-
-    <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
+        <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
 {{FALLBACK_CARDS}}
-    </section>
+        </section>
 
-    <div id="pagination-bar" class="pagination-bar"></div>
+        <div id="pagination-bar" class="pagination-bar"></div>
+      </div>
+
+      <aside class="orbital-sidebar" aria-label="Orbital Tools and Subscriptions">
+        <section id="subscribe-panel" class="subscribe-panel" aria-label="Weekly Observer Internal Log Email Signup">
+          <div class="subscribe-header">
+            <span class="subscribe-kicker">Weekly Email Dispatch</span>
+            <span class="subscribe-note">Sundays 18:00 UTC · Free</span>
+          </div>
+          <p class="subscribe-desc">Get the weekly <strong>Observer Internal Log</strong> and the sharpest planetary signals in your inbox. Zero trackers.</p>
+          <form id="subscribe-form" class="subscribe-form" novalidate style="flex-direction:column;">
+            <input type="text" name="website" id="subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input
+              type="email"
+              id="subscribe-email"
+              class="subscribe-input"
+              placeholder="operator@domain.com"
+              required
+              autocomplete="email"
+              aria-label="Email address for weekly Observer Internal Log"
+            >
+            <button type="submit" id="subscribe-submit" class="subscribe-submit">Subscribe Free</button>
+          </form>
+          <div id="subscribe-status" class="subscribe-status" aria-live="polite"></div>
+        </section>
+
+        <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
+          <div class="internal-log-header" style="margin-bottom:0.55rem;">
+            <div class="internal-log-eyebrow">
+              <span class="internal-log-kicker">Latest Internal Log</span>
+              <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">{{LATEST_INTERNAL_ID}}</span>
+            </div>
+            <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="false">Expand</button>
+          </div>
+          <div style="font-size:0.78rem;color:#f0faf6;font-weight:700;margin-bottom:0.35rem;">{{LATEST_INTERNAL_TITLE}}</div>
+          <div style="font-size:0.71rem;color:var(--text-muted);margin-bottom:0.55rem;">
+            <span id="featured-log-status">{{LATEST_INTERNAL_STATUS}}</span> · <time id="featured-log-date">{{LATEST_INTERNAL_DATE_RANGE}}</time>
+          </div>
+          <div id="featured-log-body" class="internal-log-body collapsed">
+            <div class="internal-log-meta-line">
+              <span id="featured-log-epoch">{{LATEST_INTERNAL_EPOCH}}</span>
+            </div>
+            <div id="featured-log-content">{{LATEST_INTERNAL_BODY_HTML}}</div>
+            <div class="internal-log-footer">
+              <span id="next-synthesis-label">Next: {{NEXT_INTERNAL_SCHEDULE}}</span>
+            </div>
+          </div>
+          <button type="button" id="view-all-internal-btn" class="internal-log-btn" style="width:100%;margin-top:0.5rem;">View All Internal Logs ({{INTERNAL_LOG_COUNT}})</button>
+        </section>
+
+        <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
+          <div class="otd-header">
+            <span id="otd-kicker" class="otd-kicker">On This Day in the Archive</span>
+            <button type="button" id="toggle-otd-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
+          </div>
+          <ul id="otd-list" class="otd-list"></ul>
+        </section>
+
+        <section class="sidebar-card" aria-label="Quick Archive Jumps">
+          <div class="sidebar-card-title">Quick Orbital Jumps</div>
+          <div class="sidebar-actions-stack">
+            <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing View</button>
+            <button type="button" id="random-entry-btn" class="util-btn">Orbital Recall (Random Entry)</button>
+            <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs ({{INTERNAL_LOG_COUNT}})</button>
+            <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
+          </div>
+        </section>
+      </aside>
+    </div>
 
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
@@ -3631,9 +4434,18 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const KIND_LABELS = {
         live: "Field Intercept · Live",
         historical: "Field Intercept · Archive",
+        daily_digest: "Daily Planetary Digest",
         internal_log: "Observer Internal Log",
         protocol: "Founding Protocol",
       };
+
+      function entrySlug(id) {
+        return String(id || "entry").trim().replace(/[^A-Za-z0-9._-]/g, "_");
+      }
+
+      function entryPermalink(id) {
+        return `${window.location.origin}/entry/${entrySlug(id)}.html`;
+      }
 
       const GLOSSARY_DEFS = [
         { pattern: /\bPrimary Shells?\b/gi, def: "Primary Shell — The human biological body." },
@@ -3673,6 +4485,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const els = {
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
+        toggleFilters: document.getElementById("toggle-filters-btn"),
+        filtersDrawer: document.getElementById("advanced-filters-drawer"),
         jumpCovid: document.getElementById("jump-covid-btn"),
         todayBriefing: document.getElementById("today-briefing-btn"),
         randomEntry: document.getElementById("random-entry-btn"),
@@ -3872,6 +4686,17 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (els.filterInternalLogs) {
           els.filterInternalLogs.classList.toggle("active", state.kind === "internal_log");
         }
+        if (els.toggleFilters) {
+          const activeFilterCount =
+            (state.topic !== "ALL" ? 1 : 0) +
+            (state.kind !== "ALL" ? 1 : 0) +
+            (state.tag ? 1 : 0) +
+            (state.dateFrom ? 1 : 0) +
+            (state.dateTo ? 1 : 0) +
+            (state.sort !== "desc" ? 1 : 0);
+          els.toggleFilters.textContent = activeFilterCount > 0 ? `Filters (${activeFilterCount})` : "Filters";
+          els.toggleFilters.classList.toggle("active", activeFilterCount > 0 || (els.filtersDrawer && els.filtersDrawer.classList.contains("open")));
+        }
         if (els.viewStreamBtn && els.viewDailyBtn) {
           els.viewStreamBtn.classList.toggle("active", state.view === "stream");
           els.viewDailyBtn.classList.toggle("active", state.view === "daily");
@@ -4001,7 +4826,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               </div>
             </header>
             <div class="card-context">${contextParts.join(" // ")}</div>
-            <h2 class="card-title">${highlightText(entry.title, tokens, false)}</h2>
+            <h2 class="card-title"><a href="./entry/${escapeHtml(entrySlug(entry.id))}.html">${highlightText(entry.title, tokens, false)}</a></h2>
             <div class="card-body">${bodyHtml}${signalsHtml}</div>
             ${tagsHtml}
           </article>`;
@@ -4394,7 +5219,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const id = quoteBtn.dataset.quote;
           const entry = state.index.entries.find((e) => e.id === id);
           if (entry) {
-            const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
+            const url = entryPermalink(id);
             const paras = String(entry.body || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
             const inf = paras.find((p) => p.startsWith("[Inference]")) || paras[0] || "";
             const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/[.,;:\s]+$/, "") + "..." : inf;
@@ -4423,7 +5248,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const shareBtn = ev.target.closest(".share-btn[data-share]");
         if (shareBtn) {
           const id = shareBtn.dataset.share;
-          const url = `${window.location.origin}${window.location.pathname}?entry=${encodeURIComponent(id)}`;
+          const url = entryPermalink(id);
           copyTextToClipboard(url);
           const orig = shareBtn.textContent;
           shareBtn.textContent = "Copied!";
@@ -4591,6 +5416,14 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       if (els.viewAllInternal) {
         els.viewAllInternal.addEventListener("click", () => showInternalLogs(true));
+      }
+
+      if (els.toggleFilters && els.filtersDrawer) {
+        els.toggleFilters.addEventListener("click", () => {
+          const isOpen = els.filtersDrawer.classList.toggle("open");
+          els.toggleFilters.setAttribute("aria-expanded", String(isOpen));
+          syncControlValues();
+        });
       }
 
       if (els.toggleInternal && els.featuredLogBody) {
@@ -5048,6 +5881,16 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Only generate a weekly Observer Internal Log from existing intercepts and rebuild the site.",
     )
+    parser.add_argument(
+        "--daily-digest",
+        action="store_true",
+        help="Force-generate a Daily Planetary Digest after harvesting the field intercept.",
+    )
+    parser.add_argument(
+        "--daily-digest-only",
+        action="store_true",
+        help="Only generate a Daily Planetary Digest from existing intercepts and rebuild the site.",
+    )
     args = parser.parse_args(argv)
 
     load_local_env(ENV_PATH)
@@ -5063,7 +5906,7 @@ def main(argv: list[str] | None = None) -> int:
             save_state(STATE_PATH, state)
     protocol: str | None = None
 
-    if not args.render_only and not args.internal_log_only:
+    if not args.render_only and not args.internal_log_only and not args.daily_digest_only:
         protocol = load_protocol(PROTOCOL_PATH)
 
         print(f"[INFO] Harvesting global telemetry signals from {len(FEEDS)} feeds...")
@@ -5075,29 +5918,33 @@ def main(argv: list[str] | None = None) -> int:
 
         prompt = build_prompt(signals, state, utc_now)
         intercept_text, model_used = generate_intercept(protocol, prompt)
-        print(f"[INFO] Field intercept generated via {model_used}.")
+        skip_reason = parse_skip_response(intercept_text)
+        if skip_reason:
+            print(f"[INFO] Novelty gate triggered via {model_used}: skipped intercept ({skip_reason})")
+        else:
+            print(f"[INFO] Field intercept generated via {model_used}.")
 
-        log_path = append_markdown_log(LOGS_DIR, utc_now, state, intercept_text, model_used)
-        print(f"[INFO] Appended dossier log: {log_path.relative_to(BASE_DIR)}")
+            log_path = append_markdown_log(LOGS_DIR, utc_now, state, intercept_text, model_used)
+            print(f"[INFO] Appended dossier log: {log_path.relative_to(BASE_DIR)}")
 
-        record = {
-            "timestamp": utc_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "summary": extract_summary(intercept_text),
-            "full_text": intercept_text,
-        }
-        state["recent_intercepts"].append(record)
-        state["recent_intercepts"] = state["recent_intercepts"][-MAX_RECENT_INTERCEPTS:]
-        _, cited_signals = split_body_and_signals(intercept_text)
-        for sig in cited_signals:
-            url = sig.get("url", "").strip()
-            if url and url not in state["recent_urls"]:
-                state["recent_urls"].append(url)
-        state["recent_urls"] = state["recent_urls"][-MAX_RECENT_URLS:]
-        save_state(STATE_PATH, state)
-        print(
-            f"[INFO] Updated state.json ({len(state['recent_intercepts'])} buffered intercepts, "
-            f"{len(state['recent_urls'])} tracked URLs)."
-        )
+            record = {
+                "timestamp": utc_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "summary": extract_summary(intercept_text),
+                "full_text": intercept_text,
+            }
+            state["recent_intercepts"].append(record)
+            state["recent_intercepts"] = state["recent_intercepts"][-MAX_RECENT_INTERCEPTS:]
+            _, cited_signals = split_body_and_signals(intercept_text)
+            for sig in cited_signals:
+                url = sig.get("url", "").strip()
+                if url and url not in state["recent_urls"]:
+                    state["recent_urls"].append(url)
+            state["recent_urls"] = state["recent_urls"][-MAX_RECENT_URLS:]
+            save_state(STATE_PATH, state)
+            print(
+                f"[INFO] Updated state.json ({len(state['recent_intercepts'])} buffered intercepts, "
+                f"{len(state['recent_urls'])} tracked URLs)."
+            )
 
     if not args.render_only:
         live_intercepts = load_all_live_intercepts(
@@ -5105,6 +5952,47 @@ def main(argv: list[str] | None = None) -> int:
             state,
             current_date_iso=utc_now.strftime("%Y-%m-%d"),
         )
+
+        # Daily Planetary Digest (auto at >=22:00 UTC with >=3 intercepts, or forced)
+        force_digest = args.daily_digest or args.daily_digest_only
+        target_digest_date = determine_daily_digest_target_date(
+            state,
+            utc_now,
+            live_intercepts,
+            DIGESTS_DIR,
+            force=force_digest,
+        )
+        if target_digest_date:
+            if protocol is None:
+                protocol = load_protocol(PROTOCOL_PATH)
+            day_items = [e for e in live_intercepts if e["date"] == target_digest_date]
+            if day_items:
+                print(
+                    f"[INFO] Synthesising Daily Planetary Digest for {target_digest_date} "
+                    f"from {len(day_items)} intercepts..."
+                )
+                dg_prompt = build_daily_digest_prompt(target_digest_date, day_items, state, utc_now)
+                raw_dg, dg_model = generate_intercept(protocol, dg_prompt)
+                dg_headline, dg_body = extract_live_headline_and_body(
+                    raw_dg,
+                    f"Daily Planetary Digest: {target_digest_date}",
+                )
+                dg_path = write_daily_digest_markdown(
+                    DIGESTS_DIR,
+                    target_digest_date,
+                    utc_now,
+                    state,
+                    dg_headline,
+                    dg_body,
+                    dg_model,
+                    len(day_items),
+                )
+                state["last_daily_digest_date"] = target_digest_date
+                save_state(STATE_PATH, state)
+                print(f"[INFO] Wrote Daily Planetary Digest: {dg_path.relative_to(BASE_DIR)}")
+        elif force_digest:
+            print("[WARN] No intercepts available to synthesise a Daily Planetary Digest.", file=sys.stderr)
+
         force_internal = args.internal_log or args.internal_log_only
         target_week = determine_internal_log_target_week(
             state,
@@ -5171,6 +6059,9 @@ def main(argv: list[str] | None = None) -> int:
         f"{archive_index['historical_count']} archived intercepts, "
         f"{archive_index['internal_log_count']} internal logs)."
     )
+
+    entry_pages_count = render_entry_pages(archive_index, ENTRY_DIR)
+    print(f"[INFO] Generated {entry_pages_count} static entry SEO pages in {ENTRY_DIR.relative_to(BASE_DIR)}/")
 
     build_rss_feed(archive_index, FEED_PATH)
     print(f"[INFO] Generated RSS feed: {FEED_PATH.relative_to(BASE_DIR)}")

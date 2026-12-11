@@ -1,4 +1,5 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SITE_URL = "https://directive88.org";
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -10,19 +11,104 @@ function jsonResponse(payload, status = 200) {
   });
 }
 
+function generateToken() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function sendWelcomeEmail(env, toEmail, token) {
+  const apiKey = env.RESEND_API_KEY;
+  if (!apiKey) return { sent: false, reason: "RESEND_API_KEY not configured" };
+
+  const fromAddress = env.EMAIL_FROM || "Observer Unit 11-Gamma <dispatch@directive88.org>";
+  const unsubUrl = `${SITE_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`;
+
+  const textBody = [
+    "DIRECTIVE 88-ALPHA // ORBITAL UPLINK CONFIRMED",
+    "",
+    "Your signal address is now registered for the weekly Observer Internal Log.",
+    "",
+    "What you will receive:",
+    "- Every Sunday (18:00 UTC): Observer Unit 11-Gamma's clinical synthesis of the week's structural planetary shifts, plus the top verified global intercepts.",
+    "- Zero trackers, zero ads, plain-English empirical reporting separated from causal [Inference].",
+    "",
+    `Browse the full archive (Dec 2019 to present): ${SITE_URL}/`,
+    `RSS 2.0 Feed: ${SITE_URL}/rss.html`,
+    "",
+    `Unsubscribe with one click anytime: ${unsubUrl}`,
+  ].join("\n");
+
+  const htmlBody = `<!DOCTYPE html>
+<html lang="en-AU">
+<body style="margin:0;padding:24px;background:#070b0a;color:#d7e7e0;font-family:Consolas,'Courier New',monospace;line-height:1.6;">
+  <div style="max-width:600px;margin:0 auto;background:#0c1412;border:1px solid #2e6052;border-top:3px solid #45e6a8;padding:24px;">
+    <div style="font-size:11px;letter-spacing:0.1em;color:#45e6a8;text-transform:uppercase;margin-bottom:8px;">
+      DIRECTIVE 88-ALPHA // ORBITAL UPLINK CONFIRMED
+    </div>
+    <h1 style="margin:0 0 14px;font-size:20px;color:#f0faf6;">Welcome to Observer Unit 11-Gamma's Weekly Dispatch</h1>
+    <p style="margin:0 0 12px;font-size:14px;color:#d7e7e0;">
+      Your address is registered for the weekly <strong>Observer Internal Log</strong>, transmitted every Sunday after 18:00 UTC.
+    </p>
+    <p style="margin:0 0 16px;font-size:14px;color:#d7e7e0;">
+      Each transmission pairs empirical global reporting from 29 international outlets with detached anthropological
+      <span style="color:#f2c14e;background:rgba(242,193,78,0.14);padding:1px 5px;font-weight:700;">[Inference]</span>
+      and a curated briefing of the week's most consequential events.
+    </p>
+    <div style="margin:20px 0;">
+      <a href="${SITE_URL}/" style="display:inline-block;background:rgba(69,230,168,0.14);color:#45e6a8;border:1px solid #45e6a8;padding:10px 16px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;">
+        Open Live Archive (2019–Present)
+      </a>
+    </div>
+    <hr style="border:none;border-top:1px dashed #1e3a32;margin:20px 0;">
+    <p style="margin:0;font-size:12px;color:#84a498;">
+      Zero trackers · Zero ads · <a href="${SITE_URL}/rss.html" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
+      <a href="${unsubUrl}" style="color:#84a498;">Unsubscribe</a>
+    </p>
+  </div>
+</body>
+</html>`;
+
+  try {
+    const resp = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromAddress,
+        to: [toEmail],
+        subject: "Directive 88-Alpha // Orbital Uplink Confirmed",
+        html: htmlBody,
+        text: textBody,
+        headers: {
+          "List-Unsubscribe": `<${unsubUrl}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+      }),
+    });
+    return { sent: resp.ok, status: resp.status };
+  } catch (err) {
+    return { sent: false, reason: String(err?.message || err) };
+  }
+}
+
 export async function onRequestGet({ env }) {
   try {
     if (!env.SUBSCRIBERS_DB) {
       return jsonResponse({ ok: false, error: "Subscriber database not configured." }, 503);
     }
-    const row = await env.SUBSCRIBERS_DB.prepare("SELECT COUNT(*) AS total FROM subscribers").first();
+    const row = await env.SUBSCRIBERS_DB.prepare(
+      "SELECT COUNT(*) AS total FROM subscribers WHERE status = 'active'"
+    ).first();
     return jsonResponse({ ok: true, subscribers: Number(row?.total || 0) });
   } catch (err) {
     return jsonResponse({ ok: false, error: "Unable to query subscriber count." }, 500);
   }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   try {
     if (!env.SUBSCRIBERS_DB) {
       return jsonResponse({ ok: false, error: "Subscriber database not configured." }, 503);
@@ -48,30 +134,55 @@ export async function onRequestPost({ request, env }) {
     const source = typeof body?.source === "string" ? body.source.slice(0, 64) : "website";
     const country = request.cf?.country || "";
     const nowIso = new Date().toISOString();
+    const token = generateToken();
 
-    try {
-      await env.SUBSCRIBERS_DB.prepare(
-        "INSERT INTO subscribers (email, subscribed_at, source, country) VALUES (?, ?, ?, ?)"
-      )
-        .bind(rawEmail, nowIso, source, country)
-        .run();
+    const existing = await env.SUBSCRIBERS_DB.prepare(
+      "SELECT id, status, unsubscribe_token FROM subscribers WHERE email = ?"
+    )
+      .bind(rawEmail)
+      .first();
 
-      return jsonResponse({
-        ok: true,
-        status: "subscribed",
-        message: "Uplink confirmed. Weekly Observer Internal Log transmissions queued.",
-      });
-    } catch (dbErr) {
-      const msg = String(dbErr?.message || dbErr || "");
-      if (msg.toLowerCase().includes("unique")) {
+    if (existing) {
+      if (existing.status === "active") {
         return jsonResponse({
           ok: true,
           status: "already_subscribed",
           message: "Signal already registered for weekly Observer Internal Log dispatches.",
         });
       }
-      throw dbErr;
+      const nextToken = existing.unsubscribe_token || token;
+      await env.SUBSCRIBERS_DB.prepare(
+        "UPDATE subscribers SET status = 'active', subscribed_at = ?, unsubscribed_at = NULL, unsubscribe_token = ?, source = ?, country = ? WHERE id = ?"
+      )
+        .bind(nowIso, nextToken, source, country, existing.id)
+        .run();
+
+      const emailPromise = sendWelcomeEmail(env, rawEmail, nextToken);
+      if (typeof waitUntil === "function") waitUntil(emailPromise);
+      else await emailPromise;
+
+      return jsonResponse({
+        ok: true,
+        status: "resubscribed",
+        message: "Uplink restored. Weekly Observer Internal Log transmissions resumed.",
+      });
     }
+
+    await env.SUBSCRIBERS_DB.prepare(
+      "INSERT INTO subscribers (email, subscribed_at, source, country, status, unsubscribe_token) VALUES (?, ?, ?, ?, 'active', ?)"
+    )
+      .bind(rawEmail, nowIso, source, country, token)
+      .run();
+
+    const emailPromise = sendWelcomeEmail(env, rawEmail, token);
+    if (typeof waitUntil === "function") waitUntil(emailPromise);
+    else await emailPromise;
+
+    return jsonResponse({
+      ok: true,
+      status: "subscribed",
+      message: "Uplink confirmed. Weekly Observer Internal Log transmissions queued.",
+    });
   } catch (err) {
     return jsonResponse({ ok: false, error: "Transmission failed. Please try again shortly." }, 500);
   }

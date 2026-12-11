@@ -15,6 +15,16 @@ on:
         required: false
         default: false
         type: boolean
+      daily_digest_only:
+        description: "Only generate today's Daily Planetary Digest (skip RSS harvest)"
+        required: false
+        default: false
+        type: boolean
+      send_weekly_email:
+        description: "Force-dispatch the latest Observer Internal Log to D1 email subscribers"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -43,20 +53,38 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORCE_INTERNAL_LOG: ${{ inputs.generate_internal_log }}
           INTERNAL_LOG_ONLY: ${{ inputs.internal_log_only }}
+          DAILY_DIGEST_ONLY: ${{ inputs.daily_digest_only }}
         run: |
           if [ "$INTERNAL_LOG_ONLY" = "true" ]; then
             python agent.py --internal-log-only
+          elif [ "$DAILY_DIGEST_ONLY" = "true" ]; then
+            python agent.py --daily-digest-only
           elif [ "$FORCE_INTERNAL_LOG" = "true" ]; then
             python agent.py --internal-log
           else
             python agent.py
           fi
 
+      - name: Dispatch weekly email newsletter (when new Internal Log is ready)
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          FORCE_EMAIL: ${{ inputs.send_weekly_email }}
+        run: |
+          if [ "$FORCE_EMAIL" = "true" ]; then
+            python dispatch_newsletter.py --force
+          else
+            python dispatch_newsletter.py
+          fi
+
       - name: Commit and push updated archive
         run: |
           git config user.name "Observer Unit 11-Gamma [bot]"
           git config user.email "observer-11-gamma@users.noreply.github.com"
-          git add src/content/logs src/content/internal_logs site state.json
+          git add src/content/logs src/content/internal_logs src/content/digests site state.json
           if git diff --cached --quiet; then
             echo "No archive changes detected."
           else
