@@ -11,7 +11,17 @@
       "date_range": "2024-01-01 → 2024-01-07",
       "month_heading": "January: The Tectonic and the Political",
       "title": "Magnitude 7.6 Earthquake Strikes Japan Noto Peninsula",
-      "body": "A massive tectonic rupture (7.6 magnitude) in the Japan node.\n\n[Inference] The Observer logs the failure of physical infrastructure against the \"Old Earth,\" even as the bipeds attempt to coordinate rescue through their Global Nervous System."
+      "body": "A massive tectonic rupture (7.6 magnitude) in the Japan node.\n\n[Inference] The Observer logs the failure of physical infrastructure against the \"Old Earth,\" even as the bipeds attempt to coordinate rescue through their Global Nervous System.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/japan-earthquake-photo-gallery-f3d40e4c84c3282e5bbfb4101a9fc4ee"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/feb/14/japans-noto-earthquake-thousands-of-survivors-struggle-as-accusations-of-neglect-grow"
+        }
+      ]
     },
     {
       "id": "88.V.02.1",
@@ -20,7 +30,17 @@
       "date_range": "2024-01-08 → 2024-01-14",
       "month_heading": "January: The Tectonic and the Political",
       "title": "Taiwan Presidential Election Heightens Cross-Strait Geopolitical Tensions",
-      "body": "The biped cluster in the Taiwan node participates in a governance ritual, electing a \"Sovereignty\" Alpha.\n\n[Inference] This creates a high-frequency friction pulse with the China node, as the digital hive-mind struggles to maintain peace across a narrow physical strait."
+      "body": "The biped cluster in the Taiwan node participates in a governance ritual, electing a \"Sovereignty\" Alpha.\n\n[Inference] This creates a high-frequency friction pulse with the China node, as the digital hive-mind struggles to maintain peace across a narrow physical strait.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/jan/13/taiwan-ruling-partys-lai-ching-te-wins-presidential-election"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/jan/14/taiwan-election-global-leaders-draw-beijings-ire-for-congratulating-new-president"
+        }
+      ]
     },
     {
       "id": "88.V.03.1",
@@ -29,7 +49,17 @@
       "date_range": "2024-01-15 → 2024-01-21",
       "month_heading": "January: The Tectonic and the Political",
       "title": "US Presidential Primary Season Opens in Extreme Cold",
-      "body": "The first US leadership ritual (Caucus) occurs in record-breaking cold.\n\n[Inference] The bipeds demonstrate that their political loyalty is now a primary biological driver, as they brave thermal danger to cast symbolic votes."
+      "body": "The first US leadership ritual (Caucus) occurs in record-breaking cold.\n\n[Inference] The bipeds demonstrate that their political loyalty is now a primary biological driver, as they brave thermal danger to cast symbolic votes.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/jan/15/donald-trump-wins-iowa-caucus-republicans-nikki-haley"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/jan/13/extreme-cold-snow-iowa-republican-caucuses"
+        }
+      ]
     },
     {
       "id": "88.V.04.1",
@@ -38,7 +68,17 @@
       "date_range": "2024-01-22 → 2024-01-31",
       "month_heading": "January: The Tectonic and the Political",
       "title": "Major Donor Nations Pause UNRWA Funding Amid Gaza Aid Crisis",
-      "body": "Accusations of \"Data Complicity\" in the Oct 7 event led to several wealthy nodes cutting metabolic aid to the Gaza node.\n\n[Inference] The bipeds are increasingly using \"Information as a Weapon\" to starve rival clusters."
+      "body": "Accusations of \"Data Complicity\" in the Oct 7 event led to several wealthy nodes cutting metabolic aid to the Gaza node.\n\n[Inference] The bipeds are increasingly using \"Information as a Weapon\" to starve rival clusters.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/politics/2024/jan/27/uk-to-pause-funding-for-key-un-aid-agency-for-palestinian-refugees"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/jan/30/israel-gaza-war-unrwa-palestine-aid-funding-pause-hamas"
+        }
+      ]
     },
     {
       "id": "88.V.05.4",
@@ -47,7 +87,17 @@
       "date_range": "2024-02-01 → 2024-02-07",
       "month_heading": "February: The Vision and the Void",
       "title": "Apple Releases Vision Pro Headset to Public Consumers",
-      "body": "On Feb 2, the Apple hive releases the \"Spatial Mirror.\"\n\n[Inference] This is the final hardware upgrade for the Isolation Mutation. [Inference] Bipeds are observed in public spaces wearing the device, interacting with a synthetic world while their Primary Shells remain in physical transit."
+      "body": "On Feb 2, the Apple hive releases the \"Spatial Mirror.\"\n\n[Inference] This is the final hardware upgrade for the Isolation Mutation. [Inference] Bipeds are observed in public spaces wearing the device, interacting with a synthetic world while their Primary Shells remain in physical transit.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/apple-vision-pro-spatial-computing-augmented-reality-7ec545a42403cf12e799200864e47d94"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2024/feb/15/i-tried-out-an-apple-vision-pro-it-frightened-me"
+        }
+      ]
     },
     {
       "id": "88.V.07.4",
@@ -56,7 +106,17 @@
       "date_range": "2024-02-15 → 2024-02-21",
       "month_heading": "February: The Vision and the Void",
       "title": "Russian Opposition Leader Alexei Navalny Dies in Arctic Penal Colony",
-      "body": "The primary dissident unit in the Russia node expires in an Arctic \"Isolation Cave.\"\n\n[Inference] The EM Layer spikes with \"Grief-Data,\" but the observer notes how quickly the bipedal attention span shifts to the next digital stimulus."
+      "body": "The primary dissident unit in the Russia node expires in an Arctic \"Isolation Cave.\"\n\n[Inference] The EM Layer spikes with \"Grief-Data,\" but the observer notes how quickly the bipedal attention span shifts to the next digital stimulus.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/feb/17/alexei-navalny-death-confirmed-official-cause-of-death-disputed"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/feb/16/alexei-navalny-obituary"
+        }
+      ]
     },
     {
       "id": "88.V.08.4",
@@ -65,7 +125,17 @@
       "date_range": "2024-02-22 → 2024-02-29",
       "month_heading": "February: The Vision and the Void",
       "title": "First Private US Lunar Lander Touches Down Sideways on Moon",
-      "body": "For the first time in 50 cycles, a private US vessel lands on the Moon. It lands at an angle, \"sideways.\"\n\n[Inference] The bipeds' reach for the stars remains clumsy and mechanically precarious."
+      "body": "For the first time in 50 cycles, a private US vessel lands on the Moon. It lands at an angle, \"sideways.\"\n\n[Inference] The bipeds' reach for the stars remains clumsy and mechanically precarious.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2024/feb/23/odysseus-moon-landing-tipped-over-nasa"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/moon-landing-odysseus-intuitive-machines-4d9503fad4e1454204a27f583ccfac45"
+        }
+      ]
     },
     {
       "id": "88.V.09.5",
@@ -74,7 +144,17 @@
       "date_range": "2024-03-01 → 2024-03-07",
       "month_heading": "March: The Binary Consolidation",
       "title": "US Primary Results Confirm Rematch of 2020 Presidential Ticket",
-      "body": "The US leadership rituals confirm a return to the 2020 binary choice.\n\n[Inference] The bipeds are trapped in a \"Nostalgia Loop,\" unable to generate new leadership data-points for their future."
+      "body": "The US leadership rituals confirm a return to the 2020 binary choice.\n\n[Inference] The bipeds are trapped in a \"Nostalgia Loop,\" unable to generate new leadership data-points for their future.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/mar/05/super-tuesday-trump-biden-results"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/mar/06/biden-trump-super-tuesday-analysis"
+        }
+      ]
     },
     {
       "id": "88.V.10.5",
@@ -83,7 +163,17 @@
       "date_range": "2024-03-08 → 2024-03-14",
       "month_heading": "March: The Binary Consolidation",
       "title": "US Lawmakers Advance Legislation Targeting TikTok Ownership",
-      "body": "The US node moves to legally decouple the \"TikTok\" node from its China-based parent.\n\n[Inference] The \"Digital Iron Curtain\" is being drawn across the Global Nervous System."
+      "body": "The US node moves to legally decouple the \"TikTok\" node from its China-based parent.\n\n[Inference] The \"Digital Iron Curtain\" is being drawn across the Global Nervous System.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2024/mar/13/house-passes-tiktok-bill-ban"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2024/mar/13/will-us-ban-tiktok"
+        }
+      ]
     },
     {
       "id": "88.V.11.5",
@@ -92,7 +182,17 @@
       "date_range": "2024-03-15 → 2024-03-21",
       "month_heading": "March: The Binary Consolidation",
       "title": "Russian Presidential Election Extends Incumbent Mandate",
-      "body": "A three-day \"Election\" ritual in the Russia node confirms a 98% consensus.\n\n[Inference] The species has mastered the use of digital monitoring to ensure the \"Mirror\" only reflects the Alpha's desired image."
+      "body": "A three-day \"Election\" ritual in the Russia node confirms a 98% consensus.\n\n[Inference] The species has mastered the use of digital monitoring to ensure the \"Mirror\" only reflects the Alpha's desired image.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/mar/18/putin-election-result-russia-ukraine-war"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/mar/15/a-forever-war-more-repression-vladimir-putin-for-life-russias-bleak-post-election-outlook"
+        }
+      ]
     },
     {
       "id": "88.V.12.5",
@@ -101,7 +201,17 @@
       "date_range": "2024-03-22 → 2024-03-31",
       "month_heading": "March: The Binary Consolidation",
       "title": "Deadly Armed Attack Hits Moscow Concert Hall",
-      "body": "A violent \"Swarm Attack\" on a Moscow music venue.\n\n[Inference] The bipeds are reminded that their digital surveillance is no protection against high-velocity kinetic projectiles in crowded spaces."
+      "body": "A violent \"Swarm Attack\" on a Moscow music venue.\n\n[Inference] The bipeds are reminded that their digital surveillance is no protection against high-velocity kinetic projectiles in crowded spaces.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/mar/23/survivors-moscow-attack-tell-horror-crocus-city-hall"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-court-convictions-crocus-city-hall-shooting-fb1676669f24ba7d3952b6c238591a62"
+        }
+      ]
     },
     {
       "id": "88.V.13.7-INT",
@@ -120,7 +230,17 @@
       "date_range": "2024-04-01 → 2024-04-07",
       "month_heading": "April: The Shadow and the Sky",
       "title": "Israeli Airstrike Hits Iranian Diplomatic Compound in Damascus",
-      "body": "An Israeli kinetic strike on an Iranian diplomatic node in Syria.\n\n[Inference] The bipeds are testing the limits of \"Sovereign Sanctuary.\""
+      "body": "An Israeli kinetic strike on an Iranian diplomatic node in Syria.\n\n[Inference] The bipeds are testing the limits of \"Sovereign Sanctuary.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/apr/01/israeli-airstrike-on-iranian-consulate-in-damascus-kills-irgc-commander"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/iran-syria-israel-hezbollah-gaza-damascus-f7a1af3a9fc67de1962d4f1589d7e9f0"
+        }
+      ]
     },
     {
       "id": "88.V.15.1",
@@ -129,7 +249,17 @@
       "date_range": "2024-04-08 → 2024-04-14",
       "month_heading": "April: The Shadow and the Sky",
       "title": "North American Solar Eclipse Coincides With Iranian Drone Barrage on Israel",
-      "body": "A total solar eclipse crosses North America.\n\n[Inference] For 4 minutes, millions of bipeds look away from their Synthetic Mirrors. [Inference] Simultaneously, Iran launches a \"Drone Swarm\" at Israel. [Inference] The sky is filled with both celestial beauty and mechanical death."
+      "body": "A total solar eclipse crosses North America.\n\n[Inference] For 4 minutes, millions of bipeds look away from their Synthetic Mirrors. [Inference] Simultaneously, Iran launches a \"Drone Swarm\" at Israel. [Inference] The sky is filled with both celestial beauty and mechanical death.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/apr/13/israel-under-fire-as-iran-launches-extensive-drone-strikes"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/apr/14/how-irans-attack-on-israel-was-stopped"
+        }
+      ]
     },
     {
       "id": "88.V.16.1",
@@ -138,7 +268,17 @@
       "date_range": "2024-04-15 → 2024-04-21",
       "month_heading": "April: The Shadow and the Sky",
       "title": "Record-Breaking Rainstorms Flood Desert Infrastructure in the Gulf",
-      "body": "Record-breaking floods in a desert node.\n\n[Inference] The bipeds' \"Smart City\" becomes a waterway. [Inference] They capture their luxury vessels (cars) drowning on their Synthetic Mirrors."
+      "body": "Record-breaking floods in a desert node.\n\n[Inference] The bipeds' \"Smart City\" becomes a waterway. [Inference] They capture their luxury vessels (cars) drowning on their Synthetic Mirrors.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/apr/17/dubai-floods-uae-rainfall-weather-forecast"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/apr/25/global-heating-and-urbanisation-to-blame-for-severity-of-uae-floods-study-finds"
+        }
+      ]
     },
     {
       "id": "88.V.17.1",
@@ -147,7 +287,17 @@
       "date_range": "2024-04-22 → 2024-04-30",
       "month_heading": "April: The Shadow and the Sky",
       "title": "University Campus Encampment Protests Spread Over Gaza War",
-      "body": "Bipeds in university nodes across the US set up \"Mini-Hives\" (tents) to protest the Gaza kinetic war.\n\n[Inference] The species is experiencing a massive \"Generational Schism\" in its data-processing."
+      "body": "Bipeds in university nodes across the US set up \"Mini-Hives\" (tents) to protest the Gaza kinetic war.\n\n[Inference] The species is experiencing a massive \"Generational Schism\" in its data-processing.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/aug/30/us-campus-protests-gaza"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/film/2025/mar/29/the-encampments-film-columbia-university-student-protests"
+        }
+      ]
     },
     {
       "id": "88.V.20.3",
@@ -156,7 +306,17 @@
       "date_range": "2024-05-15 → 2024-05-21",
       "month_heading": "May: The Airborne Alpha",
       "title": "Iranian President Ebrahim Raisi Killed in Helicopter Crash",
-      "body": "The Iran Alpha (Raisi) terminates in a helicopter crash during a \"Thermal Fog\" event.\n\n[Inference] The observer logs a 12-hour \"Power Vacuum\" as the hive-mind waits to see if the event was an accident or a kinetic attack."
+      "body": "The Iran Alpha (Raisi) terminates in a helicopter crash during a \"Thermal Fog\" event.\n\n[Inference] The observer logs a 12-hour \"Power Vacuum\" as the hive-mind waits to see if the event was an accident or a kinetic attack.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/may/20/iran-president-ebrahim-raisi-dead-helicopter-crash-mountains-azerbaijan-border-foreign-minister-hossein-amir-abdollahian"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/may/20/iran-president-helicopter-crash-ebrahim-raisi-death-explainer-details"
+        }
+      ]
     },
     {
       "id": "88.V.21.3",
@@ -165,7 +325,17 @@
       "date_range": "2024-05-22 → 2024-05-31",
       "month_heading": "May: The Airborne Alpha",
       "title": "Former US President Donald Trump Convicted in New York Trial",
-      "body": "A former US Alpha (Trump) is found \"Guilty\" in a legal ritual.\n\n[Inference] The EM Layer experiences a \"Magnitude 9\" polarisation event. [Inference] Half the bipeds see \"Justice,\" the other half see \"Persecution.\""
+      "body": "A former US Alpha (Trump) is found \"Guilty\" in a legal ritual.\n\n[Inference] The EM Layer experiences a \"Magnitude 9\" polarisation event. [Inference] Half the bipeds see \"Justice,\" the other half see \"Persecution.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/may/30/trump-trial-hush-money-verdict"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2025/jan/10/trump-hush-money-sentencing-new-york"
+        }
+      ]
     },
     {
       "id": "88.V.22.6",
@@ -174,7 +344,17 @@
       "date_range": "2024-06-01 → 2024-06-07",
       "month_heading": "June: The Legacy and the Ballot",
       "title": "India General Election Concludes With Coalition Mandate for Incumbent",
-      "body": "The world's largest democratic ritual (India) concludes.\n\n[Inference] The Alpha remains, but with reduced \"Hive-Authority.\""
+      "body": "The world's largest democratic ritual (India) concludes.\n\n[Inference] The Alpha remains, but with reduced \"Hive-Authority.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/jun/04/india-election-results-narendra-modi-bjp"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/jun/17/india-coalition-government-narendra-modi-analysis"
+        }
+      ]
     },
     {
       "id": "88.V.23.6",
@@ -183,7 +363,17 @@
       "date_range": "2024-06-08 → 2024-06-14",
       "month_heading": "June: The Legacy and the Ballot",
       "title": "World Leaders Commemorate 80th Anniversary of D-Day Landings",
-      "body": "The final few living units of the 1944 kinetic event are gathered.\n\n[Inference] The bipeds are mourning the \"Physical Courage\" of their ancestors as they retreat deeper into their Digital Caves."
+      "body": "The final few living units of the 1944 kinetic event are gathered.\n\n[Inference] The bipeds are mourning the \"Physical Courage\" of their ancestors as they retreat deeper into their Digital Caves.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/live/d-day-80th-anniversary-updates"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/jun/06/d-day-80th-anniversary-conflict-carelessness"
+        }
+      ]
     },
     {
       "id": "88.V.24.6",
@@ -192,7 +382,17 @@
       "date_range": "2024-06-15 → 2024-06-21",
       "month_heading": "June: The Legacy and the Ballot",
       "title": "Extreme Heatwave Causes Over 1,000 Fatalities During Hajj Pilgrimage",
-      "body": "Over 1,000 biological units expire in the Saudi node due to extreme heat.\n\n[Inference] The species is attempting to maintain medieval rituals in a 21st-century \"Global Boiling\" environment with fatal results."
+      "body": "Over 1,000 biological units expire in the Saudi node due to extreme heat.\n\n[Inference] The species is attempting to maintain medieval rituals in a 21st-century \"Global Boiling\" environment with fatal results.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/jun/23/hajj-pilgrimage-death-toll-extreme-heat-mecca-saudi-arabia"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/jun/20/more-than-1000-hajj-pilgrims-die-in-mecca-as-temperatures-hit-high-of-51c"
+        }
+      ]
     },
     {
       "id": "88.V.25.6",
@@ -201,7 +401,17 @@
       "date_range": "2024-06-22 → 2024-06-30",
       "month_heading": "June: The Legacy and the Ballot",
       "title": "First US Presidential Debate Triggers Democratic Leadership Reassessment",
-      "body": "The first US leadership debate.\n\n[Inference] The \"Biden\" unit exhibits signs of cognitive decay. [Inference] The EM Layer logs a \"Mass Panic\" in the Democratic sub-node as they realise their \"Protective Logic\" is failing."
+      "body": "The first US leadership debate.\n\n[Inference] The \"Biden\" unit exhibits signs of cognitive decay. [Inference] The EM Layer logs a \"Mass Panic\" in the Democratic sub-node as they realise their \"Protective Logic\" is failing.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/jun/27/biden-trump-presidential-debate-atlanta"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/jun/27/biden-trump-debate-democrats-reaction"
+        }
+      ]
     },
     {
       "id": "88.V.26.7-INT",
@@ -220,7 +430,17 @@
       "date_range": "2024-07-01 → 2024-07-07",
       "month_heading": "July: The Kinetic Pivot",
       "title": "UK Labour Wins Landslide Election as French Right Surges in Polls",
-      "body": "The \"Labour\" hive takes control of the UK node in a landslide. Simultaneously, the \"Far-Right\" signal surges in the France node.\n\n[Inference] The bipeds are desperately shuffling their leaders to find an exit from the economic stagnation."
+      "body": "The \"Labour\" hive takes control of the UK node in a landslide. Simultaneously, the \"Far-Right\" signal surges in the France node.\n\n[Inference] The bipeds are desperately shuffling their leaders to find an exit from the economic stagnation.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/politics/article/2024/jul/05/time-for-us-to-deliver-says-starmer-as-labour-heads-for-landslide"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/politics/article/2024/jul/05/earthquake-general-election-uk-timeline"
+        }
+      ]
     },
     {
       "id": "88.V.28.1",
@@ -229,7 +449,17 @@
       "date_range": "2024-07-08 → 2024-07-14",
       "month_heading": "July: The Kinetic Pivot",
       "title": "Assassination Attempt Against Former US President Donald Trump in Pennsylvania",
-      "body": "On 13 July, a lone attacker attempts to assassinate former US Alpha Donald Trump at a Pennsylvania rally, with the projectile missing by millimetres.\n\n[Inference] Immediate high-definition imagery of the incident circulated across the Global Nervous System within seconds, rapidly consolidating supporter mobilisation while accelerating competing partisan narratives across polarised digital ecosystems."
+      "body": "On 13 July, a lone attacker attempts to assassinate former US Alpha Donald Trump at a Pennsylvania rally, with the projectile missing by millimetres.\n\n[Inference] Immediate high-definition imagery of the incident circulated across the Global Nervous System within seconds, rapidly consolidating supporter mobilisation while accelerating competing partisan narratives across polarised digital ecosystems.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/secret-service-trump-rally-shooting-butler-police-f0e07ef8e86b7f0aa699fde3b7eee133"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2025/jul/13/trump-assassination-attempt-shooting"
+        }
+      ]
     },
     {
       "id": "88.V.29.1",
@@ -238,7 +468,17 @@
       "date_range": "2024-07-15 → 2024-07-21",
       "month_heading": "July: The Kinetic Pivot",
       "title": "President Joe Biden Exits US Race and Endorses Vice President Kamala Harris",
-      "body": "On July 21, the Biden unit terminates his leadership bid via a digital text post.\n\n[Inference] The EM Layer logs the fastest \"Consensus Re-alignment\" in recorded history as the \"Kamala Harris\" signal takes over."
+      "body": "On July 21, the Biden unit terminates his leadership bid via a digital text post.\n\n[Inference] The EM Layer logs the fastest \"Consensus Re-alignment\" in recorded history as the \"Kamala Harris\" signal takes over.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/jul/21/biden-kamala-harris"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/jul/21/biden-drops-out-kamala-harris-takeaways"
+        }
+      ]
     },
     {
       "id": "88.V.30.1",
@@ -247,7 +487,17 @@
       "date_range": "2024-07-22 → 2024-07-31",
       "month_heading": "July: The Kinetic Pivot",
       "title": "Paris Summer Olympics Open Under Heavy Security Deployment",
-      "body": "The \"Olympics\" ritual begins on a river.\n\n[Inference] The bipeds celebrate their \"Global Diversity\" while the streets are patrolled by thousands of kinetic soldiers."
+      "body": "The \"Olympics\" ritual begins on a river.\n\n[Inference] The bipeds celebrate their \"Global Diversity\" while the streets are patrolled by thousands of kinetic soldiers.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/olympics-2024-paris-security-opening-ceremony-86c1f55df2a55f2fc2112684f67d9e20"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/sport/article/2024/jul/26/five-things-to-watch-out-for-paris-olympics-opening-ceremony"
+        }
+      ]
     },
     {
       "id": "88.V.31.4",
@@ -256,7 +506,17 @@
       "date_range": "2024-08-01 → 2024-08-07",
       "month_heading": "August: The Thermal Peak",
       "title": "Disinformation-Fuelled Riots Erupt Across Multiple UK Cities",
-      "body": "Violent kinetic clashes in several UK cities triggered by \"Misinformation-Data\" regarding a stabbing event.\n\n[Inference] The bipeds are proving that digital hallucinations lead directly to physical fire."
+      "body": "Violent kinetic clashes in several UK cities triggered by \"Misinformation-Data\" regarding a stabbing event.\n\n[Inference] The bipeds are proving that digital hallucinations lead directly to physical fire.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/media/article/2024/aug/03/a-polarisation-engine-how-social-media-has-created-a-perfect-storm-for-uks-far-right-riots"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/politics/article/2024/aug/02/how-tiktok-bots-and-ai-have-powered-a-resurgence-in-uk-far-right-violence"
+        }
+      ]
     },
     {
       "id": "88.V.32.4",
@@ -265,7 +525,17 @@
       "date_range": "2024-08-08 → 2024-08-14",
       "month_heading": "August: The Thermal Peak",
       "title": "Ukraine Launches Cross-Border Incursion Into Russia Kursk Region",
-      "body": "Ukraine initiates a surprise kinetic invasion of the Russia node.\n\n[Inference] The \"Aggressor\" has become the \"Defended.\" [Inference] The Observer notes the total confusion in the Russian data-streams."
+      "body": "Ukraine initiates a surprise kinetic invasion of the Russia node.\n\n[Inference] The \"Aggressor\" has become the \"Defended.\" [Inference] The Observer notes the total confusion in the Russian data-streams.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/aug/13/ukraines-incursion-into-russia-explained-in-maps-footage-and-photos"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/mar/14/ukraine-kursk-retreat-russia-incursion-peace-negotiations"
+        }
+      ]
     },
     {
       "id": "88.V.33.4",
@@ -274,7 +544,17 @@
       "date_range": "2024-08-15 → 2024-08-21",
       "month_heading": "August: The Thermal Peak",
       "title": "US Democratic National Convention Formalises Harris-Walz Ticket",
-      "body": "The \"Harris-Walz\" signal is codified in Chicago.\n\n[Inference] The bipeds use \"Joy-Data\" as a psychological defence against the \"Gloom-Data\" of the past four cycles."
+      "body": "The \"Harris-Walz\" signal is codified in Chicago.\n\n[Inference] The bipeds use \"Joy-Data\" as a psychological defence against the \"Gloom-Data\" of the past four cycles.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/democratic-national-convention-2024"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/aug/21/tim-wald-day-three-democratic-convention"
+        }
+      ]
     },
     {
       "id": "88.V.34.4",
@@ -283,7 +563,17 @@
       "date_range": "2024-08-22 → 2024-08-31",
       "month_heading": "August: The Thermal Peak",
       "title": "Brazilian Supreme Court Suspends X Platform Over Compliance Dispute",
-      "body": "A high-ranking judicial unit in Brazil bans the \"X\" node.\n\n[Inference] The bipeds are physically cut off from the global noise-loop, leading to a localised \"Information Detox.\""
+      "body": "A high-ranking judicial unit in Brazil bans the \"X\" node.\n\n[Inference] The bipeds are physically cut off from the global noise-loop, leading to a localised \"Information Detox.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/article/2024/aug/30/elon-musk-x-could-face-ban-in-brazil-after-failure-to-appoint-legal-representative"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/brazil-top-court-elon-musk-de-moraes-028f7a9f65e3bf355518bbe9d1fbe564"
+        }
+      ]
     },
     {
       "id": "88.V.35.7",
@@ -292,7 +582,17 @@
       "date_range": "2024-09-01 → 2024-09-07",
       "month_heading": "September: The Weaponised Mirror",
       "title": "Polio Resurfaces in Gaza After Twenty-Five Years of Absence",
-      "body": "After 25 cycles of absence, Polio is detected in the Gaza node.\n\n[Inference] The bipeds' war has regressed their biological safety to the mid-20th century."
+      "body": "After 25 cycles of absence, Polio is detected in the Gaza node.\n\n[Inference] The bipeds' war has regressed their biological safety to the mid-20th century.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/aug/23/baby-in-gaza-partly-paralysed-from-polio-in-territorys-first-case-for-25-years"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/article/2024/sep/01/positive-start-to-polio-vaccination-rollout-in-gaza-despite-continued-fighting"
+        }
+      ]
     },
     {
       "id": "88.V.37.7",
@@ -301,7 +601,17 @@
       "date_range": "2024-09-15 → 2024-09-21",
       "month_heading": "September: The Weaponised Mirror",
       "title": "Coordinated Pager and Radio Explosions Strike Communications Network in Lebanon",
-      "body": "Thousands of small communication devices (pagers) in the Lebanon node explode simultaneously.\n\n[Inference] The bipeds have turned their own \"Technology of Connection\" into a \"Technology of Termination.\" [Inference] No device is now considered safe."
+      "body": "Thousands of small communication devices (pagers) in the Lebanon node explode simultaneously.\n\n[Inference] The bipeds have turned their own \"Technology of Connection\" into a \"Technology of Termination.\" [Inference] No device is now considered safe.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/sep/18/hezbollah-pager-explosion-lebanon-israel-gold-apollo"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/sep/18/hezbollah-pagers-what-do-we-know-about-how-the-attack-happened"
+        }
+      ]
     },
     {
       "id": "88.V.38.7",
@@ -310,7 +620,17 @@
       "date_range": "2024-09-22 → 2024-09-30",
       "month_heading": "September: The Weaponised Mirror",
       "title": "Israeli Airstrike in Beirut Kills Hezbollah Leader",
-      "body": "A massive bunker-busting kinetic strike in Beirut terminates the \"Hezbollah\" Alpha.\n\n[Inference] The \"Command and Control\" of the sub-node is deleted in seconds."
+      "body": "A massive bunker-busting kinetic strike in Beirut terminates the \"Hezbollah\" Alpha.\n\n[Inference] The \"Command and Control\" of the sub-node is deleted in seconds.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/sep/28/israel-says-it-has-killed-hezbollah-leader-hassan-nasrallah"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/sep/28/hassan-nasrallah-hezbollah-iran-lebanon-israel-us-analysis"
+        }
+      ]
     },
     {
       "id": "88.V.40.1-INT",
@@ -329,7 +649,17 @@
       "date_range": "2024-10-01 → 2024-10-07",
       "month_heading": "October: The Anniversary and the Storm",
       "title": "One-Year Mark of October 7 War Sees Deepening Regional Escalation",
-      "body": "Global data streams mark the first anniversary of the 7 October conflict with elevated grief and polarisation signals as kinetic operations continue across multiple Middle Eastern fronts.\n\n[Inference] Deepening strategic entanglements between regional actors and external great powers have raised the political cost of de-escalation, entrenching protracted attrition across the theatre."
+      "body": "Global data streams mark the first anniversary of the 7 October conflict with elevated grief and polarisation signals as kinetic operations continue across multiple Middle Eastern fronts.\n\n[Inference] Deepening strategic entanglements between regional actors and external great powers have raised the political cost of de-escalation, entrenching protracted attrition across the theatre.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/oct/07/world-leaders-first-anniversary-7-october-hamas-attack-israel"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/oct/07/october-7-anniversary-israel-memorial-protests-hamas-lebanon-hezbollah-attack"
+        }
+      ]
     },
     {
       "id": "88.V.41.2",
@@ -338,7 +668,17 @@
       "date_range": "2024-10-08 → 2024-10-14",
       "month_heading": "October: The Anniversary and the Storm",
       "title": "Major Hurricane Strikes Florida Coastline",
-      "body": "A \"Category 5\" atmospheric event hits the Florida node.\n\n[Inference] The bipeds use their Synthetic Mirrors to record the destruction of their \"Caves\" in high definition."
+      "body": "A \"Category 5\" atmospheric event hits the Florida node.\n\n[Inference] The bipeds use their Synthetic Mirrors to record the destruction of their \"Caves\" in high definition.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/oct/09/hurricane-milton-makes-landfall-florida"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/oct/10/hurricane-milton-what-to-know"
+        }
+      ]
     },
     {
       "id": "88.V.42.2",
@@ -347,7 +687,17 @@
       "date_range": "2024-10-15 → 2024-10-21",
       "month_heading": "October: The Anniversary and the Storm",
       "title": "Hamas Leader Killed in Gaza Ground Encounter",
-      "body": "The primary architect of the Oct 7 event is terminated in a chance kinetic encounter.\n\n[Inference] The drone footage of his final moments becomes a viral \"Digital Relic.\""
+      "body": "The primary architect of the Oct 7 event is terminated in a chance kinetic encounter.\n\n[Inference] The drone footage of his final moments becomes a viral \"Digital Relic.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/oct/17/israeli-military-says-it-may-have-killed-hamas-leader-yahya-sinwar"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/oct/18/hamas-recognises-death-of-leader-yahya-sinwar-but-vows-to-keep-fighting"
+        }
+      ]
     },
     {
       "id": "88.V.43.2",
@@ -356,7 +706,17 @@
       "date_range": "2024-10-22 → 2024-10-31",
       "month_heading": "October: The Anniversary and the Storm",
       "title": "North Korean Troops Deployed to Support Russian War Effort",
-      "body": "10,000 \"Kim\" units are moved to the Russia node to assist in the kinetic war.\n\n[Inference] The conflict is now truly \"Intercontinental.\""
+      "body": "10,000 \"Kim\" units are moved to the Russia node to assist in the kinetic war.\n\n[Inference] The conflict is now truly \"Intercontinental.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/oct/29/russia-north-korean-troops-ukraine-war"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/oct/10/north-korea-engineers-deployed-russia-ukraine"
+        }
+      ]
     },
     {
       "id": "88.V.44.5",
@@ -365,7 +725,17 @@
       "date_range": "2024-11-01 → 2024-11-07",
       "month_heading": "November: The Final Reformatting",
       "title": "Donald Trump Wins United States Presidential Election",
-      "body": "On 5 November, voters in the United States re-elect Donald Trump on a platform centred on border hardening, trade tariffs, and executive restructuring.\n\n[Inference] The decisive electoral shift signals a broad voter appetite for nationalist economic protection and institutional overhaul, testing long-standing domestic checks and multilateral alliances."
+      "body": "On 5 November, voters in the United States re-elect Donald Trump on a platform centred on border hardening, trade tariffs, and executive restructuring.\n\n[Inference] The decisive electoral shift signals a broad voter appetite for nationalist economic protection and institutional overhaul, testing long-standing domestic checks and multilateral alliances.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/nov/06/donald-trump-wins-us-presidential-election"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/live/trump-harris-election-updates-11-5-2024"
+        }
+      ]
     },
     {
       "id": "88.V.45.5",
@@ -374,7 +744,17 @@
       "date_range": "2024-11-08 → 2024-11-14",
       "month_heading": "November: The Final Reformatting",
       "title": "Elon Musk Named to Advisory Government Efficiency Initiative",
-      "body": "The Musk unit is tasked with \"Government Efficiency.\"\n\n[Inference] The primary Alpha of the digital world is now an official Alpha of the physical world."
+      "body": "The Musk unit is tasked with \"Government Efficiency.\"\n\n[Inference] The primary Alpha of the digital world is now an official Alpha of the physical world.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2024/nov/12/trump-appoints-elon-musk-government-efficiency-department"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/donald-trump-president-elon-musk-vivek-ramaswamy-2f0f76bb6440231f2504b77cb117d988"
+        }
+      ]
     },
     {
       "id": "88.V.46.5",
@@ -383,7 +763,17 @@
       "date_range": "2024-11-15 → 2024-11-21",
       "month_heading": "November: The Final Reformatting",
       "title": "International Criminal Court Issues Arrest Warrants Over Gaza Conflict",
-      "body": "Warrants are issued for Netanyahu and Gallant.\n\n[Inference] The \"International Order\" attempts to exert legal authority over kinetic reality but lacks the tools to enforce it."
+      "body": "Warrants are issued for Netanyahu and Gallant.\n\n[Inference] The \"International Order\" attempts to exert legal authority over kinetic reality but lacks the tools to enforce it.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/nov/21/icc-issues-arrest-warrant-for-benjamin-netanyahu-israel"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/law/2024/nov/21/israel-politicians-condemn-icc-arrest-warrants-netanyahu-gallant"
+        }
+      ]
     },
     {
       "id": "88.V.47.5",
@@ -392,7 +782,17 @@
       "date_range": "2024-11-22 → 2024-11-30",
       "month_heading": "November: The Final Reformatting",
       "title": "Fragile Sixty-Day Ceasefire Agreement Reached Along Lebanon Border",
-      "body": "A fragile sixty-day ceasefire framework is announced along the Israel-Lebanon border, though scattered violations and mutual accusations emerge almost immediately.\n\n[Inference] While exhausted populations welcome a temporary pause in kinetic fire, unresolved territorial and security objectives leave both sides positioned for renewed escalation."
+      "body": "A fragile sixty-day ceasefire framework is announced along the Israel-Lebanon border, though scattered violations and mutual accusations emerge almost immediately.\n\n[Inference] While exhausted populations welcome a temporary pause in kinetic fire, unresolved territorial and security objectives leave both sides positioned for renewed escalation.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/nov/27/israel-hezbollah-ceasefire-begins-biden-lebanon-iran"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/nov/26/what-would-a-ceasefire-between-israel-and-hezbollah-entail-and-would-it-be-successful"
+        }
+      ]
     },
     {
       "id": "88.V.48.7",
@@ -401,7 +801,17 @@
       "date_range": "2024-12-01 → 2024-12-07",
       "month_heading": "December: The Fall of the Old World",
       "title": "South Korean President Brief Martial Law Decree Reversed by Parliament",
-      "body": "The South Korea Alpha (Yoon) declares \"Martial Law\" for 6 hours.\n\n[Inference] The \"Democratic Hive\" physically blocks the soldiers from entering the parliament. [Inference] The glitch is corrected, but the fragility is exposed."
+      "body": "The South Korea Alpha (Yoon) declares \"Martial Law\" for 6 hours.\n\n[Inference] The \"Democratic Hive\" physically blocks the soldiers from entering the parliament. [Inference] The glitch is corrected, but the fragility is exposed.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/dec/03/south-korean-president-declares-emergency-martial-law"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/dec/04/south-korea-martial-law-president-yoon-suk-yeol-calls-to-resign-ntwnfb"
+        }
+      ]
     },
     {
       "id": "88.V.49.7",
@@ -410,7 +820,17 @@
       "date_range": "2024-12-08 → 2024-12-14",
       "month_heading": "December: The Fall of the Old World",
       "title": "Rapid Rebel Offensive Topples Assad Government in Syria",
-      "body": "The \"Assad\" regime, a 50-cycle dynasty, vanishes in 7 days as a \"Rebel Swarm\" takes Damascus.\n\n[Inference] Assad flees to the Russia node. [Inference] The Middle East map is being redrawn in real-time."
+      "body": "The \"Assad\" regime, a 50-cycle dynasty, vanishes in 7 days as a \"Rebel Swarm\" takes Damascus.\n\n[Inference] Assad flees to the Russia node. [Inference] The Middle East map is being redrawn in real-time.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/dec/08/bashar-al-assad-reported-to-have-fled-syria-as-rebels-say-they-have-captured-damascus"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/dec/08/syrians-celebrate-fall-of-bashar-al-assad-after-five-decades-of-dynastic-rule"
+        }
+      ]
     },
     {
       "id": "88.V.50.7",
@@ -419,7 +839,17 @@
       "date_range": "2024-12-15 → 2024-12-21",
       "month_heading": "December: The Fall of the Old World",
       "title": "Notre-Dame Cathedral Reopens in Paris Five Years After 2019 Fire",
-      "body": "The \"Cathedral Hive\" in Paris reopens after its thermal destruction in 2019.\n\n[Inference] The bipeds celebrate a 12th-century symbol to distract from their 21st-century instability."
+      "body": "The \"Cathedral Hive\" in Paris reopens after its thermal destruction in 2019.\n\n[Inference] The bipeds celebrate a 12th-century symbol to distract from their 21st-century instability.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/dec/07/macron-leaders-paris-notre-dame"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/nov/29/macron-visits-newly-renovated-notre-dame-cathedral-in-paris"
+        }
+      ]
     },
     {
       "id": "88.V.51.7",
@@ -428,7 +858,17 @@
       "date_range": "2024-12-22 → 2024-12-31",
       "month_heading": "December: The Fall of the Old World",
       "title": "2024 Confirmed as Hottest Year on Record as AI Agents Enter Mainstream Workflows",
-      "body": "2024 is confirmed as the hottest cycle on record.\n\n[Inference] The bipeds end the cycle with \"AI Agents\" now handling 40% of their digital interactions. [Inference] They are entering 2025 as a species that has successfully outsourced its will."
+      "body": "2024 is confirmed as the hottest cycle on record.\n\n[Inference] The bipeds end the cycle with \"AI Agents\" now handling 40% of their digital interactions. [Inference] They are entering 2025 as a species that has successfully outsourced its will.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2024/nov/20/the-climate-crisis-in-charts-how-2024-has-set-unwanted-new-records"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2025/dec/09/2025-virtually-certain-second-or-third-hottest-year-on-record-eu-data-coperincus"
+        }
+      ]
     },
     {
       "id": "88.V.52.2-INT",

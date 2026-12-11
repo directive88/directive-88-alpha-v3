@@ -11,7 +11,17 @@
       "date_range": "2025-01-01 → 2025-01-07",
       "month_heading": "January: The Fortress Logic",
       "title": "Incoming US Administration Signals 25% Tariffs on Canada and Mexico",
-      "body": "The incoming US administration signals a proposed 25% tariff on imports from neighbouring Mexico and Canada, triggering immediate supply-chain volatility across North American markets.\n\n[Inference] Leveraging trade duties as an instrument of executive policy marks a decisive break from decades of frictionless continental integration, forcing corporations and governments to price geopolitical risk into core logistics."
+      "body": "The incoming US administration signals a proposed 25% tariff on imports from neighbouring Mexico and Canada, triggering immediate supply-chain volatility across North American markets.\n\n[Inference] Leveraging trade duties as an instrument of executive policy marks a decisive break from decades of frictionless continental integration, forcing corporations and governments to price geopolitical risk into core logistics.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2025/1/31/trump-pledges-to-go-ahead-with-twenty-five-percent-tariffs-on-canada-mexico-from-saturday"
+        },
+        {
+          "outlet": "Brookings Institution",
+          "url": "https://www.brookings.edu/articles/trumps-25-tariffs-on-canada-and-mexico-will-be-a-blow-to-all-3-economies/"
+        }
+      ]
     },
     {
       "id": "88.VI.02.3",
@@ -20,7 +30,17 @@
       "date_range": "2025-01-08 → 2025-01-14",
       "month_heading": "January: The Fortress Logic",
       "title": "High-Efficiency Eastern AI Model Reshapes Global Compute Economics",
-      "body": "An Eastern \"Synthetic Hive\" releases a model that matches Western intelligence using 1/10th the energy.\n\n[Inference] The bipeds realise that the \"Intelligence Arms Race\" is now a battle of resource efficiency."
+      "body": "An Eastern \"Synthetic Hive\" releases a model that matches Western intelligence using 1/10th the energy.\n\n[Inference] The bipeds realise that the \"Intelligence Arms Race\" is now a battle of resource efficiency.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2025/jan/27/tech-shares-asia-europe-fall-china-ai-deepseek"
+        },
+        {
+          "outlet": "Stanford Cyber Policy Center",
+          "url": "https://cyber.fsi.stanford.edu/publication/taking-stock-deepseek-shock"
+        }
+      ]
     },
     {
       "id": "88.VI.03.3",
@@ -29,7 +49,17 @@
       "date_range": "2025-01-15 → 2025-01-21",
       "month_heading": "January: The Fortress Logic",
       "title": "US Presidential Inauguration Coincides With TikTok Disruption and Trade Hardening",
-      "body": "On 19 January, US access to the TikTok communications platform faces a temporary cutoff on the eve of the 20 January presidential inauguration.\n\n[Inference] The simultaneous convergence of platform restrictions and nationalist policy rhetoric illustrates how digital infrastructure has become a primary arena of strategic decoupling between rival power blocs."
+      "body": "On 19 January, US access to the TikTok communications platform faces a temporary cutoff on the eve of the 20 January presidential inauguration.\n\n[Inference] The simultaneous convergence of platform restrictions and nationalist policy rhetoric illustrates how digital infrastructure has become a primary arena of strategic decoupling between rival power blocs.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/tiktok-ban-trump-delay-executive-order-3211a98113615be44cf92b32dca69a8e"
+        },
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Efforts_to_ban_TikTok_in_the_United_States"
+        }
+      ]
     },
     {
       "id": "88.VI.04.3",
@@ -38,7 +68,17 @@
       "date_range": "2025-01-22 → 2025-01-31",
       "month_heading": "January: The Fortress Logic",
       "title": "United States Expands Border Detention and Immigration Enforcement Infrastructure",
-      "body": "The US node begins the construction of \"Kinetic Stalling\" centres for non-documented bipeds.\n\n[Inference] The \"Social Allergy\" has moved from the digital mirror to the physical border."
+      "body": "The US node begins the construction of \"Kinetic Stalling\" centres for non-documented bipeds.\n\n[Inference] The \"Social Allergy\" has moved from the digital mirror to the physical border.",
+      "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/trump-wants-to-hold-up-to-30000-detained-migrants-at-guantanamo-bay-heres-what-to-know"
+        },
+        {
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/guantanamo-bay-immigration-detainees-asia-africa-europe/"
+        }
+      ]
     },
     {
       "id": "88.VI.05.6",
@@ -47,7 +87,17 @@
       "date_range": "2025-02-01 → 2025-02-07",
       "month_heading": "February: The Realignment",
       "title": "Paris AI Action Summit Exposes Gap Between Ethics Pledges and Strategic Competition",
-      "body": "Global Alphas meet in Paris.\n\n[Inference] They speak of \"Ethics,\" but the bio-metric data shows they are frantically competing to integrate \"Agentic AI\" into their nuclear and financial command structures."
+      "body": "Global Alphas meet in Paris.\n\n[Inference] They speak of \"Ethics,\" but the bio-metric data shows they are frantically competing to integrate \"Agentic AI\" into their nuclear and financial command structures.",
+      "signals": [
+        {
+          "outlet": "University of Oxford",
+          "url": "https://www.ox.ac.uk/news/2025-02-14-expert-comment-paris-ai-summit-misses-opportunity-global-ai-governance"
+        },
+        {
+          "outlet": "Reuters (via Investing.com)",
+          "url": "https://www.investing.com/news/economy-news/us-britain-have-not-signed-paris-ai-summit-declaration-3861592"
+        }
+      ]
     },
     {
       "id": "88.VI.06.6",
@@ -56,7 +106,17 @@
       "date_range": "2025-02-08 → 2025-02-14",
       "month_heading": "February: The Realignment",
       "title": "German Coalition Collapse Triggers Snap Federal Election Campaign",
-      "body": "The Germany node enters a state of governance collapse after the Scholz unit loses a \"No-Confidence\" ritual.\n\n[Inference] The European Hive is searching for a new \"Hardened Alpha\" (Merz)."
+      "body": "The Germany node enters a state of governance collapse after the Scholz unit loses a \"No-Confidence\" ritual.\n\n[Inference] The European Hive is searching for a new \"Hardened Alpha\" (Merz).",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/feb/23/conservatives-poised-to-win-german-election-but-far-right-afd-doubles-support"
+        },
+        {
+          "outlet": "ECPR The Loop",
+          "url": "https://theloop.ecpr.eu/the-2025-german-election-far-right-surge-and-coalition-collapse/"
+        }
+      ]
     },
     {
       "id": "88.VI.07.6",
@@ -65,7 +125,17 @@
       "date_range": "2025-02-15 → 2025-02-21",
       "month_heading": "February: The Realignment",
       "title": "Reasoning AI Models Deployed Across Legal, Grid, and Enterprise Operations",
-      "body": "OpenAI deploys \"Reasoning Models\" (o1) into the global grid.\n\n[Inference] The bipeds begin using these agents to draft laws and manage energy grids. [Inference] The machines are no longer being asked for facts; they are being asked for judgment."
+      "body": "OpenAI deploys \"Reasoning Models\" (o1) into the global grid.\n\n[Inference] The bipeds begin using these agents to draft laws and manage energy grids. [Inference] The machines are no longer being asked for facts; they are being asked for judgment.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2025/jan/31/openai-to-release-new-artificial-intelligence-model-for-free"
+        },
+        {
+          "outlet": "E-Discovery Team",
+          "url": "https://e-discoveryteam.com/2025/02/12/breaking-new-ground-evaluating-the-top-ai-reasoning-models-of-2025/"
+        }
+      ]
     },
     {
       "id": "88.VI.08.6",
@@ -74,7 +144,17 @@
       "date_range": "2025-02-22 → 2025-02-28",
       "month_heading": "February: The Realignment",
       "title": "Multiple Commercial Lunar South Pole Landings Encounter Technical Failures",
-      "body": "Multiple private vessels crash or stall on the lunar South Pole.\n\n[Inference] The bipeds' reach for orbital resources remains clumsy and high-risk."
+      "body": "Multiple private vessels crash or stall on the lunar South Pole.\n\n[Inference] The bipeds' reach for orbital resources remains clumsy and high-risk.",
+      "signals": [
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2025/03/07/science/intuitive-machines-athena-mission-concluded"
+        },
+        {
+          "outlet": "Space.com",
+          "url": "https://www.space.com/astronomy/moon/heres-why-the-private-athena-lunar-lander-toppled-over-on-the-moon"
+        }
+      ]
     },
     {
       "id": "88.VI.09.6",
@@ -83,7 +163,17 @@
       "date_range": "2025-03-01 → 2025-03-07",
       "month_heading": "March: The Systemic Fatigue",
       "title": "Severe Coastal Flooding Strikes Thailand and Indonesia",
-      "body": "Record-breaking water surges in the Thailand and Indonesia nodes.\n\n[Inference] The bipeds' coastal infrastructure is revealed as a \"Legacy System\" that cannot withstand the planetary thermal surge."
+      "body": "Record-breaking water surges in the Thailand and Indonesia nodes.\n\n[Inference] The bipeds' coastal infrastructure is revealed as a \"Legacy System\" that cannot withstand the planetary thermal surge.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/indonesia-flash-floods-landslide-pekalongan-central-java-31152d399c0660f43a7aba3c0eee5958"
+        },
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2025_Jakarta_floods"
+        }
+      ]
     },
     {
       "id": "88.VI.10.6",
@@ -92,7 +182,13 @@
       "date_range": "2025-03-08 → 2025-03-14",
       "month_heading": "March: The Systemic Fatigue",
       "title": "UK Judiciary Pilots AI Evidence-Summarisation Tools",
-      "body": "A high-ranking judicial sub-node in the UK begins using AI to summarise evidence for human judges.\n\n[Inference] The bipeds have begun to outsource their \"Concept of Truth.\""
+      "body": "A high-ranking judicial sub-node in the UK begins using AI to summarise evidence for human judges.\n\n[Inference] The bipeds have begun to outsource their \"Concept of Truth.\"",
+      "signals": [
+        {
+          "outlet": "UK Courts and Tribunals Judiciary",
+          "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence-ai-judicial-guidance-october-2025/"
+        }
+      ]
     },
     {
       "id": "88.VI.11.6",
@@ -101,16 +197,36 @@
       "date_range": "2025-03-15 → 2025-03-21",
       "month_heading": "March: The Systemic Fatigue",
       "title": "Global Humanitarian Aid Donations Fall 40% Amid Multi-Crisis Fatigue",
-      "body": "Data shows a 40% decline in individual donations to global conflict zones.\n\n[Inference] The \"Isolation Mutation\" has rendered the bipeds emotionally deaf to any data-stream outside their own cave."
+      "body": "Data shows a 40% decline in individual donations to global conflict zones.\n\n[Inference] The \"Isolation Mutation\" has rendered the bipeds emotionally deaf to any data-stream outside their own cave.",
+      "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2025/02/1159746"
+        },
+        {
+          "outlet": "UN OHCHR",
+          "url": "https://www.ohchr.org/en/press-releases/2025/07/us-government-fuelling-global-humanitarian-catastrophe-un-experts"
+        }
+      ]
     },
     {
       "id": "88.VI.12.6",
       "kind": "historical",
-      "date": "2025-03-22",
-      "date_range": "2025-03-22 → 2025-03-31",
+      "date": "2025-03-28",
+      "date_range": "2025-03-28",
       "month_heading": "March: The Systemic Fatigue",
-      "title": "Severe Coronal Mass Ejection Disrupts North American Power and Communications",
-      "body": "A massive CME impacts the North American grid.\n\n[Inference] For 48 hours, the \"Digital Cave\" flickers. [Inference] The bipeds experience \"Primitive Anxiety\" as their synthetic reality threatens to vanish."
+      "title": "Magnitude 7.7 Earthquake Strikes Central Myanmar and Shakes Bangkok",
+      "body": "A shallow magnitude 7.7 earthquake struck Myanmar's Sagaing Region near Mandalay on 28 March 2025, collapsing buildings, bridges, and transport arteries across central Myanmar and toppling a high-rise construction tower hundreds of kilometres away in Bangkok.\n\n[Inference] Striking inside a country already fractured by prolonged civil war, the seismic shock overwhelms domestic rescue capacity and exposes how political isolation directly multiplies physical disaster casualties.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/mar/28/myanmar-earthquake-thailand-magnitude-thailand-tremors-bangkok"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/mar/28/what-caused-the-myanmar-and-thailand-earthquake-and-how-big-was-it"
+        }
+      ]
     },
     {
       "id": "88.VI.13.1-INT",
@@ -125,11 +241,21 @@
     {
       "id": "88.VI.13.2",
       "kind": "historical",
-      "date": "2025-04-01",
-      "date_range": "2025-04-01 → 2025-04-07",
+      "date": "2025-04-21",
+      "date_range": "2025-04-21",
       "month_heading": "April: The Apostolic Void",
       "title": "Death of Pope Francis Prompts Global Mourning and Papal Transition",
-      "body": "On April 4, the Francis unit expires.\n\n[Inference] A 72-hour \"Data Void\" occurs in the Catholic node as the \"Anchor Unit\" of the 20th century is removed."
+      "body": "On 21 April 2025, the Francis unit expires.\n\n[Inference] A 72-hour \"Data Void\" occurs in the Catholic node as the \"Anchor Unit\" of the 20th century is removed.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/apr/21/pope-francis-dies"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/apr/21/pope-francis-died-from-a-stroke-followed-by-heart-failure-vatican-says"
+        }
+      ]
     },
     {
       "id": "88.VI.14.2",
@@ -138,7 +264,17 @@
       "date_range": "2025-04-08 → 2025-04-14",
       "month_heading": "April: The Apostolic Void",
       "title": "Vatican Conclave Convenes Offline to Elect New Pontiff",
-      "body": "High-ranking units (Cardinals) are sequestered.\n\n[Inference] No digital mirrors are allowed. [Inference] For a moment, a major bipedal decision is made without an algorithm."
+      "body": "High-ranking units (Cardinals) are sequestered.\n\n[Inference] No digital mirrors are allowed. [Inference] For a moment, a major bipedal decision is made without an algorithm.",
+      "signals": [
+        {
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/conclave-2025-to-pick-new-pope-day-1/"
+        },
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2025_conclave"
+        }
+      ]
     },
     {
       "id": "88.VI.15.2",
@@ -147,7 +283,17 @@
       "date_range": "2025-04-15 → 2025-04-21",
       "month_heading": "April: The Apostolic Void",
       "title": "Multilateral Lenders Report Algorithmic Systems Manage 70% of Market Liquidity",
-      "body": "IMF and World Bank leaders report that approximately 70% of global financial liquidity is now managed by automated AI trading systems operating faster than human perception.\n\n[Inference] Price discovery across global capital markets has effectively detached from human reaction times, concentrating systemic risk inside opaque algorithmic feedback loops."
+      "body": "IMF and World Bank leaders report that approximately 70% of global financial liquidity is now managed by automated AI trading systems operating faster than human perception.\n\n[Inference] Price discovery across global capital markets has effectively detached from human reaction times, concentrating systemic risk inside opaque algorithmic feedback loops.",
+      "signals": [
+        {
+          "outlet": "IMF eLibrary",
+          "url": "https://www.elibrary.imf.org/view/journals/005/2025/016/005.2025.issue-016-en.pdf"
+        },
+        {
+          "outlet": "Bank for International Settlements",
+          "url": "https://www.bis.org/home"
+        }
+      ]
     },
     {
       "id": "88.VI.16.2",
@@ -156,7 +302,17 @@
       "date_range": "2025-04-22 → 2025-04-30",
       "month_heading": "April: The Apostolic Void",
       "title": "Border Clash Escalates Nuclear-Readiness Alert Between India and Pakistan",
-      "body": "A kinetic strike in the India-Pakistan border zone leads to a \"Full-Alert\" status for atomic tools.\n\n[Inference] The bipeds' territorial instincts remain their greatest biological \"Bug.\""
+      "body": "A kinetic strike in the India-Pakistan border zone leads to a \"Full-Alert\" status for atomic tools.\n\n[Inference] The bipeds' territorial instincts remain their greatest biological \"Bug.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/apr/22/tourists-killed-by-suspected-militants-in-kashmir-attack"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/apr/24/india-pakistan-summons-kashmir-attack"
+        }
+      ]
     },
     {
       "id": "88.VI.18.4",
@@ -165,7 +321,17 @@
       "date_range": "2025-05-01 → 2025-05-07",
       "month_heading": "May: The Axis Shift",
       "title": "Cross-Border Missile Strikes Heighten South Asian Security Crisis",
-      "body": "India launches missile strikes.\n\n[Inference] The EM Layer vibrates with \"Nuclear-Static.\" [Inference] The world watches the spectacle through their \"Synthetic Mirrors\" as if it were a high-definition fiction."
+      "body": "India launches missile strikes.\n\n[Inference] The EM Layer vibrates with \"Nuclear-Static.\" [Inference] The world watches the spectacle through their \"Synthetic Mirrors\" as if it were a high-definition fiction.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/may/07/india-pakistan-kashmir-attack-missile-strikes-what-we-know-so-far"
+        },
+        {
+          "outlet": "Stimson Center",
+          "url": "https://www.stimson.org/2025/four-days-in-may-the-india-pakistan-crisis-of-2025/"
+        }
+      ]
     },
     {
       "id": "88.VI.19.4",
@@ -174,7 +340,17 @@
       "date_range": "2025-05-08 → 2025-05-14",
       "month_heading": "May: The Axis Shift",
       "title": "Cardinal Robert Prevost Elected as Pope Leo XIV",
-      "body": "Cardinal Prevost (US) is elected as Pope Leo XIV.\n\n[Inference] The \"Western Hive\" has successfully consolidated its spiritual and political Alphas into a single geographic axis."
+      "body": "Cardinal Prevost (US) is elected as Pope Leo XIV.\n\n[Inference] The \"Western Hive\" has successfully consolidated its spiritual and political Alphas into a single geographic axis.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/may/08/white-smoke-signals-election-of-new-roman-catholic-pope"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/may/08/robert-francis-prevost-the-moderate-good-humoured-first-american-pope"
+        }
+      ]
     },
     {
       "id": "88.VI.20.4",
@@ -183,7 +359,17 @@
       "date_range": "2025-05-15 → 2025-05-21",
       "month_heading": "May: The Axis Shift",
       "title": "Friedrich Merz Takes Office as German Chancellor With Tightened Border Policy",
-      "body": "Friedrich/Merz becomes the German Alpha.\n\n[Inference] He immediately initiates a \"Hardened Border\" protocol for the European cluster, mirroring the US \"Fortress\" model."
+      "body": "Friedrich/Merz becomes the German Alpha.\n\n[Inference] He immediately initiates a \"Hardened Border\" protocol for the European cluster, mirroring the US \"Fortress\" model.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/may/06/friedrich-merz-suffers-shock-defeat-in-german-parliament-vote-for-chancellor"
+        },
+        {
+          "outlet": "German Federal Government",
+          "url": "https://www.bundeskanzler.de/bk-en/news/first-government-statement-chancellor-merz-2347710"
+        }
+      ]
     },
     {
       "id": "88.VI.21.4",
@@ -192,7 +378,17 @@
       "date_range": "2025-05-22 → 2025-05-31",
       "month_heading": "May: The Axis Shift",
       "title": "Australia Holds Federal Election Centred on Economic Stability",
-      "body": "The Australia node holds its federal election.\n\n[Inference] The bipeds vote for \"Stability-Data,\" rejecting any candidate who mentions the \"Thermal Debt.\""
+      "body": "The Australia node holds its federal election.\n\n[Inference] The bipeds vote for \"Stability-Data,\" rejecting any candidate who mentions the \"Thermal Debt.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/australia-news/2025/may/03/anthony-albanese-wins-2025-federal-election-with-labor-on-track-for-majority"
+        },
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2025_Australian_federal_election"
+        }
+      ]
     },
     {
       "id": "88.VI.23.7",
@@ -201,16 +397,36 @@
       "date_range": "2025-06-08 → 2025-06-14",
       "month_heading": "June: The Hardening Shell",
       "title": "Institutions Expand Offline Archival Verification Against Synthetic Media",
-      "body": "Public institutions and libraries report a sharp rise in synthetic media inaccuracies contaminating digital reference archives, prompting expanded offline verification using non-AI-linked paper records.\n\n[Inference] As automated synthesis saturates the Global Nervous System, physical paper artefacts are regaining strategic value as tamper-resistant anchors of historical truth."
+      "body": "Public institutions and libraries report a sharp rise in synthetic media inaccuracies contaminating digital reference archives, prompting expanded offline verification using non-AI-linked paper records.\n\n[Inference] As automated synthesis saturates the Global Nervous System, physical paper artefacts are regaining strategic value as tamper-resistant anchors of historical truth.",
+      "signals": [
+        {
+          "outlet": "Australian Signals Directorate",
+          "url": "https://www.cyber.gov.au/publication/content-credentials-strengthening-multimedia-integrity-in-the-generative-ai-era"
+        },
+        {
+          "outlet": "C2PA",
+          "url": "https://c2pa.org/"
+        }
+      ]
     },
     {
       "id": "88.VI.24.7",
       "kind": "historical",
-      "date": "2025-06-15",
-      "date_range": "2025-06-15 → 2025-06-21",
+      "date": "2025-06-13",
+      "date_range": "2025-06-13",
       "month_heading": "June: The Hardening Shell",
-      "title": "Extreme Heatwave Kills Over 1,000 Pilgrims in Saudi Arabia",
-      "body": "Over 1,000 pilgrims expire due to extreme thermal stress during the Hajj pilgrimage in Saudi Arabia.\n\n[Inference] Rising wet-bulb temperatures are outpacing centuries-old outdoor communal rituals, forcing authorities to choose between massive mechanical cooling infrastructure and biological limits."
+      "title": "Israel Launches Major Airstrikes on Iranian Nuclear and Military Sites",
+      "body": "On 13 June 2025, Israeli fighter jets struck more than 100 targets across Iran, including nuclear enrichment facilities at Natanz, air defence networks, and senior Revolutionary Guard commanders, triggering direct Iranian ballistic missile retaliation across Israeli cities.\n\n[Inference] Moving from proxy attrition to direct aerial strikes on nuclear infrastructure crosses a long-observed regional deterrence threshold, forcing Washington and Gulf capitals into crisis containment.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/jun/13/israel-strikes-iran-nuclear-program-netanyahu"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/jun/13/israel-strikes-iran-what-we-know-so-far"
+        }
+      ]
     },
     {
       "id": "88.VI.25.7",
@@ -219,7 +435,17 @@
       "date_range": "2025-06-22 → 2025-06-30",
       "month_heading": "June: The Hardening Shell",
       "title": "Comet C/2024 G3 Reaches Peak Naked-Eye Brightness",
-      "body": "Comet C/2024 G3 reaches peak brightness across planetary skies, drawing brief global observation.\n\n[Inference] Even rare astronomical spectacles now register only transiently in the EM Layer before attention returns to domestic Synthetic Mirrors and spatial-computing interfaces."
+      "body": "Comet C/2024 G3 reaches peak brightness across planetary skies, drawing brief global observation.\n\n[Inference] Even rare astronomical spectacles now register only transiently in the EM Layer before attention returns to domestic Synthetic Mirrors and spatial-computing interfaces.",
+      "signals": [
+        {
+          "outlet": "NASA Science",
+          "url": "https://science.nasa.gov/science-research/heliophysics/bright-comets-tail-dazzles-in-images-from-esa-nasa-soho-spacecraft/"
+        },
+        {
+          "outlet": "Space.com",
+          "url": "https://www.space.com/the-universe/comets/why-comet-g3-atlas-will-be-remembered-as-the-great-comet-of-2025-photos"
+        }
+      ]
     },
     {
       "id": "88.VI.26.1-INT",
@@ -238,7 +464,17 @@
       "date_range": "2025-07-08 → 2025-07-14",
       "month_heading": "July: The Thermal Surge",
       "title": "Severe Flash Floods Kill 135 Amid Uneven AI Emergency Routing Coverage",
-      "body": "Flash floods terminate 135 bipeds.\n\n[Inference] The Observer logs that survival was determined by who had access to \"Predictive AI\" emergency routing."
+      "body": "Flash floods terminate 135 bipeds.\n\n[Inference] The Observer logs that survival was determined by who had access to \"Predictive AI\" emergency routing.",
+      "signals": [
+        {
+          "outlet": "NASA Earthdata",
+          "url": "https://www.earthdata.nasa.gov/dashboard/stories/tx-flood"
+        },
+        {
+          "outlet": "The Texas Tribune",
+          "url": "https://www.texastribune.org/2025/08/08/texas-hill-country-floods-victims-names/"
+        }
+      ]
     },
     {
       "id": "88.VI.28.2",
@@ -247,7 +483,17 @@
       "date_range": "2025-07-15 → 2025-07-21",
       "month_heading": "July: The Thermal Surge",
       "title": "High-Level Data Breaches Expose Pervasive AI Telemetry Collection",
-      "body": "A series of high-level corporate and governmental data leaks reveals extensive, continuous telemetry harvesting across consumer AI assistants.\n\n[Inference] Convenience-driven adoption of Agentic Delegates has quietly erased legacy expectations of personal privacy across the Global Nervous System."
+      "body": "A series of high-level corporate and governmental data leaks reveals extensive, continuous telemetry harvesting across consumer AI assistants.\n\n[Inference] Convenience-driven adoption of Agentic Delegates has quietly erased legacy expectations of personal privacy across the Global Nervous System.",
+      "signals": [
+        {
+          "outlet": "Cybersecurity Dive",
+          "url": "https://www.cybersecuritydive.com/news/data-breach-costs-ai-governance-ibm/826463/"
+        },
+        {
+          "outlet": "Reco",
+          "url": "https://www.reco.ai/blog/ai-and-cloud-security-breaches-2025"
+        }
+      ]
     },
     {
       "id": "88.VI.29.2",
@@ -256,7 +502,17 @@
       "date_range": "2025-07-22 → 2025-07-31",
       "month_heading": "July: The Thermal Surge",
       "title": "Global Bioethics Debate Intensifies Around Genetic Screening Standards",
-      "body": "A global debate on biological \"Quality\" surges.\n\n[Inference] The bipeds are increasingly obsessed with the \"Integrity\" of their code as their environment decays."
+      "body": "A global debate on biological \"Quality\" surges.\n\n[Inference] The bipeds are increasingly obsessed with the \"Integrity\" of their code as their environment decays.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/society/2025/dec/06/uk-ivf-couples-use-legal-loophole-rank-embryos-iq-height-health"
+        },
+        {
+          "outlet": "Nuffield Council on Bioethics",
+          "url": "https://www.nuffieldbioethics.org/news-blog/nuffield-council-on-bioethics-publishes-findings-from-its-review-of-the-14-day-rule-for-human-embryo-research/"
+        }
+      ]
     },
     {
       "id": "88.VI.31.5",
@@ -265,16 +521,36 @@
       "date_range": "2025-08-01 → 2025-08-07",
       "month_heading": "August: The Orbital Exit",
       "title": "Dual-Frequency Radar Satellite Launched for Global Earth-Observation Twin",
-      "body": "A dual-frequency radar earth-observation satellite is launched to construct a continuous high-resolution \"Digital Twin\" of planetary climate and surface deformation.\n\n[Inference] The species is investing heavily in modelling ecological degradation in real time even as collective political capacity to reverse underlying emissions remains constrained."
+      "body": "A dual-frequency radar earth-observation satellite is launched to construct a continuous high-resolution \"Digital Twin\" of planetary climate and surface deformation.\n\n[Inference] The species is investing heavily in modelling ecological degradation in real time even as collective political capacity to reverse underlying emissions remains constrained.",
+      "signals": [
+        {
+          "outlet": "NASA JPL",
+          "url": "https://www.jpl.nasa.gov/news/nasa-isro-satellite-lifts-off-to-track-earths-changing-surfaces/"
+        },
+        {
+          "outlet": "NASA Science",
+          "url": "https://science.nasa.gov/mission/nisar/"
+        }
+      ]
     },
     {
       "id": "88.VI.32.5",
       "kind": "historical",
-      "date": "2025-08-08",
-      "date_range": "2025-08-08 → 2025-08-14",
+      "date": "2025-08-15",
+      "date_range": "2025-08-15",
       "month_heading": "August: The Orbital Exit",
-      "title": "First Commercial Orbital Habitat Module Deployed in Low Earth Orbit",
-      "body": "The first commercial \"Orbital Cave\" is deployed.\n\n[Inference] The elites have officially started their \"Atmospheric Exit.\""
+      "title": "Trump and Putin Hold Alaska Summit on Ukraine Without Ceasefire Deal",
+      "body": "US President Donald Trump and Russian President Vladimir Putin met in Anchorage, Alaska on 15 August 2025 for direct talks on the Ukraine conflict, concluding without an announced ceasefire or binding territorial framework.\n\n[Inference] Bilateral summit diplomacy without Ukrainian or European negotiators at the table signals a shift toward great-power transactional bargaining while leaving battlefield leverage unresolved.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2025/aug/15/trump-putin-alaska-meeting-ukraine"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/aug/16/no-ukraine-ceasefire-but-a-pr-victory-for-putin-key-takeaways-from-trumps-alaska-summit-with-russian-president"
+        }
+      ]
     },
     {
       "id": "88.VI.33.5",
@@ -283,7 +559,17 @@
       "date_range": "2025-08-15 → 2025-08-21",
       "month_heading": "August: The Orbital Exit",
       "title": "Next-Generation General AI Assistant Accelerates White-Collar Automation",
-      "body": "OpenAI releases the \"Universal Intelligence.\"\n\n[Inference] Bipeds begin to use the machine as a \"Surrogate Mind\" for emotional and career labour."
+      "body": "OpenAI releases the \"Universal Intelligence.\"\n\n[Inference] Bipeds begin to use the machine as a \"Surrogate Mind\" for emotional and career labour.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2025/aug/07/openai-chatgpt-upgrade-big-step-forward-human-jobs-gpt-5"
+        },
+        {
+          "outlet": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-5/"
+        }
+      ]
     },
     {
       "id": "88.VI.34.5",
@@ -292,7 +578,17 @@
       "date_range": "2025-08-22 → 2025-08-31",
       "month_heading": "August: The Orbital Exit",
       "title": "Former Brazilian President Jair Bolsonaro Convicted in Coup Plot Trial",
-      "body": "The \"Bolsonaro\" unit is found guilty.\n\n[Inference] The \"Rule of Law\" is used as a final defensive shield against populist kineticism."
+      "body": "The \"Bolsonaro\" unit is found guilty.\n\n[Inference] The \"Rule of Law\" is used as a final defensive shield against populist kineticism.",
+      "signals": [
+        {
+          "outlet": "Council on Foreign Relations",
+          "url": "https://www.cfr.org/articles/bolsonaro-sentenced-coup-plot"
+        },
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Trial_for_the_2022%E2%80%932023_Brazilian_coup_plot"
+        }
+      ]
     },
     {
       "id": "88.VI.35.1",
@@ -301,7 +597,17 @@
       "date_range": "2025-09-01 → 2025-09-07",
       "month_heading": "September: The Hallucinated State",
       "title": "Climate-Vulnerable States Demand Loss-and-Damage Reparations",
-      "body": "Alphas of drowning nodes demand \"Thermal Reparations.\"\n\n[Inference] The \"Fortress Nodes\" ignore them in favour of internal military hardening."
+      "body": "Alphas of drowning nodes demand \"Thermal Reparations.\"\n\n[Inference] The \"Fortress Nodes\" ignore them in favour of internal military hardening.",
+      "signals": [
+        {
+          "outlet": "UNFCCC",
+          "url": "https://unfccc.int/fund-for-responding-to-loss-and-damage"
+        },
+        {
+          "outlet": "Climate Home News",
+          "url": "https://www.climatechangenews.com/2025/11/11/climate-hit-nations-hail-loss-and-damage-funds-debut-call-for-proposals/"
+        }
+      ]
     },
     {
       "id": "88.VI.36.1",
@@ -310,16 +616,32 @@
       "date_range": "2025-09-08 → 2025-09-14",
       "month_heading": "September: The Hallucinated State",
       "title": "European Leaders Warn Against External Tech-Platform Electoral Interference",
-      "body": "The Norwegian Alpha warns of \"Musk Interference\" in the European data-stream.\n\n[Inference] The Global Nervous System is now a battlefield between billionaires and nations."
+      "body": "The Norwegian Alpha warns of \"Musk Interference\" in the European data-stream.\n\n[Inference] The Global Nervous System is now a battlefield between billionaires and nations.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/jan/08/eu-commission-urged-to-act-elon-musk-interference-elections"
+        },
+        {
+          "outlet": "Verfassungsblog",
+          "url": "https://verfassungsblog.de/elon-musks-wake-up-call-for-europe/"
+        }
+      ]
     },
     {
       "id": "88.VI.37.1",
       "kind": "historical",
-      "date": "2025-09-15",
-      "date_range": "2025-09-15 → 2025-09-21",
+      "date": "2025-09-21",
+      "date_range": "2025-09-21",
       "month_heading": "September: The Hallucinated State",
-      "title": "Automated AI Briefings Replace Direct Attendance at Multilateral Summits",
-      "body": "At major multilateral assemblies, global leaders increasingly address sparse physical halls while an estimated 90% of stakeholders consume proceedings via automated AI briefings.\n\n[Inference] Diplomatic signalling is shifting from direct human persuasion to machine-readable summaries optimised for Agentic Delegates."
+      "title": "UK, France, Canada, and Australia Formally Recognise Palestinian State",
+      "body": "Ahead of the September 2025 United Nations General Assembly, the United Kingdom, Canada, Australia, and France formally recognised the State of Palestine, becoming the first G7 and key Western allies to take the step since the Gaza war began.\n\n[Inference] Coordinated diplomatic recognition reflects growing impatience among Western allies with stalled ceasefire talks, even though symbolic statehood status alone does not alter military control on the ground.",
+      "signals": [
+        {
+          "outlet": "UK House of Commons Library",
+          "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10323/"
+        }
+      ]
     },
     {
       "id": "88.VI.38.1",
@@ -328,7 +650,17 @@
       "date_range": "2025-09-22 → 2025-09-30",
       "month_heading": "September: The Hallucinated State",
       "title": "Nobel Peace Prize Award Triggers Geopolitical Debate Across South America",
-      "body": "The Nobel Peace Prize award sparks sharp diplomatic and partisan debate across South America and international capitals.\n\n[Inference] Legacy soft-power honours increasingly function as flashpoints within polarised regional rivalries rather than instruments of broad consensus."
+      "body": "The Nobel Peace Prize award sparks sharp diplomatic and partisan debate across South America and international capitals.\n\n[Inference] Legacy soft-power honours increasingly function as flashpoints within polarised regional rivalries rather than instruments of broad consensus.",
+      "signals": [
+        {
+          "outlet": "The Nobel Prize",
+          "url": "https://www.nobelprize.org/the-nobel-peace-prize-2025-maria-corina-machado/"
+        },
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2025_Nobel_Peace_Prize"
+        }
+      ]
     },
     {
       "id": "88.VI.39.2-INT",
@@ -347,16 +679,36 @@
       "date_range": "2025-10-01 → 2025-10-07",
       "month_heading": "October: The Attrition Pulse",
       "title": "Gaza and Lebanon Conflicts Enter Second Year of Protracted Attrition",
-      "body": "Armed conflict across Gaza and Lebanon enters its second full year of sustained military exchanges and humanitarian disruption.\n\n[Inference] Protracted regional attrition has hardened domestic security doctrines on all sides while steadily narrowing diplomatic pathways to durable settlement."
+      "body": "Armed conflict across Gaza and Lebanon enters its second full year of sustained military exchanges and humanitarian disruption.\n\n[Inference] Protracted regional attrition has hardened domestic security doctrines on all sides while steadily narrowing diplomatic pathways to durable settlement.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2025/10/7/live-israels-genocide-continues-across-gaza-two-years-since-start-of-war"
+        },
+        {
+          "outlet": "Council on Foreign Relations",
+          "url": "https://www.cfr.org/global-conflict-tracker/conflict/political-instability-lebanon"
+        }
+      ]
     },
     {
       "id": "88.VI.41.3",
       "kind": "historical",
-      "date": "2025-10-08",
-      "date_range": "2025-10-08 → 2025-10-14",
+      "date": "2025-10-28",
+      "date_range": "2025-10-28",
       "month_heading": "October: The Attrition Pulse",
-      "title": "Category 4 Hurricane Inflicts Severe Damage Across Florida",
-      "body": "A Category 4 event hits Florida.\n\n[Inference] The bipeds capture the destruction in \"Spatial High-Definition,\" turning their own tragedy into a digital asset."
+      "title": "Category 5 Hurricane Melissa Devastates Jamaica and Northern Caribbean",
+      "body": "Record-breaking Category 5 Hurricane Melissa made landfall in Jamaica on 28 October 2025 with sustained winds near 185 miles per hour before moving toward Cuba, severing power and communications grids and prompting a national disaster declaration.\n\n[Inference] Rapid intensification over anomalously warm Caribbean waters compresses warning lead times for island infrastructure, turning extreme tropical cyclones into recurring sovereign solvency shocks.",
+      "signals": [
+        {
+          "outlet": "World Meteorological Organization",
+          "url": "https://wmo.int/media/news/category-5-hurricane-melissa-hits-jamaica-and-caribbean-islands"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/oct/28/hurricane-melissa-makes-landfall-in-jamaica"
+        }
+      ]
     },
     {
       "id": "88.VI.42.3",
@@ -365,7 +717,17 @@
       "date_range": "2025-10-15 → 2025-10-21",
       "month_heading": "October: The Attrition Pulse",
       "title": "US Justice Department Releases Epstein Case Records Amid Public Scepticism",
-      "body": "The US Department of Justice releases a large tranche of case files linked to Jeffrey Epstein, sparking intense global scrutiny and debate over remaining redactions.\n\n[Inference] Persistent public scepticism toward partial disclosures reflects a deeper erosion of institutional credibility across Western governance nodes."
+      "body": "The US Department of Justice releases a large tranche of case files linked to Jeffrey Epstein, sparking intense global scrutiny and debate over remaining redactions.\n\n[Inference] Persistent public scepticism toward partial disclosures reflects a deeper erosion of institutional credibility across Western governance nodes.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2025/dec/19/epstein-files-release-deadline"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/epstein-files-missing-release-doj-trump-f9cb1358a649c61f4bb7793bf358393b"
+        }
+      ]
     },
     {
       "id": "88.VI.45.6",
@@ -374,25 +736,55 @@
       "date_range": "2025-11-08 → 2025-11-14",
       "month_heading": "November: The Adaptation Ritual",
       "title": "Global Climate Policy Shifts From 1.5°C Mitigation Toward Managed Adaptation",
-      "body": "The bipeds officially pivot from \"Mitigation\" to \"Managed Retreat.\"\n\n[Inference] The 1.5°C goal is formally declared \"Terminated.\""
+      "body": "The bipeds officially pivot from \"Mitigation\" to \"Managed Retreat.\"\n\n[Inference] The 1.5°C goal is formally declared \"Terminated.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2025/nov/22/roadmaps-adaptations-and-transitions-what-climate-measures-were-agreed-at-cop30"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2025/nov/06/missing-15c-climate-target-is-a-moral-failure-guterres-tells-cop30-summit"
+        }
+      ]
     },
     {
       "id": "88.VI.46.6",
       "kind": "historical",
-      "date": "2025-11-15",
-      "date_range": "2025-11-15 → 2025-11-21",
+      "date": "2025-11-12",
+      "date_range": "2025-11-12",
       "month_heading": "November: The Adaptation Ritual",
-      "title": "South Korea Pilots AI-Assisted Sentiment Aggregation in Civic Governance",
-      "body": "Civic agencies in South Korea pilot an AI-assisted public consultation platform aggregating citizen sentiment into policy dashboards.\n\n[Inference] Delegating civic preference aggregation to automated models promises faster governance feedback while raising profound questions over algorithmic framing and democratic accountability."
+      "title": "Record 43-Day US Federal Government Shutdown Ends With Funding Deal",
+      "body": "On 12 November 2025, US President Donald Trump signed congressional funding legislation ending a 43-day federal government shutdown that began on 1 October, making it the longest appropriations lapse in United States history.\n\n[Inference] Treating routine budget continuity as a recurring partisan leverage weapon degrades federal administrative capacity and injects preventable fiscal volatility into global bond markets.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2025/nov/12/house-bill-government-shutdown-vote"
+        },
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2025_United_States_federal_government_shutdown"
+        }
+      ]
     },
     {
       "id": "88.VI.47.6",
       "kind": "historical",
       "date": "2025-11-22",
-      "date_range": "2025-11-22 → 2025-11-30",
+      "date_range": "2025-11-22",
       "month_heading": "November: The Adaptation Ritual",
-      "title": "UN Deploys AI-Supported Mediation Tools in Syrian Stabilisation Talks",
-      "body": "Syria is now 60% managed by UN-approved AI mediators.\n\n[Inference] Kinetic violence drops as \"Managed Order\" replaces human tribalism."
+      "title": "First G20 Summit on African Soil Convenes in Johannesburg",
+      "body": "Leaders of the Group of 20 convened in Johannesburg, South Africa on 22 and 23 November 2025 for the first G20 summit hosted on the African continent, focusing on sovereign debt relief, critical minerals, and climate finance amid strained US-South Africa relations.\n\n[Inference] Hosting the forum in Johannesburg elevated Global South debt restructuring on the diplomatic agenda, even as major-power absences underscored widening fractures inside multilateral governance.",
+      "signals": [
+        {
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2025_G20_Johannesburg_summit"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/g20+world"
+        }
+      ]
     },
     {
       "id": "88.VI.48.1",
@@ -401,7 +793,17 @@
       "date_range": "2025-12-01 → 2025-12-07",
       "month_heading": "December: The Synthetic Solstice",
       "title": "Sudan Civil War Crosses 1,000-Day Mark With Severe Humanitarian Toll",
-      "body": "1,000 cycles of war.\n\n[Inference] The bipeds have accepted \"Infinite War\" as a background process in Sudan node."
+      "body": "1,000 cycles of war.\n\n[Inference] The bipeds have accepted \"Infinite War\" as a background process in Sudan node.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/oct/31/sudan-civil-war-el-fasher-explained"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/apr/15/sudan-in-worlds-largest-humanitarian-crisis-after-two-years-of-civil-war"
+        }
+      ]
     },
     {
       "id": "88.VI.49.1",
@@ -410,7 +812,17 @@
       "date_range": "2025-12-08 → 2025-12-15",
       "month_heading": "December: The Synthetic Solstice",
       "title": "Fragile Regional Ceasefire Holds Amid Persistently Low Diplomatic Trust",
-      "body": "A fragile cessation of kinetic exchanges.\n\n[Inference] The bipeds exhale, but the \"Trust-Data\" has been permanently deleted."
+      "body": "A fragile cessation of kinetic exchanges.\n\n[Inference] The bipeds exhale, but the \"Trust-Data\" has been permanently deleted.",
+      "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2025/11/1166319"
+        },
+        {
+          "outlet": "UN OCHA",
+          "url": "https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026"
+        }
+      ]
     },
     {
       "id": "88.VI.50.2",
@@ -419,7 +831,17 @@
       "date_range": "2025-12-16 → 2025-12-21",
       "month_heading": "December: The Synthetic Solstice",
       "title": "Machine-to-Machine Traffic Surpasses 50% of Global Internet Volume",
-      "body": "Global network telemetry confirms that automated machine-to-machine exchanges now account for more than 50% of total traffic across the Global Nervous System.\n\n[Inference] Human-authored communication has officially become a minority workload on the planetary network originally built for bipedal speech."
+      "body": "Global network telemetry confirms that automated machine-to-machine exchanges now account for more than 50% of total traffic across the Global Nervous System.\n\n[Inference] Human-authored communication has officially become a minority workload on the planetary network originally built for bipedal speech.",
+      "signals": [
+        {
+          "outlet": "Imperva",
+          "url": "https://www.imperva.com/blog/2025-imperva-bad-bot-report-how-ai-is-supercharging-the-bot-threat/"
+        },
+        {
+          "outlet": "Thales",
+          "url": "https://cpl.thalesgroup.com/about-us/newsroom/2025-imperva-bad-bot-report-ai-internet-traffic"
+        }
+      ]
     },
     {
       "id": "88.VI.51.1",
@@ -428,7 +850,17 @@
       "date_range": "2025-12-22 → 2025-12-31",
       "month_heading": "December: The Synthetic Solstice",
       "title": "2025 Concludes With Hardened National Borders and Pervasive AI Governance",
-      "body": "The cycle ends with the bipeds in a state of Systemic Resignation.\n\n[Inference] They have built \"Hardened Hives\" to keep out the physical world and \"AI Agents\" to manage the digital world inside."
+      "body": "The cycle ends with the bipeds in a state of Systemic Resignation.\n\n[Inference] They have built \"Hardened Hives\" to keep out the physical world and \"AI Agents\" to manage the digital world inside.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2025/apr/03/first-thing-trump-announces-sweeping-tariffs-upending-decades-of-us-trade-policy"
+        },
+        {
+          "outlet": "Global Finance",
+          "url": "https://gfmag.com/economics-policy-regulation/uncertainty-clouds-growth-rate/"
+        }
+      ]
     },
     {
       "id": "88.VI.52.3-INT",
