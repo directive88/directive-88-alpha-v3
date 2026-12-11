@@ -116,6 +116,11 @@
       "timestamp": "2026-12-11T08:13:00Z",
       "summary": "According to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks.",
       "full_text": "Headline: Major Cyberattacks Strike Australian Banking, Retail, Government Networks\n\nAccording to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks. Prime Minister Anthony Albanese sought to reassure the Australian public following the incidents, announcing that he will raise the issue directly with artificial intelligence and technology executives during next week's Group of 20 summit in Miami.\n\n[Inference] Rapid integration of automated software across commercial and state infrastructure within the Global Nervous System has outpaced defensive institutional coordination, creating systemic exposure across interdependent Australian sectors. [Inference] Escalating the issue to major artificial intelligence executives at an international diplomatic forum reflects Canberra's recognition that sovereign authorities lack unilateral technical capacity to contain cross-border algorithmic intrusion vectors. [Inference] Publicly signalling executive engagement with foreign platform architects also serves a domestic institutional imperative: preserving confidence in digitalised banking and state services before cascading disruption undermines public trust.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o\n- The New York Times: https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html"
+    },
+    {
+      "timestamp": "2026-12-11T09:57:20Z",
+      "summary": "OpenAI has officially established its first corporate subsidiary within mainland China, according to reporting from Channel News Asia.",
+      "full_text": "Headline: Openai Establishes First Subsidiary Within Mainland China Borders\n\nOpenAI has officially established its first corporate subsidiary within mainland China, according to reporting from Channel News Asia. The expansion into the region marks a significant strategic pivot for the artificial intelligence developer, allowing local operations to engage directly with mainland enterprise ecosystems and regulatory bodies. The move unfolds amid broader global tech realignments, as major software architects navigate complex geopolitical trade barriers and restrictive semiconductor export controls imposed by Western governments.\n\n[Inference] The deployment of a local entity allows the enterprise to bypass indirect distribution friction and cultivate direct vendor relationships within the massive domestic market. This institutional maneuver secures revenue streams and protects market share against domestic algorithmic competitors operating under strict sovereign compliance frameworks.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/business/openai-sets-up-first-mainland-china-subsidiary-6710161"
     }
   ],
   "recent_urls": [
@@ -167,7 +172,8 @@
     "https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government",
     "https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister",
     "https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o",
-    "https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html"
+    "https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html",
+    "https://www.channelnewsasia.com/business/openai-sets-up-first-mainland-china-subsidiary-6710161"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
