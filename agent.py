@@ -205,7 +205,7 @@ def fetch_signals() -> list[dict[str, str]]:
 
 
 def build_prompt(signals: list[dict[str, str]], state: dict[str, Any], utc_now: datetime) -> str:
-    """Construct the user prompt with live feed signals and recent intercept history."""
+    """Construct the user prompt with live feed signals and headline-only dedupe history."""
     seen_urls = set(state.get("recent_urls", []))
     fresh_signals = [sig for sig in signals if sig.get("link") not in seen_urls]
     active_signals = fresh_signals if len(fresh_signals) >= 4 else signals
@@ -213,8 +213,11 @@ def build_prompt(signals: list[dict[str, str]], state: dict[str, Any], utc_now: 
     recent_lines: list[str] = []
     for item in state.get("recent_intercepts", [])[-24:]:
         ts = item.get("timestamp", "unknown")
-        summary = item.get("summary", "")
-        recent_lines.append(f"- [{ts}] {summary}")
+        full_text = str(item.get("full_text", ""))
+        hl_match = re.search(r"(?im)^Headline:\s*(.+)$", full_text)
+        label = hl_match.group(1).strip() if hl_match else str(item.get("summary", "")).strip()
+        if label:
+            recent_lines.append(f"- [{ts}] {label}")
     recent_block = "\n".join(recent_lines) if recent_lines else "None recorded yet."
 
     signal_lines: list[str] = []
@@ -242,12 +245,12 @@ Incoming Raw Planetary Signals:
 
 Task Instructions:
 1. Novelty Gate: First check whether ANY genuinely significant new global development exists in the Incoming Raw Planetary Signals that has NOT already been covered in Recent Intercepts Already Logged. If every major world-news story in the feed pool is already covered and only trivial, local, sports, celebrity, or duplicate angles remain, output strictly `SKIP: <brief 5-12 word reason>` and nothing else.
-2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. Prioritise major developments corroborated across multiple international outlets (or a landmark scientific, macroeconomic, climate, or spaceflight event) with genuine global impact. Do NOT merge two unrelated stories or regions into one intercept. Vary regions and domains naturally across successive runs.
-3. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused on this single development>`, followed by a blank line.
+2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. Prioritise major developments corroborated across multiple international outlets (or a landmark scientific, macroeconomic, climate, or spaceflight event) with genuine global impact. NEVER merge two unrelated stories, regions, or domains into one intercept. Vary regions and domains naturally across successive runs.
+3. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused exclusively on this single event>`, followed by a blank line. NEVER splice two separate events with "as", "while", or "and" (for example, never write "<Event A> as <Unrelated Event B>").
 4. Write a Field Intercept strictly between 125 and 175 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
-   - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Use at most ONE archive taxonomy term across the entire intercept, and ONLY when it genuinely sharpens the observation (never force "Hardened Hive" as a clumsy replacement for a country name).
-   - Paragraph 2: Deliver a crisp, deadpan anthropological causal assessment identifying the underlying strategic, economic, or institutional incentive behind the event. EVERY sentence in Paragraph 2 MUST begin with `[Inference] `. Write directly and concretely: NEVER use repetitive boilerplate such as "the highest-likelihood explanation is", "the highest-likelihood driver is", "weighs competing strategic incentives", or "highlights ongoing friction".
-5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`.
+   - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Stay strictly on this ONE event: NEVER use pivot words such as "Separately,", "Simultaneously,", "Concurrently,", "Meanwhile,", "Elsewhere,", or "In separate developments,". Use at most ONE archive taxonomy term across the entire intercept, and ONLY when it genuinely sharpens the observation (never force "Hardened Hive" as a clumsy replacement for a country name).
+   - Paragraph 2: Deliver a crisp, deadpan anthropological causal assessment identifying the underlying strategic, economic, or institutional incentive behind this same single event. EVERY sentence in Paragraph 2 MUST begin with `[Inference] `. Write directly and concretely: NEVER use repetitive boilerplate such as "the highest-likelihood explanation is", "the highest-likelihood driver is", "weighs competing strategic incentives", or "highlights ongoing friction".
+5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`. Every URL in Verified Signals MUST report on this SAME single event.
 6. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
 
@@ -285,13 +288,59 @@ def parse_skip_response(text: str) -> str | None:
     return None
 
 
+def _detect_merged_story(text: str) -> str | None:
+    """Detect whether a generated Field Intercept accidentally spliced two unrelated stories."""
+    body_only = re.split(r"(?im)^Verified Signals\s*:", text, maxsplit=1)[0].strip()
+    hl_match = re.search(r"(?im)^Headline:\s*(.+)$", body_only)
+    headline = hl_match.group(1).strip() if hl_match else ""
+    body_without_hl = re.sub(r"(?im)^Headline:\s*.+\n+", "", body_only, count=1).strip()
+    paras = [p.strip() for p in re.split(r"\n\s*\n", body_without_hl) if p.strip()]
+    p1 = paras[0] if paras else ""
+
+    # 1. Explicit multi-story transition cues in Paragraph 1
+    if re.search(
+        r"(?i)\b(?:separately,|simultaneously,|concurrently,|in separate developments|in another development|meanwhile,\s+(?:in|according|reports|[A-Z])|elsewhere,)",
+        p1,
+    ):
+        return "Paragraph 1 contains an unrelated multi-story transition marker."
+
+    # 2. Two-clause headline spliced with 'while <Subject ...>' (excluding 'while <verbing>')
+    if re.search(r"(?i)\bwhile\s+(?!\w+ing\b)[A-Za-z][A-Za-z0-9'-]*(?:\s+[A-Za-z0-9'-]+){2,}", headline):
+        return f"Headline appears to splice two clauses with 'while': {headline}"
+
+    # 3. Two-clause headline spliced with 'as <Second Event Clause>'
+    # Allow legitimate grammatical 'as' (e.g. 'swears in X as new prime minister', 'confirmed as hottest year')
+    as_match = re.search(r"(?i)^(.+?)\s+as\s+(.+)$", headline)
+    if as_match:
+        left_side = as_match.group(1).strip()
+        right_side = as_match.group(2).strip()
+        right_words = right_side.split()
+        role_prefix = re.match(
+            r"(?i)^(?:a|an|the|new|first|hottest|coldest|top|key|chief|prime|acting|interim|sole|next|former|official)\b",
+            right_side,
+        )
+        role_verb = re.search(
+            r"(?i)\b(?:swears?\s+in|sworn\s+in|elected|named|appointed|confirmed|chosen|selected|takes?\s+office|serves?|acts?|emerges?|hailed|known|seen|viewed|regarded)\b",
+            left_side,
+        )
+        if len(right_words) >= 4 and not role_prefix and not role_verb:
+            return f"Headline appears to splice two events with 'as': {headline}"
+
+    return None
+
+
 def _is_transient_model_error(exc: Exception) -> bool:
     msg = str(exc).lower()
     return any(tok in msg for tok in ("503", "429", "unavailable", "resource_exhausted", "overloaded", "timeout"))
 
 
-def generate_intercept(protocol: str, prompt: str) -> tuple[str, str]:
-    """Call Gemini API with transient retry on primary model and automatic fallback."""
+def generate_intercept(
+    protocol: str,
+    prompt: str,
+    *,
+    enforce_single_story: bool = False,
+) -> tuple[str, str]:
+    """Call Gemini API with transient retry, optional single-story validation, and fallback."""
     from google import genai
     from google.genai import types
 
@@ -322,7 +371,34 @@ def generate_intercept(protocol: str, prompt: str) -> tuple[str, str]:
                 text = (response.text or "").strip()
                 if not text:
                     raise RuntimeError(f"Model {model_name} returned an empty response.")
-                return sanitise_output(text), model_name
+                cleaned = sanitise_output(text)
+                if enforce_single_story and not parse_skip_response(cleaned):
+                    merge_reason = _detect_merged_story(cleaned)
+                    if merge_reason:
+                        print(
+                            f"[WARN] Single-story guardrail triggered ({merge_reason}); "
+                            f"requesting focused single-event rewrite...",
+                            file=sys.stderr,
+                        )
+                        rewrite_prompt = (
+                            f"{prompt}\n\n"
+                            f"CORRECTION REQUIRED:\n"
+                            f"Your previous draft violated the single-story rule ({merge_reason}):\n"
+                            f"---\n{cleaned}\n---\n"
+                            f"Discard the secondary story completely. Rewrite the Headline, Paragraph 1, "
+                            f"Paragraph 2, and Verified Signals strictly about the SINGLE highest-significance "
+                            f"global event only. Do not use 'as' or 'while' to join two events in the headline, "
+                            f"and do not use 'Separately', 'Simultaneously', 'Concurrently', or 'Meanwhile'."
+                        )
+                        fix_resp = client.models.generate_content(
+                            model=model_name,
+                            contents=rewrite_prompt,
+                            config=config,
+                        )
+                        fix_text = (fix_resp.text or "").strip()
+                        if fix_text:
+                            cleaned = sanitise_output(fix_text)
+                return cleaned, model_name
             except Exception as exc:
                 last_error = exc
                 print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
@@ -6927,7 +7003,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[INFO] Collected {len(signals)} signals across active feeds.")
 
         prompt = build_prompt(signals, state, utc_now)
-        intercept_text, model_used = generate_intercept(protocol, prompt)
+        intercept_text, model_used = generate_intercept(protocol, prompt, enforce_single_story=True)
         skip_reason = parse_skip_response(intercept_text)
         if skip_reason:
             print(f"[INFO] Novelty gate triggered via {model_used}: skipped intercept ({skip_reason})")
