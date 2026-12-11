@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import html
 import json
 import os
@@ -37,28 +38,53 @@ SITE_URL = "https://directive88.org"
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 FEED_TIMEOUT_SECONDS = 15
-ENTRIES_PER_FEED = 5
+ENTRIES_PER_FEED = 4
 MAX_RECENT_INTERCEPTS = 36
 MAX_RECENT_URLS = 120
 INTERNAL_LOG_SUNDAY_HOUR_UTC = 18
 
 USER_AGENT = (
     "Directive-88-Alpha-Exo-Observer/1.0 "
-    "(+https://github.com/directive-88-alpha; Orbital Telemetry Harvester)"
+    "(+https://directive88.org; Orbital Telemetry Harvester)"
 )
 
 FEEDS: list[tuple[str, str]] = [
+    # Global & Multilateral
+    ("UN News", "https://news.un.org/feed/subscribe/en/news/all/rss.xml"),
+    ("WHO News", "https://www.who.int/rss-feeds/news-english.xml"),
+    # Europe & UK
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
     ("The Guardian World", "https://www.theguardian.com/world/rss"),
-    ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml"),
     ("Deutsche Welle (DW)", "https://rss.dw.com/rdf/rss-en-top"),
     ("France 24", "https://www.france24.com/en/rss"),
+    ("Euronews", "https://www.euronews.com/rss?format=mrss&level=theme&name=news"),
+    ("Sky News World", "https://feeds.skynews.com/feeds/rss/world.xml"),
+    ("Politico Europe", "https://www.politico.eu/feed/"),
+    # Americas
+    ("New York Times World", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"),
+    ("Washington Post World", "https://feeds.washingtonpost.com/rss/world"),
     ("NPR World", "https://feeds.npr.org/1004/rss.xml"),
+    ("PBS NewsHour World", "https://www.pbs.org/newshour/feeds/rss/world"),
+    # Asia-Pacific
     ("Channel News Asia (CNA)", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml"),
     ("ABC News Australia", "https://www.abc.net.au/news/feed/51120/rss.xml"),
+    ("South China Morning Post", "https://www.scmp.com/rss/91/feed"),
+    ("The Hindu International", "https://www.thehindu.com/news/international/feeder/default.rss"),
+    ("Straits Times World", "https://www.straitstimes.com/news/world/rss.xml"),
+    ("Japan Times", "https://www.japantimes.co.jp/feed/"),
+    # Middle East & Africa
+    ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml"),
+    ("Africanews", "https://www.africanews.com/feed/"),
+    # Markets, Energy & Climate
+    ("Financial Times World", "https://www.ft.com/world?format=rss"),
     ("CNBC World Markets", "https://www.cnbc.com/id/100727362/device/rss/rss.html"),
+    ("Carbon Brief", "https://www.carbonbrief.org/feed/"),
+    # Science, Tech & Space
     ("Nature", "https://www.nature.com/nature.rss"),
     ("NASA", "https://www.nasa.gov/feed/"),
+    ("ScienceDaily Top News", "https://www.sciencedaily.com/rss/top.xml"),
+    ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index"),
+    ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
 ]
 
 
@@ -107,55 +133,63 @@ def strip_html(raw: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def fetch_signals() -> list[dict[str, str]]:
-    """Fetch the latest entries from all configured RSS/RDF/Atom feeds."""
+def _fetch_single_feed(item: tuple[str, str]) -> list[dict[str, str]]:
+    """Fetch and parse one RSS/RDF/Atom feed."""
     import feedparser
 
+    source_name, url = item
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/rss+xml, application/atom+xml, application/rdf+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=FEED_TIMEOUT_SECONDS) as response:
+            raw_bytes = response.read()
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        print(f"[WARN] Feed fetch failed for {source_name} ({url}): {exc}", file=sys.stderr)
+        return []
+
+    try:
+        parsed = feedparser.parse(raw_bytes)
+    except Exception as exc:
+        print(f"[WARN] Feed parse failed for {source_name} ({url}): {exc}", file=sys.stderr)
+        return []
+
+    entries = getattr(parsed, "entries", []) or []
+    if not entries:
+        print(f"[WARN] No entries returned for {source_name} ({url})", file=sys.stderr)
+        return []
+
+    feed_signals: list[dict[str, str]] = []
+    for entry in entries[:ENTRIES_PER_FEED]:
+        title = strip_html(str(entry.get("title", "")))
+        link = str(entry.get("link", "")).strip()
+        summary = strip_html(str(entry.get("summary", entry.get("description", ""))))
+        if len(summary) > 200:
+            summary = summary[:197].rstrip() + "..."
+        published = str(entry.get("published", entry.get("updated", ""))).strip()
+        if title and link:
+            feed_signals.append(
+                {
+                    "source": source_name,
+                    "title": title,
+                    "link": link,
+                    "published": published,
+                    "summary": summary,
+                }
+            )
+    return feed_signals
+
+
+def fetch_signals() -> list[dict[str, str]]:
+    """Fetch the latest entries from all configured RSS/RDF/Atom feeds concurrently."""
     signals: list[dict[str, str]] = []
-    for source_name, url in FEEDS:
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "application/rss+xml, application/atom+xml, application/rdf+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-            },
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=FEED_TIMEOUT_SECONDS) as response:
-                raw_bytes = response.read()
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            print(f"[WARN] Feed fetch failed for {source_name} ({url}): {exc}", file=sys.stderr)
-            continue
-
-        try:
-            parsed = feedparser.parse(raw_bytes)
-        except Exception as exc:
-            print(f"[WARN] Feed parse failed for {source_name} ({url}): {exc}", file=sys.stderr)
-            continue
-
-        entries = getattr(parsed, "entries", []) or []
-        if not entries:
-            print(f"[WARN] No entries returned for {source_name} ({url})", file=sys.stderr)
-            continue
-
-        for entry in entries[:ENTRIES_PER_FEED]:
-            title = strip_html(str(entry.get("title", "")))
-            link = str(entry.get("link", "")).strip()
-            summary = strip_html(str(entry.get("summary", entry.get("description", ""))))
-            if len(summary) > 280:
-                summary = summary[:277].rstrip() + "..."
-            published = str(entry.get("published", entry.get("updated", ""))).strip()
-            if title and link:
-                signals.append(
-                    {
-                        "source": source_name,
-                        "title": title,
-                        "link": link,
-                        "published": published,
-                        "summary": summary,
-                    }
-                )
-
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+        for batch in executor.map(_fetch_single_feed, FEEDS):
+            signals.extend(batch)
     return signals
 
 
@@ -196,10 +230,10 @@ Incoming Raw Planetary Signals:
 {signals_block}
 
 Task Instructions:
-1. Select exactly 2 significant world-news developments from distinct, unrelated regions or sectors (for example, pairing geopolitics or macroeconomics with science, spaceflight, climate, or a different continent) from the Incoming Raw Planetary Signals above that are NOT already covered in Recent Intercepts Already Logged. Exclude local trivia, celebrity gossip, or hyper-local stories without international significance.
-2. Output Line 1 as `Headline: <concise 8-14 word objective world-news headline covering both developments>`, followed by a blank line.
-3. Write a Field Intercept strictly between 140 and 190 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two short paragraphs with NO callsign or greeting preamble:
-   - Paragraph 1: Begin immediately with verified empirical facts grounded strictly in the provided signals, explicitly citing the source outlets by name. Keep reporting objective and balanced while integrating relevant archive taxonomy naturally where accurate.
+1. Select strictly ONE story: the single most consequential world-news development from the Incoming Raw Planetary Signals above that has NOT already been covered in Recent Intercepts Already Logged. Prioritise major developments corroborated across multiple international outlets (or a landmark scientific, macroeconomic, climate, or spaceflight event) with genuine global significance. Do NOT merge two unrelated stories or regions into one intercept. Vary regions and domains naturally across successive runs, and exclude local trivia, sports, celebrity gossip, or hyper-local stories without international significance.
+2. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused on this single development>`, followed by a blank line.
+3. Write a Field Intercept strictly between 130 and 180 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two short paragraphs with NO callsign or greeting preamble:
+   - Paragraph 1: Begin immediately with verified empirical facts about this single development grounded strictly in the provided signals, explicitly citing the corroborating source outlets by name (2 to 4 distinct outlets when multiple feeds report the same event). Keep reporting objective and balanced while integrating relevant archive taxonomy naturally where accurate.
    - Paragraph 2: Provide a causal likelihood estimate weighing competing strategic, economic, or structural incentives visible in the evidence and stating the highest-likelihood explanation. EVERY single sentence in Paragraph 2 MUST begin with `[Inference] `.
 4. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`.
 5. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
@@ -5032,7 +5066,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.render_only and not args.internal_log_only:
         protocol = load_protocol(PROTOCOL_PATH)
 
-        print("[INFO] Harvesting global telemetry signals from 11 feeds...")
+        print(f"[INFO] Harvesting global telemetry signals from {len(FEEDS)} feeds...")
         signals = fetch_signals()
         if not signals:
             print("[ERROR] No telemetry signals could be retrieved from any feed.", file=sys.stderr)
