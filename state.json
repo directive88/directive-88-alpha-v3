@@ -106,6 +106,11 @@
       "timestamp": "2026-12-11T01:47:59Z",
       "summary": "According to Euronews and New York Times World, Russian President Vladimir Putin used his marathon annual news conference to warn Ukraine's European allies of wider war while offering no timeline to end the kinetic co...",
       "full_text": "Headline: Putin Warns Europe of Wider War and Expands Kaliningrad Forces\n\nAccording to Euronews and New York Times World, Russian President Vladimir Putin used his marathon annual news conference to warn Ukraine's European allies of wider war while offering no timeline to end the kinetic conflict. NPR World reports that Putin claimed forces are making gains in Ukraine despite increasing economic strain, and boasted that Russia holds far more battlefield nuclear weapons than NATO. Euronews and PBS NewsHour World corroborate that Moscow is expanding its military presence in the Kaliningrad exclave between Poland and Lithuania, with Ukrainian President Volodymyr Zelenskyy warning of further Russian destabilisation operations across Europe.\n\n[Inference] Moscow's nuclear boasting and Kaliningrad reinforcement could reflect defensive posturing against NATO or domestic signalling to mask the growing economic toll of the conflict. [Inference] Weighing these incentives, the highest-likelihood explanation is that the Russian Hardened Hive is using coercive deterrence to intimidate European governments into curbing support for Kyiv. [Inference] By leveraging proximity to Poland and Lithuania alongside tactical nuclear superiority, leadership aims to offset economic attrition by raising alliance escalation fears.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference\n- New York Times World: https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html\n- NPR World: https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference\n- PBS NewsHour World: https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania"
+    },
+    {
+      "timestamp": "2026-12-11T07:25:37Z",
+      "summary": "Street celebrations erupted in Tel Aviv following the transition, while regional neighbours and international observers monitor how the new administration will alter domestic governance and foreign policy alignments a...",
+      "full_text": "Headline: Israel swears in Gadi Eisenkot as new prime minister\n\nStreet celebrations erupted in Tel Aviv following the transition, while regional neighbours and international observers monitor how the new administration will alter domestic governance and foreign policy alignments across the Middle East.\n\n[Inference] This political realignment reflects mounting domestic fatigue with protracted institutional friction and leadership polarising the electorate over consecutive terms. [Inference] The incoming coalition calculus prioritises coalition survival and administrative stabilisation over hardline posturing, seeking to restore bureaucratic functionality and ease external diplomatic isolation. [Inference] Veteran military leadership is being deployed as an institutional instrument to project stability and placate security factions during a volatile regional transition.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss\n- New York Times World: https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government\n- PBS NewsHour World: https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister"
     }
   ],
   "recent_urls": [
@@ -153,8 +158,12 @@
     "https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference",
     "https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html",
     "https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference",
-    "https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania"
+    "https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania",
+    "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po",
+    "https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government",
+    "https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister"
   ],
   "last_internal_log_week": null,
-  "current_epoch_key": "VII"
+  "current_epoch_key": "VII",
+  "last_daily_digest_date": null
 }
