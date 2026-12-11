@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -271,9 +296,9 @@
       <div class="context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
       <h1>Global Cyber Stress Mounts as Germany Faces Far-Right Electoral Shift</h1>
       <div class="body">
-        <p class="intercept-para">As reported by Channel News Asia, NBC News is working to restore an isolated editing environment following a cyber incident. Concurrently, Al Jazeera English and Deutsche Welle report that the far-right Alternative for Germany party has taken power in the eastern state of Saxony-Anhalt, appointing an all-male cabinet with several ministers possessing neo-Nazi backgrounds or historical ties to far-right extremist groups. These developments highlight simultaneous friction across the Global Nervous System and within the Hardened Hive of European governance, reflecting compounding vulnerabilities in both digital infrastructure and institutional stability.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The cyber incident affecting media assets is most likely driven by sophisticated threat actors exploiting systemic software vulnerabilities and automated agentic tools to disrupt information distribution networks. <span class="inference-tag">[Inference]</span> The political ascent of the Alternative for Germany in Saxony-Anhalt stems from enduring economic stagnation, voter alienation from traditional centrist parties, and deep-seated anxiety over demographic shifts across regional jurisdictions. <span class="inference-tag">[Inference]</span> These parallel occurrences suggest that modern nation-states face dual-front destabilisation, where domestic political polarisation erodes democratic cohesion while asynchronous digital attacks target critical operational infrastructure within the synthetic mirror.</p>
-        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/business/nbc-news-working-restore-isolated-editing-environment-after-cyber-incident-company-says-6659876" target="_blank" rel="noopener noreferrer">https://www.channelnewsasia.com/business/nbc-news-working-restore-isolated-editing-environment-after-cyber-incident-company-says-6659876</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in?traffic_source=rss" target="_blank" rel="noopener noreferrer">https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in?traffic_source=rss</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494" target="_blank" rel="noopener noreferrer">https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494</a></li></ul></div>
+        <p class="intercept-para">As reported by Channel News Asia, NBC News is working to restore an isolated editing environment following a cyber incident. Concurrently, Al Jazeera English and Deutsche Welle report that the far-right Alternative for Germany party has taken power in the eastern state of Saxony-Anhalt, appointing an all-male cabinet with several ministers possessing neo-Nazi backgrounds or historical ties to far-right extremist groups. These developments highlight simultaneous friction across the <span class="tax-term" tabindex="0" data-def="Global Nervous System: The internet, subsea cables, satellites, and global networks.">Global Nervous System</span> and within the <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">Hardened Hive</span> of European governance, reflecting compounding vulnerabilities in both digital infrastructure and institutional stability.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The cyber incident affecting media assets is most likely driven by sophisticated threat actors exploiting systemic software vulnerabilities and automated agentic tools to disrupt information distribution networks. <span class="inference-tag">[Inference]</span> The political ascent of the Alternative for Germany in Saxony-Anhalt stems from enduring economic stagnation, voter alienation from traditional centrist parties, and deep-seated anxiety over demographic shifts across regional jurisdictions. <span class="inference-tag">[Inference]</span> These parallel occurrences suggest that modern nation-states face dual-front destabilisation, where domestic political polarisation erodes democratic cohesion while asynchronous digital attacks target critical operational infrastructure within the <span class="tax-term" tabindex="0" data-def="Synthetic Mirror: Smartphones, displays, and screen-mediated media.">synthetic mirror</span>.</p>
+        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/business/nbc-news-working-restore-isolated-editing-environment-after-cyber-incident-company-says-6659876" target="_blank" rel="noopener noreferrer">channelnewsasia.com/business/nbc-news-working-restore-isolated-ed...</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in" target="_blank" rel="noopener noreferrer">aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right...</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494" target="_blank" rel="noopener noreferrer">dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-8...</a></li></ul></div>
       </div>
       <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
       <div class="share-row">
@@ -289,7 +314,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>

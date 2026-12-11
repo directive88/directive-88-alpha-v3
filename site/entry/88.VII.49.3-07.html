@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -271,11 +296,11 @@
       <div class="context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
       <h1>Germany&#x27;s AfD takes state power as China leads global clinical trials</h1>
       <div class="body">
-        <p class="intercept-para">According to France 24 and Deutsche Welle, Ulrich Siegmund has become the first AfD premier of Saxony-Anhalt in eastern Germany, appointing an all-male cabinet in which several ministers have neo-Nazi backgrounds or face accusations of past extremist ties. France 24 notes that Germany&#x27;s political centre is losing ground as marginal parties advance within this European Hardened Hive. Separately, in biomedical research for the Primary Shell, Nature reports that China is the global leader in clinical trials and is changing what drugs are made, catching up even though most new medicines developed last year came from North America.</p>
+        <p class="intercept-para">According to France 24 and Deutsche Welle, Ulrich Siegmund has become the first AfD premier of Saxony-Anhalt in eastern Germany, appointing an all-male cabinet in which several ministers have neo-Nazi backgrounds or face accusations of past extremist ties. France 24 notes that Germany&#x27;s political centre is losing ground as marginal parties advance within this European <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">Hardened Hive</span>. Separately, in biomedical research for the <span class="tax-term" tabindex="0" data-def="Primary Shell: The human biological body.">Primary Shell</span>, Nature reports that China is the global leader in clinical trials and is changing what drugs are made, catching up even though most new medicines developed last year came from North America.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> In Saxony-Anhalt, the AfD&#x27;s rise reflects either short-term protest voting or a structural collapse in centrist institutional legitimacy, with the highest-likelihood driver being entrenched voter alienation across eastern Germany. <span class="inference-tag">[Inference]</span> In China, clinical trial leadership may stem from domestic demographic pressure for affordable therapies or strategic capital allocation toward biomedical autonomy; most likely, Beijing is prioritising trial scale to capture global pharmaceutical development from North America.</p>
-        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494?maca=en-rss-en-top-1022-rdf" target="_blank" rel="noopener noreferrer">https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494?maca=en-rss-en-top-1022-rdf</a></li><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt" target="_blank" rel="noopener noreferrer">https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03918-y" target="_blank" rel="noopener noreferrer">https://www.nature.com/articles/d41586-026-03918-y</a></li></ul></div>
+        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494" target="_blank" rel="noopener noreferrer">dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-8...</a></li><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt" target="_blank" rel="noopener noreferrer">france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03918-y" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03918-y</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>
@@ -289,7 +314,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>

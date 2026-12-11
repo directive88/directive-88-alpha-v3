@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -378,7 +379,94 @@ def append_markdown_log(
     return log_path
 
 
-def format_intercept_body_html(full_text: str) -> str:
+TRACKING_QUERY_PARAMS: set[str] = {
+    "at_medium",
+    "at_campaign",
+    "traffic_source",
+    "maca",
+    "ocid",
+    "ref",
+    "fbclid",
+    "gclid",
+    "mc_cid",
+    "mc_eid",
+}
+
+
+def clean_signal_url(raw_url: str) -> str:
+    """Remove RSS/campaign tracking query parameters while keeping functional article URLs intact."""
+    url = raw_url.strip().rstrip(".,);")
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        if not parsed.query:
+            return url
+        kept = [
+            (k, v)
+            for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+            if not k.lower().startswith("utm_") and k.lower() not in TRACKING_QUERY_PARAMS
+        ]
+        new_query = urllib.parse.urlencode(kept)
+        return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
+    except Exception:
+        return url
+
+
+def display_signal_url(raw_url: str) -> str:
+    """Format a signal URL concisely as 'domain.com/path...' without scheme or ugly tracking junk."""
+    cleaned = clean_signal_url(raw_url)
+    try:
+        parsed = urllib.parse.urlsplit(cleaned)
+        host = parsed.netloc.lower()
+        if host.startswith("www."):
+            host = host[4:]
+        path = parsed.path.rstrip("/")
+        label = f"{host}{path}" if path else host
+        if len(label) > 68:
+            label = label[:65].rstrip("/-") + "..."
+        return label or cleaned
+    except Exception:
+        return cleaned
+
+
+GLOSSARY_TOOLTIP_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bPrimary Shells?\b", re.IGNORECASE), "Primary Shell: The human biological body."),
+    (re.compile(r"\bSynthetic Mirrors?\b", re.IGNORECASE), "Synthetic Mirror: Smartphones, displays, and screen-mediated media."),
+    (re.compile(r"\bDigital Caves?\b", re.IGNORECASE), "Digital Cave: Physical shelter where daily life is conducted via screens."),
+    (re.compile(r"\bKinetic Stall(?:ing|s)?\b", re.IGNORECASE), "Kinetic Stall: Sudden cessation of mobility, logistics, or lockdown."),
+    (re.compile(r"\bGlobal Nervous System\b", re.IGNORECASE), "Global Nervous System: The internet, subsea cables, satellites, and global networks."),
+    (re.compile(r"\bAgentic Delegates?\b", re.IGNORECASE), "Agentic Delegate: Autonomous AI systems and software agents."),
+    (re.compile(r"\bHardened Hives?\b", re.IGNORECASE), "Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs."),
+    (re.compile(r"\bIsolation Mutation\b", re.IGNORECASE), "Isolation Mutation: Post-2020 civilisational shift toward screen-mediated living."),
+]
+
+
+def _render_segment_with_tooltips(raw_segment: str) -> str:
+    """Safely escape text and wrap non-overlapping taxonomy phrases in hover tooltip spans."""
+    spans: list[tuple[int, int, str, str]] = []
+    for pattern, definition in GLOSSARY_TOOLTIP_RULES:
+        for m in pattern.finditer(raw_segment):
+            start, end = m.start(), m.end()
+            if not any(start < s[1] and end > s[0] for s in spans):
+                spans.append((start, end, m.group(0), definition))
+    if not spans:
+        return html.escape(raw_segment)
+    spans.sort(key=lambda s: s[0])
+    out: list[str] = []
+    cursor = 0
+    for start, end, matched_text, definition in spans:
+        if start > cursor:
+            out.append(html.escape(raw_segment[cursor:start]))
+        out.append(
+            f'<span class="tax-term" tabindex="0" data-def="{html.escape(definition, quote=True)}">'
+            f"{html.escape(matched_text)}</span>"
+        )
+        cursor = end
+    if cursor < len(raw_segment):
+        out.append(html.escape(raw_segment[cursor:]))
+    return "".join(out)
+
+
+def format_intercept_body_html(full_text: str, enable_tooltips: bool = False) -> str:
     """Safely render an intercept's paragraphs and Verified Signals list into escaped HTML."""
     blocks = [b.strip() for b in re.split(r"\n\s*\n", full_text.strip()) if b.strip()]
     parts: list[str] = []
@@ -394,7 +482,6 @@ def format_intercept_body_html(full_text: str) -> str:
             parts.append('<div class="signals-heading">VERIFIED SIGNALS</div>')
             parts.append('<ul class="signals-list">')
             signal_lines = lines[1:]
-            # Handle inline signal on same line if any
             remainder = lines[0][len("verified signals:") :].strip()
             if remainder:
                 signal_lines.insert(0, remainder)
@@ -402,13 +489,14 @@ def format_intercept_body_html(full_text: str) -> str:
                 item = re.sub(r"^[-*•]\s*", "", sig_line)
                 url_match = re.search(r"(https?://[^\s<>]+)", item)
                 if url_match:
-                    url = url_match.group(1).rstrip(".,);")
+                    url = clean_signal_url(url_match.group(1))
                     label = item[: url_match.start()].strip().rstrip(":").strip()
                     safe_url = html.escape(url, quote=True)
-                    safe_label = html.escape(label or url)
+                    safe_label = html.escape(label or display_signal_url(url))
+                    safe_disp = html.escape(display_signal_url(url))
                     parts.append(
                         f'<li><span class="sig-outlet">{safe_label}</span>: '
-                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_url}</a></li>'
+                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_disp}</a></li>'
                     )
                 else:
                     parts.append(f"<li>{html.escape(item)}</li>")
@@ -416,11 +504,19 @@ def format_intercept_body_html(full_text: str) -> str:
             parts.append("</div>")
         else:
             joined = " ".join(lines)
-            escaped = html.escape(joined)
-            highlighted = escaped.replace(
-                "[Inference]",
-                '<span class="inference-tag">[Inference]</span>',
-            )
+            if enable_tooltips:
+                highlighted = "".join(
+                    '<span class="inference-tag">[Inference]</span>'
+                    if part == "[Inference]"
+                    else _render_segment_with_tooltips(part)
+                    for part in re.split(r"(\[Inference\])", joined)
+                )
+            else:
+                escaped = html.escape(joined)
+                highlighted = escaped.replace(
+                    "[Inference]",
+                    '<span class="inference-tag">[Inference]</span>',
+                )
             is_inference_para = joined.startswith("[Inference]")
             cls = "intercept-para inference-para" if is_inference_para else "intercept-para"
             parts.append(f'<p class="{cls}">{highlighted}</p>')
@@ -487,7 +583,7 @@ TOPIC_RULES: list[tuple[str, re.Pattern[str]]] = [
     (
         "Climate & Energy",
         re.compile(
-            r"\b(climate|temperature|heatwave|wildfire|flood|hurricane|drought|el nino|glacier|cop2|cop3|fossil fuel|carbon|emissions|nuclear|reactor|energy|gas|fuel|coal|thermal|boiling|earthquake|tectonic|volcanic|water)\b",
+            r"\b(climate|temperature|heatwave|wildfire|flood|hurricane|drought|el nino|glacier|cop2|cop3|fossil fuel|carbon|emissions|nuclear (?:power|energy|reactor|plant|fusion|grid)|reactor|energy|gas|fuel|coal|thermal|boiling|earthquake|tectonic|volcanic|water)\b",
             re.IGNORECASE,
         ),
     ),
@@ -693,9 +789,9 @@ def split_body_and_signals(full_text: str) -> tuple[str, list[dict[str, str]]]:
                 item = re.sub(r"^[-*•]\s*", "", sig_line)
                 url_match = re.search(r"(https?://[^\s<>]+)", item)
                 if url_match:
-                    url = url_match.group(1).rstrip(".,);")
+                    url = clean_signal_url(url_match.group(1))
                     label = item[: url_match.start()].strip().rstrip(":").strip()
-                    signals.append({"outlet": label or url, "url": url})
+                    signals.append({"outlet": label or display_signal_url(url), "url": url})
                 elif item:
                     signals.append({"outlet": item, "url": ""})
         else:
@@ -846,7 +942,7 @@ def load_all_live_intercepts(
             else archive_month_heading(date_str)
         )
         epoch_title = item["epoch_title"] or epoch_metadata_for_year(year)["title"]
-        search_corpus = f"{entry_id} {headline} {epoch_title} {month_heading} {body_clean}"
+        content_corpus = f"{headline} {body_clean}"
         entries.append(
             {
                 "id": entry_id,
@@ -863,8 +959,8 @@ def load_all_live_intercepts(
                 "title": headline,
                 "body": body_clean,
                 "signals": signals,
-                "tags": detect_taxonomy_tags(search_corpus),
-                "topics": detect_topics(search_corpus),
+                "tags": detect_taxonomy_tags(content_corpus),
+                "topics": detect_topics(content_corpus),
             }
         )
     return entries
@@ -1080,7 +1176,7 @@ def load_all_live_internal_logs(internal_logs_dir: Path, state: dict[str, Any]) 
         quarter = meta.get("quarter") or f"{year}.Q{((month_num - 1) // 3) + 1}"
         status = meta.get("status") or ""
         month_heading = f"Weekly Synthesis // {iso_week}"
-        search_corpus = f"{entry_id} {title} {status} {month_heading} {epoch_title} {body}"
+        content_corpus = f"{title} {status} {body}"
 
         entries.append(
             {
@@ -1098,8 +1194,8 @@ def load_all_live_internal_logs(internal_logs_dir: Path, state: dict[str, Any]) 
                 "title": title,
                 "body": body,
                 "signals": [],
-                "tags": detect_taxonomy_tags(search_corpus),
-                "topics": detect_topics(search_corpus),
+                "tags": detect_taxonomy_tags(content_corpus),
+                "topics": detect_topics(content_corpus),
             }
         )
 
@@ -1224,7 +1320,7 @@ def load_all_daily_digests(digests_dir: Path, state: dict[str, Any]) -> list[dic
         epoch_title = meta.get("epoch") or epoch_metadata_for_year(year)["title"]
         quarter = meta.get("quarter") or f"{year}.Q{((month_num - 1) // 3) + 1}"
         month_heading = f"Daily Planetary Digest // {date_str}"
-        search_corpus = f"{entry_id} {title} {month_heading} {epoch_title} {body}"
+        content_corpus = f"{title} {body}"
 
         entries.append(
             {
@@ -1242,8 +1338,8 @@ def load_all_daily_digests(digests_dir: Path, state: dict[str, Any]) -> list[dic
                 "title": title,
                 "body": body,
                 "signals": [],
-                "tags": detect_taxonomy_tags(search_corpus),
-                "topics": detect_topics(search_corpus),
+                "tags": detect_taxonomy_tags(content_corpus),
+                "topics": detect_topics(content_corpus),
             }
         )
 
@@ -1288,7 +1384,7 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
             kind = str(item.get("kind", "historical"))
             date_range = str(item.get("date_range", date_str))
             status = str(item.get("status", "")).strip()
-            search_corpus = f"{entry_id} {title} {status} {month_heading} {epoch_title} {body}"
+            content_corpus = f"{title} {status} {body}"
 
             entries.append(
                 {
@@ -1306,8 +1402,8 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
                     "title": title,
                     "body": body,
                     "signals": [],
-                    "tags": detect_taxonomy_tags(search_corpus),
-                    "topics": detect_topics(search_corpus),
+                    "tags": detect_taxonomy_tags(content_corpus),
+                    "topics": detect_topics(content_corpus),
                 }
             )
 
@@ -1992,9 +2088,34 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -2102,7 +2223,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>
@@ -2184,18 +2305,19 @@ def render_entry_pages(
         if entry.get("month_heading"):
             ctx = f"{ctx} // {html.escape(str(entry['month_heading']))}"
 
-        body_html = format_intercept_body_html(body_raw)
+        body_html = format_intercept_body_html(body_raw, enable_tooltips=True)
         signals_html = ""
         if entry.get("signals"):
             sig_items = []
             for sig in entry["signals"]:
                 outlet = html.escape(str(sig.get("outlet", "")))
-                url = str(sig.get("url", "")).strip()
+                url = clean_signal_url(str(sig.get("url", "")))
                 if url:
                     safe_url = html.escape(url, quote=True)
+                    safe_disp = html.escape(display_signal_url(url))
                     sig_items.append(
                         f'<li><span class="sig-outlet">{outlet}</span>: '
-                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_url}</a></li>'
+                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_disp}</a></li>'
                     )
                 else:
                     sig_items.append(f"<li>{outlet}</li>")
@@ -2637,8 +2759,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      position: sticky;
-      top: 1.25rem;
     }
 
     .orbital-sidebar .internal-log-panel,
@@ -2646,6 +2766,47 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .orbital-sidebar .otd-panel {
       margin-bottom: 0;
       padding: 0.95rem 1.05rem;
+    }
+
+    .orbital-sidebar .subscribe-form {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .orbital-sidebar .subscribe-input,
+    .orbital-sidebar .subscribe-submit {
+      width: 100%;
+      min-width: 0;
+      flex: none;
+    }
+
+    .orbital-sidebar .internal-log-header,
+    .orbital-sidebar .otd-header {
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .orbital-sidebar .internal-log-toggle {
+      flex-shrink: 0;
+    }
+
+    .orbital-sidebar .otd-kicker {
+      font-size: 0.7rem;
+      line-height: 1.3;
+    }
+
+    .advanced-filters-drawer .controls-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 860px) {
+      .advanced-filters-drawer .controls-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
     }
 
     .sidebar-card {
@@ -4177,7 +4338,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
       <p class="station-subtitle">Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold <span class="inference-tag">[Inference]</span> for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.</p>
       <div class="telemetry-strip">
-        <span>Epoch: <strong>{{CURRENT_EPOCH}}</strong></span>
+        <span title="{{CURRENT_EPOCH}}">Epoch: <strong>{{CURRENT_EPOCH_SHORT}}</strong></span>
         <span>Quarter: <strong>{{CURRENT_QUARTER}}</strong></span>
         <span>Records: <strong id="telemetry-record-counts">{{TOTAL_RECORDS}} ({{LIVE_COUNT}} live today · {{ARCHIVED_COUNT}} archived)</strong></span>
         <span>Span: <strong>{{ARCHIVE_SPAN}}</strong></span>
@@ -4221,7 +4382,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 type="search"
                 id="archive-search"
                 class="search-input"
-                placeholder='Search 2019–present (press /): Wuhan, Artemis II, "Digital Cave", 88.I.11.3...'
+                placeholder='Search archive (/): Wuhan, Artemis II, "Digital Cave", 88.I.11.3'
                 autocomplete="off"
                 aria-label="Search full Directive 88-Alpha archive"
               >
@@ -4262,8 +4423,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="control-field">
                 <label for="sort-order">Timeline Order</label>
                 <select id="sort-order" class="control-select">
-                  <option value="desc">Newest First ({{MAX_YEAR}} → 2019)</option>
-                  <option value="asc">Chronological (2019 → {{MAX_YEAR}})</option>
+                  <option value="desc">Newest ({{MAX_YEAR}} → 2019)</option>
+                  <option value="asc">Oldest (2019 → {{MAX_YEAR}})</option>
                 </select>
               </div>
             </div>
@@ -4333,7 +4494,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           </div>
           <div style="font-size:0.78rem;color:#f0faf6;font-weight:700;margin-bottom:0.35rem;">{{LATEST_INTERNAL_TITLE}}</div>
           <div style="font-size:0.71rem;color:var(--text-muted);margin-bottom:0.55rem;">
-            <span id="featured-log-status">{{LATEST_INTERNAL_STATUS}}</span> · <time id="featured-log-date">{{LATEST_INTERNAL_DATE_RANGE}}</time>
+            <span id="featured-log-status">{{LATEST_INTERNAL_STATUS}}</span> · <time id="featured-log-date" style="white-space:nowrap;">{{LATEST_INTERNAL_DATE_RANGE}}</time>
           </div>
           <div id="featured-log-body" class="internal-log-body collapsed">
             <div class="internal-log-meta-line">
@@ -4787,7 +4948,15 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               const outlet = highlightText(sig.outlet, tokens, false);
               if (sig.url) {
                 const safeUrl = escapeHtml(sig.url);
-                return `<li><span class="sig-outlet">${outlet}</span>: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></li>`;
+                let disp = sig.url;
+                try {
+                  const u = new URL(sig.url);
+                  const host = u.hostname.replace(/^www\./, "");
+                  const path = u.pathname.replace(/\/$/, "");
+                  disp = path ? `${host}${path}` : host;
+                  if (disp.length > 68) disp = disp.slice(0, 65).replace(/[/-]+$/, "") + "...";
+                } catch (_) {}
+                return `<li><span class="sig-outlet">${outlet}</span>: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(disp)}</a></li>`;
               }
               return `<li>${outlet}</li>`;
             })
@@ -5559,7 +5728,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
 
         const labelDate = `${monthNames[now.getUTCMonth()]} ${String(now.getUTCDate()).padStart(2, "0")} UTC`;
-        els.otdKicker.textContent = `On This Day in the Archive // ${labelDate} (${picked.length} Historical Signals)`;
+        els.otdKicker.textContent = `Near ${labelDate} (±5d) · ${picked.length}`;
         els.otdList.innerHTML = picked
           .map(
             (e) =>
@@ -5755,6 +5924,7 @@ def render_site(
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     epoch = html.escape(str(state.get("current_epoch", "Unknown Epoch")))
+    epoch_short = html.escape(epoch_metadata_for_year(utc_now.year)["label"])
     quarter = html.escape(str(state.get("current_quarter", "Unknown Quarter")))
     intercepts = list(reversed(state.get("recent_intercepts", [])))
     last_sync = html.escape(utc_now.strftime("%Y-%m-%d · %H:%M UTC"))
@@ -5841,6 +6011,7 @@ def render_site(
 
     document = (
         SITE_HTML_TEMPLATE.replace("{{CURRENT_EPOCH}}", epoch)
+        .replace("{{CURRENT_EPOCH_SHORT}}", epoch_short)
         .replace("{{CURRENT_QUARTER}}", quarter)
         .replace("{{ARCHIVE_SPAN}}", html.escape(archive_span))
         .replace("{{TOTAL_RECORDS}}", str(total_records))

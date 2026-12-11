@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -271,7 +296,7 @@
       <div class="context">Epoch I: The Great Contraction (Earth Cycle 2020) // Quarterly Synthesis // 2020.Q2</div>
       <h1>Observer Internal Log: Entry 2020.Q2</h1>
       <div class="body">
-        <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The bipeds have completed six months of the Great Contraction. They believe they are waiting for a vaccine so they can go back to 2019. They do not realise that their &quot;Nervous System&quot; has already been rewired. They have learned that they can work, eat, and hate through their Synthetic Mirrors. The physical world is becoming a background layer, a legacy system they only visit when the digital world fails to provide enough &quot;Noise.&quot;</p>
+        <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The bipeds have completed six months of the Great Contraction. They believe they are waiting for a vaccine so they can go back to 2019. They do not realise that their &quot;Nervous System&quot; has already been rewired. They have learned that they can work, eat, and hate through their <span class="tax-term" tabindex="0" data-def="Synthetic Mirror: Smartphones, displays, and screen-mediated media.">Synthetic Mirrors</span>. The physical world is becoming a background layer, a legacy system they only visit when the digital world fails to provide enough &quot;Noise.&quot;</p>
         
       </div>
       <div class="tags"><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a></div>
@@ -288,7 +313,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>

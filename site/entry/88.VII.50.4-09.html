@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -273,9 +298,9 @@
       <div class="body">
         <p class="intercept-para">Observer Unit 11-Gamma logs two structural developments across the bipedal hive. According to BBC World and France 24 reports, Russian leader Vladimir Putin declared during an annual marathon broadcast that the conquest of eastern Ukraine is inevitable and vowed to continue the war until total victory while bolstering military assets in the Kaliningrad exclave. Simultaneously, The Guardian World and Deutsche Welle report that the United Kingdom Home Office has banned all Eritrean nationals from visiting the country in an unprecedented move, triggered by the Eritrean government&#x27;s refusal to accept deported criminals and rejected asylum seekers.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The Kremlin leadership is maintaining maximalist military objectives because domestic survival calculations require projecting unyielding strength against European security frameworks despite severe economic strains. <span class="inference-tag">[Inference]</span> The British security apparatus implemented the blanket visa restriction as a coercive diplomatic lever to establish a hard precedent for sovereign border enforcement and compel reluctant foreign states into compliance with forced repatriation quotas.</p>
-        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&amp;at_campaign=rss</a></li><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference</a></li><li><span class="sig-outlet">The Guardian World</span>: <a href="https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits" target="_blank" rel="noopener noreferrer">https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migrant-returns/a-80190653?maca=en-rss-en-top-1022-rdf" target="_blank" rel="noopener noreferrer">https://www.dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migrant-returns/a-80190653?maca=en-rss-en-top-1022-rdf</a></li></ul></div>
+        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cxvg2mq375leo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cxvg2mq375leo</a></li><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">france24.com/en/europe/20261210-putin-declines-to-give-timeline-t...</a></li><li><span class="sig-outlet">The Guardian World</span>: <a href="https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits" target="_blank" rel="noopener noreferrer">theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritrean...</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migrant-returns/a-80190653" target="_blank" rel="noopener noreferrer">dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migran...</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>
@@ -289,7 +314,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>

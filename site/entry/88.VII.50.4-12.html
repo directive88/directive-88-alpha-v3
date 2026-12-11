@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -271,9 +296,9 @@
       <div class="context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
       <h1>Brazil Issues Chinese Panda Bonds as AI Enables Fraudulent Scientific Societies</h1>
       <div class="body">
-        <p class="intercept-para">According to Al Jazeera English, Brazil has become the first Latin American Hardened Hive to issue panda bonds in China, expanding bilateral economic collaboration amid debate over whether the financing can undercut the United States dollar. Separately, Nature reports that artificial intelligence tools now enable operators to fabricate fraudulent scientific academies overnight across the Global Nervous System, prompting research integrity sleuths and university officials to advise scientists on detecting sham societies and safeguarding their reputations.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Brazil&#x27;s issuance likely weighs competing strategic incentives: securing alternative capital liquidity and deeper trade alignment with China against the risk of geopolitical friction with Washington, with the highest-likelihood explanation being pragmatic funding diversification rather than an immediate attempt to displace the dollar. <span class="inference-tag">[Inference]</span> Regarding scientific integrity, the rapid emergence of sham academies is most likely driven by generative Agentic Delegate systems collapsing the operational cost of credential fraud below traditional verification thresholds. <span class="inference-tag">[Inference]</span> Together, these developments indicate a broader structural shift across the bipedal hive, as sovereign and illicit actors alike increasingly exploit decentralised financial and digital infrastructure to circumvent established institutional gatekeepers.</p>
-        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar?traffic_source=rss" target="_blank" rel="noopener noreferrer">https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar?traffic_source=rss</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03758-w" target="_blank" rel="noopener noreferrer">https://www.nature.com/articles/d41586-026-03758-w</a></li></ul></div>
+        <p class="intercept-para">According to Al Jazeera English, Brazil has become the first Latin American <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">Hardened Hive</span> to issue panda bonds in China, expanding bilateral economic collaboration amid debate over whether the financing can undercut the United States dollar. Separately, Nature reports that artificial intelligence tools now enable operators to fabricate fraudulent scientific academies overnight across the <span class="tax-term" tabindex="0" data-def="Global Nervous System: The internet, subsea cables, satellites, and global networks.">Global Nervous System</span>, prompting research integrity sleuths and university officials to advise scientists on detecting sham societies and safeguarding their reputations.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Brazil&#x27;s issuance likely weighs competing strategic incentives: securing alternative capital liquidity and deeper trade alignment with China against the risk of geopolitical friction with Washington, with the highest-likelihood explanation being pragmatic funding diversification rather than an immediate attempt to displace the dollar. <span class="inference-tag">[Inference]</span> Regarding scientific integrity, the rapid emergence of sham academies is most likely driven by generative <span class="tax-term" tabindex="0" data-def="Agentic Delegate: Autonomous AI systems and software agents.">Agentic Delegate</span> systems collapsing the operational cost of credential fraud below traditional verification thresholds. <span class="inference-tag">[Inference]</span> Together, these developments indicate a broader structural shift across the bipedal hive, as sovereign and illicit actors alike increasingly exploit decentralised financial and digital infrastructure to circumvent established institutional gatekeepers.</p>
+        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-un...</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03758-w" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03758-w</a></li></ul></div>
       </div>
       <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a></div>
       <div class="share-row">
@@ -289,7 +314,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>

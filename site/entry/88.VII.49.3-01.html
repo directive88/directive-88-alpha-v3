@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -273,9 +298,9 @@
       <div class="body">
         <p class="intercept-para">As reported by BBC World, Yemen&#x27;s Houthi rebels launched a projectile that struck the landmark Kingdom Tower in Riyadh, injuring at least 13 people in a kinetic escalation targeting Saudi Arabian infrastructure. Simultaneously, as documented by Channel News Asia, the United States Federal Reserve is expected to execute a 25 basis point interest-rate hike as central bank authorities struggle against stubborn inflation and strong economic growth.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The drone and missile strike by Iran-backed proxy forces against Gulf commercial real estate likely serves to retaliate against intensifying Western and regional oil sanctions while signaling vulnerability in high-value economic centres. <span class="inference-tag">[Inference]</span> The monetary policy tightening by the central bank stems from persistent domestic demand pressures that have forced financial policymakers to prioritise curbing price growth over capital market stability.</p>
-        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cr782q4gv2glo" target="_blank" rel="noopener noreferrer">https://www.bbc.co.uk/news/articles/cr782q4gv2glo</a></li><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/world/federal-reserve-expected-raise-rates-sustained-inflation-6647966" target="_blank" rel="noopener noreferrer">https://www.channelnewsasia.com/world/federal-reserve-expected-raise-rates-sustained-inflation-6647966</a></li></ul></div>
+        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cr782q4gv2glo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cr782q4gv2glo</a></li><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/world/federal-reserve-expected-raise-rates-sustained-inflation-6647966" target="_blank" rel="noopener noreferrer">channelnewsasia.com/world/federal-reserve-expected-raise-rates-su...</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>
@@ -289,7 +314,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>

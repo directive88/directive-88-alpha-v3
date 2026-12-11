@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -272,8 +297,8 @@
       <h1>Federal Reserve Rate Hike Defies Executive Pressure While Silicon Valley Tech Giants Face Regulatory Scrutiny</h1>
       <div class="body">
         <p class="intercept-para">According to France 24 and Deutsche Welle reports, the United States Federal Reserve raised its benchmark interest rate to between 4 and 4.25 percent, defying vocal public pressure from President Donald Trump for monetary easing. Concurrently, CNBC World Markets and Al Jazeera English reported that Nvidia released a delayed financial filing revealing active investigations by the Securities and Exchange Commission, Department of Justice, and Commerce Department regarding technology diversion to foreign entities, alongside Chief Executive Jensen Huang accepting a salary reduction to one dollar after forfeiting millions in unvested stock awards.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The central bank&#x27;s decision to tighten monetary conditions despite executive resistance indicates that institutional actors are prioritising macroeconomic inflation containment over political alignment with the administration. <span class="inference-tag">[Inference]</span> The simultaneous regulatory and financial pressures facing Nvidia reflect a coordinated effort by hardened hive security apparatuses to enforce tighter export controls on advanced artificial intelligence hardware. <span class="inference-tag">[Inference]</span> These parallel developments highlight the ongoing friction between political leadership attempting to manage national debt and autonomous economic authorities prioritising systemic currency stability.</p>
-        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/federal-reserves-defies-trump-with-second-rate-hike" target="_blank" rel="noopener noreferrer">https://www.france24.com/en/federal-reserves-defies-trump-with-second-rate-hike</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-80185881?maca=en-rss-en-top-1022-rdf" target="_blank" rel="noopener noreferrer">https://www.dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-80185881?maca=en-rss-en-top-1022-rdf</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html" target="_blank" rel="noopener noreferrer">https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk?traffic_source=rss" target="_blank" rel="noopener noreferrer">https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk?traffic_source=rss</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The central bank&#x27;s decision to tighten monetary conditions despite executive resistance indicates that institutional actors are prioritising macroeconomic inflation containment over political alignment with the administration. <span class="inference-tag">[Inference]</span> The simultaneous regulatory and financial pressures facing Nvidia reflect a coordinated effort by <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">hardened hive</span> security apparatuses to enforce tighter export controls on advanced artificial intelligence hardware. <span class="inference-tag">[Inference]</span> These parallel developments highlight the ongoing friction between political leadership attempting to manage national debt and autonomous economic authorities prioritising systemic currency stability.</p>
+        <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/federal-reserves-defies-trump-with-second-rate-hike" target="_blank" rel="noopener noreferrer">france24.com/en/federal-reserves-defies-trump-with-second-rate-hike</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-80185881" target="_blank" rel="noopener noreferrer">dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-8...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang...</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk" target="_blank" rel="noopener noreferrer">aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to...</a></li></ul></div>
       </div>
       <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
       <div class="share-row">
@@ -289,7 +314,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>

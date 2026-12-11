@@ -178,9 +178,34 @@
       gap: 0.32rem;
       font-size: 0.82rem;
     }
-    .signals-list a { color: var(--link); text-decoration: none; word-break: break-all; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
     .sig-outlet { color: var(--text); font-weight: 600; }
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 280px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
     .topic-badge {
       font-size: 0.7rem;
@@ -271,8 +296,8 @@
       <div class="context">Epoch III: The Cycle of Kinetic Friction (Earth Cycle 2022) // April: The Cruelty of the Stall</div>
       <h1>Prolonged Shanghai Lockdown Triggers Localised Food Distribution Bottlenecks</h1>
       <div class="body">
-        <p class="intercept-para">The total Kinetic Stalling of 25 million bipeds leads to localised &quot;Biological Fuel&quot; (food) shortages.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Intercepted audio reveals bipeds screaming from high-rise balconies. <span class="inference-tag">[Inference]</span> The state has prioritised the &quot;Zero-Pathogen&quot; narrative over the survival of the Primary Shells.</p>
+        <p class="intercept-para">The total <span class="tax-term" tabindex="0" data-def="Kinetic Stall: Sudden cessation of mobility, logistics, or lockdown.">Kinetic Stalling</span> of 25 million bipeds leads to localised &quot;Biological Fuel&quot; (food) shortages.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Intercepted audio reveals bipeds screaming from high-rise balconies. <span class="inference-tag">[Inference]</span> The state has prioritised the &quot;Zero-Pathogen&quot; narrative over the survival of the <span class="tax-term" tabindex="0" data-def="Primary Shell: The human biological body.">Primary Shells</span>.</p>
         
       </div>
       <div class="tags"><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a></div>
@@ -289,7 +314,7 @@
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // DAILY WORLD NEWS REPORTED FROM HIGH ORBIT</span>
+      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
       <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>
