@@ -331,7 +331,44 @@ def _detect_merged_story(text: str) -> str | None:
 
 def _is_transient_model_error(exc: Exception) -> bool:
     msg = str(exc).lower()
-    return any(tok in msg for tok in ("503", "429", "unavailable", "resource_exhausted", "overloaded", "timeout"))
+    return any(
+        tok in msg
+        for tok in (
+            "503",
+            "500",
+            "429",
+            "unavailable",
+            "resource_exhausted",
+            "overloaded",
+            "timeout",
+            "deadline",
+            "empty response",
+            "internal",
+            "connection",
+            "reset",
+        )
+    )
+
+
+def _describe_empty_response(response: Any) -> str:
+    """Extract finish_reason / prompt_feedback diagnostics when a Gemini response has no text."""
+    bits: list[str] = []
+    try:
+        pf = getattr(response, "prompt_feedback", None)
+        if pf is not None:
+            br = getattr(pf, "block_reason", None)
+            if br:
+                bits.append(f"block_reason={br}")
+        cands = getattr(response, "candidates", None) or []
+        if cands:
+            fr = getattr(cands[0], "finish_reason", None)
+            if fr:
+                bits.append(f"finish_reason={fr}")
+        else:
+            bits.append("candidates=0")
+    except Exception:
+        pass
+    return f" ({', '.join(bits)})" if bits else ""
 
 
 def generate_intercept(
@@ -357,8 +394,8 @@ def generate_intercept(
     )
 
     last_error: Exception | None = None
-    attempts_plan = [(PRIMARY_MODEL, 2), (FALLBACK_MODEL, 1)]
-    for model_name, max_attempts in attempts_plan:
+    attempts_plan = [(PRIMARY_MODEL, 2, 12), (FALLBACK_MODEL, 2, 8)]
+    for model_name, max_attempts, backoff_seconds in attempts_plan:
         for attempt in range(1, max_attempts + 1):
             try:
                 suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
@@ -368,9 +405,13 @@ def generate_intercept(
                     contents=prompt,
                     config=config,
                 )
-                text = (response.text or "").strip()
+                try:
+                    text = (response.text or "").strip()
+                except Exception:
+                    text = ""
                 if not text:
-                    raise RuntimeError(f"Model {model_name} returned an empty response.")
+                    diag = _describe_empty_response(response)
+                    raise RuntimeError(f"Model {model_name} returned an empty response{diag}.")
                 cleaned = sanitise_output(text)
                 if enforce_single_story and not parse_skip_response(cleaned):
                     merge_reason = _detect_merged_story(cleaned)
@@ -390,21 +431,30 @@ def generate_intercept(
                             f"global event only. Do not use 'as' or 'while' to join two events in the headline, "
                             f"and do not use 'Separately', 'Simultaneously', 'Concurrently', or 'Meanwhile'."
                         )
-                        fix_resp = client.models.generate_content(
-                            model=model_name,
-                            contents=rewrite_prompt,
-                            config=config,
-                        )
-                        fix_text = (fix_resp.text or "").strip()
-                        if fix_text:
-                            cleaned = sanitise_output(fix_text)
+                        try:
+                            fix_resp = client.models.generate_content(
+                                model=model_name,
+                                contents=rewrite_prompt,
+                                config=config,
+                            )
+                            fix_text = (fix_resp.text or "").strip()
+                            if fix_text:
+                                cleaned = sanitise_output(fix_text)
+                        except Exception as fix_exc:
+                            print(
+                                f"[WARN] Single-story rewrite failed ({fix_exc}); keeping initial output.",
+                                file=sys.stderr,
+                            )
                 return cleaned, model_name
             except Exception as exc:
                 last_error = exc
                 print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
                 if attempt < max_attempts and _is_transient_model_error(exc):
-                    print(f"[INFO] Transient error on {model_name}; waiting 6s before retry...", file=sys.stderr)
-                    time.sleep(6)
+                    print(
+                        f"[INFO] Transient error on {model_name}; waiting {backoff_seconds}s before retry...",
+                        file=sys.stderr,
+                    )
+                    time.sleep(backoff_seconds)
                     continue
                 break
         if model_name == PRIMARY_MODEL:
