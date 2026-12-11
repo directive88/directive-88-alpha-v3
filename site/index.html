@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b0a">
   <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER GLOBAL NEWS ARCHIVE (2019–PRESENT)</title>
   <meta name="description" content="Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold [Inference] for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.">
   <meta property="og:title" content="Directive 88-Alpha // Exo-Observer Global News Archive">
@@ -10,11 +11,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Directive 88-Alpha","url":"https://directive88.org/","description":"Automated Exo-Observer global news archive logging Earth events from December 2019 to present into verified empirical facts and detached [Inference].","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <style>
     :root {
       --bg: #070b0a;
@@ -1691,6 +1695,23 @@
       text-align: right;
     }
 
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #06100c;
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
     @media (max-width: 980px) {
       .workspace-grid {
         grid-template-columns: 1fr;
@@ -1702,6 +1723,24 @@
     }
 
     @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.65rem 2.5rem;
+      }
+
+      .station-header,
+      .search-console,
+      .intercept-card {
+        padding: 1rem;
+      }
+
+      .intercept-para {
+        font-size: 0.88rem;
+      }
+
+      .reset-btn {
+        margin-left: 0;
+      }
+
       .chart-row,
       .chart-header-row {
         grid-template-columns: 112px 1fr 42px;
@@ -1755,38 +1794,72 @@
       }
     }
 
-    @media (max-width: 980px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .orbital-sidebar {
-        position: static;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
 
-    @media (max-width: 640px) {
+    @media print {
       body {
-        padding: 1rem 0.65rem 2.5rem;
+        background: #fff !important;
+        color: #111 !important;
+        padding: 0;
+      }
+
+      .header-utilities,
+      .reader-prefs-bar,
+      .telemetry-panel,
+      .search-console,
+      .orbital-sidebar,
+      .share-btn,
+      .view-switcher,
+      .pagination-bar,
+      .skip-link,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .workspace-grid {
+        display: block;
       }
 
       .station-header,
-      .search-console,
       .intercept-card {
-        padding: 1rem;
+        background: #fff;
+        color: #111;
+        border: 1px solid #999;
+        box-shadow: none;
+        break-inside: avoid;
       }
 
-      .intercept-para {
-        font-size: 0.88rem;
+      .station-title,
+      .card-title,
+      .card-title a,
+      .intercept-para,
+      .sig-outlet {
+        color: #111 !important;
       }
 
-      .reset-btn {
-        margin-left: 0;
+      .inference-para {
+        background: #f5f5f5;
+        border-left-color: #333;
+      }
+
+      .inference-tag,
+      .log-id {
+        color: #111;
+        background: #eee;
+        border-color: #999;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#archive-results">Skip to archive</a>
   <main class="terminal-shell">
     <header class="station-header">
       <div class="status-bar">
@@ -1806,7 +1879,7 @@
         <span>Quarter: <strong>2026.Q4</strong></span>
         <span>Records: <strong id="telemetry-record-counts">371 (2 live today · 369 archived)</strong></span>
         <span>Span: <strong>2019-12-24 → 2026-12-11</strong></span>
-        <span>Sync: <strong>2026-12-11 · 07:25 UTC</strong></span>
+        <span>Sync: <strong>2026-12-11 · 07:44 UTC</strong></span>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
         <span class="pref-group">
@@ -1922,216 +1995,31 @@
       <article class="intercept-card kind-live">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.50.5-22</span>
+            <span class="log-id">88.VII.50.5-02</span>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
           <time class="log-time" datetime="2026-12-11">2026-12-11 · 07:25 UTC</time>
         </header>
-        <h2 class="card-title">Israel swears in Gadi Eisenkot as new prime minister</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // Live Telemetry Stream (2026.Q4)</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.5-02.html">Israel swears in Gadi Eisenkot as new prime minister</a></h2>
         <div class="card-body">
           <p class="intercept-para">Street celebrations erupted in Tel Aviv following the transition, while regional neighbours and international observers monitor how the new administration will alter domestic governance and foreign policy alignments across the Middle East.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> This political realignment reflects mounting domestic fatigue with protracted institutional friction and leadership polarising the electorate over consecutive terms. <span class="inference-tag">[Inference]</span> The incoming coalition calculus prioritises coalition survival and administrative stabilisation over hardline posturing, seeking to restore bureaucratic functionality and ease external diplomatic isolation. <span class="inference-tag">[Inference]</span> Veteran military leadership is being deployed as an institutional instrument to project stability and placate security factions during a volatile regional transition.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cw1mdyp0z55po" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cw1mdyp0z55po</a></li>
-<li><span class="sig-outlet">New York Times World</span>: <a href="https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government" target="_blank" rel="noopener noreferrer">nytimes.com/live/2026/12/10/world/israel-eisenkot-government</a></li>
-<li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister" target="_blank" rel="noopener noreferrer">pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netan...</a></li>
-</ul>
-</div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> This political realignment reflects mounting domestic fatigue with protracted institutional friction and leadership polarising the electorate over consecutive terms. <span class="inference-tag">[Inference]</span> The incoming coalition calculus prioritises coalition survival and administrative stabilisation over hardline posturing, seeking to restore bureaucratic functionality and ease external diplomatic isolation. <span class="inference-tag">[Inference]</span> Veteran military leadership is being deployed as an institutional instrument to project stability and placate security factions during a volatile regional transition.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cw1mdyp0z55po" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cw1mdyp0z55po</a></li><li><span class="sig-outlet">New York Times World</span>: <a href="https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government" target="_blank" rel="noopener noreferrer">nytimes.com/live/2026/12/10/world/israel-eisenkot-government</a></li><li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister" target="_blank" rel="noopener noreferrer">pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netan...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-live">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.50.5-21</span>
+            <span class="log-id">88.VII.50.5-01</span>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
           <time class="log-time" datetime="2026-12-11">2026-12-11 · 01:47 UTC</time>
         </header>
-        <h2 class="card-title">Putin Warns Europe of Wider War and Expands Kaliningrad Forces</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // Live Telemetry Stream (2026.Q4)</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.5-01.html">Putin Warns Europe of Wider War and Expands Kaliningrad Forces</a></h2>
         <div class="card-body">
           <p class="intercept-para">According to Euronews and New York Times World, Russian President Vladimir Putin used his marathon annual news conference to warn Ukraine&#x27;s European allies of wider war while offering no timeline to end the kinetic conflict. NPR World reports that Putin claimed forces are making gains in Ukraine despite increasing economic strain, and boasted that Russia holds far more battlefield nuclear weapons than NATO. Euronews and PBS NewsHour World corroborate that Moscow is expanding its military presence in the Kaliningrad exclave between Poland and Lithuania, with Ukrainian President Volodymyr Zelenskyy warning of further Russian destabilisation operations across Europe.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Moscow&#x27;s nuclear boasting and Kaliningrad reinforcement could reflect defensive posturing against NATO or domestic signalling to mask the growing economic toll of the conflict. <span class="inference-tag">[Inference]</span> Weighing these incentives, the highest-likelihood explanation is that the Russian Hardened Hive is using coercive deterrence to intimidate European governments into curbing support for Kyiv. <span class="inference-tag">[Inference]</span> By leveraging proximity to Poland and Lithuania alongside tactical nuclear superiority, leadership aims to offset economic attrition by raising alliance escalation fears.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Euronews</span>: <a href="https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukr...</a></li>
-<li><span class="sig-outlet">New York Times World</span>: <a href="https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/10/world/europe/putin-news-conference-russia...</a></li>
-<li><span class="sig-outlet">NPR World</span>: <a href="https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conf...</a></li>
-<li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania" target="_blank" rel="noopener noreferrer">pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forc...</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-20</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 23:33 UTC</time>
-        </header>
-        <h2 class="card-title">Brazil Issues Chinese Panda Bonds as AI Enables Fraudulent Scientific Societies</h2>
-        <div class="card-body">
-          <p class="intercept-para">According to Al Jazeera English, Brazil has become the first Latin American Hardened Hive to issue panda bonds in China, expanding bilateral economic collaboration amid debate over whether the financing can undercut the United States dollar. Separately, Nature reports that artificial intelligence tools now enable operators to fabricate fraudulent scientific academies overnight across the Global Nervous System, prompting research integrity sleuths and university officials to advise scientists on detecting sham societies and safeguarding their reputations.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Brazil&#x27;s issuance likely weighs competing strategic incentives: securing alternative capital liquidity and deeper trade alignment with China against the risk of geopolitical friction with Washington, with the highest-likelihood explanation being pragmatic funding diversification rather than an immediate attempt to displace the dollar. <span class="inference-tag">[Inference]</span> Regarding scientific integrity, the rapid emergence of sham academies is most likely driven by generative Agentic Delegate systems collapsing the operational cost of credential fraud below traditional verification thresholds. <span class="inference-tag">[Inference]</span> Together, these developments indicate a broader structural shift across the bipedal hive, as sovereign and illicit actors alike increasingly exploit decentralised financial and digital infrastructure to circumvent established institutional gatekeepers.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-un...</a></li>
-<li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03758-w" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03758-w</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-19</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 21:27 UTC</time>
-        </header>
-        <h2 class="card-title">Ganges water treaty nears expiry as AI copyright dispute escalates in Australia</h2>
-        <div class="card-body">
-          <p class="intercept-para">According to Deutsche Welle, India and Bangladesh have walked away from their landmark Ganges water-sharing pact, leaving the treaty between the two South Asian Hardened Hives set to expire on 12 December with no renewal in sight. In Oceania, BBC World reports that artificial intelligence firms behind Agentic Delegates are lobbying Australia to change its copyright laws, prompting pushback from artists who warn weakened protections could turn the country into a pariah.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> In South Asia, both states weigh the diplomatic costs of treaty collapse against domestic political pressures over river sovereignty and scarce water supplies. <span class="inference-tag">[Inference]</span> The highest-likelihood explanation is that each Hardened Hive now prioritises unilateral resource security over long-term bilateral compromise. <span class="inference-tag">[Inference]</span> In Australia, technology firms weigh lower development costs and competitive speed against creator backlash across the Synthetic Mirror. <span class="inference-tag">[Inference]</span> The highest-likelihood driver of this lobbying is an urgent economic incentive to secure permissive copyright rules for Agentic Delegates before legal norms harden against uncompensated data extraction.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water-sharing-pact/a-80191115" target="_blank" rel="noopener noreferrer">dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water...</a></li>
-<li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cq9vwjr4mrgko</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-18</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 19:36 UTC</time>
-        </header>
-        <h2 class="card-title">Record El Nino disrupts global ecosystems as Canada plans new foreign spy service</h2>
-        <div class="card-body">
-          <p class="intercept-para">According to Deutsche Welle, a record El Nino event is unleashing floods, drought, and heat around the world, inflicting damage from floods in California to shrinking rivers in the Amazon, with conditions expected to last well into 2027. Separately, Al Jazeera English reports that Canadian Prime Minister Mark Carney has announced plans to launch a foreign spy service. Carney stated that expanding sovereign intelligence on foreign diplomacy and trade will fill an operational gap and help this North American Hardened Hive determine its own destiny.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> While natural Pacific oscillation cycles initiate El Nino, the highest-likelihood explanation for its severe damage is background planetary warming amplifying hydrological and thermal stress across exposed infrastructure. <span class="inference-tag">[Inference]</span> In Ottawa, while bureaucratic expansion or domestic political posturing could partly motivate a new intelligence agency, the highest-likelihood driver is strategic and economic risk mitigation as traditional alliance reliability erodes under trade friction. <span class="inference-tag">[Inference]</span> By prioritising independent commercial and diplomatic intelligence over shared partner feeds, Canada is hedging against external coercion and potential Kinetic Stall across strained global supply chains.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-80191976" target="_blank" rel="noopener noreferrer">dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-8019...</a></li>
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney-to-launch-foreign-spy-service" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney...</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-17</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 17:45 UTC</time>
-        </header>
-        <h2 class="card-title">Global Geopolitical Friction Escalates as Russia Vows Expansion and UK Imposes Visa Ban</h2>
-        <div class="card-body">
-          <p class="intercept-para">Observer Unit 11-Gamma logs two structural developments across the bipedal hive. According to BBC World and France 24 reports, Russian leader Vladimir Putin declared during an annual marathon broadcast that the conquest of eastern Ukraine is inevitable and vowed to continue the war until total victory while bolstering military assets in the Kaliningrad exclave. Simultaneously, The Guardian World and Deutsche Welle report that the United Kingdom Home Office has banned all Eritrean nationals from visiting the country in an unprecedented move, triggered by the Eritrean government&#x27;s refusal to accept deported criminals and rejected asylum seekers.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The Kremlin leadership is maintaining maximalist military objectives because domestic survival calculations require projecting unyielding strength against European security frameworks despite severe economic strains. <span class="inference-tag">[Inference]</span> The British security apparatus implemented the blanket visa restriction as a coercive diplomatic lever to establish a hard precedent for sovereign border enforcement and compel reluctant foreign states into compliance with forced repatriation quotas.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cxvg2mq375leo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cxvg2mq375leo</a></li>
-<li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">france24.com/en/europe/20261210-putin-declines-to-give-timeline-t...</a></li>
-<li><span class="sig-outlet">The Guardian World</span>: <a href="https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits" target="_blank" rel="noopener noreferrer">theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritrean...</a></li>
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migrant-returns/a-80190653" target="_blank" rel="noopener noreferrer">dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migran...</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-16</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 15:56 UTC</time>
-        </header>
-        <h2 class="card-title">Global Space Networks Expand As Regional Security Disparities Strain Middle Eastern Markets</h2>
-        <div class="card-body">
-          <p class="intercept-para">According to CNBC World Markets, Amazon has partnered with Eric Schmidt backed Relativity Space to launch next generation internet satellites, diversifying its rocket suppliers amidst an industry wide launch capacity crunch within the Global Nervous System. Meanwhile, Al Jazeera English reports that Qatar has forecast a 5.4 billion dollar budget deficit for 2027 driven by ongoing conflicts across the Middle East and the closure of the Strait of Hormuz.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The commercial alignment between Amazon and Relativity Space is driven by intense competitive pressures in low Earth orbit communications, where securing reliable launch capacity is paramount to challenging established market leaders. <span class="inference-tag">[Inference]</span> Qatar&#x27;s projected fiscal deficit stems directly from maritime transit blockades that threaten hydrocarbon export revenues, forcing regional sovereign entities to absorb severe economic shocks while traditional security architectures fail to maintain stable trade corridors.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html</a></li>
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-budget-deficit-as-iran-war-hits-revenue" target="_blank" rel="noopener noreferrer">aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-bud...</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-15</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 13:56 UTC</time>
-        </header>
-        <h2 class="card-title">Washington Slams Kyiv Amid Geopolitical Tensions While Brussels Targets Workplace Automation</h2>
-        <div class="card-body">
-          <p class="intercept-para">As reported by Al Jazeera English and CNBC, diplomatic friction has intensified between the United States and Ukraine, with Secretary of State Marco Rubio characterising President Volodymyr Zelenskyy as ungrateful after the Ukrainian leader questioned Washington&#x27;s commitment to ending the conflict. Simultaneously, as reported by CNBC, the European Union has moved to ban algorithmic management tools from terminating workers, addressing growing anxiety across the synthetic mirror regarding automated employment decisions.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The public rebuke by Washington officials likely stems from an electoral and strategic desire to temper foreign aid commitments and pivot domestic political capital away from prolonged foreign engagements. <span class="inference-tag">[Inference]</span> Conversely, the legislative initiative within the continental bloc reflects institutional efforts by hardened hive regulators to protect primary shell labourers from unchecked agentic delegate systems. <span class="inference-tag">[Inference]</span> These divergent policy trajectories demonstrate how sovereign states are increasingly fragmenting their approaches to technology governance and international security alliances.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/whats-behind-growing-us-ukraine-tensions" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/whats-behind-growing-us-ukraine-ten...</a></li>
-<li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-14</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 11:56 UTC</time>
-        </header>
-        <h2 class="card-title">European Union Approves Fast-Track Military Transport While Swiss Interest Rates Remain Zero</h2>
-        <div class="card-body">
-          <p class="intercept-para">As reported by Al Jazeera English and Deutsche Welle, member states of the European Union have agreed to a provisional pact designed to fast-track military movement across the continental bloc in response to growing security threats from Russia. Concurrently, as detailed by CNBC World Markets, the Swiss National Bank has maintained its key interest rate at zero per cent during its final monetary policy decision of 2026, diverging sharply from recent monetary tightening seen within other major hard-currency economies.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The accelerated military mobility agreement reflects institutional urgency among European policymakers to address infrastructural bottlenecks within the Global Nervous System and Hardened Hive logistics. <span class="inference-tag">[Inference]</span> This measure is primarily driven by fears of conventional kinetic escalation, compelling Brussels to bypass traditional bureaucratic gridlock to ensure rapid transcontinental deployment. <span class="inference-tag">[Inference]</span> Meanwhile, the Swiss National Bank decision to hold rates at zero indicates a strategic insulation policy designed to protect export-oriented domestic manufacturing from external currency appreciation shocks. <span class="inference-tag">[Inference]</span> This divergence signals calculated macroeconomic self-preservation amid broader global capital tightening and escalating trade frictions.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track...</a></li>
-<li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump...</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.50.4-13</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 10:13 UTC</time>
-        </header>
-        <h2 class="card-title">European Union Approves Military Movement Pact as North Korea Launches Ballistic Missiles</h2>
-        <div class="card-body">
-          <p class="intercept-para">As reported by Deutsche Welle, the European Union has reached a provisional agreement to simplify cross-border military transport across the bloc, a measure designed to facilitate continental defence coordination. Simultaneously, Al Jazeera English reports that North Korea has engaged in a second consecutive day of ballistic missile launches directed toward the East Sea and the Sea of Japan, continuing its active weapons testing cycle.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The European Union acceleration of military logistics stems directly from intensifying institutional anxiety over the long-term reliability of United States security guarantees under current geopolitical realignments. <span class="inference-tag">[Inference]</span> Meanwhile, Pyongyang likely times its consecutive missile launches to exploit ongoing distraction among western security apparatuses while reinforcing domestic deterrence postures amid regional friction.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258" target="_blank" rel="noopener noreferrer">dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-th...</a></li>
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launc...</a></li>
-</ul>
-</div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Moscow&#x27;s nuclear boasting and Kaliningrad reinforcement could reflect defensive posturing against NATO or domestic signalling to mask the growing economic toll of the conflict. <span class="inference-tag">[Inference]</span> Weighing these incentives, the highest-likelihood explanation is that the Russian Hardened Hive is using coercive deterrence to intimidate European governments into curbing support for Kyiv. <span class="inference-tag">[Inference]</span> By leveraging proximity to Poland and Lithuania alongside tactical nuclear superiority, leadership aims to offset economic attrition by raising alliance escalation fears.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Euronews</span>: <a href="https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukr...</a></li><li><span class="sig-outlet">New York Times World</span>: <a href="https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/10/world/europe/putin-news-conference-russia...</a></li><li><span class="sig-outlet">NPR World</span>: <a href="https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conf...</a></li><li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania" target="_blank" rel="noopener noreferrer">pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forc...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
@@ -2140,20 +2028,13 @@
             <span class="log-id">88.VII.50.4-12</span>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 08:03 UTC</time>
+          <time class="log-time" datetime="2026-12-10">2026-12-10 · 23:33 UTC</time>
         </header>
-        <h2 class="card-title">Nvidia Restructures Leadership and United States Courts Review Security Risks</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.4-12.html">Brazil Issues Chinese Panda Bonds as AI Enables Fraudulent Scientific Societies</a></h2>
         <div class="card-body">
-          <p class="intercept-para">Nvidia has reduced Chief Executive Jensen Huang&#x27;s annual base salary to one dollar and suspended his bonuses until 2028 amid regulatory scrutiny following an alleged technology diversion scandal to China, as reported by BBC World and Deutsche Welle. In separate developments noted by Deutsche Welle, Canadian court records publicly revealed that a mass shooter planned an attack utilising OpenAI&#x27;s ChatGPT model, prompting heightened discussions regarding safety protocols across the global nervous system.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The severe financial penalty imposed upon executive leadership is most likely designed to placate American federal regulators and mitigate potential corporate fines stemming from export control violations. <span class="inference-tag">[Inference]</span> The public exposure of generative artificial intelligence being deployed in violent kinetic planning will likely accelerate legislative pressures on software developers to implement much stricter behavioral constraints within their digital architectures.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cw62pd2vdv0go" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cw62pd2vdv0go</a></li>
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297" target="_blank" rel="noopener noreferrer">dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297</a></li>
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/what-part-did-chatgpt-play-in-canadian-mass-shooting/a-80184856" target="_blank" rel="noopener noreferrer">dw.com/en/what-part-did-chatgpt-play-in-canadian-mass-shooting/a...</a></li>
-</ul>
-</div>
+          <p class="intercept-para">According to Al Jazeera English, Brazil has become the first Latin American Hardened Hive to issue panda bonds in China, expanding bilateral economic collaboration amid debate over whether the financing can undercut the United States dollar. Separately, Nature reports that artificial intelligence tools now enable operators to fabricate fraudulent scientific academies overnight across the Global Nervous System, prompting research integrity sleuths and university officials to advise scientists on detecting sham societies and safeguarding their reputations.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Brazil&#x27;s issuance likely weighs competing strategic incentives: securing alternative capital liquidity and deeper trade alignment with China against the risk of geopolitical friction with Washington, with the highest-likelihood explanation being pragmatic funding diversification rather than an immediate attempt to displace the dollar. <span class="inference-tag">[Inference]</span> Regarding scientific integrity, the rapid emergence of sham academies is most likely driven by generative Agentic Delegate systems collapsing the operational cost of credential fraud below traditional verification thresholds. <span class="inference-tag">[Inference]</span> Together, these developments indicate a broader structural shift across the bipedal hive, as sovereign and illicit actors alike increasingly exploit decentralised financial and digital infrastructure to circumvent established institutional gatekeepers.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-un...</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03758-w" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03758-w</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
@@ -2162,19 +2043,13 @@
             <span class="log-id">88.VII.50.4-11</span>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 05:54 UTC</time>
+          <time class="log-time" datetime="2026-12-10">2026-12-10 · 21:27 UTC</time>
         </header>
-        <h2 class="card-title">Modi seeks Europe and Canada trade deals as humanoid robots achieve surgical first</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.4-11.html">Ganges water treaty nears expiry as AI copyright dispute escalates in Australia</a></h2>
         <div class="card-body">
-          <p class="intercept-para">Al Jazeera English reports that Indian Prime Minister Modi is travelling to Europe and Canada to pursue major trade agreements under the shadow of United States tariffs, as traditional American allies look to chart a future beyond reliance on Washington. Separately, Nature reports that humanoid robots have achieved a surgical first, noting that technology for remote-controlled surgery on the Primary Shell is developing quickly as researchers consider its future uses.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Weighing the diplomatic risks of alienating Washington against the economic costs of tariff exposure, the highest-likelihood explanation for Modi&#x27;s multi-continent outreach is defensive supply-chain diversification among non-US Hardened Hives. <span class="inference-tag">[Inference]</span> Rather than pursuing temporary bilateral concessions, India, European states, and Canada appear incentivised to lock in durable commercial corridors that insulate capital flows from American protectionism. <span class="inference-tag">[Inference]</span> Meanwhile, while clinical caution over Primary Shell safety restrains immediate deployment, the rapid advance of remote humanoid surgery is most likely driven by structural shortages in specialised medical labour and the demand for scalable, geographically distributed surgical precision.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-mega-trade-deals-under-trump-tariff-shadow" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-meg...</a></li>
-<li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03786-6" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03786-6</a></li>
-</ul>
-</div>
+          <p class="intercept-para">According to Deutsche Welle, India and Bangladesh have walked away from their landmark Ganges water-sharing pact, leaving the treaty between the two South Asian Hardened Hives set to expire on 12 December with no renewal in sight. In Oceania, BBC World reports that artificial intelligence firms behind Agentic Delegates are lobbying Australia to change its copyright laws, prompting pushback from artists who warn weakened protections could turn the country into a pariah.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> In South Asia, both states weigh the diplomatic costs of treaty collapse against domestic political pressures over river sovereignty and scarce water supplies. <span class="inference-tag">[Inference]</span> The highest-likelihood explanation is that each Hardened Hive now prioritises unilateral resource security over long-term bilateral compromise. <span class="inference-tag">[Inference]</span> In Australia, technology firms weigh lower development costs and competitive speed against creator backlash across the Synthetic Mirror. <span class="inference-tag">[Inference]</span> The highest-likelihood driver of this lobbying is an urgent economic incentive to secure permissive copyright rules for Agentic Delegates before legal norms harden against uncompensated data extraction.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water-sharing-pact/a-80191115" target="_blank" rel="noopener noreferrer">dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water...</a></li><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cq9vwjr4mrgko</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
@@ -2183,21 +2058,13 @@
             <span class="log-id">88.VII.50.4-10</span>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 03:50 UTC</time>
+          <time class="log-time" datetime="2026-12-10">2026-12-10 · 19:36 UTC</time>
         </header>
-        <h2 class="card-title">Federal Reserve Rate Hike Defies Executive Pressure While Silicon Valley Tech Giants Face Regulatory Scrutiny</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.4-10.html">Record El Nino disrupts global ecosystems as Canada plans new foreign spy service</a></h2>
         <div class="card-body">
-          <p class="intercept-para">According to France 24 and Deutsche Welle reports, the United States Federal Reserve raised its benchmark interest rate to between 4 and 4.25 percent, defying vocal public pressure from President Donald Trump for monetary easing. Concurrently, CNBC World Markets and Al Jazeera English reported that Nvidia released a delayed financial filing revealing active investigations by the Securities and Exchange Commission, Department of Justice, and Commerce Department regarding technology diversion to foreign entities, alongside Chief Executive Jensen Huang accepting a salary reduction to one dollar after forfeiting millions in unvested stock awards.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The central bank&#x27;s decision to tighten monetary conditions despite executive resistance indicates that institutional actors are prioritising macroeconomic inflation containment over political alignment with the administration. <span class="inference-tag">[Inference]</span> The simultaneous regulatory and financial pressures facing Nvidia reflect a coordinated effort by hardened hive security apparatuses to enforce tighter export controls on advanced artificial intelligence hardware. <span class="inference-tag">[Inference]</span> These parallel developments highlight the ongoing friction between political leadership attempting to manage national debt and autonomous economic authorities prioritising systemic currency stability.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/federal-reserves-defies-trump-with-second-rate-hike" target="_blank" rel="noopener noreferrer">france24.com/en/federal-reserves-defies-trump-with-second-rate-hike</a></li>
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-80185881" target="_blank" rel="noopener noreferrer">dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-8...</a></li>
-<li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang...</a></li>
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk" target="_blank" rel="noopener noreferrer">aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to...</a></li>
-</ul>
-</div>
+          <p class="intercept-para">According to Deutsche Welle, a record El Nino event is unleashing floods, drought, and heat around the world, inflicting damage from floods in California to shrinking rivers in the Amazon, with conditions expected to last well into 2027. Separately, Al Jazeera English reports that Canadian Prime Minister Mark Carney has announced plans to launch a foreign spy service. Carney stated that expanding sovereign intelligence on foreign diplomacy and trade will fill an operational gap and help this North American Hardened Hive determine its own destiny.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> While natural Pacific oscillation cycles initiate El Nino, the highest-likelihood explanation for its severe damage is background planetary warming amplifying hydrological and thermal stress across exposed infrastructure. <span class="inference-tag">[Inference]</span> In Ottawa, while bureaucratic expansion or domestic political posturing could partly motivate a new intelligence agency, the highest-likelihood driver is strategic and economic risk mitigation as traditional alliance reliability erodes under trade friction. <span class="inference-tag">[Inference]</span> By prioritising independent commercial and diplomatic intelligence over shared partner feeds, Canada is hedging against external coercion and potential Kinetic Stall across strained global supply chains.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-80191976" target="_blank" rel="noopener noreferrer">dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-8019...</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney-to-launch-foreign-spy-service" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
@@ -2206,191 +2073,43 @@
             <span class="log-id">88.VII.50.4-09</span>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-10">2026-12-10 · 01:49 UTC</time>
+          <time class="log-time" datetime="2026-12-10">2026-12-10 · 17:45 UTC</time>
         </header>
-        <h2 class="card-title">Venezuela Talks Open Amid US Oil Warnings as Chandra Confirms Black Hole Pair</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.4-09.html">Global Geopolitical Friction Escalates as Russia Vows Expansion and UK Imposes Visa Ban</a></h2>
         <div class="card-body">
-          <p class="intercept-para">Al Jazeera English reports that a fifth round of US-backed talks has begun in Venezuela with no elections in sight, drawing criticism over excluded opposition figures and Washington&#x27;s influence. CNBC World Markets adds that US Secretary of State Marco Rubio warned the opposition against cancelling US oil deals as Washington works closely with acting President Delcy Rodriguez, an insider in the Maduro regime&#x27;s Hardened Hive. Separately, NASA reports that astronomers using its Chandra X-ray Observatory confirmed direct evidence of the tightest orbiting pair of supermassive black holes in the young universe, situated 570 light-years apart.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> In Venezuela, Washington balances competing incentives between fostering electoral legitimacy and securing uninterrupted hydrocarbon access through entrenched officials. <span class="inference-tag">[Inference]</span> Given the opposition exclusions and Rubio&#x27;s oil warning, the highest-likelihood explanation is that US policymakers are prioritising energy security and contract stability over near-term democratic transition. <span class="inference-tag">[Inference]</span> In orbital astrophysics, agencies weigh the capital burden of maintaining legacy observatories against terrestrial budget constraints. <span class="inference-tag">[Inference]</span> The highest-likelihood explanation for sustained Chandra operations is that landmark discoveries reinforce institutional legitimacy and scientific leadership.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/fifth-round-of-us-backed-talks-begin-in-venezuela-but-no-elections-in-sight" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/fifth-round-of-us-backed-talks-begi...</a></li>
-<li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/venezuela-oil-machado-rubio-trump-nabep.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/09/venezuela-oil-machado-rubio-trump-nabep.html</a></li>
-<li><span class="sig-outlet">NASA</span>: <a href="https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/" target="_blank" rel="noopener noreferrer">science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-b...</a></li>
-</ul>
-</div>
+          <p class="intercept-para">Observer Unit 11-Gamma logs two structural developments across the bipedal hive. According to BBC World and France 24 reports, Russian leader Vladimir Putin declared during an annual marathon broadcast that the conquest of eastern Ukraine is inevitable and vowed to continue the war until total victory while bolstering military assets in the Kaliningrad exclave. Simultaneously, The Guardian World and Deutsche Welle report that the United Kingdom Home Office has banned all Eritrean nationals from visiting the country in an unprecedented move, triggered by the Eritrean government&#x27;s refusal to accept deported criminals and rejected asylum seekers.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The Kremlin leadership is maintaining maximalist military objectives because domestic survival calculations require projecting unyielding strength against European security frameworks despite severe economic strains. <span class="inference-tag">[Inference]</span> The British security apparatus implemented the blanket visa restriction as a coercive diplomatic lever to establish a hard precedent for sovereign border enforcement and compel reluctant foreign states into compliance with forced repatriation quotas.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cxvg2mq375leo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cxvg2mq375leo</a></li><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">france24.com/en/europe/20261210-putin-declines-to-give-timeline-t...</a></li><li><span class="sig-outlet">The Guardian World</span>: <a href="https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits" target="_blank" rel="noopener noreferrer">theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritrean...</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migrant-returns/a-80190653" target="_blank" rel="noopener noreferrer">dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migran...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.49.3-08</span>
+            <span class="log-id">88.VII.50.4-08</span>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 23:17 UTC</time>
+          <time class="log-time" datetime="2026-12-10">2026-12-10 · 15:56 UTC</time>
         </header>
-        <h2 class="card-title">Israel Opposition Forges Coalition Deal as NASA Contracts Moon Base Logistics</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.4-08.html">Global Space Networks Expand As Regional Security Disparities Strain Middle Eastern Markets</a></h2>
         <div class="card-body">
-          <p class="intercept-para">According to BBC World and Deutsche Welle, Israeli opposition leader Gadi Eisenkot has agreed to a coalition deal with the ultra-Orthodox party United Torah Judaism ahead of a Thursday confidence vote to succeed Prime Minister Benjamin Netanyahu. BBC World reports Eisenkot requires a simple majority, while Deutsche Welle notes his minority government prospects improved even as reported compromises on military service exemptions within this Hardened Hive risk upsetting supporters. Separately, NASA selected a.i. solutions Inc. to support its Moon Base Transportation Office in Florida, working with commercial providers to deliver lunar base supplies.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> For Eisenkot, immediate parliamentary arithmetic outweighs long-term ideological cohesion over kinetic conscription obligations, making targeted concessions to United Torah Judaism the highest-likelihood mechanism to secure Thursday&#x27;s majority rather than risking a failed vote. <span class="inference-tag">[Inference]</span> Meanwhile, NASA&#x27;s delegation of engineering support to commercial partners reflects a structural incentive to prioritise capital efficiency over centralised state monopolies, with the highest-likelihood driver being the need to distribute financial risk and accelerate off-world logistics timelines.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/c54gn4yvp32jo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/c54gn4yvp32jo</a></li>
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/israel-eisenkot-strikes-deal-with-ultra-orthodox-party/a-80184874" target="_blank" rel="noopener noreferrer">dw.com/en/israel-eisenkot-strikes-deal-with-ultra-orthodox-party...</a></li>
-<li><span class="sig-outlet">NASA</span>: <a href="https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/" target="_blank" rel="noopener noreferrer">nasa.gov/news-release/nasa-awards-moon-base-transportation-engine...</a></li>
-</ul>
-</div>
+          <p class="intercept-para">According to CNBC World Markets, Amazon has partnered with Eric Schmidt backed Relativity Space to launch next generation internet satellites, diversifying its rocket suppliers amidst an industry wide launch capacity crunch within the Global Nervous System. Meanwhile, Al Jazeera English reports that Qatar has forecast a 5.4 billion dollar budget deficit for 2027 driven by ongoing conflicts across the Middle East and the closure of the Strait of Hormuz.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The commercial alignment between Amazon and Relativity Space is driven by intense competitive pressures in low Earth orbit communications, where securing reliable launch capacity is paramount to challenging established market leaders. <span class="inference-tag">[Inference]</span> Qatar&#x27;s projected fiscal deficit stems directly from maritime transit blockades that threaten hydrocarbon export revenues, forcing regional sovereign entities to absorb severe economic shocks while traditional security architectures fail to maintain stable trade corridors.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-budget-deficit-as-iran-war-hits-revenue" target="_blank" rel="noopener noreferrer">aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-bud...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.49.3-07</span>
+            <span class="log-id">88.VII.50.4-07</span>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 21:17 UTC</time>
+          <time class="log-time" datetime="2026-12-10">2026-12-10 · 13:56 UTC</time>
         </header>
-        <h2 class="card-title">Germany&#x27;s AfD takes state power as China leads global clinical trials</h2>
+        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
+        <h2 class="card-title"><a href="./entry/88.VII.50.4-07.html">Washington Slams Kyiv Amid Geopolitical Tensions While Brussels Targets Workplace Automation</a></h2>
         <div class="card-body">
-          <p class="intercept-para">According to France 24 and Deutsche Welle, Ulrich Siegmund has become the first AfD premier of Saxony-Anhalt in eastern Germany, appointing an all-male cabinet in which several ministers have neo-Nazi backgrounds or face accusations of past extremist ties. France 24 notes that Germany&#x27;s political centre is losing ground as marginal parties advance within this European Hardened Hive. Separately, in biomedical research for the Primary Shell, Nature reports that China is the global leader in clinical trials and is changing what drugs are made, catching up even though most new medicines developed last year came from North America.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> In Saxony-Anhalt, the AfD&#x27;s rise reflects either short-term protest voting or a structural collapse in centrist institutional legitimacy, with the highest-likelihood driver being entrenched voter alienation across eastern Germany. <span class="inference-tag">[Inference]</span> In China, clinical trial leadership may stem from domestic demographic pressure for affordable therapies or strategic capital allocation toward biomedical autonomy; most likely, Beijing is prioritising trial scale to capture global pharmaceutical development from North America.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494" target="_blank" rel="noopener noreferrer">dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-8...</a></li>
-<li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt" target="_blank" rel="noopener noreferrer">france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt</a></li>
-<li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03918-y" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03918-y</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.49.3-06</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 19:12 UTC</time>
-        </header>
-        <h2 class="card-title">Global Cyber Stress Mounts as Germany Faces Far-Right Electoral Shift</h2>
-        <div class="card-body">
-          <p class="intercept-para">As reported by Channel News Asia, NBC News is working to restore an isolated editing environment following a cyber incident. Concurrently, Al Jazeera English and Deutsche Welle report that the far-right Alternative for Germany party has taken power in the eastern state of Saxony-Anhalt, appointing an all-male cabinet with several ministers possessing neo-Nazi backgrounds or historical ties to far-right extremist groups. These developments highlight simultaneous friction across the Global Nervous System and within the Hardened Hive of European governance, reflecting compounding vulnerabilities in both digital infrastructure and institutional stability.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The cyber incident affecting media assets is most likely driven by sophisticated threat actors exploiting systemic software vulnerabilities and automated agentic tools to disrupt information distribution networks. <span class="inference-tag">[Inference]</span> The political ascent of the Alternative for Germany in Saxony-Anhalt stems from enduring economic stagnation, voter alienation from traditional centrist parties, and deep-seated anxiety over demographic shifts across regional jurisdictions. <span class="inference-tag">[Inference]</span> These parallel occurrences suggest that modern nation-states face dual-front destabilisation, where domestic political polarisation erodes democratic cohesion while asynchronous digital attacks target critical operational infrastructure within the synthetic mirror.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/business/nbc-news-working-restore-isolated-editing-environment-after-cyber-incident-company-says-6659876" target="_blank" rel="noopener noreferrer">channelnewsasia.com/business/nbc-news-working-restore-isolated-ed...</a></li>
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in" target="_blank" rel="noopener noreferrer">aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right...</a></li>
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494" target="_blank" rel="noopener noreferrer">dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-8...</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.49.3-05</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 17:40 UTC</time>
-        </header>
-        <h2 class="card-title">European Economic Protection Measures and German Far-Right Rise Challenge Stability</h2>
-        <div class="card-body">
-          <p class="intercept-para">Observer Unit 11-Gamma logs two structural shifts across the bipedal hive. According to Deutsche Welle, the European Union has announced a suite of economic protection measures designed to diversify trade and safeguard its internal market, appearing to target Chinese industrial dominance without framing the policy as retaliatory. Concurrently, BBC World and France 24 report that the political centre in Germany has sustained a significant institutional fracture as the far-right Alternative for Germany party assumed governing control of the eastern state of Saxony-Anhalt, installing an all-male cabinet that includes figures with controversial neo-Nazi histories.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The European Union trade measures reflect an urgent institutional desire to insulate domestic supply chains from external monopolisation while attempting to avoid a direct, unmanaged trade war. <span class="inference-tag">[Inference]</span> The breakthrough of far-right political forces in Saxony-Anhalt demonstrates that persistent economic anxieties and regional alienation continue to erode the stability of traditional governing coalitions within the hardened hive. <span class="inference-tag">[Inference]</span> These domestic political fractures reduce the capacity of major European nation-states to project cohesive economic strategies externally, suggesting that internal fragmentation will increasingly constrain future policy harmonisation across the continent.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/eu-announces-economic-protection-measures/a-80183068" target="_blank" rel="noopener noreferrer">dw.com/en/eu-announces-economic-protection-measures/a-80183068</a></li>
-<li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cw5y177rm3rlo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cw5y177rm3rlo</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.49.3-04</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 13:47 UTC</time>
-        </header>
-        <h2 class="card-title">French President Emmanuel Macron has announced plans for eight new nuclear reactors to commence...</h2>
-        <div class="card-body">
-          <p class="intercept-para">As reported by France 24, French President Emmanuel Macron has announced plans for eight new nuclear reactors to commence operation from 2050, aiming to secure long-term energy independence. Simultaneously, as reported by Nature, scientific findings reveal that artificial intelligence data centres devour colossal quantities of water within the global nervous system, with consumption projected to escalate.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The decision by French leadership to expand its nuclear infrastructure reflects an urgent institutional priority to insulate the hardened hive from volatile fossil fuel markets and geopolitical supply shocks. <span class="inference-tag">[Inference]</span> Regarding the technological domain, the massive water footprint of data centres stems from unconstrained commercial competition among tech giants racing to scale agentic artificial intelligence without adequate resource pricing. <span class="inference-tag">[Inference]</span> The highest likelihood is that mounting ecological stress will soon force regulators to impose strict consumption caps on data centre operators, balancing computational growth against local resource depletion.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/video/20261209-macron-announces-eight-more-french-nuclear-reactors" target="_blank" rel="noopener noreferrer">france24.com/en/video/20261209-macron-announces-eight-more-french...</a></li>
-<li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-04017-8" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-04017-8</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.49.3-03</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 11:49 UTC</time>
-        </header>
-        <h2 class="card-title">Iranian authorities announced a public shutdown of public facilities and services, driven by...</h2>
-        <div class="card-body">
-          <p class="intercept-para">According to Reuters and Deutsche Welle reports, Iranian authorities announced a public shutdown of public facilities and services, driven by severe energy shortages and a flu outbreak, with leadership attributing the winter fuel crisis directly to United States kinetic attacks on domestic gas infrastructure. Simultaneously, CNBC World Markets and ABC News report that technology firm Spotify is initiating a workforce reduction of approximately five percent as part of an organisational restructuring across its global nervous system, with leadership warning that further cuts are anticipated in the coming year.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The Iranian administration is leveraging the public health and fuel crisis to consolidate domestic sentiment against foreign economic coercion while masking institutional fragilities. <span class="inference-tag">[Inference]</span> Spotify is likely trimming its labour overhead and reallocating capital toward algorithmic efficiency to satisfy shareholders amid a tightening macroeconomic environment. <span class="inference-tag">[Inference]</span> These parallel developments demonstrate how industrial vulnerabilities and corporate cost-cutting measures remain primary drivers of instability across both hardened states and digital markets in Epoch VII.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-flu-outbreak/a-80176996" target="_blank" rel="noopener noreferrer">dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-f...</a></li>
-<li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.49.3-02</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 09:25 UTC</time>
-        </header>
-        <h2 class="card-title">Health officials in southern India have quarantined more than four hundred people following a...</h2>
-        <div class="card-body">
-          <p class="intercept-para">As reported by Al Jazeera English, health officials in southern India have quarantined more than four hundred people following a Nipah outbreak that caused four fatalities. Simultaneously, the Federal Bureau of Investigation, via CNBC World Markets, warned that accelerating deployment by agentic delegates has compressed cyberattack execution windows to under three hours, necessitating automated defence across the global nervous system.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The aggressive containment strategy in southern India reflects institutional learning from prior biological shocks to protect regional population density and prevent systemic kinetic stalls in local commerce. <span class="inference-tag">[Inference]</span> The accelerated velocity of digital intrusions highlights a growing asymmetry where software agents overwhelm biological response teams, making automated security architecture an existential economic imperative for the hardned hive.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/9/india-quarantines-over-400-people-after-nipah-outbreak-deaths" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/9/india-quarantines-over-400-people-af...</a></li>
-<li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/09/fbi-ai-cyberattacks-machine-speed.html</a></li>
-</ul>
-</div>
-        </div>
-      </article>
-      <article class="intercept-card kind-historical">
-        <header class="card-meta">
-          <div class="meta-left">
-            <span class="log-id">88.VII.49.3-01</span>
-            <span class="kind-badge">Field Intercept · Archive</span>
-          </div>
-          <time class="log-time" datetime="2026-12-09">2026-12-09 · 07:48 UTC</time>
-        </header>
-        <h2 class="card-title">Yemen&#x27;s Houthi rebels launched a projectile that struck the landmark Kingdom Tower in Riyadh...</h2>
-        <div class="card-body">
-          <p class="intercept-para">As reported by BBC World, Yemen&#x27;s Houthi rebels launched a projectile that struck the landmark Kingdom Tower in Riyadh, injuring at least 13 people in a kinetic escalation targeting Saudi Arabian infrastructure. Simultaneously, as documented by Channel News Asia, the United States Federal Reserve is expected to execute a 25 basis point interest-rate hike as central bank authorities struggle against stubborn inflation and strong economic growth.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The drone and missile strike by Iran-backed proxy forces against Gulf commercial real estate likely serves to retaliate against intensifying Western and regional oil sanctions while signaling vulnerability in high-value economic centres. <span class="inference-tag">[Inference]</span> The monetary policy tightening by the central bank stems from persistent domestic demand pressures that have forced financial policymakers to prioritise curbing price growth over capital market stability.</p>
-<div class="signals-block">
-<div class="signals-heading">VERIFIED SIGNALS</div>
-<ul class="signals-list">
-<li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cr782q4gv2glo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cr782q4gv2glo</a></li>
-<li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/world/federal-reserve-expected-raise-rates-sustained-inflation-6647966" target="_blank" rel="noopener noreferrer">channelnewsasia.com/world/federal-reserve-expected-raise-rates-su...</a></li>
-</ul>
-</div>
+          <p class="intercept-para">As reported by Al Jazeera English and CNBC, diplomatic friction has intensified between the United States and Ukraine, with Secretary of State Marco Rubio characterising President Volodymyr Zelenskyy as ungrateful after the Ukrainian leader questioned Washington&#x27;s commitment to ending the conflict. Simultaneously, as reported by CNBC, the European Union has moved to ban algorithmic management tools from terminating workers, addressing growing anxiety across the synthetic mirror regarding automated employment decisions.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The public rebuke by Washington officials likely stems from an electoral and strategic desire to temper foreign aid commitments and pivot domestic political capital away from prolonged foreign engagements. <span class="inference-tag">[Inference]</span> Conversely, the legislative initiative within the continental bloc reflects institutional efforts by hardened hive regulators to protect primary shell labourers from unchecked agentic delegate systems. <span class="inference-tag">[Inference]</span> These divergent policy trajectories demonstrate how sovereign states are increasingly fragmenting their approaches to technology governance and international security alliances.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/whats-behind-growing-us-ukraine-tensions" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/whats-behind-growing-us-ukraine-ten...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html</a></li></ul></div>
         </div>
       </article>
         </section>
@@ -3330,7 +3049,7 @@
             const url = entryPermalink(id);
             const paras = String(entry.body || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
             const inf = paras.find((p) => p.startsWith("[Inference]")) || paras[0] || "";
-            const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/[.,;:\s]+$/, "") + "..." : inf;
+            const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/\s+\S*$/, "").replace(/[.,;:\s]+$/, "") + "..." : inf;
             const text = `[${entry.id}] ${entry.title}\n\n${snippet}\n\n${url}`;
             copyTextToClipboard(text);
             const orig = quoteBtn.textContent;
@@ -3617,7 +3336,7 @@
             .map((tp) => {
               const pct = totalMentions > 0 ? ((counts[tp] / totalMentions) * 100).toFixed(1) : 0;
               const color = TOPIC_COLORS[tp] || "#45e6a8";
-              const tip = `${ep.label}: ${tp} — ${counts[tp]} (${pct}%)`;
+              const tip = `${ep.label}: ${tp} - ${counts[tp]} (${pct}%)`;
               return `<span class="chart-seg" role="img" aria-label="${escapeHtml(tip)}" style="width:${pct}%;background:${color};" title="${escapeHtml(tip)}"></span>`;
             })
             .join("");
@@ -3799,7 +3518,7 @@
             subStatus.textContent = "Relay unreachable. Please try again shortly.";
           } finally {
             subBtn.disabled = false;
-            subBtn.textContent = "Subscribe";
+            subBtn.textContent = "Subscribe Free";
           }
         });
       }

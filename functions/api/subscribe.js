@@ -108,10 +108,49 @@ export async function onRequestGet({ env }) {
   }
 }
 
+const ALLOWED_ORIGINS = new Set([
+  "https://directive88.org",
+  "https://www.directive88.org",
+]);
+
+async function isRateLimited(request) {
+  try {
+    const ip = request.headers.get("CF-Connecting-IP");
+    if (!ip || typeof caches === "undefined" || !caches.default) return false;
+    const windowKey = Math.floor(Date.now() / 600000); // 10-minute fixed window
+    const cacheUrl = `https://ratelimit.directive88.internal/subscribe/${encodeURIComponent(ip)}/${windowKey}`;
+    const cacheKey = new Request(cacheUrl, { method: "GET" });
+    const cached = await caches.default.match(cacheKey);
+    const count = cached ? Number(await cached.text()) || 0 : 0;
+    if (count >= 5) return true;
+    await caches.default.put(
+      cacheKey,
+      new Response(String(count + 1), {
+        headers: { "Cache-Control": "public, max-age=600" },
+      })
+    );
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export async function onRequestPost({ request, env, waitUntil }) {
   try {
     if (!env.SUBSCRIBERS_DB) {
       return jsonResponse({ ok: false, error: "Subscriber database not configured." }, 503);
+    }
+
+    const origin = request.headers.get("Origin");
+    if (origin && !ALLOWED_ORIGINS.has(origin) && !origin.endsWith(".directive-88-alpha.pages.dev")) {
+      return jsonResponse({ ok: false, error: "Forbidden origin." }, 403);
+    }
+
+    if (await isRateLimited(request)) {
+      return jsonResponse(
+        { ok: false, error: "Too many requests. Please wait a few minutes and try again." },
+        429
+      );
     }
 
     let body;

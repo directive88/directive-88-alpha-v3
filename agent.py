@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -35,6 +36,9 @@ FEED_PATH = SITE_DIR / "feed.xml"
 RSS_PAGE_PATH = SITE_DIR / "rss.html"
 SITEMAP_PATH = SITE_DIR / "sitemap.xml"
 ROBOTS_PATH = SITE_DIR / "robots.txt"
+NOT_FOUND_PATH = SITE_DIR / "404.html"
+HEADERS_PATH = SITE_DIR / "_headers"
+REDIRECTS_PATH = SITE_DIR / "_redirects"
 ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive88.org"
@@ -173,7 +177,7 @@ def _fetch_single_feed(item: tuple[str, str]) -> list[dict[str, str]]:
     feed_signals: list[dict[str, str]] = []
     for entry in entries[:ENTRIES_PER_FEED]:
         title = strip_html(str(entry.get("title", "")))
-        link = str(entry.get("link", "")).strip()
+        link = clean_signal_url(str(entry.get("link", "")).strip())
         summary = strip_html(str(entry.get("summary", entry.get("description", ""))))
         if len(summary) > 200:
             summary = summary[:197].rstrip() + "..."
@@ -241,15 +245,15 @@ Task Instructions:
 2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. Prioritise major developments corroborated across multiple international outlets (or a landmark scientific, macroeconomic, climate, or spaceflight event) with genuine global impact. Do NOT merge two unrelated stories or regions into one intercept. Vary regions and domains naturally across successive runs.
 3. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused on this single development>`, followed by a blank line.
 4. Write a Field Intercept strictly between 125 and 175 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
-   - Paragraph 1: Start directly with concrete, verified empirical facts grounded strictly in the provided signals, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Use at most ONE archive taxonomy term across the entire intercept, and ONLY when it genuinely sharpens the observation (never force "Hardened Hive" as a clumsy replacement for a country name).
-   - Paragraph 2: Deliver a crisp, deadpan anthropological causal assessment identifying the underlying strategic, economic, or institutional incentive behind the event. EVERY sentence in Paragraph 2 MUST begin with `[Inference] `. Write directly and concretely — NEVER use repetitive boilerplate such as "the highest-likelihood explanation is", "the highest-likelihood driver is", "weighs competing strategic incentives", or "highlights ongoing friction".
+   - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Use at most ONE archive taxonomy term across the entire intercept, and ONLY when it genuinely sharpens the observation (never force "Hardened Hive" as a clumsy replacement for a country name).
+   - Paragraph 2: Deliver a crisp, deadpan anthropological causal assessment identifying the underlying strategic, economic, or institutional incentive behind the event. EVERY sentence in Paragraph 2 MUST begin with `[Inference] `. Write directly and concretely: NEVER use repetitive boilerplate such as "the highest-likelihood explanation is", "the highest-likelihood driver is", "weighs competing strategic incentives", or "highlights ongoing friction".
 5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`.
 6. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
 
 
 def sanitise_output(text: str) -> str:
-    """Enforce formatting hygiene, strip code fences/preambles, and normalise dashes."""
+    """Enforce formatting hygiene, strip code fences/preambles, clean URLs, and normalise dashes."""
     cleaned = text.strip()
     cleaned = re.sub(r"^```[a-zA-Z]*\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
@@ -261,6 +265,12 @@ def sanitise_output(text: str) -> str:
         cleaned,
     )
     cleaned = re.sub(r"(?im)^Field Intercept\s*:\s*", "", cleaned)
+    # Strip RSS tracking parameters from any Verified Signals URLs before persisting
+    cleaned = re.sub(
+        r"(https?://[^\s<>)\]]+)",
+        lambda m: clean_signal_url(m.group(1)),
+        cleaned,
+    )
     cleaned = re.sub(r" {2,}", " ", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
@@ -275,8 +285,13 @@ def parse_skip_response(text: str) -> str | None:
     return None
 
 
+def _is_transient_model_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return any(tok in msg for tok in ("503", "429", "unavailable", "resource_exhausted", "overloaded", "timeout"))
+
+
 def generate_intercept(protocol: str, prompt: str) -> tuple[str, str]:
-    """Call Gemini API with primary model and automatic fallback."""
+    """Call Gemini API with transient retry on primary model and automatic fallback."""
     from google import genai
     from google.genai import types
 
@@ -293,23 +308,31 @@ def generate_intercept(protocol: str, prompt: str) -> tuple[str, str]:
     )
 
     last_error: Exception | None = None
-    for model_name in (PRIMARY_MODEL, FALLBACK_MODEL):
-        try:
-            print(f"[INFO] Invoking Gemini model: {model_name}")
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=config,
-            )
-            text = (response.text or "").strip()
-            if not text:
-                raise RuntimeError(f"Model {model_name} returned an empty response.")
-            return sanitise_output(text), model_name
-        except Exception as exc:
-            last_error = exc
-            print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
-            if model_name == PRIMARY_MODEL:
-                print(f"[INFO] Falling back to {FALLBACK_MODEL}...", file=sys.stderr)
+    attempts_plan = [(PRIMARY_MODEL, 2), (FALLBACK_MODEL, 1)]
+    for model_name, max_attempts in attempts_plan:
+        for attempt in range(1, max_attempts + 1):
+            try:
+                suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
+                print(f"[INFO] Invoking Gemini model: {model_name}{suffix}")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config,
+                )
+                text = (response.text or "").strip()
+                if not text:
+                    raise RuntimeError(f"Model {model_name} returned an empty response.")
+                return sanitise_output(text), model_name
+            except Exception as exc:
+                last_error = exc
+                print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
+                if attempt < max_attempts and _is_transient_model_error(exc):
+                    print(f"[INFO] Transient error on {model_name}; waiting 6s before retry...", file=sys.stderr)
+                    time.sleep(6)
+                    continue
+                break
+        if model_name == PRIMARY_MODEL:
+            print(f"[INFO] Falling back to {FALLBACK_MODEL}...", file=sys.stderr)
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}") from last_error
 
@@ -921,7 +944,6 @@ def load_all_live_intercepts(
             }
 
     ordered = sorted(by_timestamp.values(), key=lambda x: x["timestamp"])
-    date_totals = Counter(item["date"] for item in ordered)
     date_seen: Counter[str] = Counter()
     entries: list[dict[str, Any]] = []
     for idx, item in enumerate(ordered, start=1):
@@ -930,7 +952,10 @@ def load_all_live_intercepts(
         date_str = item["date"]
         year = int(date_str[:4]) if date_str[:4].isdigit() else today_year
         date_seen[date_str] += 1
-        suffix = f"-{date_seen[date_str]:02d}" if date_totals[date_str] > 1 else ""
+        # Always include a stable two-digit sequence suffix (-01, -02, ...) so the
+        # first intercept of a day never mutates its canonical ID/URL or RSS GUID
+        # when a second intercept is logged later in the same UTC day.
+        suffix = f"-{date_seen[date_str]:02d}"
         entry_id = format_88_code(date_str, suffix=suffix)
         headline, body_clean = extract_live_headline_and_body(raw_body, f"Field Intercept {entry_id}")
         uniform_date = format_utc_timestamp(ts)
@@ -1959,6 +1984,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b0a">
   <title>{{PAGE_TITLE}}</title>
   <meta name="description" content="{{META_DESCRIPTION}}">
   <link rel="canonical" href="{{CANONICAL_URL}}">
@@ -1967,6 +1993,8 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:type" content="article">
   <meta property="og:url" content="{{CANONICAL_URL}}">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="{{PUBLISHED_ISO}}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{OG_TITLE}}">
@@ -2006,6 +2034,31 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       min-height: 100vh;
       padding: 2rem 1rem 4rem;
     }
+    body.no-scanlines {
+      background-image: radial-gradient(circle at top center, rgba(69, 230, 168, 0.045), transparent 60%);
+      background-size: 100% 100%;
+    }
+    body.font-sans .intercept-para,
+    body.font-sans h1,
+    body.font-sans .related-title,
+    body.font-sans .subscribe-desc {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      letter-spacing: 0.005em;
+    }
+    body.text-large .intercept-para { font-size: 1.08rem; line-height: 1.78; }
+    body.text-large h1 { font-size: clamp(1.3rem, 3vw, 1.7rem); }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #06100c;
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
     .shell { max-width: 820px; margin: 0 auto; }
     .topbar {
       display: flex;
@@ -2038,7 +2091,8 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .btn:hover { background: var(--accent-dim); border-color: var(--accent); }
+    .btn:hover,
+    .btn:focus-visible { background: var(--accent-dim); border-color: var(--accent); outline: none; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border-bright);
@@ -2188,6 +2242,95 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       padding-top: 1rem;
       border-top: 1px dashed var(--border);
     }
+    .subscribe-box {
+      margin-top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.2rem;
+    }
+    .subscribe-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .subscribe-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .subscribe-note { font-size: 0.71rem; color: var(--text-muted); }
+    .subscribe-desc { font-size: 0.8rem; color: var(--text); margin-bottom: 0.7rem; }
+    .subscribe-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .subscribe-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .subscribe-input {
+      flex: 1 1 220px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.48rem 0.7rem;
+    }
+    .subscribe-input:focus { outline: none; border-color: var(--accent); }
+    .subscribe-submit {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+    }
+    .subscribe-submit:hover { background: rgba(69, 230, 168, 0.22); }
+    .subscribe-submit:disabled { opacity: 0.55; cursor: wait; }
+    .subscribe-status { margin-top: 0.45rem; font-size: 0.74rem; min-height: 1.1em; color: var(--text-muted); }
+    .subscribe-status.ok { color: var(--accent); }
+    .subscribe-status.err { color: var(--inference); }
+    .related-panel {
+      margin-top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 1.2rem;
+    }
+    .related-heading {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+    .related-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+    .related-list a {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      height: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.78rem;
+    }
+    .related-list a:hover { border-color: var(--cyan); }
+    .related-meta { font-size: 0.69rem; color: var(--text-muted); }
+    .related-code { color: var(--accent); font-weight: 700; }
+    .related-title { color: #edf7f3; line-height: 1.38; }
     .pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -2220,16 +2363,6 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--text-muted);
     }
     .footer a { color: var(--accent); text-decoration: none; }
-    @media (max-width: 980px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .orbital-sidebar {
-        position: static;
-      }
-    }
-
     @media (max-width: 640px) {
       body { padding: 1rem 0.65rem 2.5rem; }
       .card { padding: 1.15rem 1rem; }
@@ -2245,20 +2378,30 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         max-width: calc(100vw - 2rem);
       }
     }
+    @media print {
+      body { background: #fff !important; color: #111 !important; padding: 0; }
+      .topbar, .share-row, .subscribe-box, .related-panel, .pager, .skip-link { display: none !important; }
+      .card { border: 1px solid #999; box-shadow: none; background: #fff; color: #111; }
+      h1, .intercept-para, .sig-outlet { color: #111 !important; }
+      .inference-para { background: #f5f5f5; border-left-color: #333; }
+      .inference-tag, .log-id { color: #111; background: #eee; border-color: #999; }
+      a { color: #111 !important; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#entry-content">Skip to dossier</a>
   <main class="shell">
     <nav class="topbar" aria-label="Archive navigation">
-      <a class="brand" href="../index.html">DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</a>
+      <a class="brand" href="../">DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</a>
       <div class="top-actions">
-        <a class="btn" href="../index.html?entry={{ENTRY_ID_ENC}}">Open in Archive</a>
+        <a class="btn" href="../?entry={{ENTRY_ID_ENC}}">Open in Archive</a>
         <a class="btn" href="../rss.html">RSS Feed</a>
-        <a class="btn" href="../index.html">All Records</a>
+        <a class="btn" href="../">All Records</a>
       </div>
     </nav>
 
-    <article class="card kind-{{ENTRY_KIND}}">
+    <article id="entry-content" class="card kind-{{ENTRY_KIND}}">
       <header class="meta">
         <div class="meta-left">
           <span class="log-id">{{ENTRY_ID}}</span>
@@ -2276,10 +2419,27 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       {{TOPICS_HTML}}
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
+        <button type="button" id="download-card-btn" class="btn">Card PNG</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>
-        <a class="btn" href="../index.html?epoch={{EPOCH_KEY_ENC}}">Browse {{EPOCH_LABEL}}</a>
+        <a class="btn" href="../?epoch={{EPOCH_KEY_ENC}}">Browse {{EPOCH_LABEL}}</a>
       </div>
     </article>
+
+    <section class="subscribe-box" aria-label="Weekly Observer Internal Log Email Signup">
+      <div class="subscribe-head">
+        <span class="subscribe-kicker">Weekly Email Dispatch</span>
+        <span class="subscribe-note">Sundays 18:00 UTC · Free · Zero Trackers</span>
+      </div>
+      <p class="subscribe-desc">Receive the weekly <strong>Observer Internal Log</strong> and top verified Sol-3 intercepts directly in your inbox.</p>
+      <form id="entry-subscribe-form" class="subscribe-form" novalidate>
+        <input type="text" name="website" id="entry-subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="email" id="entry-subscribe-email" class="subscribe-input" placeholder="operator@domain.com" required autocomplete="email" aria-label="Email address for weekly Observer Internal Log">
+        <button type="submit" id="entry-subscribe-submit" class="subscribe-submit">Subscribe Free</button>
+      </form>
+      <div id="entry-subscribe-status" class="subscribe-status" aria-live="polite"></div>
+    </section>
+
+    {{RELATED_HTML}}
 
     <nav class="pager" aria-label="Adjacent archive records">
       {{PREV_LINK}}
@@ -2288,16 +2448,29 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 
     <footer class="footer">
       <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
-      <span><a href="../index.html">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
+      <span><a href="../">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
     </footer>
   </main>
 
   <script>
     (function () {
+      try {
+        const raw = window.localStorage.getItem("d88_reader_prefs");
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p.size === "large") document.body.classList.add("text-large");
+          if (p.font === "sans") document.body.classList.add("font-sans");
+          if (p.scan === "off") document.body.classList.add("no-scanlines");
+        }
+      } catch (_) {}
+
       const linkBtn = document.getElementById("copy-link-btn");
       const quoteBtn = document.getElementById("copy-quote-btn");
+      const cardBtn = document.getElementById("download-card-btn");
       const canonical = {{CANONICAL_JSON}};
       const quoteText = {{QUOTE_JSON}};
+      const cardData = {{CARD_DATA_JSON}};
+
       function copyStr(val, btn, label) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(val).catch(() => {});
@@ -2306,13 +2479,194 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         btn.textContent = label;
         setTimeout(() => { btn.textContent = orig; }, 1400);
       }
+
+      function wrapLines(ctx, text, maxWidth, maxLines) {
+        const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const next = cur ? cur + " " + w : w;
+          if (ctx.measureText(next).width > maxWidth && cur) {
+            lines.push(cur);
+            cur = w;
+            if (lines.length >= maxLines) break;
+          } else {
+            cur = next;
+          }
+        }
+        if (cur && lines.length < maxLines) {
+          lines.push(cur);
+        } else if (lines.length === maxLines && words.length > 0) {
+          const last = lines[maxLines - 1];
+          lines[maxLines - 1] = last.length > 3 ? last.replace(/[.,;:\s]+$/, "") + "..." : last;
+        }
+        return lines;
+      }
+
+      function downloadCardPng(entry) {
+        const W = 1200, H = 675, pad = 44;
+        const canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const isInternal = entry.kind === "internal_log";
+        const accent = isInternal ? "#f2c14e" : "#45e6a8";
+        ctx.fillStyle = "#070b0a";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(69, 230, 168, 0.06)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        ctx.fillStyle = "#0c1412";
+        ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+        ctx.strokeStyle = isInternal ? "rgba(242, 193, 78, 0.55)" : "#2e6052";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+        ctx.fillStyle = accent;
+        ctx.fillRect(pad, pad, W - pad * 2, 5);
+        const mono = '"Cascadia Code", "JetBrains Mono", Consolas, monospace';
+        const innerX = pad + 42, innerW = W - (pad + 42) * 2;
+        ctx.fillStyle = accent;
+        ctx.beginPath(); ctx.arc(innerX + 6, pad + 44, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.font = `700 18px ${mono}`;
+        ctx.fillText(isInternal ? "DIRECTIVE 88-ALPHA // OBSERVER INTERNAL LOG" : "DIRECTIVE 88-ALPHA // ORBITAL INTERCEPT", innerX + 22, pad + 50);
+        ctx.font = `600 18px ${mono}`;
+        ctx.fillStyle = "#84a498";
+        const dStr = String(entry.date_range || "");
+        ctx.fillText(dStr, W - pad - 42 - ctx.measureText(dStr).width, pad + 50);
+        const idText = `[${entry.id}]`;
+        ctx.font = `700 20px ${mono}`;
+        const idW = ctx.measureText(idText).width + 22;
+        ctx.fillStyle = isInternal ? "rgba(242, 193, 78, 0.14)" : "rgba(69, 230, 168, 0.14)";
+        ctx.fillRect(innerX, pad + 72, idW, 34);
+        ctx.strokeStyle = accent; ctx.lineWidth = 1;
+        ctx.strokeRect(innerX, pad + 72, idW, 34);
+        ctx.fillStyle = accent;
+        ctx.fillText(idText, innerX + 11, pad + 96);
+        ctx.font = `700 30px ${mono}`;
+        ctx.fillStyle = "#f0faf6";
+        let y = pad + 150;
+        for (const ln of wrapLines(ctx, entry.title, innerW, 2)) { ctx.fillText(ln, innerX, y); y += 38; }
+        const paras = String(entry.body || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+        const factPara = paras.find((p) => !p.startsWith("[Inference]")) || "";
+        const infPara = paras.find((p) => p.startsWith("[Inference]")) || (paras.length > 1 ? paras[1] : "");
+        y += 10;
+        if (factPara) {
+          ctx.font = `400 20px ${mono}`;
+          ctx.fillStyle = "#d7e7e0";
+          for (const ln of wrapLines(ctx, factPara, innerW, infPara ? 4 : 7)) { ctx.fillText(ln, innerX, y); y += 30; }
+          y += 14;
+        }
+        if (infPara && y < H - pad - 120) {
+          ctx.font = `400 19px ${mono}`;
+          const maxInf = Math.max(2, Math.floor((H - pad - 105 - y) / 28));
+          const infLines = wrapLines(ctx, infPara, innerW - 34, Math.min(4, maxInf));
+          const boxH = infLines.length * 28 + 26;
+          ctx.fillStyle = "rgba(242, 193, 78, 0.08)";
+          ctx.fillRect(innerX, y - 20, innerW, boxH);
+          ctx.fillStyle = "#f2c14e";
+          ctx.fillRect(innerX, y - 20, 4, boxH);
+          ctx.fillStyle = "#f4e6c2";
+          let iy = y + 8;
+          for (const ln of infLines) { ctx.fillText(ln, innerX + 20, iy); iy += 28; }
+        }
+        const footY = H - pad - 30;
+        ctx.strokeStyle = "#1e3a32"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(innerX, footY - 26); ctx.lineTo(W - pad - 42, footY - 26); ctx.stroke();
+        ctx.font = `600 17px ${mono}`;
+        ctx.fillStyle = "#45e6a8";
+        ctx.fillText("directive88.org", innerX, footY);
+        ctx.fillStyle = "#84a498";
+        const rightFoot = "OBSERVER UNIT 11-GAMMA // SOL-3 ARCHIVE";
+        ctx.fillText(rightFoot, W - pad - 42 - ctx.measureText(rightFoot).width, footY);
+        const link = document.createElement("a");
+        link.download = `directive-88-${entry.id.replace(/[^a-zA-Z0-9._-]/g, "_")}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }
+
       if (linkBtn) linkBtn.addEventListener("click", () => copyStr(canonical, linkBtn, "Copied!"));
       if (quoteBtn) quoteBtn.addEventListener("click", () => copyStr(quoteText, quoteBtn, "Quoted!"));
+      if (cardBtn) cardBtn.addEventListener("click", () => {
+        downloadCardPng(cardData);
+        const orig = cardBtn.textContent;
+        cardBtn.textContent = "Saved!";
+        setTimeout(() => { cardBtn.textContent = orig; }, 1400);
+      });
+
+      const subForm = document.getElementById("entry-subscribe-form");
+      const subEmail = document.getElementById("entry-subscribe-email");
+      const subHp = document.getElementById("entry-subscribe-hp");
+      const subBtn = document.getElementById("entry-subscribe-submit");
+      const subStatus = document.getElementById("entry-subscribe-status");
+      if (subForm && subEmail && subBtn && subStatus) {
+        subForm.addEventListener("submit", async (ev) => {
+          ev.preventDefault();
+          const email = subEmail.value.trim();
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+            subStatus.className = "subscribe-status err";
+            subStatus.textContent = "ERROR // Please enter a valid email address.";
+            return;
+          }
+          subBtn.disabled = true;
+          subBtn.textContent = "Linking...";
+          subStatus.className = "subscribe-status";
+          subStatus.textContent = "Transmitting orbital relay registration...";
+          try {
+            const resp = await fetch("/api/subscribe", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, website: subHp ? subHp.value : "", source: "entry" }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok && data.ok) {
+              subStatus.className = "subscribe-status ok";
+              subStatus.textContent = data.message || "Uplink confirmed. Weekly transmissions queued.";
+              subEmail.value = "";
+            } else {
+              subStatus.className = "subscribe-status err";
+              subStatus.textContent = data.error || "Transmission rejected. Please try again.";
+            }
+          } catch (_) {
+            subStatus.className = "subscribe-status err";
+            subStatus.textContent = "Relay unreachable. Please try again shortly.";
+          } finally {
+            subBtn.disabled = false;
+            subBtn.textContent = "Subscribe Free";
+          }
+        });
+      }
     })();
   </script>
 </body>
 </html>
 """
+
+
+def _select_related_entries(
+    entry: dict[str, Any],
+    all_entries: list[dict[str, Any]],
+    exclude_ids: set[str],
+    limit: int = 3,
+) -> list[dict[str, Any]]:
+    """Select up to `limit` thematically related entries for cross-linking."""
+    topics = set(entry.get("topics") or [])
+    tags = set(entry.get("tags") or [])
+    scored: list[tuple[int, str, dict[str, Any]]] = []
+    for cand in all_entries:
+        cid = str(cand.get("id", ""))
+        if cid in exclude_ids or cand.get("kind") == "protocol":
+            continue
+        shared_tags = len(tags.intersection(cand.get("tags") or []))
+        shared_topics = len(topics.intersection(cand.get("topics") or []))
+        score = shared_tags * 3 + shared_topics * 2
+        if score <= 0:
+            continue
+        if cand.get("epoch_key") != entry.get("epoch_key"):
+            score += 1  # Light bonus for cross-epoch archive discovery
+        scored.append((score, str(cand.get("sort_key", "")), cand))
+    scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    return [item[2] for item in scored[:limit]]
 
 
 def render_entry_pages(
@@ -2358,7 +2712,10 @@ def render_entry_pages(
 
         paras = [p.strip() for p in re.split(r"\n\s*\n", body_raw) if p.strip()]
         inf_para = next((p for p in paras if p.startswith("[Inference]")), paras[0] if paras else "")
-        snippet = inf_para[:217].rstrip(".,;: ") + "..." if len(inf_para) > 220 else inf_para
+        if len(inf_para) > 220:
+            snippet = inf_para[:217].rsplit(" ", 1)[0].rstrip(".,;: ") + "..."
+        else:
+            snippet = inf_para
         quote_text = f"[{entry_id}] {title}\n\n{snippet}\n\n{canonical_url}"
 
         status_html = ""
@@ -2393,17 +2750,19 @@ def render_entry_pages(
         badge_bits: list[str] = []
         for tp in entry.get("topics") or []:
             badge_bits.append(
-                f'<a class="topic-badge" href="../index.html?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
+                f'<a class="topic-badge" href="../?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
             )
         for tg in entry.get("tags") or []:
             badge_bits.append(
-                f'<a class="card-tag" href="../index.html?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
+                f'<a class="card-tag" href="../?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
             )
         topics_html = f'<div class="tags">{"".join(badge_bits)}</div>' if badge_bits else ""
 
+        exclude_ids = {entry_id}
         # entries are sorted newest-first: idx + 1 is chronologically older, idx - 1 is newer
         if idx + 1 < len(entries):
             older = entries[idx + 1]
+            exclude_ids.add(str(older["id"]))
             prev_link = (
                 f'<a href="./{html.escape(entry_slug(older["id"]))}.html">'
                 f'<span class="pager-dir">← Earlier Record ({html.escape(str(older["id"]))})</span>'
@@ -2414,6 +2773,7 @@ def render_entry_pages(
 
         if idx - 1 >= 0:
             newer = entries[idx - 1]
+            exclude_ids.add(str(newer["id"]))
             next_link = (
                 f'<a class="pager-next" href="./{html.escape(entry_slug(newer["id"]))}.html">'
                 f'<span class="pager-dir">Newer Record ({html.escape(str(newer["id"]))}) →</span>'
@@ -2421,6 +2781,22 @@ def render_entry_pages(
             )
         else:
             next_link = "<div></div>"
+
+        related_entries = _select_related_entries(entry, entries, exclude_ids, limit=3)
+        if related_entries:
+            rel_items = "".join(
+                f'<li><a href="./{html.escape(entry_slug(rel["id"]))}.html">'
+                f'<span class="related-meta"><span class="related-code">[{html.escape(str(rel["id"]))}]</span> · {html.escape(str(rel.get("date", "")))}</span>'
+                f'<span class="related-title">{html.escape(str(rel.get("title", rel["id"])))}</span></a></li>'
+                for rel in related_entries
+            )
+            related_html = (
+                '<section class="related-panel" aria-label="Related Archive Records">'
+                '<div class="related-heading">Related Orbital Records</div>'
+                f'<ul class="related-list">{rel_items}</ul></section>'
+            )
+        else:
+            related_html = ""
 
         json_ld = json.dumps(
             {
@@ -2434,6 +2810,17 @@ def render_entry_pages(
                 "image": [f"{SITE_URL}/og-card.jpg"],
                 "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
                 "publisher": {"@type": "Organization", "name": "Directive 88-Alpha", "url": f"{SITE_URL}/"},
+            },
+            ensure_ascii=False,
+        ).replace("</", "<\\/")
+
+        card_data_json = json.dumps(
+            {
+                "id": entry_id,
+                "kind": kind,
+                "title": title,
+                "date_range": date_range,
+                "body": body_raw,
             },
             ensure_ascii=False,
         ).replace("</", "<\\/")
@@ -2462,10 +2849,12 @@ def render_entry_pages(
             .replace("{{TOPICS_HTML}}", topics_html)
             .replace("{{EPOCH_KEY_ENC}}", html.escape(urllib.request.quote(epoch_key), quote=True))
             .replace("{{EPOCH_LABEL}}", html.escape(epoch_label))
+            .replace("{{RELATED_HTML}}", related_html)
             .replace("{{PREV_LINK}}", prev_link)
             .replace("{{NEXT_LINK}}", next_link)
             .replace("{{CANONICAL_JSON}}", json.dumps(canonical_url))
-            .replace("{{QUOTE_JSON}}", json.dumps(quote_text, ensure_ascii=False))
+            .replace("{{QUOTE_JSON}}", json.dumps(quote_text, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("{{CARD_DATA_JSON}}", card_data_json)
         )
         (entry_dir / filename).write_text(page, encoding="utf-8")
 
@@ -2603,11 +2992,11 @@ def render_rss_page(
         rss_badges: list[str] = []
         for tp in entry.get("topics") or []:
             rss_badges.append(
-                f'<a class="topic-badge" href="./index.html?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
+                f'<a class="topic-badge" href="./?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
             )
         for tg in entry.get("tags") or []:
             rss_badges.append(
-                f'<a class="card-tag" href="./index.html?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
+                f'<a class="card-tag" href="./?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
             )
         topics_html = f'<div class="card-tags">{"".join(rss_badges)}</div>' if rss_badges else ""
 
@@ -2703,11 +3092,163 @@ Sitemap: {SITE_URL}/sitemap.xml
     sitemap_path.write_text(sitemap_xml, encoding="utf-8")
 
 
+def render_platform_files(
+    not_found_path: Path,
+    headers_path: Path,
+    redirects_path: Path,
+) -> None:
+    """Generate Cloudflare Pages 404.html, _headers, and _redirects."""
+    not_found_path.parent.mkdir(parents=True, exist_ok=True)
+    not_found_html = """<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b0a">
+  <title>404 // SIGNAL COORDINATE NOT FOUND // DIRECTIVE 88-ALPHA</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #070b0a;
+      --surface: #0c1412;
+      --surface-alt: #101c19;
+      --border: #1e3a32;
+      --border-bright: #2e6052;
+      --text: #d7e7e0;
+      --text-muted: #84a498;
+      --accent: #45e6a8;
+      --accent-dim: rgba(69, 230, 168, 0.12);
+      --inference: #f2c14e;
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .panel {
+      max-width: 600px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--inference);
+      padding: 1.8rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--inference);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    h1 { font-size: 1.35rem; color: #f0faf6; margin-bottom: 0.75rem; }
+    p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.1rem; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+    input {
+      flex: 1 1 220px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      padding: 0.5rem 0.75rem;
+    }
+    input:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(69, 230, 168, 0.22); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      border-color: var(--border-bright);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="kicker">HTTP 404 // ORBITAL TELEMETRY MISS</div>
+    <h1>Signal Coordinate Not Found</h1>
+    <p>No archived transmission matches this URL. Search the unbroken Sol-3 archive (December 2019 to present) or return to the live relay.</p>
+    <form class="search-row" action="/" method="get">
+      <input type="search" name="q" placeholder="Search coordinates, events, or dates..." aria-label="Search Directive 88-Alpha archive">
+      <button type="submit" class="btn">Search Archive</button>
+    </form>
+    <div class="actions">
+      <a class="btn" href="/">Open Live Archive</a>
+      <a class="btn btn-secondary" href="/rss.html">RSS 2.0 Feed</a>
+    </div>
+  </main>
+</body>
+</html>
+"""
+    not_found_path.write_text(not_found_html, encoding="utf-8")
+
+    headers_content = """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/index.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/archive-index.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/feed.xml
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/rss.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/entry/*
+  Cache-Control: public, max-age=1800, stale-while-revalidate=86400
+
+/og-card.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+"""
+    headers_path.write_text(headers_content, encoding="utf-8")
+
+    redirects_content = """/entry/88.VII.50.5.html /entry/88.VII.50.5-01.html 301
+/rss /rss.html 301
+/feed /feed.xml 301
+"""
+    redirects_path.write_text(redirects_content, encoding="utf-8")
+
+
 SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b0a">
   <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER GLOBAL NEWS ARCHIVE (2019–PRESENT)</title>
   <meta name="description" content="Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold [Inference] for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.">
   <meta property="og:title" content="Directive 88-Alpha // Exo-Observer Global News Archive">
@@ -2715,11 +3256,14 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Directive 88-Alpha","url":"https://directive88.org/","description":"Automated Exo-Observer global news archive logging Earth events from December 2019 to present into verified empirical facts and detached [Inference].","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <style>
     :root {
       --bg: #070b0a;
@@ -4396,6 +4940,23 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-align: right;
     }
 
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #06100c;
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
     @media (max-width: 980px) {
       .workspace-grid {
         grid-template-columns: 1fr;
@@ -4407,6 +4968,24 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     @media (max-width: 640px) {
+      body {
+        padding: 1rem 0.65rem 2.5rem;
+      }
+
+      .station-header,
+      .search-console,
+      .intercept-card {
+        padding: 1rem;
+      }
+
+      .intercept-para {
+        font-size: 0.88rem;
+      }
+
+      .reset-btn {
+        margin-left: 0;
+      }
+
       .chart-row,
       .chart-header-row {
         grid-template-columns: 112px 1fr 42px;
@@ -4460,38 +5039,72 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
     }
 
-    @media (max-width: 980px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .orbital-sidebar {
-        position: static;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
 
-    @media (max-width: 640px) {
+    @media print {
       body {
-        padding: 1rem 0.65rem 2.5rem;
+        background: #fff !important;
+        color: #111 !important;
+        padding: 0;
+      }
+
+      .header-utilities,
+      .reader-prefs-bar,
+      .telemetry-panel,
+      .search-console,
+      .orbital-sidebar,
+      .share-btn,
+      .view-switcher,
+      .pagination-bar,
+      .skip-link,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .workspace-grid {
+        display: block;
       }
 
       .station-header,
-      .search-console,
       .intercept-card {
-        padding: 1rem;
+        background: #fff;
+        color: #111;
+        border: 1px solid #999;
+        box-shadow: none;
+        break-inside: avoid;
       }
 
-      .intercept-para {
-        font-size: 0.88rem;
+      .station-title,
+      .card-title,
+      .card-title a,
+      .intercept-para,
+      .sig-outlet {
+        color: #111 !important;
       }
 
-      .reset-btn {
-        margin-left: 0;
+      .inference-para {
+        background: #f5f5f5;
+        border-left-color: #333;
+      }
+
+      .inference-tag,
+      .log-id {
+        color: #111;
+        background: #eee;
+        border-color: #999;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#archive-results">Skip to archive</a>
   <main class="terminal-shell">
     <header class="station-header">
       <div class="status-bar">
@@ -5561,7 +6174,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             const url = entryPermalink(id);
             const paras = String(entry.body || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
             const inf = paras.find((p) => p.startsWith("[Inference]")) || paras[0] || "";
-            const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/[.,;:\s]+$/, "") + "..." : inf;
+            const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/\s+\S*$/, "").replace(/[.,;:\s]+$/, "") + "..." : inf;
             const text = `[${entry.id}] ${entry.title}\n\n${snippet}\n\n${url}`;
             copyTextToClipboard(text);
             const orig = quoteBtn.textContent;
@@ -5848,7 +6461,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             .map((tp) => {
               const pct = totalMentions > 0 ? ((counts[tp] / totalMentions) * 100).toFixed(1) : 0;
               const color = TOPIC_COLORS[tp] || "#45e6a8";
-              const tip = `${ep.label}: ${tp} — ${counts[tp]} (${pct}%)`;
+              const tip = `${ep.label}: ${tp} - ${counts[tp]} (${pct}%)`;
               return `<span class="chart-seg" role="img" aria-label="${escapeHtml(tip)}" style="width:${pct}%;background:${color};" title="${escapeHtml(tip)}"></span>`;
             })
             .join("");
@@ -6030,7 +6643,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             subStatus.textContent = "Relay unreachable. Please try again shortly.";
           } finally {
             subBtn.disabled = false;
-            subBtn.textContent = "Subscribe";
+            subBtn.textContent = "Subscribe Free";
           }
         });
       }
@@ -6144,22 +6757,76 @@ def render_site(
         latest_title = "Observer Internal Log: Awaiting First Weekly Pass"
         latest_body_html = '<p class="intercept-para">No Observer Internal Log recorded yet.</p>'
 
+    kind_labels = {
+        "live": "Field Intercept · Live",
+        "historical": "Field Intercept · Archive",
+        "daily_digest": "Daily Planetary Digest",
+        "internal_log": "Observer Internal Log",
+        "protocol": "Founding Protocol",
+    }
+    ssr_entries = (archive_index.get("entries", []) if archive_index else [])[:8]
     cards_html: list[str] = []
-    if not intercepts:
+    if ssr_entries:
+        for entry in ssr_entries:
+            eid = str(entry.get("id", ""))
+            ekind = str(entry.get("kind", "historical"))
+            kind_badge = kind_labels.get(ekind, "Field Intercept")
+            edate = str(entry.get("date", today_iso))
+            edate_range = str(entry.get("date_range", edate))
+            etitle = str(entry.get("title", eid))
+            eslug = entry_slug(eid)
+            ctx_parts = [html.escape(str(entry.get("epoch_title", "")))]
+            if entry.get("month_heading"):
+                ctx_parts.append(html.escape(str(entry["month_heading"])))
+            body_html = format_intercept_body_html(str(entry.get("body", "")))
+            signals_html = ""
+            if entry.get("signals"):
+                sig_items = []
+                for sig in entry["signals"]:
+                    outlet = html.escape(str(sig.get("outlet", "")))
+                    url = clean_signal_url(str(sig.get("url", "")))
+                    if url:
+                        sig_items.append(
+                            f'<li><span class="sig-outlet">{outlet}</span>: '
+                            f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">'
+                            f"{html.escape(display_signal_url(url))}</a></li>"
+                        )
+                    else:
+                        sig_items.append(f"<li>{outlet}</li>")
+                signals_html = (
+                    '<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div>'
+                    f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
+                )
+            cards_html.append(
+                f"""      <article class="intercept-card kind-{html.escape(ekind)}">
+        <header class="card-meta">
+          <div class="meta-left">
+            <span class="log-id">{html.escape(eid)}</span>
+            <span class="kind-badge">{html.escape(kind_badge)}</span>
+          </div>
+          <time class="log-time" datetime="{html.escape(edate)}">{html.escape(edate_range)}</time>
+        </header>
+        <div class="card-context">{" // ".join(ctx_parts)}</div>
+        <h2 class="card-title"><a href="./entry/{html.escape(eslug)}.html">{html.escape(etitle)}</a></h2>
+        <div class="card-body">
+          {body_html}{signals_html}
+        </div>
+      </article>"""
+            )
+    elif not intercepts:
         cards_html.append(
             '<article class="intercept-card empty-state">'
             "<p>NO FIELD INTERCEPTS RECORDED IN ACTIVE BUFFER. AWAITING NEXT ORBITAL PASS.</p>"
             "</article>"
         )
     else:
-        total_count = len(intercepts)
-        for idx, item in enumerate(intercepts, start=1):
+        for idx, item in enumerate(intercepts[:8], start=1):
             ts = str(item.get("timestamp", "UNKNOWN_TS"))
             uniform_ts = html.escape(format_utc_timestamp(ts))
             full_text = str(item.get("full_text", item.get("summary", "")))
             raw_body, _ = split_body_and_signals(full_text)
             date_iso = ts[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", ts) else today_iso
-            seq_label = format_88_code(date_iso, suffix=f"-{total_count - idx + 1:02d}")
+            seq_label = format_88_code(date_iso, suffix=f"-{idx:02d}")
             headline, _ = extract_live_headline_and_body(raw_body, f"Field Intercept {seq_label}")
             body_html = format_intercept_body_html(full_text)
             is_today_card = date_iso == today_iso
@@ -6414,6 +7081,12 @@ def main(argv: list[str] | None = None) -> int:
 
     build_seo_files(archive_index, SITEMAP_PATH, ROBOTS_PATH)
     print(f"[INFO] Generated SEO files: {SITEMAP_PATH.relative_to(BASE_DIR)}, {ROBOTS_PATH.relative_to(BASE_DIR)}")
+
+    render_platform_files(NOT_FOUND_PATH, HEADERS_PATH, REDIRECTS_PATH)
+    print(
+        f"[INFO] Generated platform files: {NOT_FOUND_PATH.relative_to(BASE_DIR)}, "
+        f"{HEADERS_PATH.relative_to(BASE_DIR)}, {REDIRECTS_PATH.relative_to(BASE_DIR)}"
+    )
 
     render_site(state, utc_now, INDEX_PATH, archive_index=archive_index)
     print(f"[INFO] Generated static archive page: {INDEX_PATH.relative_to(BASE_DIR)}")

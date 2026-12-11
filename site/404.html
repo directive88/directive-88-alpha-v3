@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b0a">
+  <title>404 // SIGNAL COORDINATE NOT FOUND // DIRECTIVE 88-ALPHA</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #070b0a;
+      --surface: #0c1412;
+      --surface-alt: #101c19;
+      --border: #1e3a32;
+      --border-bright: #2e6052;
+      --text: #d7e7e0;
+      --text-muted: #84a498;
+      --accent: #45e6a8;
+      --accent-dim: rgba(69, 230, 168, 0.12);
+      --inference: #f2c14e;
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .panel {
+      max-width: 600px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-top: 3px solid var(--inference);
+      padding: 1.8rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--inference);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    h1 { font-size: 1.35rem; color: #f0faf6; margin-bottom: 0.75rem; }
+    p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.1rem; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+    input {
+      flex: 1 1 220px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-bright);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      padding: 0.5rem 0.75rem;
+    }
+    input:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(69, 230, 168, 0.22); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      border-color: var(--border-bright);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="kicker">HTTP 404 // ORBITAL TELEMETRY MISS</div>
+    <h1>Signal Coordinate Not Found</h1>
+    <p>No archived transmission matches this URL. Search the unbroken Sol-3 archive (December 2019 to present) or return to the live relay.</p>
+    <form class="search-row" action="/" method="get">
+      <input type="search" name="q" placeholder="Search coordinates, events, or dates..." aria-label="Search Directive 88-Alpha archive">
+      <button type="submit" class="btn">Search Archive</button>
+    </form>
+    <div class="actions">
+      <a class="btn" href="/">Open Live Archive</a>
+      <a class="btn btn-secondary" href="/rss.html">RSS 2.0 Feed</a>
+    </div>
+  </main>
+</body>
+</html>
