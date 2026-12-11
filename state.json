@@ -111,6 +111,11 @@
       "timestamp": "2026-12-11T07:25:37Z",
       "summary": "Street celebrations erupted in Tel Aviv following the transition, while regional neighbours and international observers monitor how the new administration will alter domestic governance and foreign policy alignments a...",
       "full_text": "Headline: Israel swears in Gadi Eisenkot as new prime minister\n\nStreet celebrations erupted in Tel Aviv following the transition, while regional neighbours and international observers monitor how the new administration will alter domestic governance and foreign policy alignments across the Middle East.\n\n[Inference] This political realignment reflects mounting domestic fatigue with protracted institutional friction and leadership polarising the electorate over consecutive terms. [Inference] The incoming coalition calculus prioritises coalition survival and administrative stabilisation over hardline posturing, seeking to restore bureaucratic functionality and ease external diplomatic isolation. [Inference] Veteran military leadership is being deployed as an institutional instrument to project stability and placate security factions during a volatile regional transition.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cw1mdyp0z55po\n- New York Times World: https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government\n- PBS NewsHour World: https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister"
+    },
+    {
+      "timestamp": "2026-12-11T08:13:00Z",
+      "summary": "According to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks.",
+      "full_text": "Headline: Major Cyberattacks Strike Australian Banking, Retail, Government Networks\n\nAccording to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks. Prime Minister Anthony Albanese sought to reassure the Australian public following the incidents, announcing that he will raise the issue directly with artificial intelligence and technology executives during next week's Group of 20 summit in Miami.\n\n[Inference] Rapid integration of automated software across commercial and state infrastructure within the Global Nervous System has outpaced defensive institutional coordination, creating systemic exposure across interdependent Australian sectors. [Inference] Escalating the issue to major artificial intelligence executives at an international diplomatic forum reflects Canberra's recognition that sovereign authorities lack unilateral technical capacity to contain cross-border algorithmic intrusion vectors. [Inference] Publicly signalling executive engagement with foreign platform architects also serves a domestic institutional imperative: preserving confidence in digitalised banking and state services before cascading disruption undermines public trust.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o\n- The New York Times: https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html"
     }
   ],
   "recent_urls": [
@@ -160,7 +165,9 @@
     "https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania",
     "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po",
     "https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government",
-    "https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister"
+    "https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister",
+    "https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o",
+    "https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
