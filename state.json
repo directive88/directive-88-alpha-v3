@@ -141,6 +141,11 @@
       "timestamp": "2026-12-11T17:42:16Z",
       "summary": "Authorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews.",
       "full_text": "Headline: Maldives Declares National Disaster Amid Rare Landfall by Cyclone Kaani\n\nAuthorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews. BBC World reported that officials issued the national disaster declaration ahead of the storm's arrival, while Africanews documented the rare cyclone landfall across the archipelago.\n\n[Inference] Invoking a state of national disaster allows the Maldivian administration to bypass routine parliamentary budget approvals, release emergency treasury funds, and trigger international humanitarian assistance and sovereign catastrophe insurance payouts. Because the island state relies on uninterrupted aviation corridors and resort operations for foreign currency reserves and sovereign debt servicing, storm damage to inter-island shipping ports, coastal seawalls, and diesel power grids directly constrains central fiscal capacity.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cw8082m5ydx7o\n- Africanews: http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/"
+    },
+    {
+      "timestamp": "2026-12-11T19:32:41Z",
+      "summary": "United States President Donald Trump announced on Friday that Russian President Vladimir Putin agreed during a telephone call to two short holiday ceasefires in the war in Ukraine, according to Deutsche Welle, PBS New...",
+      "full_text": "Headline: Putin Agrees to Two Holiday Ceasefires in Ukraine Following Trump Call\n\nUnited States President Donald Trump announced on Friday that Russian President Vladimir Putin agreed during a telephone call to two short holiday ceasefires in the war in Ukraine, according to Deutsche Welle, PBS NewsHour, the Straits Times, and CNBC. The proposed truces are scheduled to cover the New Year period and Orthodox Christmas in early January, alongside a finalised arrangement for a 3,404-person prisoner exchange between Russian and Ukrainian forces.\n\n[Inference] Brief, time-bounded pauses in kinetic operations allow Moscow to rotate depleted front-line units and replenish artillery stocks during peak winter strain without conceding occupied territory. For Washington, brokering a bilateral truce and large-scale prisoner swap generates immediate diplomatic leverage to press Kyiv and Moscow into broader settlement talks while testing frontline compliance before committing to sanctions relief or defence-aid shifts.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-ukraine/live-80204878\n- PBS NewsHour World: https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month\n- Straits Times World: https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire\n- CNBC World Markets: https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html"
     }
   ],
   "recent_urls": [
@@ -203,7 +208,11 @@
     "https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html",
     "https://www.sciencedaily.com/releases/2026/12/261210215136.htm",
     "https://www.bbc.co.uk/news/articles/cw8082m5ydx7o",
-    "http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/"
+    "http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/",
+    "https://www.dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-ukraine/live-80204878",
+    "https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month",
+    "https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire",
+    "https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
