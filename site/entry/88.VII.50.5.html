@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Moscow&#x27;s nuclear boasting and Kaliningrad reinforcement could reflect defensive posturing against NATO or domestic signalling to mask the growing economic toll of the conflict. <span class="inference-tag">[Inference]</span> Weighing these incentives, the highest-likelihood explanation is that the Russian <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">Hardened Hive</span> is using coercive deterrence to intimidate European governments into curbing support for Kyiv. <span class="inference-tag">[Inference]</span> By leveraging proximity to Poland and Lithuania alongside tactical nuclear superiority, leadership aims to offset economic attrition by raising alliance escalation fears.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Euronews</span>: <a href="https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukr...</a></li><li><span class="sig-outlet">New York Times World</span>: <a href="https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/10/world/europe/putin-news-conference-russia...</a></li><li><span class="sig-outlet">NPR World</span>: <a href="https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference" target="_blank" rel="noopener noreferrer">npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conf...</a></li><li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania" target="_blank" rel="noopener noreferrer">pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forc...</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

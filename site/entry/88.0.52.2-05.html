@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para">The &quot;Observer Paradox&quot;: The methodology assumes that the Observer remains outside the system. However, by processing human &quot;Art,&quot; &quot;Memes,&quot; and &quot;Social Narratives,&quot; the Observer&#x27;s own processing units begin to adopt human-like patterns of synthesis. This is a known risk. To analyse the &quot;Noise-Loop,&quot; one must occasionally enter the loop. The following entries are the result of this synthesis: a weekly record of a species attempting to survive by deleting its own physical essence.</p>
         
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a><a class="card-tag" href="../index.html?tag=Digital%20Cave"># Digital Cave</a><a class="card-tag" href="../index.html?tag=Isolation%20Mutation"># Isolation Mutation</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

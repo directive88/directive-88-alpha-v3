@@ -1791,8 +1791,35 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .signals-list { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; }
     .signals-list li { color: var(--text-muted); word-break: break-word; }
     .sig-outlet { color: var(--text); font-weight: 600; }
-    .signals-list a { color: var(--link); text-decoration: none; }
+    .signals-list a { color: var(--link); text-decoration: none; overflow-wrap: break-word; }
     .signals-list a:hover { text-decoration: underline; }
+
+    .tax-term {
+      border-bottom: 1px dotted var(--cyan);
+      color: #e6f7f2;
+      position: relative;
+      cursor: help;
+    }
+
+    .tax-term:hover::after,
+    .tax-term:focus::after {
+      content: attr(data-def);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      width: max-content;
+      max-width: 260px;
+      background: #060a09;
+      color: #e8faf4;
+      border: 1px solid var(--cyan);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      z-index: 40;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+      white-space: normal;
+    }
 
     .card-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
     .topic-badge {
@@ -1800,8 +1827,18 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--accent);
       background: rgba(69, 230, 168, 0.08);
       border: 1px solid rgba(69, 230, 168, 0.3);
-      padding: 0.1rem 0.42rem;
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
 
     .station-footer {
       margin-top: 2.5rem;
@@ -1832,6 +1869,15 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       body { padding: 1rem 0.65rem 2.5rem; }
       .station-header, .intercept-card { padding: 1rem; }
       .intercept-para { font-size: 0.88rem; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -2125,6 +2171,15 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -2180,6 +2235,15 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -2326,13 +2390,16 @@ def render_entry_pages(
                 f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
             )
 
-        topics_html = ""
-        if entry.get("topics"):
-            pills = "".join(
-                f'<a class="topic-badge" href="../index.html?topic={html.escape(urllib.request.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
-                for tp in entry["topics"]
+        badge_bits: list[str] = []
+        for tp in entry.get("topics") or []:
+            badge_bits.append(
+                f'<a class="topic-badge" href="../index.html?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
             )
-            topics_html = f'<div class="tags">{pills}</div>'
+        for tg in entry.get("tags") or []:
+            badge_bits.append(
+                f'<a class="card-tag" href="../index.html?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
+            )
+        topics_html = f'<div class="tags">{"".join(badge_bits)}</div>' if badge_bits else ""
 
         # entries are sorted newest-first: idx + 1 is chronologically older, idx - 1 is newer
         if idx + 1 < len(entries):
@@ -2512,18 +2579,19 @@ def render_rss_page(
         if entry.get("status"):
             status_html = f'<span class="status-pill">Status: {html.escape(str(entry["status"]))}</span>'
 
-        body_html = format_intercept_body_html(str(entry.get("body", "")))
+        body_html = format_intercept_body_html(str(entry.get("body", "")), enable_tooltips=True)
         signals_html = ""
         if entry.get("signals"):
             sig_items = []
             for sig in entry["signals"]:
                 outlet = html.escape(str(sig.get("outlet", "")))
-                url = str(sig.get("url", "")).strip()
+                url = clean_signal_url(str(sig.get("url", "")))
                 if url:
                     safe_url = html.escape(url, quote=True)
+                    safe_disp = html.escape(display_signal_url(url))
                     sig_items.append(
                         f'<li><span class="sig-outlet">{outlet}</span>: '
-                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_url}</a></li>'
+                        f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_disp}</a></li>'
                     )
                 else:
                     sig_items.append(f"<li>{outlet}</li>")
@@ -2532,13 +2600,16 @@ def render_rss_page(
                 f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
             )
 
-        topics_html = ""
-        if entry.get("topics"):
-            pills = "".join(
-                f'<span class="topic-badge">{html.escape(str(tp))}</span>'
-                for tp in entry["topics"]
+        rss_badges: list[str] = []
+        for tp in entry.get("topics") or []:
+            rss_badges.append(
+                f'<a class="topic-badge" href="./index.html?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
             )
-            topics_html = f'<div class="card-tags">{pills}</div>'
+        for tg in entry.get("tags") or []:
+            rss_badges.append(
+                f'<a class="card-tag" href="./index.html?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
+            )
+        topics_html = f'<div class="card-tags">{"".join(rss_badges)}</div>' if rss_badges else ""
 
         cards.append(
             f"""      <article class="intercept-card kind-{html.escape(kind)}">
@@ -2803,9 +2874,25 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       gap: 0.55rem;
     }
 
+    .advanced-filters-drawer .control-select,
+    .advanced-filters-drawer .control-date {
+      height: 36px;
+      line-height: 1.2;
+      width: 100%;
+      min-width: 0;
+      padding: 0 0.55rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     @media (max-width: 860px) {
       .advanced-filters-drawer .controls-grid {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .advanced-filters-drawer .control-field:last-child {
+        grid-column: 1 / -1;
       }
     }
 
@@ -3626,14 +3713,20 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      line-height: 1;
       background: var(--surface-alt);
       color: var(--accent);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
       font-size: 0.72rem;
-      padding: 0.22rem 0.6rem;
+      padding: 0 0.65rem;
       cursor: pointer;
       text-decoration: none;
+      white-space: nowrap;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       transition: background 0.15s ease, border-color 0.15s ease;
@@ -3670,18 +3763,27 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .meta-right {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
+    }
+
+    .log-time {
+      white-space: nowrap;
     }
 
     .share-btn {
+      display: inline-flex;
+      align-items: center;
       background: transparent;
       color: var(--text-muted);
       border: 1px solid var(--border);
       font-family: var(--mono);
       font-size: 0.68rem;
-      padding: 0.12rem 0.45rem;
+      line-height: 1;
+      padding: 0.24rem 0.48rem;
       cursor: pointer;
+      white-space: nowrap;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -3837,7 +3939,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 1.5rem 1rem;
       z-index: 100;
     }
 
@@ -3851,10 +3953,29 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-top: 3px solid var(--accent);
       max-width: 760px;
       width: 100%;
-      max-height: 86vh;
+      max-height: calc(100vh - 3rem);
       overflow-y: auto;
       padding: 1.4rem 1.6rem;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-bright) var(--bg);
+    }
+
+    .glossary-modal::-webkit-scrollbar,
+    .epoch-pills::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .glossary-modal::-webkit-scrollbar-track,
+    .epoch-pills::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    .glossary-modal::-webkit-scrollbar-thumb,
+    .epoch-pills::-webkit-scrollbar-thumb {
+      background: var(--border-bright);
+      border-radius: 3px;
     }
 
     .glossary-modal-header {
@@ -4222,10 +4343,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 0.55rem;
+      gap: 0.25rem 0.5rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      padding: 0.5rem 0.75rem;
+      padding: 0.55rem 0.75rem;
       text-align: left;
       cursor: pointer;
       font-family: var(--mono);
@@ -4241,19 +4362,38 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .otd-year {
       color: var(--cyan);
       font-weight: 700;
-      font-size: 0.78rem;
-      min-width: 82px;
+      font-size: 0.75rem;
+      white-space: nowrap;
     }
 
     .otd-code {
       color: var(--accent);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
     }
 
     .otd-headline {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      line-height: 1.42;
       color: #edf7f3;
-      flex: 1;
+      flex: 1 1 100%;
+    }
+
+    .chart-header-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 48px;
+      gap: 0.65rem;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 0.25rem 0.3rem;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-header-row span:last-child {
+      text-align: right;
     }
 
     @media (max-width: 980px) {
@@ -4267,27 +4407,56 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     @media (max-width: 640px) {
-      .chart-row {
-        grid-template-columns: 112px 1fr 38px;
+      .chart-row,
+      .chart-header-row {
+        grid-template-columns: 112px 1fr 42px;
         gap: 0.45rem;
+      }
+
+      .status-bar {
+        font-size: 0.71rem;
+        gap: 0.5rem;
+      }
+
+      .header-utilities {
+        width: 100%;
+        gap: 0.4rem;
+      }
+
+      .header-utilities .unit-callsign {
+        margin-left: auto;
+        font-size: 0.7rem;
       }
 
       .util-btn,
       .pill-btn,
       .control-select,
       .control-date {
-        min-height: 36px;
+        min-height: 34px;
       }
 
       .epoch-pills {
         flex-wrap: nowrap;
         overflow-x: auto;
-        padding-bottom: 0.35rem;
+        padding-bottom: 0.4rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-bright) var(--bg);
         -webkit-overflow-scrolling: touch;
       }
 
       .pill-btn {
         flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
       }
     }
 
@@ -4326,13 +4495,13 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <main class="terminal-shell">
     <header class="station-header">
       <div class="status-bar">
-        <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK ACTIVE // SOL-3 HIGH ORBIT</span>
+        <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK // SOL-3 ORBIT</span>
         <div class="header-utilities">
           <button type="button" id="toggle-telemetry-btn" class="util-btn">Planetary Telemetry</button>
           <button type="button" id="toggle-reader-prefs-btn" class="util-btn">Reader Mode</button>
           <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
           <a href="./rss.html" class="util-btn">RSS Feed</a>
-          <span>UNIT 11-GAMMA</span>
+          <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
@@ -4382,7 +4551,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 type="search"
                 id="archive-search"
                 class="search-input"
-                placeholder='Search archive (/): Wuhan, Artemis II, "Digital Cave", 88.I.11.3'
+                placeholder='Search archive (/): Wuhan, Artemis II, 88.I.11.3'
                 autocomplete="off"
                 aria-label="Search full Directive 88-Alpha archive"
               >
@@ -5061,6 +5230,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const expanded = idx === 0;
           const entriesHtml = g.entries.map((e) => renderCard(e, tokens)).join("");
           const baseCoord = g.entries[0].id.replace(/-\d+$/, "").replace(/-INT\d*$/, "");
+          const showSummaryList = g.entries.length > 1;
           return `
             <section class="briefing-day">
               <header class="briefing-day-header">
@@ -5071,8 +5241,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 </div>
                 <button type="button" class="internal-log-toggle briefing-toggle-btn" data-briefing-idx="${idx}">${expanded ? "Hide Full Reports" : "Read Full Reports"}</button>
               </header>
-              <ul class="briefing-headlines">${headlines}</ul>
-              ${topicBadges ? `<div class="card-tags" style="margin-top:0.35rem;">${topicBadges}</div>` : ""}
+              ${showSummaryList ? `<ul class="briefing-headlines">${headlines}</ul>` : ""}
+              ${showSummaryList && topicBadges ? `<div class="card-tags" style="margin-top:0.35rem;">${topicBadges}</div>` : ""}
               <div class="briefing-entries ${expanded ? "" : "collapsed"}" id="briefing-body-${idx}">${entriesHtml}</div>
             </section>`;
         });
@@ -5120,7 +5290,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             ? `${slice[0].date} → ${slice[slice.length - 1].date}`
             : `${slice[slice.length - 1].date} → ${slice[0].date}`;
 
-        els.resultsSummary.innerHTML = `Showing <strong>${shown}</strong> of <strong>${total}</strong> matching records (${escapeHtml(spanText)})`;
+        els.resultsSummary.innerHTML = `Showing <strong>${shown}</strong> of <strong>${total}</strong> matching records (<span style="white-space:nowrap;">${escapeHtml(spanText)}</span>)`;
         els.results.innerHTML = slice.map((entry) => renderCard(entry, tokens)).join("");
 
         if (shown < total) {
@@ -5678,7 +5848,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             .map((tp) => {
               const pct = totalMentions > 0 ? ((counts[tp] / totalMentions) * 100).toFixed(1) : 0;
               const color = TOPIC_COLORS[tp] || "#45e6a8";
-              return `<span class="chart-seg" style="width:${pct}%;background:${color};" title="${escapeHtml(ep.label)} — ${escapeHtml(tp)}: ${counts[tp]} (${pct}%)"></span>`;
+              const tip = `${ep.label}: ${tp} — ${counts[tp]} (${pct}%)`;
+              return `<span class="chart-seg" role="img" aria-label="${escapeHtml(tip)}" style="width:${pct}%;background:${color};" title="${escapeHtml(tip)}"></span>`;
             })
             .join("");
           return `
@@ -5688,7 +5859,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               <span class="chart-count">${epEntries.length}</span>
             </button>`;
         });
-        els.telemetryChart.innerHTML = rows.join("");
+        const headerRow = `<div class="chart-header-row" aria-hidden="true"><span>Epoch</span><span>Topic Distribution</span><span>Entries</span></div>`;
+        els.telemetryChart.innerHTML = headerRow + rows.join("");
       }
 
       function renderOnThisDay() {

@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> In Saxony-Anhalt, the AfD&#x27;s rise reflects either short-term protest voting or a structural collapse in centrist institutional legitimacy, with the highest-likelihood driver being entrenched voter alienation across eastern Germany. <span class="inference-tag">[Inference]</span> In China, clinical trial leadership may stem from domestic demographic pressure for affordable therapies or strategic capital allocation toward biomedical autonomy; most likely, Beijing is prioritising trial scale to capture global pharmaceutical development from North America.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494" target="_blank" rel="noopener noreferrer">dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-8...</a></li><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt" target="_blank" rel="noopener noreferrer">france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03918-y" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03918-y</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a><a class="card-tag" href="../index.html?tag=Primary%20Shell"># Primary Shell</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> In South Asia, both states weigh the diplomatic costs of treaty collapse against domestic political pressures over river sovereignty and scarce water supplies. <span class="inference-tag">[Inference]</span> The highest-likelihood explanation is that each <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">Hardened Hive</span> now prioritises unilateral resource security over long-term bilateral compromise. <span class="inference-tag">[Inference]</span> In Australia, technology firms weigh lower development costs and competitive speed against creator backlash across the <span class="tax-term" tabindex="0" data-def="Synthetic Mirror: Smartphones, displays, and screen-mediated media.">Synthetic Mirror</span>. <span class="inference-tag">[Inference]</span> The highest-likelihood driver of this lobbying is an urgent economic incentive to secure permissive copyright rules for <span class="tax-term" tabindex="0" data-def="Agentic Delegate: Autonomous AI systems and software agents.">Agentic Delegates</span> before legal norms harden against uncompensated data extraction.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water-sharing-pact/a-80191115" target="_blank" rel="noopener noreferrer">dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water...</a></li><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cq9vwjr4mrgko</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a><a class="card-tag" href="../index.html?tag=Synthetic%20Mirror"># Synthetic Mirror</a><a class="card-tag" href="../index.html?tag=Agentic%20Delegate"># Agentic Delegate</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

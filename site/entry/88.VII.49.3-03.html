@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The Iranian administration is leveraging the public health and fuel crisis to consolidate domestic sentiment against foreign economic coercion while masking institutional fragilities. <span class="inference-tag">[Inference]</span> Spotify is likely trimming its labour overhead and reallocating capital toward algorithmic efficiency to satisfy shareholders amid a tightening macroeconomic environment. <span class="inference-tag">[Inference]</span> These parallel developments demonstrate how industrial vulnerabilities and corporate cost-cutting measures remain primary drivers of instability across both hardened states and digital markets in Epoch VII.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-flu-outbreak/a-80176996" target="_blank" rel="noopener noreferrer">dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-f...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/09/spotify-layoff-workforce-job-cuts.html</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a><a class="card-tag" href="../index.html?tag=Global%20Nervous%20System"># Global Nervous System</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

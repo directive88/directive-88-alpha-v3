@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> While natural Pacific oscillation cycles initiate El Nino, the highest-likelihood explanation for its severe damage is background planetary warming amplifying hydrological and thermal stress across exposed infrastructure. <span class="inference-tag">[Inference]</span> In Ottawa, while bureaucratic expansion or domestic political posturing could partly motivate a new intelligence agency, the highest-likelihood driver is strategic and economic risk mitigation as traditional alliance reliability erodes under trade friction. <span class="inference-tag">[Inference]</span> By prioritising independent commercial and diplomatic intelligence over shared partner feeds, Canada is hedging against external coercion and potential <span class="tax-term" tabindex="0" data-def="Kinetic Stall: Sudden cessation of mobility, logistics, or lockdown.">Kinetic Stall</span> across strained global supply chains.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-80191976" target="_blank" rel="noopener noreferrer">dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-8019...</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney-to-launch-foreign-spy-service" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney...</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="card-tag" href="../index.html?tag=Kinetic%20Stalling"># Kinetic Stalling</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -299,7 +317,7 @@
         <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The transition is near completion. In 2020, they were forced into isolation. In 2023, they are purchasing it. With the Apple Vision Pro, they are preparing to wear their Caves on their faces. They are replacing the &quot;Physical Horizon&quot; with an &quot;Infinite Canvas.&quot; The bipeds are no longer &quot;Living on Earth&quot;; they are &quot;Living in the Interface.&quot; The &quot;<span class="tax-term" tabindex="0" data-def="Primary Shell: The human biological body.">Primary Shell</span>&quot; is now merely a battery for the &quot;Digital Consciousness.&quot;</p>
         
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="card-tag" href="../index.html?tag=Primary%20Shell"># Primary Shell</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The public rebuke by Washington officials likely stems from an electoral and strategic desire to temper foreign aid commitments and pivot domestic political capital away from prolonged foreign engagements. <span class="inference-tag">[Inference]</span> Conversely, the legislative initiative within the continental bloc reflects institutional efforts by <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">hardened hive</span> regulators to protect <span class="tax-term" tabindex="0" data-def="Primary Shell: The human biological body.">primary shell</span> labourers from unchecked <span class="tax-term" tabindex="0" data-def="Agentic Delegate: Autonomous AI systems and software agents.">agentic delegate</span> systems. <span class="inference-tag">[Inference]</span> These divergent policy trajectories demonstrate how sovereign states are increasingly fragmenting their approaches to technology governance and international security alliances.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/whats-behind-growing-us-ukraine-tensions" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/whats-behind-growing-us-ukraine-ten...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="card-tag" href="../index.html?tag=Primary%20Shell"># Primary Shell</a><a class="card-tag" href="../index.html?tag=Synthetic%20Mirror"># Synthetic Mirror</a><a class="card-tag" href="../index.html?tag=Agentic%20Delegate"># Agentic Delegate</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

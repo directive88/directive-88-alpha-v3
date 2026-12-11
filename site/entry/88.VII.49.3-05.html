@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The European Union trade measures reflect an urgent institutional desire to insulate domestic supply chains from external monopolisation while attempting to avoid a direct, unmanaged trade war. <span class="inference-tag">[Inference]</span> The breakthrough of far-right political forces in Saxony-Anhalt demonstrates that persistent economic anxieties and regional alienation continue to erode the stability of traditional governing coalitions within the <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">hardened hive</span>. <span class="inference-tag">[Inference]</span> These domestic political fractures reduce the capacity of major European nation-states to project cohesive economic strategies externally, suggesting that internal fragmentation will increasingly constrain future policy harmonisation across the continent.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/eu-announces-economic-protection-measures/a-80183068" target="_blank" rel="noopener noreferrer">dw.com/en/eu-announces-economic-protection-measures/a-80183068</a></li><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cw5y177rm3rlo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cw5y177rm3rlo</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

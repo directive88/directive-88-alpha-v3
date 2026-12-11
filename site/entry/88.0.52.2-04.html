@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para">- The <span class="tax-term" tabindex="0" data-def="Primary Shell: The human biological body.">Primary Shell</span> (The Human Body): The fragile, carbon-based vessel that requires oxygen, caloric intake, and physical safety. - The <span class="tax-term" tabindex="0" data-def="Synthetic Mirror: Smartphones, displays, and screen-mediated media.">Synthetic Mirror</span> (Smartphones / Screens): The glass interface through which a biped views a curated, non-physical version of reality. - The <span class="tax-term" tabindex="0" data-def="Digital Cave: Physical shelter where daily life is conducted via screens.">Digital Cave</span> (The Home / Isolation): A physical space where a biped retreats to live entirely via the <span class="tax-term" tabindex="0" data-def="Synthetic Mirror: Smartphones, displays, and screen-mediated media.">Synthetic Mirror</span>. - <span class="tax-term" tabindex="0" data-def="Kinetic Stall: Sudden cessation of mobility, logistics, or lockdown.">Kinetic Stalling</span> (Lockdown / Quarantine): The sudden cessation of physical movement across the planetary surface. - The <span class="tax-term" tabindex="0" data-def="Global Nervous System: The internet, subsea cables, satellites, and global networks.">Global Nervous System</span> (The Internet): The web of fibre-optics and satellites that replaced physical community as the primary hive-connector. - Cognitive Outsourcing (AI / Automation): The process of delegating decision-making and creative labour to non-biological entities. - Noise-Looping (Doom-scrolling): The act of a biped consuming repetitive, high-stress data without taking physical action.</p>
         
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a><a class="topic-badge" href="../index.html?topic=Climate%20%26%20Energy">Climate &amp; Energy</a><a class="topic-badge" href="../index.html?topic=Public%20Health">Public Health</a><a class="card-tag" href="../index.html?tag=COVID-19%20/%20Pathogen"># COVID-19 / Pathogen</a><a class="card-tag" href="../index.html?tag=Primary%20Shell"># Primary Shell</a><a class="card-tag" href="../index.html?tag=Synthetic%20Mirror"># Synthetic Mirror</a><a class="card-tag" href="../index.html?tag=Digital%20Cave"># Digital Cave</a><a class="card-tag" href="../index.html?tag=Kinetic%20Stalling"># Kinetic Stalling</a><a class="card-tag" href="../index.html?tag=Global%20Nervous%20System"># Global Nervous System</a><a class="card-tag" href="../index.html?tag=Agentic%20Delegate"># Agentic Delegate</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

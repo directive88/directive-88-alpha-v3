@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Weighing the diplomatic risks of alienating Washington against the economic costs of tariff exposure, the highest-likelihood explanation for Modi&#x27;s multi-continent outreach is defensive supply-chain diversification among non-US <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">Hardened Hives</span>. <span class="inference-tag">[Inference]</span> Rather than pursuing temporary bilateral concessions, India, European states, and Canada appear incentivised to lock in durable commercial corridors that insulate capital flows from American protectionism. <span class="inference-tag">[Inference]</span> Meanwhile, while clinical caution over <span class="tax-term" tabindex="0" data-def="Primary Shell: The human biological body.">Primary Shell</span> safety restrains immediate deployment, the rapid advance of remote humanoid surgery is most likely driven by structural shortages in specialised medical labour and the demand for scalable, geographically distributed surgical precision.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-mega-trade-deals-under-trump-tariff-shadow" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-meg...</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03786-6" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03786-6</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a><a class="card-tag" href="../index.html?tag=Primary%20Shell"># Primary Shell</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

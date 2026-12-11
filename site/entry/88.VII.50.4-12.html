@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Brazil&#x27;s issuance likely weighs competing strategic incentives: securing alternative capital liquidity and deeper trade alignment with China against the risk of geopolitical friction with Washington, with the highest-likelihood explanation being pragmatic funding diversification rather than an immediate attempt to displace the dollar. <span class="inference-tag">[Inference]</span> Regarding scientific integrity, the rapid emergence of sham academies is most likely driven by generative <span class="tax-term" tabindex="0" data-def="Agentic Delegate: Autonomous AI systems and software agents.">Agentic Delegate</span> systems collapsing the operational cost of credential fraud below traditional verification thresholds. <span class="inference-tag">[Inference]</span> Together, these developments indicate a broader structural shift across the bipedal hive, as sovereign and illicit actors alike increasingly exploit decentralised financial and digital infrastructure to circumvent established institutional gatekeepers.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-un...</a></li><li><span class="sig-outlet">Nature</span>: <a href="https://www.nature.com/articles/d41586-026-03758-w" target="_blank" rel="noopener noreferrer">nature.com/articles/d41586-026-03758-w</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a><a class="card-tag" href="../index.html?tag=Global%20Nervous%20System"># Global Nervous System</a><a class="card-tag" href="../index.html?tag=Agentic%20Delegate"># Agentic Delegate</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

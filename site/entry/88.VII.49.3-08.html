@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> For Eisenkot, immediate parliamentary arithmetic outweighs long-term ideological cohesion over kinetic conscription obligations, making targeted concessions to United Torah Judaism the highest-likelihood mechanism to secure Thursday&#x27;s majority rather than risking a failed vote. <span class="inference-tag">[Inference]</span> Meanwhile, NASA&#x27;s delegation of engineering support to commercial partners reflects a structural incentive to prioritise capital efficiency over centralised state monopolies, with the highest-likelihood driver being the need to distribute financial risk and accelerate off-world logistics timelines.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/c54gn4yvp32jo" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/c54gn4yvp32jo</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/israel-eisenkot-strikes-deal-with-ultra-orthodox-party/a-80184874" target="_blank" rel="noopener noreferrer">dw.com/en/israel-eisenkot-strikes-deal-with-ultra-orthodox-party...</a></li><li><span class="sig-outlet">NASA</span>: <a href="https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/" target="_blank" rel="noopener noreferrer">nasa.gov/news-release/nasa-awards-moon-base-transportation-engine...</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="../index.html?topic=Science%20%26%20Space">Science &amp; Space</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

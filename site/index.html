@@ -169,9 +169,25 @@
       gap: 0.55rem;
     }
 
+    .advanced-filters-drawer .control-select,
+    .advanced-filters-drawer .control-date {
+      height: 36px;
+      line-height: 1.2;
+      width: 100%;
+      min-width: 0;
+      padding: 0 0.55rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     @media (max-width: 860px) {
       .advanced-filters-drawer .controls-grid {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .advanced-filters-drawer .control-field:last-child {
+        grid-column: 1 / -1;
       }
     }
 
@@ -992,14 +1008,20 @@
     }
 
     .util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      line-height: 1;
       background: var(--surface-alt);
       color: var(--accent);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
       font-size: 0.72rem;
-      padding: 0.22rem 0.6rem;
+      padding: 0 0.65rem;
       cursor: pointer;
       text-decoration: none;
+      white-space: nowrap;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       transition: background 0.15s ease, border-color 0.15s ease;
@@ -1036,18 +1058,27 @@
 
     .meta-right {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
+    }
+
+    .log-time {
+      white-space: nowrap;
     }
 
     .share-btn {
+      display: inline-flex;
+      align-items: center;
       background: transparent;
       color: var(--text-muted);
       border: 1px solid var(--border);
       font-family: var(--mono);
       font-size: 0.68rem;
-      padding: 0.12rem 0.45rem;
+      line-height: 1;
+      padding: 0.24rem 0.48rem;
       cursor: pointer;
+      white-space: nowrap;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -1203,7 +1234,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 1.5rem 1rem;
       z-index: 100;
     }
 
@@ -1217,10 +1248,29 @@
       border-top: 3px solid var(--accent);
       max-width: 760px;
       width: 100%;
-      max-height: 86vh;
+      max-height: calc(100vh - 3rem);
       overflow-y: auto;
       padding: 1.4rem 1.6rem;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-bright) var(--bg);
+    }
+
+    .glossary-modal::-webkit-scrollbar,
+    .epoch-pills::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .glossary-modal::-webkit-scrollbar-track,
+    .epoch-pills::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    .glossary-modal::-webkit-scrollbar-thumb,
+    .epoch-pills::-webkit-scrollbar-thumb {
+      background: var(--border-bright);
+      border-radius: 3px;
     }
 
     .glossary-modal-header {
@@ -1588,10 +1638,10 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 0.55rem;
+      gap: 0.25rem 0.5rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      padding: 0.5rem 0.75rem;
+      padding: 0.55rem 0.75rem;
       text-align: left;
       cursor: pointer;
       font-family: var(--mono);
@@ -1607,19 +1657,38 @@
     .otd-year {
       color: var(--cyan);
       font-weight: 700;
-      font-size: 0.78rem;
-      min-width: 82px;
+      font-size: 0.75rem;
+      white-space: nowrap;
     }
 
     .otd-code {
       color: var(--accent);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
     }
 
     .otd-headline {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      line-height: 1.42;
       color: #edf7f3;
-      flex: 1;
+      flex: 1 1 100%;
+    }
+
+    .chart-header-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 48px;
+      gap: 0.65rem;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 0.25rem 0.3rem;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-header-row span:last-child {
+      text-align: right;
     }
 
     @media (max-width: 980px) {
@@ -1633,27 +1702,56 @@
     }
 
     @media (max-width: 640px) {
-      .chart-row {
-        grid-template-columns: 112px 1fr 38px;
+      .chart-row,
+      .chart-header-row {
+        grid-template-columns: 112px 1fr 42px;
         gap: 0.45rem;
+      }
+
+      .status-bar {
+        font-size: 0.71rem;
+        gap: 0.5rem;
+      }
+
+      .header-utilities {
+        width: 100%;
+        gap: 0.4rem;
+      }
+
+      .header-utilities .unit-callsign {
+        margin-left: auto;
+        font-size: 0.7rem;
       }
 
       .util-btn,
       .pill-btn,
       .control-select,
       .control-date {
-        min-height: 36px;
+        min-height: 34px;
       }
 
       .epoch-pills {
         flex-wrap: nowrap;
         overflow-x: auto;
-        padding-bottom: 0.35rem;
+        padding-bottom: 0.4rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-bright) var(--bg);
         -webkit-overflow-scrolling: touch;
       }
 
       .pill-btn {
         flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
       }
     }
 
@@ -1692,13 +1790,13 @@
   <main class="terminal-shell">
     <header class="station-header">
       <div class="status-bar">
-        <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK ACTIVE // SOL-3 HIGH ORBIT</span>
+        <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK // SOL-3 ORBIT</span>
         <div class="header-utilities">
           <button type="button" id="toggle-telemetry-btn" class="util-btn">Planetary Telemetry</button>
           <button type="button" id="toggle-reader-prefs-btn" class="util-btn">Reader Mode</button>
           <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
           <a href="./rss.html" class="util-btn">RSS Feed</a>
-          <span>UNIT 11-GAMMA</span>
+          <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
@@ -1708,7 +1806,7 @@
         <span>Quarter: <strong>2026.Q4</strong></span>
         <span>Records: <strong id="telemetry-record-counts">370 (1 live today · 369 archived)</strong></span>
         <span>Span: <strong>2019-12-24 → 2026-12-11</strong></span>
-        <span>Sync: <strong>2026-12-11 · 03:00 UTC</strong></span>
+        <span>Sync: <strong>2026-12-11 · 03:54 UTC</strong></span>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
         <span class="pref-group">
@@ -1748,7 +1846,7 @@
                 type="search"
                 id="archive-search"
                 class="search-input"
-                placeholder='Search archive (/): Wuhan, Artemis II, "Digital Cave", 88.I.11.3'
+                placeholder='Search archive (/): Wuhan, Artemis II, 88.I.11.3'
                 autocomplete="off"
                 aria-label="Search full Directive 88-Alpha archive"
               >
@@ -2879,6 +2977,7 @@
           const expanded = idx === 0;
           const entriesHtml = g.entries.map((e) => renderCard(e, tokens)).join("");
           const baseCoord = g.entries[0].id.replace(/-\d+$/, "").replace(/-INT\d*$/, "");
+          const showSummaryList = g.entries.length > 1;
           return `
             <section class="briefing-day">
               <header class="briefing-day-header">
@@ -2889,8 +2988,8 @@
                 </div>
                 <button type="button" class="internal-log-toggle briefing-toggle-btn" data-briefing-idx="${idx}">${expanded ? "Hide Full Reports" : "Read Full Reports"}</button>
               </header>
-              <ul class="briefing-headlines">${headlines}</ul>
-              ${topicBadges ? `<div class="card-tags" style="margin-top:0.35rem;">${topicBadges}</div>` : ""}
+              ${showSummaryList ? `<ul class="briefing-headlines">${headlines}</ul>` : ""}
+              ${showSummaryList && topicBadges ? `<div class="card-tags" style="margin-top:0.35rem;">${topicBadges}</div>` : ""}
               <div class="briefing-entries ${expanded ? "" : "collapsed"}" id="briefing-body-${idx}">${entriesHtml}</div>
             </section>`;
         });
@@ -2938,7 +3037,7 @@
             ? `${slice[0].date} → ${slice[slice.length - 1].date}`
             : `${slice[slice.length - 1].date} → ${slice[0].date}`;
 
-        els.resultsSummary.innerHTML = `Showing <strong>${shown}</strong> of <strong>${total}</strong> matching records (${escapeHtml(spanText)})`;
+        els.resultsSummary.innerHTML = `Showing <strong>${shown}</strong> of <strong>${total}</strong> matching records (<span style="white-space:nowrap;">${escapeHtml(spanText)}</span>)`;
         els.results.innerHTML = slice.map((entry) => renderCard(entry, tokens)).join("");
 
         if (shown < total) {
@@ -3496,7 +3595,8 @@
             .map((tp) => {
               const pct = totalMentions > 0 ? ((counts[tp] / totalMentions) * 100).toFixed(1) : 0;
               const color = TOPIC_COLORS[tp] || "#45e6a8";
-              return `<span class="chart-seg" style="width:${pct}%;background:${color};" title="${escapeHtml(ep.label)} — ${escapeHtml(tp)}: ${counts[tp]} (${pct}%)"></span>`;
+              const tip = `${ep.label}: ${tp} — ${counts[tp]} (${pct}%)`;
+              return `<span class="chart-seg" role="img" aria-label="${escapeHtml(tip)}" style="width:${pct}%;background:${color};" title="${escapeHtml(tip)}"></span>`;
             })
             .join("");
           return `
@@ -3506,7 +3606,8 @@
               <span class="chart-count">${epEntries.length}</span>
             </button>`;
         });
-        els.telemetryChart.innerHTML = rows.join("");
+        const headerRow = `<div class="chart-header-row" aria-hidden="true"><span>Epoch</span><span>Topic Distribution</span><span>Entries</span></div>`;
+        els.telemetryChart.innerHTML = headerRow + rows.join("");
       }
 
       function renderOnThisDay() {

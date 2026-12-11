@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The central bank&#x27;s decision to tighten monetary conditions despite executive resistance indicates that institutional actors are prioritising macroeconomic inflation containment over political alignment with the administration. <span class="inference-tag">[Inference]</span> The simultaneous regulatory and financial pressures facing Nvidia reflect a coordinated effort by <span class="tax-term" tabindex="0" data-def="Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs.">hardened hive</span> security apparatuses to enforce tighter export controls on advanced artificial intelligence hardware. <span class="inference-tag">[Inference]</span> These parallel developments highlight the ongoing friction between political leadership attempting to manage national debt and autonomous economic authorities prioritising systemic currency stability.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/federal-reserves-defies-trump-with-second-rate-hike" target="_blank" rel="noopener noreferrer">france24.com/en/federal-reserves-defies-trump-with-second-rate-hike</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-80185881" target="_blank" rel="noopener noreferrer">dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-8...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang...</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk" target="_blank" rel="noopener noreferrer">aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to...</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>

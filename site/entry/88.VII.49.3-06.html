@@ -215,6 +215,15 @@
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
+    .card-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.45rem;
+      text-decoration: none;
+    }
+    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -270,6 +279,15 @@
       .card { padding: 1.15rem 1rem; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
+      .tax-term:hover::after,
+      .tax-term:focus::after {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 1rem;
+        width: min(320px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+      }
     }
   </style>
 </head>
@@ -300,7 +318,7 @@
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The cyber incident affecting media assets is most likely driven by sophisticated threat actors exploiting systemic software vulnerabilities and automated agentic tools to disrupt information distribution networks. <span class="inference-tag">[Inference]</span> The political ascent of the Alternative for Germany in Saxony-Anhalt stems from enduring economic stagnation, voter alienation from traditional centrist parties, and deep-seated anxiety over demographic shifts across regional jurisdictions. <span class="inference-tag">[Inference]</span> These parallel occurrences suggest that modern nation-states face dual-front destabilisation, where domestic political polarisation erodes democratic cohesion while asynchronous digital attacks target critical operational infrastructure within the <span class="tax-term" tabindex="0" data-def="Synthetic Mirror: Smartphones, displays, and screen-mediated media.">synthetic mirror</span>.</p>
         <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/business/nbc-news-working-restore-isolated-editing-environment-after-cyber-incident-company-says-6659876" target="_blank" rel="noopener noreferrer">channelnewsasia.com/business/nbc-news-working-restore-isolated-ed...</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in" target="_blank" rel="noopener noreferrer">aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right...</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494" target="_blank" rel="noopener noreferrer">dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-8...</a></li></ul></div>
       </div>
-      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a></div>
+      <div class="tags"><a class="topic-badge" href="../index.html?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="../index.html?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="card-tag" href="../index.html?tag=Synthetic%20Mirror"># Synthetic Mirror</a><a class="card-tag" href="../index.html?tag=Global%20Nervous%20System"># Global Nervous System</a><a class="card-tag" href="../index.html?tag=Agentic%20Delegate"># Agentic Delegate</a><a class="card-tag" href="../index.html?tag=Hardened%20Hive"># Hardened Hive</a></div>
       <div class="share-row">
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>
