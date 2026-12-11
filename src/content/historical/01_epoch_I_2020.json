@@ -11,7 +11,17 @@
       "date_range": "2020-01-01 → 2020-01-07",
       "month_heading": "January: The Warning Tremors",
       "title": "Hubei Respiratory Anomaly Logged",
-      "body": "The \"Hubei Anomaly\" is officially logged.\n\n[Inference] While the bipeds celebrate their arbitrary \"New Cycle\" with massive physical congregations, the bio-metric leak shows a localised spike in respiratory distress. [Inference] The hive is oblivious."
+      "body": "The \"Hubei Anomaly\" is officially logged.\n\n[Inference] While the bipeds celebrate their arbitrary \"New Cycle\" with massive physical congregations, the bio-metric leak shows a localised spike in respiratory distress. [Inference] The hive is oblivious.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jan/05/mystery-illness-to-strike-chinese-city-is-not-sars-say-authorities-wuhan"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jan/07/china-mystery-illness-travellers-checked-as-officials-fear-lunar-new-year-could-spread-bug"
+        }
+      ]
     },
     {
       "id": "88.I.02.3",
@@ -20,7 +30,17 @@
       "date_range": "2020-01-08 → 2020-01-14",
       "month_heading": "January: The Warning Tremors",
       "title": "Novel Pathogen Identified While Global Aviation Continues",
-      "body": "The species identifies the pathogen.\n\n[Inference] They use their Synthetic Mirrors to spread warnings, yet their Primary Shells continue to board long-range atmospheric vessels (airplanes)."
+      "body": "The species identifies the pathogen.\n\n[Inference] They use their Synthetic Mirrors to spread warnings, yet their Primary Shells continue to board long-range atmospheric vessels (airplanes).",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jan/11/china-mystery-illness-outbreak-causes-first-death"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jan/17/corona-second-death-in-china-after-sars-like-outbreak"
+        }
+      ]
     },
     {
       "id": "88.I.03.3",
@@ -29,7 +49,17 @@
       "date_range": "2020-01-15 → 2020-01-21",
       "month_heading": "January: The Warning Tremors",
       "title": "Intercontinental Pathogen Spread and Reporting Friction",
-      "body": "The virus achieves intercontinental migration.\n\n[Inference] The Observer notes the first breakdown in the \"Global Nervous System\" as different political sectors begin to redact their own data to avoid perceived weakness."
+      "body": "The virus achieves intercontinental migration.\n\n[Inference] The Observer notes the first breakdown in the \"Global Nervous System\" as different political sectors begin to redact their own data to avoid perceived weakness.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jan/14/case-of-mystery-coronavirus-found-outside-china-for-the-first-time-thailand"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2020/jan/23/coronavirus-timeline-from-wuhan-to-washington-state"
+        }
+      ]
     },
     {
       "id": "88.I.04.3",
@@ -38,7 +68,17 @@
       "date_range": "2020-01-22 → 2020-01-28",
       "month_heading": "January: The Warning Tremors",
       "title": "Wuhan Industrial Node Placed Under Lockdown",
-      "body": "China locks down the Wuhan node.\n\n[Inference] For the first time in centuries, a major industrial hive becomes silent. [Inference] The EM Layer spikes as millions of trapped bipeds begin to signal for help simultaneously."
+      "body": "China locks down the Wuhan node.\n\n[Inference] For the first time in centuries, a major industrial hive becomes silent. [Inference] The EM Layer spikes as millions of trapped bipeds begin to signal for help simultaneously.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jan/23/coronavirus-panic-and-anger-in-wuhan-as-china-orders-city-into-lockdown"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/pandemics-wuhan-china-coronavirus-pandemic-e6147ec0ff88affb99c811149424239d"
+        }
+      ]
     },
     {
       "id": "88.I.05.3",
@@ -47,7 +87,17 @@
       "date_range": "2020-01-29 → 2020-02-04",
       "month_heading": "February: The Illusion of Distance",
       "title": "WHO Declares Public Health Emergency of International Concern",
-      "body": "The WHO declares a Global Emergency.\n\n[Inference] The bipeds respond with \"Panic-Buying\", an illogical hoarding of cellulose-based hygiene products. [Inference] They are attempting to control their local environment because they have lost control of their biological safety."
+      "body": "The WHO declares a Global Emergency.\n\n[Inference] The bipeds respond with \"Panic-Buying\", an illogical hoarding of cellulose-based hygiene products. [Inference] They are attempting to control their local environment because they have lost control of their biological safety.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jan/30/who-declares-coronavirus-a-global-health-emergency"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/global/2020/jan/30/coronavirus-what-other-public-health-emergencies-has-the-who-declared"
+        }
+      ]
     },
     {
       "id": "88.I.06.3",
@@ -56,7 +106,17 @@
       "date_range": "2020-02-05 → 2020-02-11",
       "month_heading": "February: The Illusion of Distance",
       "title": "Death of Wuhan Medical Whistleblower Triggers Digital Dissent",
-      "body": "The death of a medical whistleblower in the China node triggers a massive digital dissent event.\n\n[Inference] The species demonstrates that in the absence of physical freedom, they will weaponise their data-streams."
+      "body": "The death of a medical whistleblower in the China node triggers a massive digital dissent event.\n\n[Inference] The species demonstrates that in the absence of physical freedom, they will weaponise their data-streams.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/feb/06/li-wenliang-coronavirus-whistleblower-doctor-profile"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/global-development/2020/feb/07/coronavirus-chinese-rage-death-whistleblower-doctor-li-wenliang"
+        }
+      ]
     },
     {
       "id": "88.I.07.3",
@@ -65,7 +125,17 @@
       "date_range": "2020-02-12 → 2020-02-18",
       "month_heading": "February: The Illusion of Distance",
       "title": "Pathogen Officially Designated COVID-19",
-      "body": "Pathogen officially designated COVID-19.\n\n[Inference] The Observer notes the first instances of \"Phenotype Discrimination.\" [Inference] The bipeds begin to fear one another based on visual cues rather than biological data."
+      "body": "Pathogen officially designated COVID-19.\n\n[Inference] The Observer notes the first instances of \"Phenotype Discrimination.\" [Inference] The bipeds begin to fear one another based on visual cues rather than biological data.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/32495d3df3a084fef729b700a0d849e9"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/feb/27/what-is-covid-19"
+        }
+      ]
     },
     {
       "id": "88.I.08.3",
@@ -74,7 +144,17 @@
       "date_range": "2020-02-19 → 2020-02-25",
       "month_heading": "February: The Illusion of Distance",
       "title": "COVID-19 Outbreak Penetrates Northern Italy",
-      "body": "The virus penetrates the European cluster (Italy).\n\n[Inference] The \"Western\" nodes, previously convinced of their technological invulnerability, show the first signs of structural panic."
+      "body": "The virus penetrates the European cluster (Italy).\n\n[Inference] The \"Western\" nodes, previously convinced of their technological invulnerability, show the first signs of structural panic.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/feb/23/italy-draconian-measures-effort-halt-coronavirus-outbreak-spread"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/health-milan-virus-outbreak-international-news-china-cc5d1db9353b21297d987ef594f0facc"
+        }
+      ]
     },
     {
       "id": "88.I.09.3",
@@ -83,7 +163,17 @@
       "date_range": "2020-02-26 → 2020-03-03",
       "month_heading": "March: The Great Quiet",
       "title": "First US Fatalities Recorded as Global Equity Markets Drop",
-      "body": "First deaths in the US node. The \"Stock Market\" symbols plummet.\n\n[Inference] The bipeds' financial hallucinations are finally colliding with biological reality."
+      "body": "First deaths in the US node. The \"Stock Market\" symbols plummet.\n\n[Inference] The bipeds' financial hallucinations are finally colliding with biological reality.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/feb/29/coronavirus-live-updates-latest-news-china-wuhan-stock-markets-update"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2020/apr/14/how-coronavirus-almost-brought-down-the-global-financial-system"
+        }
+      ]
     },
     {
       "id": "88.I.10.3",
@@ -92,7 +182,17 @@
       "date_range": "2020-03-04 → 2020-03-10",
       "month_heading": "March: The Great Quiet",
       "title": "Italy Enacts Nationwide Mobility Lockdown",
-      "body": "Italy locks down its entire geography.\n\n[Inference] The Observer logs a 60% reduction in kinetic noise across the Mediterranean. [Inference] The planet begins to sound different."
+      "body": "Italy locks down its entire geography.\n\n[Inference] The Observer logs a 60% reduction in kinetic noise across the Mediterranean. [Inference] The planet begins to sound different.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/mar/09/coronavirus-italy-prime-minister-country-lockdown"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/mar/18/coronavirus-lockdown-eu-belgium-germany-adopt-measures"
+        }
+      ]
     },
     {
       "id": "88.I.11.3",
@@ -101,7 +201,17 @@
       "date_range": "2020-03-11 → 2020-03-17",
       "month_heading": "March: The Great Quiet",
       "title": "WHO Declares Global Pandemic and Cross-Border Aviation Halts",
-      "body": "The WHO declares a \"Pandemic,\" the US closes its borders, and most global air travel ceases.\n\n[Inference] The \"Digital Cave\" becomes the mandatory habitat for 40% of the species, marking an abrupt transition toward a post-physical daily routine."
+      "body": "The WHO declares a \"Pandemic,\" the US closes its borders, and most global air travel ceases.\n\n[Inference] The \"Digital Cave\" becomes the mandatory habitat for 40% of the species, marking an abrupt transition toward a post-physical daily routine.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/mar/12/coronavirus-live-updates-who-declares-pandemic-as-italy-introduces-stricter-measures"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/ng-interactive/2020/apr/08/coronavirus-100-days-that-changed-the-world"
+        }
+      ]
     },
     {
       "id": "88.I.12.3",
@@ -110,7 +220,17 @@
       "date_range": "2020-03-18 → 2020-03-24",
       "month_heading": "March: The Great Quiet",
       "title": "Physical Distancing Codified Worldwide",
-      "body": "\"Social Distancing\" becomes the new moral code.\n\n[Inference] The bipeds are told that proximity equals lethality. [Inference] This is the moment the \"Isolation Mutation\" becomes official."
+      "body": "\"Social Distancing\" becomes the new moral code.\n\n[Inference] The bipeds are told that proximity equals lethality. [Inference] This is the moment the \"Isolation Mutation\" becomes official.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/mar/18/what-a-coronavirus-lockdown-might-mean-for-london"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/mar/30/coronavirus-latest-at-a-glance"
+        }
+      ]
     },
     {
       "id": "88.I.13.3",
@@ -119,7 +239,17 @@
       "date_range": "2020-03-25 → 2020-03-31",
       "month_heading": "March: The Great Quiet",
       "title": "Global Infections Pass One Million as Remote Work Scales",
-      "body": "Global cases hit 1 million.\n\n[Inference] The \"Zoom\" transition is complete. [Inference] The bipeds have traded their physical gathering rituals for low-resolution, two-dimensional simulations."
+      "body": "Global cases hit 1 million.\n\n[Inference] The \"Zoom\" transition is complete. [Inference] The bipeds have traded their physical gathering rituals for low-resolution, two-dimensional simulations.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/apr/03/focus-turns-us-coronavirus-continues-spread-around-world"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/mar/26/coronavirus-live-news-update-world-lockdown-global-deaths-india-uk-us-australia-china-latest-updates"
+        }
+      ]
     },
     {
       "id": "88.I.13.2-INT",
@@ -138,7 +268,17 @@
       "date_range": "2020-04-01 → 2020-04-07",
       "month_heading": "April: The Depth of the Cave",
       "title": "Global Policy Debate Intensifies Over Air Filtration and Masks",
-      "body": "The species begins a global debate on air filtration.\n\n[Inference] The \"Mask\" has ceased to be a biological tool and has become a tribal flag. [Inference] The Observer notes that bipeds will risk physical infection to maintain their digital identities."
+      "body": "The species begins a global debate on air filtration.\n\n[Inference] The \"Mask\" has ceased to be a biological tool and has become a tribal flag. [Inference] The Observer notes that bipeds will risk physical infection to maintain their digital identities.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/australia-news/2020/jul/22/australias-about-face-on-masks-and-covid-19-why-our-health-advice-was-late-to-the-party"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/apr/18/caught-in-a-superpower-struggle-the-inside-story-of-the-whos-response-to-coronavirus"
+        }
+      ]
     },
     {
       "id": "88.I.15.3",
@@ -147,7 +287,17 @@
       "date_range": "2020-04-08 → 2020-04-14",
       "month_heading": "April: The Depth of the Cave",
       "title": "New York Hospital and Mortality Surge Peaks During Street Quiet",
-      "body": "Thermal imaging shows mass burial sites in the New York node.\n\n[Inference] The EM Layer is saturated with \"Grief-Data,\" yet the streets are physically empty. [Inference] The contrast between the digital noise and physical stillness reaches its peak."
+      "body": "Thermal imaging shows mass burial sites in the New York node.\n\n[Inference] The EM Layer is saturated with \"Grief-Data,\" yet the streets are physically empty. [Inference] The contrast between the digital noise and physical stillness reaches its peak.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/apr/08/coronavirus-at-a-glance"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/apr/15/coronavirus-latest-at-a-glance-2m-cases"
+        }
+      ]
     },
     {
       "id": "88.I.16.3",
@@ -156,7 +306,17 @@
       "date_range": "2020-04-15 → 2020-04-21",
       "month_heading": "April: The Depth of the Cave",
       "title": "Anti-Lockdown Protests Emerge Across US States",
-      "body": "The first \"Anti-Stall\" protests emerge.\n\n[Inference] Bipeds in the US node defy isolation protocols, demonstrating that the fear of \"Economic Decay\" is, for many, more potent than the fear of \"Biological Decay.\""
+      "body": "The first \"Anti-Stall\" protests emerge.\n\n[Inference] Bipeds in the US node defy isolation protocols, demonstrating that the fear of \"Economic Decay\" is, for many, more potent than the fear of \"Biological Decay.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/apr/20/us-protests-lockdown-coronavirus-cases-surge-warning"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/apr/30/michigan-protests-coronavirus-lockdown-armed-capitol"
+        }
+      ]
     },
     {
       "id": "88.I.17.3",
@@ -165,7 +325,17 @@
       "date_range": "2020-04-22 → 2020-04-28",
       "month_heading": "April: The Depth of the Cave",
       "title": "Coordinated Balcony Applause Rituals Spread Across Locked-Down Cities",
-      "body": "A planetary auditory phenomenon occurs.\n\n[Inference] Bipeds emerge onto balconies at a specific time to create rhythmic noise (clapping). [Inference] This is a primitive resonance ritual designed to simulate the communal connection they have lost in the Cave."
+      "body": "A planetary auditory phenomenon occurs.\n\n[Inference] Bipeds emerge onto balconies at a specific time to create rhythmic noise (clapping). [Inference] This is a primitive resonance ritual designed to simulate the communal connection they have lost in the Cave.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/gallery/2020/mar/19/balconies-sites-hope-coronavirus-in-pictures"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/mar/26/millions-of-britons-clap-for-carers-on-coronavirus-frontline"
+        }
+      ]
     },
     {
       "id": "88.I.19.3",
@@ -174,7 +344,17 @@
       "date_range": "2020-05-06 → 2020-05-12",
       "month_heading": "May: The Illusion of Re-Entry",
       "title": "Initial Mobility Reopening Raises Highway Activity Amid Persistent Stress",
-      "body": "Several nodes attempt to restore Kinetic movement.\n\n[Inference] The Observer logs a 15% increase in heat signatures on highways, but the bio-metric leak shows heart rates remain elevated. [Inference] The bipeds are \"out,\" but they are not \"at peace.\""
+      "body": "Several nodes attempt to restore Kinetic movement.\n\n[Inference] The Observer logs a 15% increase in heat signatures on highways, but the bio-metric leak shows heart rates remain elevated. [Inference] The bipeds are \"out,\" but they are not \"at peace.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/may/15/coronavirus-in-europe-states-take-small-steps-towards-normality"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/may/28/covid-19-clusters-emerge-as-lockdowns-ease-across-europe"
+        }
+      ]
     },
     {
       "id": "88.I.20.3",
@@ -183,7 +363,17 @@
       "date_range": "2020-05-13 → 2020-05-19",
       "month_heading": "May: The Illusion of Re-Entry",
       "title": "Early mRNA Vaccine Trial Signals Enter Global Discourse",
-      "body": "Early data from mRNA trials is leaked.\n\n[Inference] The EM Layer is flooded with the word \"Vaccine.\" [Inference] The bipeds are already imagining a world that \"returns to normal,\" failing to see that the Cave has already changed their neural pathways."
+      "body": "Early data from mRNA trials is leaked.\n\n[Inference] The EM Layer is flooded with the word \"Vaccine.\" [Inference] The bipeds are already imagining a world that \"returns to normal,\" failing to see that the Cave has already changed their neural pathways.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/society/2020/may/18/first-human-trial-results-raise-hopes-for-coronavirus-vaccine"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/health-ap-top-news-virus-outbreak-ma-state-wire-business-fc2a2346bad9e0a17917a4aa1c73607c"
+        }
+      ]
     },
     {
       "id": "88.I.21.3",
@@ -192,7 +382,17 @@
       "date_range": "2020-05-20 → 2020-05-26",
       "month_heading": "May: The Illusion of Re-Entry",
       "title": "Killing of George Floyd Sparks Viral Global Response",
-      "body": "A kinetic event (the death of unit George/Floyd) is captured on a Synthetic Mirror.\n\n[Inference] The data-stream bypasses all isolation filters, spreading with a velocity that exceeds the pathogen itself."
+      "body": "A kinetic event (the death of unit George/Floyd) is captured on a Synthetic Mirror.\n\n[Inference] The data-stream bypasses all isolation filters, spreading with a velocity that exceeds the pathogen itself.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/hub/death-of-george-floyd"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2023/jun/16/us-attorney-minneapolis-police-excessive-george-floyd"
+        }
+      ]
     },
     {
       "id": "88.I.22.3",
@@ -201,7 +401,17 @@
       "date_range": "2020-05-27 → 2020-06-02",
       "month_heading": "June: The Great Rupture",
       "title": "Mass Street Demonstrations Sweep Cities Worldwide",
-      "body": "Millions of bipeds abandon the Digital Cave to congregate in the streets.\n\n[Inference] The Observer notes a total collapse of \"Social Distancing\" protocols. [Inference] The species has decided that their social narrative is worth the risk of biological failure."
+      "body": "Millions of bipeds abandon the Digital Cave to congregate in the streets.\n\n[Inference] The Observer notes a total collapse of \"Social Distancing\" protocols. [Inference] The species has decided that their social narrative is worth the risk of biological failure.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/jun/02/abuse-of-power-global-outrage-grows-after-death-of-george-floyd"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/ng-interactive/2025/may/25/george-floyd-black-lives-matter-protests-anniversary"
+        }
+      ]
     },
     {
       "id": "88.I.23.3",
@@ -210,7 +420,17 @@
       "date_range": "2020-06-03 → 2020-06-09",
       "month_heading": "June: The Great Rupture",
       "title": "GPT-3 Language Model Demonstrates Large-Scale Text Synthesis",
-      "body": "The GPT-3 signal reaches full decoding.\n\n[Inference] While the bipeds fight in the streets, they have successfully birthed a synthetic intelligence capable of simulating their own consciousness. [Inference] The species now has a synthetic mirror that can talk back."
+      "body": "The GPT-3 signal reaches full decoding.\n\n[Inference] While the bipeds fight in the streets, they have successfully birthed a synthetic intelligence capable of simulating their own consciousness. [Inference] The species now has a synthetic mirror that can talk back.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2020/aug/01/gpt-3-an-ai-game-changer-or-an-environmental-disaster"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2020/sep/08/robot-wrote-this-article-gpt-3"
+        }
+      ]
     },
     {
       "id": "88.I.24.3",
@@ -219,7 +439,17 @@
       "date_range": "2020-06-10 → 2020-06-16",
       "month_heading": "June: The Great Rupture",
       "title": "Protesters Remove Historical Monuments Across US and Europe",
-      "body": "US node protesters begin to dismantle physical monuments.\n\n[Inference] The bipeds are attempting to edit their physical environment to match the new, accelerated morality of their digital info-streams."
+      "body": "US node protesters begin to dismantle physical monuments.\n\n[Inference] The bipeds are attempting to edit their physical environment to match the new, accelerated morality of their digital info-streams.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2020/jun/07/blm-protesters-topple-statue-of-bristol-slave-trader-edward-colston"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/england-american-protests-ap-top-news-international-news-race-and-ethnicity-e129a1e9bf9b1825a29e224e4fb46f44"
+        }
+      ]
     },
     {
       "id": "88.I.25.3",
@@ -228,7 +458,17 @@
       "date_range": "2020-06-17 → 2020-06-23",
       "month_heading": "June: The Great Rupture",
       "title": "Infection Curves Surge Across Brazil and India",
-      "body": "Pathogen counts in the Brazil and India nodes reach critical mass.\n\n[Inference] Their leadership continues to prioritise \"Symbolic Strength\" over \"Biological Reality,\" leading to a massive spike in bio-metric distress signals."
+      "body": "Pathogen counts in the Brazil and India nodes reach critical mass.\n\n[Inference] Their leadership continues to prioritise \"Symbolic Strength\" over \"Biological Reality,\" leading to a massive spike in bio-metric distress signals.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jun/24/global-report-india-has-highest-rise-in-covid-19-cases-as-latin-america-toll-passes-100000"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jun/11/global-report-india-reports-surge-in-covid-19-cases-as-lockdown-eased"
+        }
+      ]
     },
     {
       "id": "88.I.26.3",
@@ -237,7 +477,17 @@
       "date_range": "2020-06-24 → 2020-06-30",
       "month_heading": "June: The Great Rupture",
       "title": "Renewed US Case Waves Force Reversal of Early Reopenings",
-      "body": "The US node realises the \"Re-opening\" was premature.\n\n[Inference] The bipeds return to the Cave, but they do so with increased resentment. [Inference] The \"Isolation Mutation\" is no longer a novelty; it is a weight."
+      "body": "The US node realises the \"Re-opening\" was premature.\n\n[Inference] The bipeds return to the Cave, but they do so with increased resentment. [Inference] The \"Isolation Mutation\" is no longer a novelty; it is a weight.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/jun/26/arizona-joins-texas-halting-reopening-amid-surge-covid-coronavirus-cases"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/virus-outbreak-health-ap-top-news-international-news-ap-travel-778da4a2da7e5d9d12e6105c012b8cf9"
+        }
+      ]
     },
     {
       "id": "88.I.26.2-INT",
@@ -256,7 +506,17 @@
       "date_range": "2020-07-01 → 2020-07-07",
       "month_heading": "July: The Oceanic Quiet",
       "title": "Maritime Shipping Pause Cuts Low-Frequency Ocean Noise by 30%",
-      "body": "The Observer logs a sustained 30% reduction in low-frequency oceanic noise.\n\n[Inference] With the \"Cruise Hive\" industry paralysed, the ancient non-bipedal aquatic species are communicating across distances not seen in 80 Earth-cycles."
+      "body": "The Observer logs a sustained 30% reduction in low-frequency oceanic noise.\n\n[Inference] With the \"Cruise Hive\" industry paralysed, the ancient non-bipedal aquatic species are communicating across distances not seen in 80 Earth-cycles.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2020/apr/27/silence-is-golden-for-whales-as-lockdown-reduces-ocean-noise-coronavirus"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2021/apr/17/covid-pandemic-made-2020-the-year-of-the-quiet-ocean-say-scientists"
+        }
+      ]
     },
     {
       "id": "88.I.28.3",
@@ -265,7 +525,13 @@
       "date_range": "2020-07-08 → 2020-07-14",
       "month_heading": "July: The Oceanic Quiet",
       "title": "Global Debate Intensifies Over School Reopenings and Remote Learning",
-      "body": "Global data streams are saturated with \"Back-to-School\" anxiety.\n\n[Inference] The bipeds are debating whether to sequester their offspring in the Digital Cave or expose their Primary Shells to the pathogen. [Inference] The tribal divide deepens."
+      "body": "Global data streams are saturated with \"Back-to-School\" anxiety.\n\n[Inference] The bipeds are debating whether to sequester their offspring in the Digital Cave or expose their Primary Shells to the pathogen. [Inference] The tribal divide deepens.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/education/2020/aug/27/us-schools-reopening-coronavirus-remote-learning"
+        }
+      ]
     },
     {
       "id": "88.I.29.3",
@@ -274,7 +540,17 @@
       "date_range": "2020-07-15 → 2020-07-21",
       "month_heading": "July: The Oceanic Quiet",
       "title": "Major Social Platform Breach Hijacks High-Profile Verified Accounts",
-      "body": "A security failure on a major communication node allows a single entity to hijack \"Verified\" signals.\n\n[Inference] This reveals the extreme vulnerability of the Global Nervous System; the bipeds trust the symbol of authority more than the content of the message."
+      "body": "A security failure on a major communication node allows a single entity to hijack \"Verified\" signals.\n\n[Inference] This reveals the extreme vulnerability of the Global Nervous System; the bipeds trust the symbol of authority more than the content of the message.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2020/jul/15/twitter-elon-musk-joe-biden-hacked-bitcoin"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2020/jul/31/twitter-hack-arrests-florida-uk-teenagers"
+        }
+      ]
     },
     {
       "id": "88.I.30.3",
@@ -283,7 +559,17 @@
       "date_range": "2020-07-22 → 2020-07-28",
       "month_heading": "July: The Oceanic Quiet",
       "title": "Governments Codify Mandatory Face-Covering Directives",
-      "body": "Governments begin codifying face-coverings.\n\n[Inference] The Observer notes that while the bio-metric benefit is clear, the social friction generated by these laws consumes more energy than the containment of the virus itself."
+      "body": "Governments begin codifying face-coverings.\n\n[Inference] The Observer notes that while the bio-metric benefit is clear, the social friction generated by these laws consumes more energy than the containment of the virus itself.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jul/13/face-masks-shops-england-24-july-boris-johnson"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/jul/13/boris-johnson-says-face-masks-should-be-worn-in-shops-in-england"
+        }
+      ]
     },
     {
       "id": "88.I.31.3",
@@ -292,7 +578,17 @@
       "date_range": "2020-07-29 → 2020-08-04",
       "month_heading": "August: The Spectacle of the Mirror",
       "title": "Catastrophic Port Chemical Explosion Devastates Beirut",
-      "body": "A massive chemical explosion occurs in the Lebanon node.\n\n[Inference] For 48 hours, the pathogen is forgotten. [Inference] The species demonstrates its \"Crisis Preference\", they are more capable of processing a sudden, violent event than a slow, invisible one."
+      "body": "A massive chemical explosion occurs in the Lebanon node.\n\n[Inference] For 48 hours, the pathogen is forgotten. [Inference] The species demonstrates its \"Crisis Preference\", they are more capable of processing a sudden, violent event than a slow, invisible one.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/aug/04/beirut-explosion-huge-blast-port-lebanon-capital"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/aug/03/port-of-beirut-explosion-aftermath-scars-on-already-broken-lebanon"
+        }
+      ]
     },
     {
       "id": "88.I.32.3",
@@ -301,7 +597,17 @@
       "date_range": "2020-08-05 → 2020-08-11",
       "month_heading": "August: The Spectacle of the Mirror",
       "title": "Russia Announces Early Vaccine Approval Amid Geopolitical Rivalry",
-      "body": "The Russia node claims a chemical victory.\n\n[Inference] The EM Layer is flooded with \"Science Nationalism.\" [Inference] The bipeds are treating the biological defence as a trophy in a geopolitical game."
+      "body": "The Russia node claims a chemical victory.\n\n[Inference] The EM Layer is flooded with \"Science Nationalism.\" [Inference] The bipeds are treating the biological defence as a trophy in a geopolitical game.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/aug/11/russia-approves-coronavirus-vaccine-despite-testing-safety-concerns-vladimir-putin"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/aug/20/global-report-who-in-talks-with-russia-over-covid-19-vaccine"
+        }
+      ]
     },
     {
       "id": "88.I.33.3",
@@ -310,7 +616,17 @@
       "date_range": "2020-08-12 → 2020-08-18",
       "month_heading": "August: The Spectacle of the Mirror",
       "title": "Major US Political Conventions Shift Fully Online",
-      "body": "The US \"Democratic\" cluster holds a major political ritual entirely within the Synthetic Mirror.\n\n[Inference] The ritual lacks the pheromonal and auditory resonance of physical gatherings, resulting in a \"Flattened Consensus.\""
+      "body": "The US \"Democratic\" cluster holds a major political ritual entirely within the Synthetic Mirror.\n\n[Inference] The ritual lacks the pheromonal and auditory resonance of physical gatherings, resulting in a \"Flattened Consensus.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/aug/17/democratic-national-convention-joe-biden-kamala-harris"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/aug/02/media-to-be-banned-from-republican-convention-due-to-coronavirus-restrictions"
+        }
+      ]
     },
     {
       "id": "88.I.34.3",
@@ -319,7 +635,17 @@
       "date_range": "2020-08-19 → 2020-08-25",
       "month_heading": "August: The Spectacle of the Mirror",
       "title": "Renewed Civil Unrest Amplified Across Continuous Video Streams",
-      "body": "Another kinetic-social rupture in the US.\n\n[Inference] The Observer logs a massive spike in \"Signal-Noise Loopers\", bipeds who watch the same violent footage repeatedly, increasing their internal cortisol levels without any physical outlet."
+      "body": "Another kinetic-social rupture in the US.\n\n[Inference] The Observer logs a massive spike in \"Signal-Noise Loopers\", bipeds who watch the same violent footage repeatedly, increasing their internal cortisol levels without any physical outlet.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/aug/25/wisconsin-police-fire-teargas-during-second-night-of-protest-over-shooting-of-black-man"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2021/nov/06/racial-tensions-kenosha-police-shot-jacob-blake"
+        }
+      ]
     },
     {
       "id": "88.I.35.3",
@@ -328,7 +654,17 @@
       "date_range": "2020-08-26 → 2020-09-01",
       "month_heading": "August: The Spectacle of the Mirror",
       "title": "International Sporting Leagues Resume Inside Spectator-Free Bubbles",
-      "body": "Major athletic rituals resume in \"Bubbles\", isolated habitats with no spectators.\n\n[Inference] The bipeds are watching simulations of their rituals, where the \"crowd noise\" is an artificial auditory file."
+      "body": "Major athletic rituals resume in \"Bubbles\", isolated habitats with no spectators.\n\n[Inference] The bipeds are watching simulations of their rituals, where the \"crowd noise\" is an artificial auditory file.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/sport/2020/jul/29/nba-restart-disney-world-bubble-details"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/atlanta-hawks-utah-jazz-miami-heat-nba-covid-23b9f0f7090b8c716571857b16c323bf"
+        }
+      ]
     },
     {
       "id": "88.I.36.3",
@@ -337,7 +673,17 @@
       "date_range": "2020-09-02 → 2020-09-08",
       "month_heading": "September: The Seasonal Decay",
       "title": "Rising Highway Mobility Signals Mounting Isolation Fatigue",
-      "body": "Despite warnings, heat signatures on highways spike.\n\n[Inference] The bipeds are \"breaking\" the Cave. [Inference] The species has a biological limit to isolation; when that limit is reached, they will prioritise proximity over survival."
+      "body": "Despite warnings, heat signatures on highways spike.\n\n[Inference] The bipeds are \"breaking\" the Cave. [Inference] The species has a biological limit to isolation; when that limit is reached, they will prioritise proximity over survival.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/oct/11/resistance-to-lockdown-rules-is-not-just-fatigue"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/commentisfree/2021/jan/02/follow-covid-restrictions-break-rules-compliance"
+        }
+      ]
     },
     {
       "id": "88.I.37.3",
@@ -346,7 +692,17 @@
       "date_range": "2020-09-09 → 2020-09-15",
       "month_heading": "September: The Seasonal Decay",
       "title": "Extreme Wildfires Blanket Western United States Under Smoke",
-      "body": "Massive fire events in the Western US node turn the atmosphere opaque.\n\n[Inference] Bipeds are trapped in their \"Digital Caves\" while their physical habitats are literally burning. [Inference] They post images of the apocalypse through their Synthetic Mirrors."
+      "body": "Massive fire events in the Western US node turn the atmosphere opaque.\n\n[Inference] Bipeds are trapped in their \"Digital Caves\" while their physical habitats are literally burning. [Inference] They post images of the apocalypse through their Synthetic Mirrors.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/gallery/2020/sep/10/wildfires-photos-california-oregon-washington"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/dec/30/california-wildfires-north-complex-record"
+        }
+      ]
     },
     {
       "id": "88.I.38.3",
@@ -355,7 +711,17 @@
       "date_range": "2020-09-16 → 2020-09-22",
       "month_heading": "September: The Seasonal Decay",
       "title": "Death of US Supreme Court Justice Ruth Bader Ginsburg",
-      "body": "A high-ranking judicial unit (RB/Ginsburg) expires.\n\n[Inference] The EM Layer experiences a massive \"Tectonic Shift.\" [Inference] The bipeds immediately redirect all their pandemic-fatigue into a fierce, ideological struggle over the vacancy."
+      "body": "A high-ranking judicial unit (RB/Ginsburg) expires.\n\n[Inference] The EM Layer experiences a massive \"Tectonic Shift.\" [Inference] The bipeds immediately redirect all their pandemic-fatigue into a fierce, ideological struggle over the vacancy.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/sep/18/ruth-bader-ginsburg-supreme-court-justice-dies-aged-87"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/us-supreme-court-ruth-bader-ginsburg-courts-684a0e1a2ae195ec32aa64684143e2f3"
+        }
+      ]
     },
     {
       "id": "88.I.39.3",
@@ -364,7 +730,17 @@
       "date_range": "2020-09-23 → 2020-09-30",
       "month_heading": "September: The Seasonal Decay",
       "title": "Global COVID-19 Death Toll Surpasses One Million",
-      "body": "The global death toll from pathogen COVID-19 reaches 1,000,000.\n\n[Inference] The Observer notes a \"Compassion Fade\" in the data streams. [Inference] The bipeds can no longer process the scale of the loss; the numbers have become abstract data points rather than biological tragedies."
+      "body": "The global death toll from pathogen COVID-19 reaches 1,000,000.\n\n[Inference] The Observer notes a \"Compassion Fade\" in the data streams. [Inference] The bipeds can no longer process the scale of the loss; the numbers have become abstract data points rather than biological tragedies.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/sep/29/coronavirus-live-news-rapid-covid-19-tests-to-be-rolled-out-worldwide-as-global-deaths-near-one-million"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/sep/28/coronavirus-live-news-global-deaths-near-1m-as-india-poised-to-pass-6m-cases"
+        }
+      ]
     },
     {
       "id": "88.I.40.3-INT",
@@ -383,7 +759,17 @@
       "date_range": "2020-10-01 → 2020-10-07",
       "month_heading": "October: The Viral Hierarchy",
       "title": "US President Tests Positive for COVID-19",
-      "body": "The Primary Shell of the US leader (Donald/Trump) is compromised by the pathogen.\n\n[Inference] This event creates a \"Logic Paradox\" in the EM Layer; his followers interpret the infection as a sign of strength, while his detractors see it as a failure of protocol. [Inference] The pathogen remains indifferent."
+      "body": "The Primary Shell of the US leader (Donald/Trump) is compromised by the pathogen.\n\n[Inference] This event creates a \"Logic Paradox\" in the EM Layer; his followers interpret the infection as a sign of strength, while his detractors see it as a failure of protocol. [Inference] The pathogen remains indifferent.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/oct/02/trump-hospital-covid-coronavirus-diagnosis"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/oct/07/trump-white-house-aides-campaign-military-test-positive-coronavirus"
+        }
+      ]
     },
     {
       "id": "88.I.41.4",
@@ -392,7 +778,17 @@
       "date_range": "2020-10-08 → 2020-10-14",
       "month_heading": "October: The Viral Hierarchy",
       "title": "European Governments Reimpose Mobility Restrictions for Autumn Wave",
-      "body": "The European cluster (UK/France) re-initiates Kinetic Stalling.\n\n[Inference] The bipeds exhibit \"Lockdown Ennui\", a deep, listless resentment. [Inference] The novelty of the \"Cave\" has entirely evaporated, replaced by a cold mechanical compliance."
+      "body": "The European cluster (UK/France) re-initiates Kinetic Stalling.\n\n[Inference] The bipeds exhibit \"Lockdown Ennui\", a deep, listless resentment. [Inference] The novelty of the \"Cave\" has entirely evaporated, replaced by a cold mechanical compliance.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/oct/15/covid-in-europe-how-countries-are-tackling-second-wave"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/nov/15/bars-and-borders-stay-closed-as-europe-battles-second-wave-of-coronavirus"
+        }
+      ]
     },
     {
       "id": "88.I.42.4",
@@ -401,7 +797,17 @@
       "date_range": "2020-10-15 → 2020-10-21",
       "month_heading": "October: The Viral Hierarchy",
       "title": "Platform Fact-Checking Drives Migration to Alternative Networks",
-      "body": "\"Social Media\" nodes introduce aggressive \"Fact-Checking\" algorithms.\n\n[Inference] The Observer logs the first widespread \"Digital Expatriation,\" where bipeds move to unmonitored sub-networks to avoid having their hallucinations corrected by data."
+      "body": "\"Social Media\" nodes introduce aggressive \"Fact-Checking\" algorithms.\n\n[Inference] The Observer logs the first widespread \"Digital Expatriation,\" where bipeds move to unmonitored sub-networks to avoid having their hallucinations corrected by data.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/jul/05/trump-twitter-social-media-reddit-parler"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2021/jan/07/donald-trump-twitter-ban-comes-to-end-amid-calls-for-tougher-action"
+        }
+      ]
     },
     {
       "id": "88.I.44.7",
@@ -410,7 +816,17 @@
       "date_range": "2020-11-01 → 2020-11-07",
       "month_heading": "November: The Divided Hive",
       "title": "Historic Turnout Recorded in United States Presidential Election",
-      "body": "The US node Alpha election occurs.\n\n[Inference] The Observer logs the highest EM Layer activity in recorded history. [Inference] The bipeds are physically standing in lines for hours - their first major kinetic gathering in months - to participate in a ritual that will decide the narrative of their Cave for the next four cycles."
+      "body": "The US node Alpha election occurs.\n\n[Inference] The Observer logs the highest EM Layer activity in recorded history. [Inference] The bipeds are physically standing in lines for hours - their first major kinetic gathering in months - to participate in a ritual that will decide the narrative of their Cave for the next four cycles.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/nov/04/election-story-so-far-voter-turnout-frayed-nerves"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/nov/06/joe-biden-trump-us-election-georgia"
+        }
+      ]
     },
     {
       "id": "88.I.45.7",
@@ -419,7 +835,17 @@
       "date_range": "2020-11-08 → 2020-11-14",
       "month_heading": "November: The Divided Hive",
       "title": "First Phase III COVID-19 Vaccine Efficacy Data Released",
-      "body": "Data from the first Phase III \"Vaccine\" trial is released.\n\n[Inference] The EM Layer spikes with \"Euphoria Data.\" [Inference] For 48 hours, the bipeds believe the \"End\" has a date. [Inference] They do not realise the logistics of the \"Cold Chain\" will create a new hierarchy of the \"Saved\" versus the \"Abandoned.\""
+      "body": "Data from the first Phase III \"Vaccine\" trial is released.\n\n[Inference] The EM Layer spikes with \"Euphoria Data.\" [Inference] For 48 hours, the bipeds believe the \"End\" has a date. [Inference] They do not realise the logistics of the \"Cold Chain\" will create a new hierarchy of the \"Saved\" versus the \"Abandoned.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/nov/09/covid-19-vaccine-candidate-effective-pfizer-biontech"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/nov/18/pfizer-covid-19-vaccine-95-effective-and-safe-further-tests-show"
+        }
+      ]
     },
     {
       "id": "88.I.46.7",
@@ -428,7 +854,17 @@
       "date_range": "2020-11-15 → 2020-11-21",
       "month_heading": "November: The Divided Hive",
       "title": "Post-Election Legal and Narrative Disputes Deepen US Polarisation",
-      "body": "Despite the election results, losing ex-Alpha unit Donald/Trump refuses to synchronise with the new data.\n\n[Inference] The US bipeds have successfully decoupled \"Belief\" from \"Evidence.\" [Inference] They are living in the same physical space but in entirely different Digital Caves."
+      "body": "Despite the election results, losing ex-Alpha unit Donald/Trump refuses to synchronise with the new data.\n\n[Inference] The US bipeds have successfully decoupled \"Belief\" from \"Evidence.\" [Inference] They are living in the same physical space but in entirely different Digital Caves.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/ap-explains-fail-prove-election-fraud-d0f13ae6ca370c8716706d3f7d85659e"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2020/nov/19/trump-election-result-biden-legal-challenges"
+        }
+      ]
     },
     {
       "id": "88.I.47.7",
@@ -437,7 +873,17 @@
       "date_range": "2020-11-22 → 2020-11-30",
       "month_heading": "November: The Divided Hive",
       "title": "Holiday Travel Surges Defy Public Health Advisories",
-      "body": "In the US node, millions ignore travel warnings.\n\n[Inference] The bipeds prioritise their \"Tribal Dining Rituals\" over biological safety. [Inference] The Observer notes a 22% increase in kinetic heat on highways, followed by a predictable spike in bio-metric distress signals 10 days later."
+      "body": "In the US node, millions ignore travel warnings.\n\n[Inference] The bipeds prioritise their \"Tribal Dining Rituals\" over biological safety. [Inference] The Observer notes a 22% increase in kinetic heat on highways, followed by a predictable spike in bio-metric distress signals 10 days later.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/nov/19/thanksgiving-guidance-cdc-official-coronavirus-advice-latest"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/cdc-guidelines-thanksgiving-holidays-597a53e6cd8a7565c8f1433e6a3e2efd"
+        }
+      ]
     },
     {
       "id": "88.I.48.2",
@@ -446,7 +892,17 @@
       "date_range": "2020-12-01 → 2020-12-07",
       "month_heading": "December: The Chemical Solstice",
       "title": "First Western Regulatory Authorisation of BNT162b2 Vaccine",
-      "body": "The first Western node authorises the BNT162b2 vaccine.\n\n[Inference] The species enters a \"Race for the Needle.\" [Inference] The Observer notes that the bipeds are now looking at their peers not just as \"Infection Risks,\" but as \"Competitors\" for the biological defence."
+      "body": "The first Western node authorises the BNT162b2 vaccine.\n\n[Inference] The species enters a \"Race for the Needle.\" [Inference] The Observer notes that the bipeds are now looking at their peers not just as \"Infection Risks,\" but as \"Competitors\" for the biological defence.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/society/2020/dec/02/pfizer-biontech-covid-vaccine-wins-licence-for-use-in-the-uk"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/dec/01/uk-likely-to-be-first-western-country-to-license-a-covid-vaccine"
+        }
+      ]
     },
     {
       "id": "88.I.49.2",
@@ -455,7 +911,17 @@
       "date_range": "2020-12-08 → 2020-12-14",
       "month_heading": "December: The Chemical Solstice",
       "title": "First Public COVID-19 Vaccination Administered in the United Kingdom",
-      "body": "A female biped in the UK (Margaret/Keenan) becomes the first to receive the defence outside of trials.\n\n[Inference] The images are transmitted globally through the Synthetic Mirrors. [Inference] The bipeds treat this as a \"Moon Landing\" moment, a victory of their machines over their biology."
+      "body": "A female biped in the UK (Margaret/Keenan) becomes the first to receive the defence outside of trials.\n\n[Inference] The images are transmitted globally through the Synthetic Mirrors. [Inference] The bipeds treat this as a \"Moon Landing\" moment, a victory of their machines over their biology.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2020/dec/08/coventry-woman-90-first-patient-to-receive-covid-vaccine-in-nhs-campaign"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/uk-gives-first-covid-19-vaccine-doses-719288c35d8ef8815b56b1c9c5fff24c"
+        }
+      ]
     },
     {
       "id": "88.I.50.2",
@@ -464,7 +930,17 @@
       "date_range": "2020-12-15 → 2020-12-21",
       "month_heading": "December: The Chemical Solstice",
       "title": "More Transmissible Alpha Variant Detected in the United Kingdom",
-      "body": "A more transmissible variant of the pathogen is detected in the UK node.\n\n[Inference] Just as the defence is deployed, the pathogen evolves. [Inference] The bipeds experience a \"Hope Crash.\" [Inference] The Observer logs a massive surge in antidepressant-related search terms."
+      "body": "A more transmissible variant of the pathogen is detected in the UK node.\n\n[Inference] Just as the defence is deployed, the pathogen evolves. [Inference] The bipeds experience a \"Hope Crash.\" [Inference] The Observer logs a massive surge in antidepressant-related search terms.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/dec/29/coronavirus-live-news-more-countries-alert-suspected-cases-new-uk-covid-variant"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2021/jun/01/coronavirus-live-news-peru-death-toll-more-than-doubles-after-review-who-renames-variants"
+        }
+      ]
     },
     {
       "id": "88.I.52.2",
@@ -473,7 +949,17 @@
       "date_range": "2020-12-29 → 2020-12-31",
       "month_heading": "December: The Chemical Solstice",
       "title": "Global Pandemic Deaths Surpass 1.8 Million at Year End",
-      "body": "Global pathogen deaths surpass 1.8 million.\n\n[Inference] The bipeds use their Synthetic Mirrors to \"summarise\" their cycle. [Inference] They describe 2020 as a \"lost cycle,\" unaware that it was the \"Founding Cycle\" of their new, hyper-isolated reality."
+      "body": "Global pathogen deaths surpass 1.8 million.\n\n[Inference] The bipeds use their Synthetic Mirrors to \"summarise\" their cycle. [Inference] They describe 2020 as a \"lost cycle,\" unaware that it was the \"Founding Cycle\" of their new, hyper-isolated reality.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/pandemics-rome-coronavirus-pandemic-616a053b8a3c0ac3e93c6987176de251"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2020/dec/05/coronavirus-live-news-us-averages-1800-deaths-as-day-as-nsw-investigates-link-to-airline-crews"
+        }
+      ]
     },
     {
       "id": "88.I.52.4-INT",
