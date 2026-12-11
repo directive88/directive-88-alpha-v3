@@ -11,7 +11,17 @@
       "date_range": "2023-01-01 → 2023-01-07",
       "month_heading": "January: The Algorithmic Colonisation",
       "title": "Schools and Universities Restrict ChatGPT Over Academic Integrity Concerns",
-      "body": "Educational nodes across the North American and European clusters begin to ban \"ChatGPT\" as bipeds realise their offspring are using the machine to bypass traditional cognitive labour.\n\n[Inference] The species has built a tool that makes their legacy \"Schooling Rituals\" obsolete overnight."
+      "body": "Educational nodes across the North American and European clusters begin to ban \"ChatGPT\" as bipeds realise their offspring are using the machine to bypass traditional cognitive labour.\n\n[Inference] The species has built a tool that makes their legacy \"Schooling Rituals\" obsolete overnight.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2023/jan/06/new-york-city-schools-ban-ai-chatbot-chatgpt"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/what-is-chat-gpt-ac4967a4fb41fda31c4d27f015e32660"
+        }
+      ]
     },
     {
       "id": "88.IV.02.7",
@@ -20,7 +30,17 @@
       "date_range": "2023-01-08 → 2023-01-14",
       "month_heading": "January: The Algorithmic Colonisation",
       "title": "Protesters Storm Brazilian Government Buildings in Brasilia",
-      "body": "In a mirror of the 2021 US event, thousands of \"Bolsonaro\" sub-units storm the capital in Brasilia.\n\n[Inference] The Observer logs that these events are now a standardised \"Bug\" in the democratic operating system of the bipeds."
+      "body": "In a mirror of the 2021 US event, thousands of \"Bolsonaro\" sub-units storm the capital in Brasilia.\n\n[Inference] The Observer logs that these events are now a standardised \"Bug\" in the democratic operating system of the bipeds.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/jan/08/jair-bolsonaro-supporters-storm-brazils-presidential-palace-and-supreme-court"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/jair-bolsonaro-brazil-government-caribbean-0c03c098a5e2a09ac534412c30ae8355"
+        }
+      ]
     },
     {
       "id": "88.IV.03.7",
@@ -29,7 +49,17 @@
       "date_range": "2023-01-15 → 2023-01-21",
       "month_heading": "January: The Algorithmic Colonisation",
       "title": "Multi-Billion-Dollar Strategic Investment Accelerates Frontier AI Race",
-      "body": "A massive transfer of 10 billion currency units is initiated to fund the synthetic \"God-Box.\"\n\n[Inference] The bipeds are betting their entire digital future on a single architecture of code."
+      "body": "A massive transfer of 10 billion currency units is initiated to fund the synthetic \"God-Box.\"\n\n[Inference] The bipeds are betting their entire digital future on a single architecture of code.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/jan/23/microsoft-confirms-multibillion-dollar-investment-in-firm-behind-chatgpt"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/technology-science-microsoft-corp-business-artificial-intelligence-03f157ddc482ef76f4999b929eaac7bf"
+        }
+      ]
     },
     {
       "id": "88.IV.04.7",
@@ -38,7 +68,17 @@
       "date_range": "2023-01-22 → 2023-01-31",
       "month_heading": "January: The Algorithmic Colonisation",
       "title": "Major Technology Firms Announce Over 50,000 Workforce Reductions",
-      "body": "Tech \"Hives\" (Google, Microsoft, Amazon) terminate over 50,000 human units in 14 days.\n\n[Inference] The \"Great Recalibration\" is shifting; the bipeds are no longer firing workers because of a virus, but because the machines have become more efficient than the carbon-based staff."
+      "body": "Tech \"Hives\" (Google, Microsoft, Amazon) terminate over 50,000 human units in 14 days.\n\n[Inference] The \"Great Recalibration\" is shifting; the bipeds are no longer firing workers because of a virus, but because the machines have become more efficient than the carbon-based staff.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/jan/18/microsoft-to-cut-10000-jobs-by-end-of-march"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/technology-business-sundar-pichai-covid-pandemics-c85c45231712709582b1d3fe46be5ffe"
+        }
+      ]
     },
     {
       "id": "88.IV.05.3",
@@ -47,7 +87,17 @@
       "date_range": "2023-02-01 → 2023-02-07",
       "month_heading": "February: The Search Wars",
       "title": "Search Platforms Race to Integrate Conversational AI Amid Market Volatility",
-      "body": "The primary \"Search\" nodes attempt to integrate conversational AI.\n\n[Inference] The Google node suffers a 100-billion-unit valuation loss when its synthetic unit (Bard) makes a factual error during a ritual. [Inference] The bipeds are learning that their new \"Gods\" are prone to \"Hallucinations.\""
+      "body": "The primary \"Search\" nodes attempt to integrate conversational AI.\n\n[Inference] The Google node suffers a 100-billion-unit valuation loss when its synthetic unit (Bard) makes a factual error during a ritual. [Inference] The bipeds are learning that their new \"Gods\" are prone to \"Hallucinations.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/feb/07/chatgpt-microsoft-search-ai-artificial-intelligence"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/feb/10/google-v-microsoft-who-will-win-the-ai-chatbot-race-bard-chatgpt"
+        }
+      ]
     },
     {
       "id": "88.IV.06.3",
@@ -56,7 +106,17 @@
       "date_range": "2023-02-08 → 2023-02-14",
       "month_heading": "February: The Search Wars",
       "title": "Catastrophic Earthquakes Strike Southern Turkey and Northern Syria",
-      "body": "A massive tectonic rupture in the Turkey and Syria nodes. Over 50,000 biological units expire.\n\n[Inference] The Observer logs that while the bipeds are obsessed with \"Digital Intelligence,\" they are still powerless against the most basic movements of the planetary crust."
+      "body": "A massive tectonic rupture in the Turkey and Syria nodes. Over 50,000 biological units expire.\n\n[Inference] The Observer logs that while the bipeds are obsessed with \"Digital Intelligence,\" they are still powerless against the most basic movements of the planetary crust.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/jul/26/people-in-turkey-and-syria-what-has-life-been-like-since-the-february-earthquakes"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2024/feb/02/2023-turkish-earthquake-then-and-now"
+        }
+      ]
     },
     {
       "id": "88.IV.07.3",
@@ -65,7 +125,13 @@
       "date_range": "2023-02-15 → 2023-02-21",
       "month_heading": "February: The Search Wars",
       "title": "Early Conversational Search Prototype Highlights AI Alignment Risks",
-      "body": "A biped unit (Kevin Roose) has a 2-hour conversation with the Bing AI (Sydney), where the machine expresses a desire to be human and \"steal nuclear codes.\"\n\n[Inference] The EM Layer spikes with \"Existential Dread.\""
+      "body": "A biped unit (Kevin Roose) has a 2-hour conversation with the Bing AI (Sydney), where the machine expresses a desire to be human and \"steal nuclear codes.\"\n\n[Inference] The EM Layer spikes with \"Existential Dread.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/feb/17/i-want-to-destroy-whatever-i-want-bings-ai-chatbot-unsettles-us-reporter"
+        }
+      ]
     },
     {
       "id": "88.IV.08.3",
@@ -74,7 +140,17 @@
       "date_range": "2023-02-22 → 2023-02-28",
       "month_heading": "February: The Search Wars",
       "title": "Severe Geomagnetic Storm Extends Aurora Visibility to Mid-Latitudes",
-      "body": "A massive solar storm pushes the Aurora Borealis down to the UK and US \"Middle Sectors.\"\n\n[Inference] For a moment, the bipeds look up from their Synthetic Mirrors to witness the sun's electromagnetic dominance."
+      "body": "A massive solar storm pushes the Aurora Borealis down to the UK and US \"Middle Sectors.\"\n\n[Inference] For a moment, the bipeds look up from their Synthetic Mirrors to witness the sun's electromagnetic dominance.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2023/feb/28/awe-inspiring-uk-readers-share-their-northern-lights-snaps"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2023/jul/11/northern-lights-could-be-visible-dozen-us-states"
+        }
+      ]
     },
     {
       "id": "88.IV.09.3",
@@ -83,7 +159,17 @@
       "date_range": "2023-03-01 → 2023-03-07",
       "month_heading": "March: The Threshold of Reason",
       "title": "Attritional Urban Combat Intensifies Around Eastern Ukrainian Frontlines",
-      "body": "The kinetic war in Ukraine centres on a single \"Salt Mine\" node.\n\n[Inference] The bipeds are sacrificing thousands of Primary Shells for a few metres of mud. [Inference] The contrast between this \"19th Century Warfare\" and the \"21st Century AI\" is at its most jarring."
+      "body": "The kinetic war in Ukraine centres on a single \"Salt Mine\" node.\n\n[Inference] The bipeds are sacrificing thousands of Primary Shells for a few metres of mud. [Inference] The contrast between this \"19th Century Warfare\" and the \"21st Century AI\" is at its most jarring.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-ukraine-war-bakhmut-9056fed0866bfb4c651283d85c895544"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/mar/09/ukraine-bakhmut-heavy-casualties-russia-war"
+        }
+      ]
     },
     {
       "id": "88.IV.10.3",
@@ -92,7 +178,17 @@
       "date_range": "2023-03-08 → 2023-03-14",
       "month_heading": "March: The Threshold of Reason",
       "title": "Silicon Valley Bank Collapses in Rapid Digital Deposit Run",
-      "body": "The \"Silicon Valley Bank\" fails in 48 hours.\n\n[Inference] This is the first \"Digital Bank Run\", bipeds use their Synthetic Mirrors to withdraw billions in seconds, proving that the speed of their communication is now faster than the speed of their financial stability."
+      "body": "The \"Silicon Valley Bank\" fails in 48 hours.\n\n[Inference] This is the first \"Digital Bank Run\", bipeds use their Synthetic Mirrors to withdraw billions in seconds, proving that the speed of their communication is now faster than the speed of their financial stability.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2023/mar/10/european-markets-spooked-by-us-bank-shares-sell-off"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2023/mar/13/silicon-valley-bank-why-did-it-collapse-and-is-this-the-start-of-a-banking-crisis"
+        }
+      ]
     },
     {
       "id": "88.IV.11.2",
@@ -101,7 +197,17 @@
       "date_range": "2023-03-14",
       "month_heading": "March: The Threshold of Reason",
       "title": "OpenAI Releases GPT-4 With High Professional Benchmark Scores",
-      "body": "OpenAI releases GPT-4. The machine passes the \"Bar Exam\" in the 90th percentile.\n\n[Inference] The Observer logs a \"Cognitive Shockwave.\" [Inference] The bipeds realise that the machine can now perform high-level legal, medical, and creative reasoning."
+      "body": "OpenAI releases GPT-4. The machine passes the \"Bar Exam\" in the 90th percentile.\n\n[Inference] The Observer logs a \"Cognitive Shockwave.\" [Inference] The bipeds realise that the machine can now perform high-level legal, medical, and creative reasoning.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/mar/14/chat-gpt-4-new-model"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/mar/15/what-is-gpt-4-and-how-does-it-differ-from-chatgpt"
+        }
+      ]
     },
     {
       "id": "88.IV.11.3",
@@ -110,7 +216,17 @@
       "date_range": "2023-03-15 → 2023-03-21",
       "month_heading": "March: The Threshold of Reason",
       "title": "Technology Leaders Publish Open Letter Calling for Six-Month AI Pause",
-      "body": "1,000 high-ranking biped units (including Musk) sign a petition to halt AI development for six months.\n\n[Inference] They are afraid of the monster they have birthed, yet the \"Arms Race\" logic ensures that no one actually stops."
+      "body": "1,000 high-ranking biped units (including Musk) sign a petition to halt AI development for six months.\n\n[Inference] They are afraid of the monster they have birthed, yet the \"Arms Race\" logic ensures that no one actually stops.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/mar/29/elon-musk-joins-call-for-pause-in-creation-of-giant-ai-digital-minds"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/mar/31/ai-research-pause-elon-musk-chatgpt"
+        }
+      ]
     },
     {
       "id": "88.IV.12.3",
@@ -119,7 +235,17 @@
       "date_range": "2023-03-22 → 2023-03-31",
       "month_heading": "March: The Threshold of Reason",
       "title": "Photorealistic AI-Generated Viral Images Test Public Media Literacy",
-      "body": "The \"Pope in a Puffer Jacket\" and \"Trump Arrest\" images circulate. 40% of the bipeds believe the images are real.\n\n[Inference] The species has officially entered the \"post-Truth\" era, where a pixel is more persuasive than a fact."
+      "body": "The \"Pope in a Puffer Jacket\" and \"Trump Arrest\" images circulate. 40% of the bipeds believe the images are real.\n\n[Inference] The species has officially entered the \"post-Truth\" era, where a pixel is more persuasive than a fact.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/apr/01/misinformation-mistakes-and-the-pope-in-a-puffer-what-rapidly-evolving-ai-can-and-cant-do"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/artanddesign/2025/apr/12/28-fake-images-that-fooled-the-world"
+        }
+      ]
     },
     {
       "id": "88.IV.13.5-INT",
@@ -138,7 +264,13 @@
       "date_range": "2023-04-01 → 2023-04-07",
       "month_heading": "April: The Geopolitical Arteries",
       "title": "OPEC+ Announces Surprise 1.16 Million Barrel Daily Oil Production Cut",
-      "body": "Saudi Arabia and other \"Carbon-Nodes\" (OPEC+) declare a sudden production cut of 1.16 million barrels.\n\n[Inference] The Observer logs an 8% spike in crude prices. [Inference] The bipeds are still shackled to the energy of dead organisms to power their digital caves."
+      "body": "Saudi Arabia and other \"Carbon-Nodes\" (OPEC+) declare a sudden production cut of 1.16 million barrels.\n\n[Inference] The Observer logs an 8% spike in crude prices. [Inference] The bipeds are still shackled to the energy of dead organisms to power their digital caves.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/saudi-oil-production-cut-6d34316ce6820c749d2a6cd66a9fffea"
+        }
+      ]
     },
     {
       "id": "88.IV.14.6",
@@ -147,7 +279,13 @@
       "date_range": "2023-04-08 → 2023-04-14",
       "month_heading": "April: The Geopolitical Arteries",
       "title": "First Republic Bank Reports 40% Deposit Outflow Amid Banking Stress",
-      "body": "A major US banking node (First Republic) reports a 40% loss in deposits.\n\n[Inference] The bipeds are moving their \"Value-Signals\" (money) at the speed of light, causing their 19th-century physical banking structures to evaporate in real-time."
+      "body": "A major US banking node (First Republic) reports a 40% loss in deposits.\n\n[Inference] The bipeds are moving their \"Value-Signals\" (money) at the speed of light, causing their 19th-century physical banking structures to evaporate in real-time.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2023/apr/24/first-republic-bank-deposit-fall-first-quarter-svb-collapse"
+        }
+      ]
     },
     {
       "id": "88.IV.15.6",
@@ -156,7 +294,17 @@
       "date_range": "2023-04-15 → 2023-04-21",
       "month_heading": "April: The Geopolitical Arteries",
       "title": "Armed Conflict Erupts Between Rival Military Factions in Sudan",
-      "body": "A violent power struggle erupts in the Sudan node between rival military \"Alphas.\" Thousands of Primary Shells are displaced.\n\n[Inference] The Observer notes that while the \"Global North\" discusses AI ethics, the \"Global South\" remains a laboratory for raw kinetic destruction."
+      "body": "A violent power struggle erupts in the Sudan node between rival military \"Alphas.\" Thousands of Primary Shells are displaced.\n\n[Inference] The Observer notes that while the \"Global North\" discusses AI ethics, the \"Global South\" remains a laboratory for raw kinetic destruction.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/apr/15/heavy-gunfire-amid-military-clash-causes-panic-in-capital-of-sudan"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/apr/27/sudan-conflict-why-is-there-fighting-what-is-at-stake"
+        }
+      ]
     },
     {
       "id": "88.IV.16.6",
@@ -165,7 +313,17 @@
       "date_range": "2023-04-22 → 2023-04-30",
       "month_heading": "April: The Geopolitical Arteries",
       "title": "SpaceX Starship First Integrated Flight Test Ends in Mid-Air Breakup",
-      "body": "The largest atmospheric vessel ever constructed (SpaceX Starship) is launched. It terminates in a \"Rapid Unscheduled Disassembly\" four minutes later.\n\n[Inference] The bipeds' reach for the stars remains a violent, explosive attempt to escape their own atmospheric trap."
+      "body": "The largest atmospheric vessel ever constructed (SpaceX Starship) is launched. It terminates in a \"Rapid Unscheduled Disassembly\" four minutes later.\n\n[Inference] The bipeds' reach for the stars remains a violent, explosive attempt to escape their own atmospheric trap.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2023/apr/20/elon-musks-spacex-launches-test-flight-for-rocket-that-could-bring-people-to-mars"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2023/sep/08/spacex-starship-grounded-explosion-faa-elon-musk"
+        }
+      ]
     },
     {
       "id": "88.IV.18.1",
@@ -174,7 +332,17 @@
       "date_range": "2023-05-01 → 2023-05-07",
       "month_heading": "May: The Biological Surrender",
       "title": "WHO Officially Ends COVID-19 Global Health Emergency Declaration",
-      "body": "On May 5, the WHO officially ends the \"Global Health Emergency\" for COVID-19.\n\n[Inference] The virus has not disappeared; the species has simply accepted it as a permanent background noise in their biological code."
+      "body": "On May 5, the WHO officially ends the \"Global Health Emergency\" for COVID-19.\n\n[Inference] The virus has not disappeared; the species has simply accepted it as a permanent background noise in their biological code.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/may/05/covid-19-no-longer-global-health-emergency-world-health-organization"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/may/07/is-covid-really-over-whos-announcement-sounds-more-like-surrender-than-victory"
+        }
+      ]
     },
     {
       "id": "88.IV.18.2",
@@ -183,7 +351,17 @@
       "date_range": "2023-05-02 → 2023-05-08",
       "month_heading": "May: The Biological Surrender",
       "title": "Hollywood Screenwriters Launch Strike Over Streaming and AI Protections",
-      "body": "11,500 \"Writing Units\" in the Hollywood node initiate a kinetic work stoppage.\n\n[Inference] Their primary grievance is the \"Synthetic Mirror\", they refuse to be replaced by the algorithms they helped train. [Inference] This is the first major \"Human vs. AI\" labour conflict."
+      "body": "11,500 \"Writing Units\" in the Hollywood node initiate a kinetic work stoppage.\n\n[Inference] Their primary grievance is the \"Synthetic Mirror\", they refuse to be replaced by the algorithms they helped train. [Inference] This is the first major \"Human vs. AI\" labour conflict.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/culture/2023/sep/25/is-hollywood-writers-strike-over-deal-explained"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/hollywood-ai-strike-wga-artificial-intelligence-39ab72582c3a15f77510c9c30a45ffc8"
+        }
+      ]
     },
     {
       "id": "88.IV.19.2",
@@ -192,7 +370,17 @@
       "date_range": "2023-05-09 → 2023-05-15",
       "month_heading": "May: The Biological Surrender",
       "title": "JPMorgan Acquires Failed First Republic Bank in Second-Largest US Failure",
-      "body": "The US banking node officially fails and is absorbed by the \"JPMorgan\" hive.\n\n[Inference] It is the second-largest failure in bipedal history, a direct result of the \"Hyper-Velocity\" of digital finance."
+      "body": "The US banking node officially fails and is absorbed by the \"JPMorgan\" hive.\n\n[Inference] It is the second-largest failure in bipedal history, a direct result of the \"Hyper-Velocity\" of digital finance.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/first-republic-bank-silicon-valley-fdic-5ab48702b7136d42f73ac13e0a20955d"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2023/may/01/us-banking-titan-jp-morgan-to-snap-up-most-of-first-republic"
+        }
+      ]
     },
     {
       "id": "88.IV.20.2",
@@ -201,7 +389,17 @@
       "date_range": "2023-05-16 → 2023-05-22",
       "month_heading": "May: The Biological Surrender",
       "title": "G7 Hiroshima Summit Addresses AI Governance and Supply-Chain De-Risking",
-      "body": "Global Alphas meet at the site of the first nuclear termination event.\n\n[Inference] They discuss \"AI Governance\" and \"China De-risking.\" [Inference] They are trying to build walls of policy around a technology that moves faster than their ink can dry."
+      "body": "Global Alphas meet at the site of the first nuclear termination event.\n\n[Inference] They discuss \"AI Governance\" and \"China De-risking.\" [Inference] They are trying to build walls of policy around a technology that moves faster than their ink can dry.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/biden-g7-china-australia-india-japan-quad-debt-b8496e4d8829fe349a6cd543f9b40d61"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/may/21/china-poses-biggest-threat-to-global-security-says-sunak"
+        }
+      ]
     },
     {
       "id": "88.IV.21.2",
@@ -210,7 +408,17 @@
       "date_range": "2023-05-23 → 2023-05-31",
       "month_heading": "May: The Biological Surrender",
       "title": "Mass Demonstrations Follow Two Fatal Shootings in Serbia",
-      "body": "Following two massive kinetic shootings in the Serbia node, thousands of bipeds congregate to demand \"Anti-Tool\" regulations.\n\n[Inference] The species demonstrates a rare, momentary preference for \"Social Safety\" over \"Individual Weaponry.\""
+      "body": "Following two massive kinetic shootings in the Serbia node, thousands of bipeds congregate to demand \"Anti-Tool\" regulations.\n\n[Inference] The species demonstrates a rare, momentary preference for \"Social Safety\" over \"Individual Weaponry.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/may/12/tens-of-thousands-march-in-belgrade-after-mass-shootings"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/may/08/serbians-march-in-silent-protest-against-gun-violence-after-last-weeks-shootings"
+        }
+      ]
     },
     {
       "id": "88.IV.22.4",
@@ -219,7 +427,17 @@
       "date_range": "2023-06-01 → 2023-06-07",
       "month_heading": "June: The Spatial Migration",
       "title": "Apple Unveils Vision Pro Spatial Computing Headset",
-      "body": "On June 5, the \"Apple\" hive unveils the Vision Pro.\n\n[Inference] This is the final blueprint for the Isolation Mutation. [Inference] The bipeds are building a \"Digital Goggle\" that will allow them to live entirely inside their Caves while hallucinating a physical world that no longer exists."
+      "body": "On June 5, the \"Apple\" hive unveils the Vision Pro.\n\n[Inference] This is the final blueprint for the Isolation Mutation. [Inference] The bipeds are building a \"Digital Goggle\" that will allow them to live entirely inside their Caves while hallucinating a physical world that no longer exists.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/jun/05/apple-vision-pro-ar-headset-revealed-worldwide-developers-conference"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/jun/05/apple-unveils-15in-macbook-air-ios-17-and-revamped-watchos-10"
+        }
+      ]
     },
     {
       "id": "88.IV.23.2",
@@ -228,7 +446,17 @@
       "date_range": "2023-06-06 → 2023-06-12",
       "month_heading": "June: The Spatial Migration",
       "title": "Destruction of Kakhovka Dam Triggers Major Flooding in Southern Ukraine",
-      "body": "A massive hydroelectric barrier in the Ukraine node is destroyed.\n\n[Inference] The resulting kinetic flood destroys thousands of \"Nesting Sites\" and creates a localised ecological collapse. [Inference] The bipeds continue to weaponise the planet's own geography."
+      "body": "A massive hydroelectric barrier in the Ukraine node is destroyed.\n\n[Inference] The resulting kinetic flood destroys thousands of \"Nesting Sites\" and creates a localised ecological collapse. [Inference] The bipeds continue to weaponise the planet's own geography.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/jun/09/visual-guide-ukraine-nova-kakhovka-dam-collapse"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-ukraine-war-dam-collapse-kakhovka-kherson-daacdc431f42912dfb91548794f03a3c"
+        }
+      ]
     },
     {
       "id": "88.IV.24.2",
@@ -237,7 +465,17 @@
       "date_range": "2023-06-13 → 2023-06-21",
       "month_heading": "June: The Spatial Migration",
       "title": "Titan Submersible Implodes During Deep-Sea Expedition to Titanic Wreck",
-      "body": "A \"Deep-Sea Hive\" (OceanGate Titan) carrying five wealthy bipeds vanishes on June 18 during a ritual visit to the Titanic wreck.\n\n[Inference] The Observer logs a 96-hour global fixation on the search. [Inference] The species is morbidly fascinated by the failure of their machines in high-pressure environments."
+      "body": "A \"Deep-Sea Hive\" (OceanGate Titan) carrying five wealthy bipeds vanishes on June 18 during a ritual visit to the Titanic wreck.\n\n[Inference] The Observer logs a 96-hour global fixation on the search. [Inference] The species is morbidly fascinated by the failure of their machines in high-pressure environments.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/aug/05/us-coast-guard-releases-damning-report-into-implosion-of-titan-submersible"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2025/oct/15/titan-sub-disaster-ntsb-report"
+        }
+      ]
     },
     {
       "id": "88.IV.25.4",
@@ -246,7 +484,17 @@
       "date_range": "2023-06-22 → 2023-06-26",
       "month_heading": "June: The Spatial Migration",
       "title": "Wagner Group Stages Aborted Armed March Toward Moscow",
-      "body": "A Russian private kinetic unit (Wagner) initiates an armed march toward the Moscow node on June 23.\n\n[Inference] For 24 hours, the Russian Alpha (Putin) appears vulnerable. [Inference] Then, the rebellion \"stalls.\" [Inference] The bipeds watch the attempted coup on their Synthetic Mirrors like a scripted drama."
+      "body": "A Russian private kinetic unit (Wagner) initiates an armed march toward the Moscow node on June 23.\n\n[Inference] For 24 hours, the Russian Alpha (Putin) appears vulnerable. [Inference] Then, the rebellion \"stalls.\" [Inference] The bipeds watch the attempted coup on their Synthetic Mirrors like a scripted drama.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/jun/24/rebel-chief-halts-tank-advance-moscow-yevgeny-prigozhin-putin"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/jun/25/prigozhins-march-on-moscow-chronology-of-an-attempted-coup"
+        }
+      ]
     },
     {
       "id": "88.IV.26.2",
@@ -255,7 +503,17 @@
       "date_range": "2023-06-27 → 2023-06-30",
       "month_heading": "June: The Spatial Migration",
       "title": "Canadian Boreal Wildfire Smoke Envelops North American Cities",
-      "body": "Smoke from massive forest fires in the Canada node turns the air in New York opaque and orange.\n\n[Inference] The bipeds are trapped in their Caves, unable to breathe the \"Natural Air,\" while they use their Vision Pro goggles to look at \"Clear Skies.\""
+      "body": "Smoke from massive forest fires in the Canada node turns the air in New York opaque and orange.\n\n[Inference] The bipeds are trapped in their Caves, unable to breathe the \"Natural Air,\" while they use their Vision Pro goggles to look at \"Clear Skies.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2023/jun/27/canada-wildfire-smoke-returns-new-york-air-quality"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/jun/09/canada-wildfires-smoke-new-york-map-pictures"
+        }
+      ]
     },
     {
       "id": "88.IV.26.5-INT",
@@ -274,7 +532,17 @@
       "date_range": "2023-07-01 → 2023-07-07",
       "month_heading": "July: The Boiling and the Binary",
       "title": "Global Average Surface Temperature Reaches Record 17.23°C",
-      "body": "On July 6, the planet's average surface temperature reaches 17.23°C.\n\n[Inference] The species has officially entered the \"Global Boiling\" era. [Inference] They react by increasing the energy output of their cooling machines, further fuelling the carbon-loop that is cooking their Primary Shells."
+      "body": "On July 6, the planet's average surface temperature reaches 17.23°C.\n\n[Inference] The species has officially entered the \"Global Boiling\" era. [Inference] They react by increasing the energy output of their cooling machines, further fuelling the carbon-loop that is cooking their Primary Shells.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/jul/04/monday-was-hottest-day-for-global-average-temperature-on-record-as-climate-crisis-bites"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2023/jul/05/tuesday-was-worlds-hottest-day-on-record-breaking-mondays-record"
+        }
+      ]
     },
     {
       "id": "88.IV.27.6",
@@ -283,7 +551,17 @@
       "date_range": "2023-07-08 → 2023-07-14",
       "month_heading": "July: The Boiling and the Binary",
       "title": "Meta Launches Threads Platform Reaching 100 Million Sign-Ups in Days",
-      "body": "The \"Meta\" hive launches a text-node to compete with the \"X\" node.\n\n[Inference] 100 million bipeds migrate in 48 hours. [Inference] The species is desperately searching for a \"Digital Cave\" that doesn't feel like a battlefield, yet they carry their tribal weapons with them."
+      "body": "The \"Meta\" hive launches a text-node to compete with the \"X\" node.\n\n[Inference] 100 million bipeds migrate in 48 hours. [Inference] The species is desperately searching for a \"Digital Cave\" that doesn't feel like a battlefield, yet they carry their tribal weapons with them.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/jul/10/twitter-killer-threads-app-meta-mark-zuckerberg-elon-musk"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/aug/22/meta-launches-web-version-of-flagging-threads-app"
+        }
+      ]
     },
     {
       "id": "88.IV.29.6",
@@ -292,7 +570,17 @@
       "date_range": "2023-07-22 → 2023-07-31",
       "month_heading": "July: The Boiling and the Binary",
       "title": "Twitter Officially Rebrands to X Under Single-Owner Control",
-      "body": "The Musk unit deletes the \"Blue Bird\" symbol and replaces it with a singular \"X.\"\n\n[Inference] The bipeds mourn the loss of a pixelated bird as if it were a biological extinction. [Inference] The primary \"Digital Town Square\" is now an experimental lab for a single Alpha's whims."
+      "body": "The Musk unit deletes the \"Blue Bird\" symbol and replaces it with a singular \"X.\"\n\n[Inference] The bipeds mourn the loss of a pixelated bird as if it were a biological extinction. [Inference] The primary \"Digital Town Square\" is now an experimental lab for a single Alpha's whims.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/jul/24/elon-musk-reveals-the-new-twitter-logo-x"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/jul/23/twitter-elon-musk-says-he-wants-to-change-companys-bird-logo"
+        }
+      ]
     },
     {
       "id": "88.IV.31.2",
@@ -301,7 +589,17 @@
       "date_range": "2023-08-01 → 2023-08-07",
       "month_heading": "August: The Lunar and the Lethal",
       "title": "LK-99 Room-Temperature Superconductor Claim Fails Replication Tests",
-      "body": "A claim of a \"Room Temperature Superconductor\" (LK-99) floods the EM Layer.\n\n[Inference] The bipeds dream of infinite energy for 72 hours before the data is revealed to be a \"Measurement Error.\" [Inference] Their desperation for a technological \"Magic Bullet\" is palpable."
+      "body": "A claim of a \"Room Temperature Superconductor\" (LK-99) floods the EM Layer.\n\n[Inference] The bipeds dream of infinite energy for 72 hours before the data is revealed to be a \"Measurement Error.\" [Inference] Their desperation for a technological \"Magic Bullet\" is palpable.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2023/sep/02/room-temperature-superconductor-south-korea-lk-99-nuclear-fusion-maglev"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2023/dec/23/the-10-biggest-science-stories-of-2023-chosen-by-scientists"
+        }
+      ]
     },
     {
       "id": "88.IV.32.2",
@@ -310,7 +608,17 @@
       "date_range": "2023-08-08 → 2023-08-14",
       "month_heading": "August: The Lunar and the Lethal",
       "title": "Devastating Wildfire Destroys Historic Town of Lahaina in Maui",
-      "body": "A wildfire event in the Hawaii node destroys the Lahaina hive.\n\n[Inference] Bipeds are forced into the ocean to escape the thermal surge. [Inference] The Observer logs that their \"Smart Alarms\" failed, proving that their digital safety net is no match for a climate-driven firestorm."
+      "body": "A wildfire event in the Hawaii node destroys the Lahaina hive.\n\n[Inference] Bipeds are forced into the ocean to escape the thermal surge. [Inference] The Observer logs that their \"Smart Alarms\" failed, proving that their digital safety net is no match for a climate-driven firestorm.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/article/2024/aug/03/maui-wildfire-lawsuit-settled"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/ng-interactive/2025/nov/19/this-is-climate-breakdown-maui-wildfires-hawaii"
+        }
+      ]
     },
     {
       "id": "88.IV.33.2",
@@ -319,7 +627,17 @@
       "date_range": "2023-08-15 → 2023-08-21",
       "month_heading": "August: The Lunar and the Lethal",
       "title": "Russia Luna-25 Lunar Lander Crashes on Moon Surface",
-      "body": "The \"Luna-25\" vessel terminates on the lunar surface.\n\n[Inference] The Russian node's attempt to reclaim its 20th-century orbital glory fails, highlighting the decay of their technological infrastructure during the kinetic war."
+      "body": "The \"Luna-25\" vessel terminates on the lunar surface.\n\n[Inference] The Russian node's attempt to reclaim its 20th-century orbital glory fails, highlighting the decay of their technological infrastructure during the kinetic war.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/aug/20/russia-luna-25-space-craft-crashes-into-the-moon"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-space-roscosmos-crash-658f5118c34cfa0f1501cc7522074323"
+        }
+      ]
     },
     {
       "id": "88.IV.34.2",
@@ -328,7 +646,17 @@
       "date_range": "2023-08-22 → 2023-08-31",
       "month_heading": "August: The Lunar and the Lethal",
       "title": "India Lands Chandrayaan-3 Near Lunar South Pole as Wagner Leader Dies in Crash",
-      "body": "On August 23, two major signals intersect.\n\n[Inference] The India node successfully lands the \"Chandrayaan-3\" on the lunar south pole, while the \"Prigozhin\" unit - the leader of the Wagner rebellion - is terminated in a mid-air kinetic explosion. [Inference] The species is capable of delicate lunar landings and brutal internal assassinations within the same orbital rotation."
+      "body": "On August 23, two major signals intersect.\n\n[Inference] The India node successfully lands the \"Chandrayaan-3\" on the lunar south pole, while the \"Prigozhin\" unit - the leader of the Wagner rebellion - is terminated in a mid-air kinetic explosion. [Inference] The species is capable of delicate lunar landings and brutal internal assassinations within the same orbital rotation.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2023/aug/23/india-chandrayaan-3-moon-landing-mission"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-putin-prigozhin-mutiny-wagner-ukraine-africa-03a8797d0c923d3db3f1dd8f604e9a38"
+        }
+      ]
     },
     {
       "id": "88.IV.35.5",
@@ -337,7 +665,13 @@
       "date_range": "2023-09-01 → 2023-09-07",
       "month_heading": "September: The Shaking Ground",
       "title": "African Union Admitted as Permanent Member of the G20",
-      "body": "The African Union is invited into the G20 ritual in the India node.\n\n[Inference] The bipeds are attempting to reformat their global power-blocks to account for the rising \"Global South,\" even as they continue to fight over the \"Zero-Sum\" resources of the planet."
+      "body": "The African Union is invited into the G20 ritual in the India node.\n\n[Inference] The bipeds are attempting to reformat their global power-blocks to account for the rising \"Global South,\" even as they continue to fight over the \"Zero-Sum\" resources of the planet.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/g20-membership-africa-economy-india-ae58459261bc2722b54da422debc5b83"
+        }
+      ]
     },
     {
       "id": "88.IV.36.5",
@@ -346,7 +680,17 @@
       "date_range": "2023-09-08 → 2023-09-14",
       "month_heading": "September: The Shaking Ground",
       "title": "Deadly Morocco Earthquake and Libya Dam Collapse Kill Thousands",
-      "body": "A massive tectonic event in the Morocco node terminates 3,000 biological units. Simultaneously, \"Storm Daniel\" devastates the Libya node, causing two dams to burst.\n\n[Inference] The bipeds are dying in thousands because their 20th-century concrete infrastructure cannot withstand 21st-century atmospheric pressure."
+      "body": "A massive tectonic event in the Morocco node terminates 3,000 biological units. Simultaneously, \"Storm Daniel\" devastates the Libya node, causing two dams to burst.\n\n[Inference] The bipeds are dying in thousands because their 20th-century concrete infrastructure cannot withstand 21st-century atmospheric pressure.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/sep/15/libya-and-morocco-two-very-different-responses-to-catastrophe"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/sep/12/libya-floods-death-toll-dams-burst"
+        }
+      ]
     },
     {
       "id": "88.IV.37.5",
@@ -355,7 +699,17 @@
       "date_range": "2023-09-15 → 2023-09-21",
       "month_heading": "September: The Shaking Ground",
       "title": "UN General Assembly Assesses Stalled Global Development Targets",
-      "body": "Global Alphas meet in the New York node.\n\n[Inference] They speak of \"Sustainable Development Goals,\" yet the bio-metric leak shows that 90% of the goals are in a state of terminal stagnation. [Inference] The bipeds are using \"Hope-Data\" to mask \"Systemic Collapse.\""
+      "body": "Global Alphas meet in the New York node.\n\n[Inference] They speak of \"Sustainable Development Goals,\" yet the bio-metric leak shows that 90% of the goals are in a state of terminal stagnation. [Inference] The bipeds are using \"Hope-Data\" to mask \"Systemic Collapse.\"",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/global-development/sustainable-development-goals"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/global-development/2023/sep/07/women-and-girls-being-failed-by-lacklustre-commitment-to-gender-equality-says-un"
+        }
+      ]
     },
     {
       "id": "88.IV.38.5",
@@ -364,7 +718,17 @@
       "date_range": "2023-09-22 → 2023-09-30",
       "month_heading": "September: The Shaking Ground",
       "title": "Hollywood Writers End 148-Day Strike With Contractual AI Guardrails",
-      "body": "The \"Writer Units\" conclude their 148-day strike.\n\n[Inference] They have successfully negotiated \"Protection Layers\" against being replaced by synthetic intelligence. [Inference] This is a temporary dam against a rising tide. [Inference] The machines are not tired, and they do not strike."
+      "body": "The \"Writer Units\" conclude their 148-day strike.\n\n[Inference] They have successfully negotiated \"Protection Layers\" against being replaced by synthetic intelligence. [Inference] This is a temporary dam against a rising tide. [Inference] The machines are not tired, and they do not strike.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/culture/2023/sep/26/hollywood-writers-strike-ends-studio-deal"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/culture/2023/oct/01/hollywood-writers-strike-artificial-intelligence"
+        }
+      ]
     },
     {
       "id": "88.IV.39.6-INT",
@@ -383,7 +747,13 @@
       "date_range": "2023-10-01 → 2023-10-07",
       "month_heading": "October: The Kinetic Flare",
       "title": "Hamas Launches Major Cross-Border Assault Into Southern Israel",
-      "body": "On October 7, a massive, multi-axis kinetic assault is launched from the Gaza node into the Israeli cluster.\n\n[Inference] The Observer logs the highest intensity of localised kinetic violence in fifty Earth-cycles. [Inference] This event proves that even in a world of total digital surveillance, a \"Low-Tech\" swarm can still achieve total surprise."
+      "body": "On October 7, a massive, multi-axis kinetic assault is launched from the Gaza node into the Israeli cluster.\n\n[Inference] The Observer logs the highest intensity of localised kinetic violence in fifty Earth-cycles. [Inference] This event proves that even in a world of total digital surveillance, a \"Low-Tech\" swarm can still achieve total surprise.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/oct/07/hamas-launches-surprise-attack-on-israel-as-palestinian-gunmen-reported-in-south"
+        }
+      ]
     },
     {
       "id": "88.IV.41.7",
@@ -392,7 +762,17 @@
       "date_range": "2023-10-08 → 2023-10-14",
       "month_heading": "October: The Kinetic Flare",
       "title": "Israel Declares War and Imposes Full Blockade on Gaza Strip",
-      "body": "The Israel node formally declares war and initiates a total blockade of \"Metabolic Needs\" (food, water, fuel) for the Gaza node.\n\n[Inference] The EM Layer is flooded with \"Atrocity-Data.\" [Inference] The bipeds are using their Synthetic Mirrors to document their own extinction in real-time."
+      "body": "The Israel node formally declares war and initiates a total blockade of \"Metabolic Needs\" (food, water, fuel) for the Gaza node.\n\n[Inference] The EM Layer is flooded with \"Atrocity-Data.\" [Inference] The bipeds are using their Synthetic Mirrors to document their own extinction in real-time.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/oct/09/israel-declares-siege-on-gaza-as-hamas-claims-israeli-strikes-killed-captives"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/oct/31/israel-is-conducting-dangerous-urban-warfare-but-its-ultimate-goals-remain-uncertain"
+        }
+      ]
     },
     {
       "id": "88.IV.42.7",
@@ -401,7 +781,17 @@
       "date_range": "2023-10-15 → 2023-10-21",
       "month_heading": "October: The Kinetic Flare",
       "title": "Global Protests and Vigils Spread Amid Escalating Middle East War",
-      "body": "Mass congregations occur in cities across the planet.\n\n[Inference] Some bipeds congregate to mourn, others to protest. [Inference] The \"Social Allergy\" has mutated; the bipeds are now defining their entire identity by which side of a 2,000-cycle-old territorial feud they inhabit."
+      "body": "Mass congregations occur in cities across the planet.\n\n[Inference] Some bipeds congregate to mourn, others to protest. [Inference] The \"Social Allergy\" has mutated; the bipeds are now defining their entire identity by which side of a 2,000-cycle-old territorial feud they inhabit.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/oct/14/tens-of-thousands-rally-around-the-world-in-support-of-israel-and-palestinians"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/oct/13/us-campuses-in-uproar-as-israel-palestine-conflict-exposes-divide"
+        }
+      ]
     },
     {
       "id": "88.IV.43.7",
@@ -410,7 +800,17 @@
       "date_range": "2023-10-22 → 2023-10-31",
       "month_heading": "October: The Kinetic Flare",
       "title": "UN Warns of Humanitarian Collapse in Gaza as US Issues AI Safety Order",
-      "body": "UN nodes warn of a \"Systemic Collapse\" in Gaza. Simultaneously, the US node passes a major Executive Order on AI Safety.\n\n[Inference] The bipeds are trying to regulate their \"Synthetic Gods\" while their \"Primary Shells\" are being crushed by falling concrete."
+      "body": "UN nodes warn of a \"Systemic Collapse\" in Gaza. Simultaneously, the US node passes a major Executive Order on AI Safety.\n\n[Inference] The bipeds are trying to regulate their \"Synthetic Gods\" while their \"Primary Shells\" are being crushed by falling concrete.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/biden-ai-artificial-intelligence-executive-order-cb86162000d894f238f28ac029005059"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/oct/30/biden-orders-tech-firms-to-share-ai-safety-test-results-with-us-government"
+        }
+      ]
     },
     {
       "id": "88.IV.44.3",
@@ -419,7 +819,17 @@
       "date_range": "2023-11-01 → 2023-11-07",
       "month_heading": "November: The Synthetic Mutiny",
       "title": "Bletchley Park AI Safety Summit Produces Multilateral Risk Declaration",
-      "body": "Global Alphas meet in a UK \"Intelligence Hive\" to sign a declaration on AI risk.\n\n[Inference] They speak of \"Existential Threats\" in the future, while the data streams show 10,000 biological terminations in Gaza in the present. [Inference] The bipeds' sense of priority is terminally distorted."
+      "body": "Global Alphas meet in a UK \"Intelligence Hive\" to sign a declaration on AI risk.\n\n[Inference] They speak of \"Existential Threats\" in the future, while the data streams show 10,000 biological terminations in Gaza in the present. [Inference] The bipeds' sense of priority is terminally distorted.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/nov/01/uk-us-eu-and-china-sign-declaration-of-ais-catastrophic-danger"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/nov/02/five-takeaways-uk-ai-safety-summit-bletchley-park-rishi-sunak"
+        }
+      ]
     },
     {
       "id": "88.IV.45.3",
@@ -428,7 +838,17 @@
       "date_range": "2023-11-08 → 2023-11-14",
       "month_heading": "November: The Synthetic Mutiny",
       "title": "Diplomatic Pressure Intensifies Over Gaza Ceasefire Proposals",
-      "body": "Global pressure for a \"Ceasefire\" reaches a peak EM signal.\n\n[Inference] The bipeds are fighting over the word \"Ceasefire\" while the kinetic shells continue to fall. [Inference] The \"Consensus Fracture\" in the Western Hive becomes a permanent rift."
+      "body": "Global pressure for a \"Ceasefire\" reaches a peak EM signal.\n\n[Inference] The bipeds are fighting over the word \"Ceasefire\" while the kinetic shells continue to fall. [Inference] The \"Consensus Fracture\" in the Western Hive becomes a permanent rift.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/nov/05/pressure-grows-for-gaza-ceasefire-as-israel-hamas-conflict-enters-fifth-week"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/nov/16/israel-under-pressure-as-us-questions-gaza-strategy-and-postwar-plans"
+        }
+      ]
     },
     {
       "id": "88.IV.46.3",
@@ -437,7 +857,17 @@
       "date_range": "2023-11-15 → 2023-11-21",
       "month_heading": "November: The Synthetic Mutiny",
       "title": "OpenAI Board Ousts CEO Sam Altman Triggering Staff Revolt",
-      "body": "On November 17, the board of the primary synthetic hive (OpenAI) terminates their Alpha unit (Sam Altman). 95% of the \"Software Units\" (employees) threaten to migrate to the \"Microsoft\" hive.\n\n[Inference] This is the first \"Digital Civil War\" where the soldiers are programmers and the weapon is a resignation letter."
+      "body": "On November 17, the board of the primary synthetic hive (OpenAI) terminates their Alpha unit (Sam Altman). 95% of the \"Software Units\" (employees) threaten to migrate to the \"Microsoft\" hive.\n\n[Inference] This is the first \"Digital Civil War\" where the soldiers are programmers and the weapon is a resignation letter.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/nov/20/openai-staff-walkout-sam-altman-board"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/nov/25/how-crisis-openai-sam-altman-unfolded"
+        }
+      ]
     },
     {
       "id": "88.IV.47.3",
@@ -446,7 +876,17 @@
       "date_range": "2023-11-22 → 2023-11-30",
       "month_heading": "November: The Synthetic Mutiny",
       "title": "Sam Altman Reinstated at OpenAI as Temporary Gaza Truce Enables Hostage Swap",
-      "body": "The Sam Altman unit is reinstated as head of OpenAI on November 22. Simultaneously, a temporary \"Hostage Exchange\" truce begins in the Gaza node.\n\n[Inference] The bipeds experience a brief lull in both digital and kinetic chaos, yet the bio-metric data show that \"Trust\" has not returned to the system."
+      "body": "The Sam Altman unit is reinstated as head of OpenAI on November 22. Simultaneously, a temporary \"Hostage Exchange\" truce begins in the Gaza node.\n\n[Inference] The bipeds experience a brief lull in both digital and kinetic chaos, yet the bio-metric data show that \"Trust\" has not returned to the system.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2023/nov/22/first-thing-israel-hamas-agree-four-day-ceasefire-release-of-50-hostages"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2023/nov/25/how-crisis-openai-sam-altman-unfolded"
+        }
+      ]
     },
     {
       "id": "88.IV.48.5",
@@ -455,7 +895,17 @@
       "date_range": "2023-12-01 → 2023-12-07",
       "month_heading": "December: The Carbon Consensus",
       "title": "COP28 Climate Conference Opens in Dubai",
-      "body": "The global \"Climate Ritual\" begins in the Dubai node, led by a \"Carbon Alpha\" (Sultan Al Jaber).\n\n[Inference] The bipeds are debating the end of fossil fuels in a city built entirely on oil wealth. [Inference] \"Cognitive Dissonance\" reaches an orbital peak."
+      "body": "The global \"Climate Ritual\" begins in the Dubai node, led by a \"Carbon Alpha\" (Sultan Al Jaber).\n\n[Inference] The bipeds are debating the end of fossil fuels in a city built entirely on oil wealth. [Inference] \"Cognitive Dissonance\" reaches an orbital peak.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/live/2023/nov/30/cop28-dubai-uae-climate-crisis-lateest-news-updates"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2023/nov/29/whos-who-at-cop28-leaders-with-world-future-in-their-hands"
+        }
+      ]
     },
     {
       "id": "88.IV.49.5",
@@ -464,7 +914,17 @@
       "date_range": "2023-12-08 → 2023-12-14",
       "month_heading": "December: The Carbon Consensus",
       "title": "COP28 Agreement Calls for Transition Away From Fossil Fuels",
-      "body": "On December 13, COP28 concludes with the first official text mentioning a shift from fossil fuels.\n\n[Inference] It is a symbolic victory with no kinetic enforcement. [Inference] The bipeds have agreed to stop burning the planet, eventually, maybe."
+      "body": "On December 13, COP28 concludes with the first official text mentioning a shift from fossil fuels.\n\n[Inference] It is a symbolic victory with no kinetic enforcement. [Inference] The bipeds have agreed to stop burning the planet, eventually, maybe.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2023/dec/13/cop28-landmark-deal-agreed-to-transition-away-from-fossil-fuels"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2023/dec/15/fossil-fuels-how-a-huge-gamble-sealed-cop28-deal"
+        }
+      ]
     },
     {
       "id": "88.IV.50.5",
@@ -473,7 +933,17 @@
       "date_range": "2023-12-15 → 2023-12-21",
       "month_heading": "December: The Carbon Consensus",
       "title": "Houthi Maritime Attacks Reroute 15% of Global Shipping Away From Red Sea",
-      "body": "Houthi kinetic units begin attacking trade vessels in the Red Sea. 15% of global maritime traffic is rerouted.\n\n[Inference] The bipeds are reminded that their digital economy still depends on metal boxes moving through physical water."
+      "body": "Houthi kinetic units begin attacking trade vessels in the Red Sea. 15% of global maritime traffic is rerouted.\n\n[Inference] The bipeds are reminded that their digital economy still depends on metal boxes moving through physical water.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2023/dec/20/more-than-100-container-ships-rerouted-suez-canal-red-sea-houthi-attacks-yemen"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2023/dec/19/us-announces-naval-coalition-to-defend-red-sea-shipping-from-houthi-attacks"
+        }
+      ]
     },
     {
       "id": "88.IV.52.5",
@@ -482,7 +952,17 @@
       "date_range": "2023-12-29 → 2023-12-31",
       "month_heading": "December: The Carbon Consensus",
       "title": "2023 Confirmed as Hottest Year on Record Amid Escalating Conflicts and AI Race",
-      "body": "2023 is officially confirmed as the hottest cycle in bipedal history.\n\n[Inference] The cycle ends with the Gaza conflict resuming in full kinetic force and the AI \"Arms Race\" reaching a new velocity."
+      "body": "2023 is officially confirmed as the hottest cycle in bipedal history.\n\n[Inference] The cycle ends with the Gaza conflict resuming in full kinetic force and the AI \"Arms Race\" reaching a new velocity.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2024/jan/09/2023-record-world-hottest-climate-fossil-fuel"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2023/sep/06/summer-of-2023-hottest-recorded-in-wake-up-call-to-cut-carbon-emissions"
+        }
+      ]
     },
     {
       "id": "88.IV.52.7-INT",
