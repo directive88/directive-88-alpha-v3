@@ -21,7 +21,7 @@ async function sendWelcomeEmail(env, toEmail, token) {
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey) return { sent: false, reason: "RESEND_API_KEY not configured" };
 
-  const fromAddress = env.EMAIL_FROM || "Observer Unit 11-Gamma <dispatch@directive88.org>";
+  const fromAddress = env.EMAIL_FROM || "Observer Unit 11-Gamma <dispatch@relay.directive88.org>";
   const unsubUrl = `${SITE_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`;
 
   const textBody = [

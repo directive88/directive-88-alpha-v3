@@ -26,7 +26,7 @@ ARCHIVE_INDEX_PATH = BASE_DIR / "site" / "archive-index.json"
 ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive88.org"
-DEFAULT_FROM = "Observer Unit 11-Gamma <dispatch@directive88.org>"
+DEFAULT_FROM = "Observer Unit 11-Gamma <dispatch@relay.directive88.org>"
 
 
 def load_local_env(env_path: Path) -> None:
