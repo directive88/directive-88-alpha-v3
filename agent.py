@@ -2516,9 +2516,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER GLOBAL NEWS ARCHIVE (2019–PRESENT)</title>
-  <meta name="description" content="Objective planetary world news and clinical anthropological analysis by Observer Unit 11-Gamma, archived continuously from December 2019 to present.">
+  <meta name="description" content="Intercepted from high orbit above Sol-3: a silent non-terrestrial observer tracks real daily world events, separating verified surface dispatches from cold [Inference]. Continuous archive since December 2019.">
   <meta property="og:title" content="Directive 88-Alpha // Exo-Observer Global News Archive">
-  <meta property="og:description" content="Continuous objective global news archive and weekly Observer Internal Logs from Anomaly-19 (Dec 2019) to present.">
+  <meta property="og:description" content="Intercepted from high orbit above Sol-3: a silent non-terrestrial observer tracks real daily world events, separating verified surface dispatches from cold [Inference]. Continuous archive since December 2019.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
@@ -4175,7 +4175,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
-      <p class="station-subtitle">Daily world news reported by an orbiting alien anthropologist — verified facts from 29 global outlets separated from clinical <span class="inference-tag">[Inference]</span>, archived continuously since December 2019.</p>
+      <p class="station-subtitle">Intercepted from high orbit above Sol-3: a silent non-terrestrial observer tracks real daily world events, separating verified surface dispatches from cold <span class="inference-tag">[Inference]</span>. Continuous record active since December 2019.</p>
       <div class="telemetry-strip">
         <span>Epoch: <strong>{{CURRENT_EPOCH}}</strong></span>
         <span>Quarter: <strong>{{CURRENT_QUARTER}}</strong></span>
