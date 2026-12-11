@@ -244,15 +244,30 @@ Incoming Raw Planetary Signals:
 {signals_block}
 
 Task Instructions:
-1. Novelty Gate: First check whether ANY genuinely significant new global development exists in the Incoming Raw Planetary Signals that has NOT already been covered in Recent Intercepts Already Logged. If every major world-news story in the feed pool is already covered and only trivial, local, sports, celebrity, or duplicate angles remain, output strictly `SKIP: <brief 5-12 word reason>` and nothing else.
-2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. Prioritise major developments corroborated across multiple international outlets (or a landmark scientific, macroeconomic, climate, or spaceflight event) with genuine global impact. NEVER merge two unrelated stories, regions, or domains into one intercept. Vary regions and domains naturally across successive runs.
+1. Novelty Gate (Strict): First check whether a genuinely high-significance global development exists in the Incoming Raw Planetary Signals that has NOT already been covered in Recent Intercepts Already Logged. Strongly prefer events corroborated by 2+ international outlets (or unmistakable landmark scientific, economic, climate, or spaceflight developments). If only minor updates, routine commentary, local/sports/celebrity items, or already-covered angles remain, output strictly `SKIP: <brief 5-12 word reason>` and nothing else so the archive stays high-signal (roughly 3 to 6 entries per day).
+2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. NEVER merge two unrelated stories, regions, or domains into one intercept. Vary regions and domains naturally across successive runs.
 3. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused exclusively on this single event>`, followed by a blank line. NEVER splice two separate events with "as", "while", or "and" (for example, never write "<Event A> as <Unrelated Event B>").
-4. Write a Field Intercept strictly between 125 and 175 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
+4. Write a Field Intercept strictly between 110 and 160 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
    - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Stay strictly on this ONE event: NEVER use pivot words such as "Separately,", "Simultaneously,", "Concurrently,", "Meanwhile,", "Elsewhere,", or "In separate developments,". Use at most ONE archive taxonomy term across the entire intercept, and ONLY when it genuinely sharpens the observation (never force "Hardened Hive" as a clumsy replacement for a country name).
-   - Paragraph 2: Deliver a crisp, deadpan anthropological causal assessment identifying the underlying strategic, economic, or institutional incentive behind this same single event. EVERY sentence in Paragraph 2 MUST begin with `[Inference] `. Write directly and concretely: NEVER use repetitive boilerplate such as "the highest-likelihood explanation is", "the highest-likelihood driver is", "weighs competing strategic incentives", or "highlights ongoing friction".
+   - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Write 2 crisp, concrete sentences diagnosing the specific strategic, economic, or institutional mechanism behind this event (name real levers like tariffs, debt yields, coalition votes, energy chokepoints, or grid capacity). NEVER use vague abstract filler or boilerplate such as "protracted institutional friction", "systemic exposure", "cascading disruption", "the highest-likelihood explanation is", "weighs competing strategic incentives", or "highlights ongoing friction".
 5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`. Every URL in Verified Signals MUST report on this SAME single event.
 6. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
+
+
+def _collapse_repeated_inference_tags(text: str) -> str:
+    """Keep a single leading [Inference] tag per inference paragraph for cleaner reading."""
+    blocks = re.split(r"(\n\s*\n)", text)
+    out: list[str] = []
+    for block in blocks:
+        stripped = block.strip()
+        if stripped.startswith("[Inference]"):
+            rest = stripped[len("[Inference]") :].strip()
+            rest = re.sub(r"\s*\[Inference\]\s*", " ", rest).strip()
+            out.append(f"[Inference] {rest}")
+        else:
+            out.append(block)
+    return "".join(out)
 
 
 def sanitise_output(text: str) -> str:
@@ -274,6 +289,7 @@ def sanitise_output(text: str) -> str:
         lambda m: clean_signal_url(m.group(1)),
         cleaned,
     )
+    cleaned = _collapse_repeated_inference_tags(cleaned)
     cleaned = re.sub(r" {2,}", " ", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
@@ -289,7 +305,7 @@ def parse_skip_response(text: str) -> str | None:
 
 
 def _detect_merged_story(text: str) -> str | None:
-    """Detect whether a generated Field Intercept accidentally spliced two unrelated stories."""
+    """Detect whether a generated Field Intercept spliced two stories or omitted sourced facts in P1."""
     body_only = re.split(r"(?im)^Verified Signals\s*:", text, maxsplit=1)[0].strip()
     hl_match = re.search(r"(?im)^Headline:\s*(.+)$", body_only)
     headline = hl_match.group(1).strip() if hl_match else ""
@@ -325,6 +341,21 @@ def _detect_merged_story(text: str) -> str | None:
         )
         if len(right_words) >= 4 and not role_prefix and not role_verb:
             return f"Headline appears to splice two events with 'as': {headline}"
+
+    # 4. Guard against weak fallback Paragraph 1 that skips naming any cited outlet
+    if p1 and not p1.startswith("[Inference]"):
+        sig_split = re.split(r"(?im)^Verified Signals\s*:", text, maxsplit=1)
+        if len(sig_split) == 2:
+            outlets = [
+                re.sub(r"\s*\([^)]*\)\s*", "", m.group(1)).strip()
+                for m in re.finditer(r"(?m)^[-*•]\s*([^:\n]+?)\s*:\s*https?://", sig_split[1])
+            ]
+            if outlets and not any(
+                (o.lower() in p1.lower() or o.split()[0].lower() in p1.lower())
+                for o in outlets
+                if len(o) >= 2
+            ):
+                return "Paragraph 1 does not name any corroborating outlet from Verified Signals."
 
     return None
 
@@ -653,6 +684,11 @@ def format_intercept_body_html(full_text: str, enable_tooltips: bool = False) ->
             parts.append("</div>")
         else:
             joined = " ".join(lines)
+            is_inference_para = joined.startswith("[Inference]")
+            if is_inference_para:
+                rest = joined[len("[Inference]") :].strip()
+                rest = re.sub(r"\s*\[Inference\]\s*", " ", rest).strip()
+                joined = f"[Inference] {rest}"
             if enable_tooltips:
                 highlighted = "".join(
                     '<span class="inference-tag">[Inference]</span>'
@@ -666,7 +702,6 @@ def format_intercept_body_html(full_text: str, enable_tooltips: bool = False) ->
                     "[Inference]",
                     '<span class="inference-tag">[Inference]</span>',
                 )
-            is_inference_para = joined.startswith("[Inference]")
             cls = "intercept-para inference-para" if is_inference_para else "intercept-para"
             parts.append(f'<p class="{cls}">{highlighted}</p>')
 
@@ -1108,7 +1143,7 @@ def load_all_live_intercepts(
                 "month_heading": month_heading,
                 "status": "",
                 "title": headline,
-                "body": body_clean,
+                "body": _collapse_repeated_inference_tags(body_clean),
                 "signals": signals,
                 "tags": detect_taxonomy_tags(content_corpus),
                 "topics": detect_topics(content_corpus),
@@ -1535,6 +1570,15 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
             kind = str(item.get("kind", "historical"))
             date_range = str(item.get("date_range", date_str))
             status = str(item.get("status", "")).strip()
+            raw_signals = item.get("signals") or []
+            cleaned_signals: list[dict[str, str]] = []
+            for sig in raw_signals:
+                if not isinstance(sig, dict):
+                    continue
+                outlet = str(sig.get("outlet", "")).strip()
+                url = clean_signal_url(str(sig.get("url", "")).strip())
+                if outlet and url:
+                    cleaned_signals.append({"outlet": outlet, "url": url})
             content_corpus = f"{title} {status} {body}"
 
             entries.append(
@@ -1551,8 +1595,8 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
                     "month_heading": month_heading,
                     "status": status,
                     "title": title,
-                    "body": body,
-                    "signals": [],
+                    "body": _collapse_repeated_inference_tags(body),
+                    "signals": cleaned_signals,
                     "tags": detect_taxonomy_tags(content_corpus),
                     "topics": detect_topics(content_corpus),
                 }
@@ -5438,20 +5482,28 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <footer class="station-footer">
       <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="./rss.html">RSS 2.0 Feed</a> · CONTINUOUS ARCHIVE (2019–PRESENT)</span>
+      <span><a href="./rss.html">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
 
   <div id="glossary-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
     <div class="glossary-modal">
       <div class="glossary-modal-header">
-        <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Glossary &amp; Naming Protocol</h2>
+        <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Methodology, Protocol &amp; Glossary</h2>
         <button type="button" id="close-glossary-btn" class="internal-log-toggle">Close (Esc)</button>
       </div>
       <p class="glossary-intro">
-        Observer Unit 11-Gamma documents daily global events with clinical detachment, separating empirical facts from causal <span class="inference-tag">[Inference]</span>.
-        Every entry uses the orbital coordinate format <strong>88.(Epoch).(Week 01–52).(Day 1–7)</strong> (for example, <strong>88.VII.49.3</strong> = Epoch VII / 2026, Week 49, Day 3 / Wednesday; <strong>-INT</strong> denotes an Observer Internal Log).
+        Directive 88-Alpha is an independent, ad-free, zero-tracker news experiment designed to strip outrage framing out of world news.
+        Every dossier strictly separates sourced empirical reporting (Paragraph 1) from detached causal <span class="inference-tag">[Inference]</span> (Paragraph 2), indexed by orbital coordinate <strong>88.(Epoch).(Week 01–52).(Day 1–7)</strong> (<strong>-INT</strong> = Weekly/Quarterly Internal Log, <strong>-DIG</strong> = Daily Digest).
       </p>
+      <div class="glossary-item" style="margin-bottom:1rem;border-left:2px solid var(--accent);">
+        <div class="glossary-term" style="margin-bottom:0.35rem;">How It Works (Transparency &amp; Provenance)</div>
+        <div class="glossary-desc" style="display:flex;flex-direction:column;gap:0.45rem;">
+          <span><strong>Live Telemetry (Dec 2026–Present):</strong> Runs every 2 hours via GitHub Actions across 29 global English RSS feeds (Europe, Americas, Asia-Pacific, Middle East, Africa, markets, science, and climate). An editorial <code>SKIP</code> novelty gate refuses low-signal cycles so only genuinely major global developments are logged.</span>
+          <span><strong>Curated Historical Baseline (Dec 2019–Nov 2026):</strong> Compiled retrospectively as searchable planetary context from COVID-19 onset to present, linking each milestone to verified public reporting and primary agency records.</span>
+          <span><strong>Inspect Everything:</strong> The complete static builder, 29-feed list, and exact system prompt are public at <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer" style="color:var(--link);">github.com/directive88/directive-88-alpha-v3</a> (<a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/observer_protocol.md" target="_blank" rel="noopener noreferrer" style="color:var(--link);">observer_protocol.md</a>).</span>
+        </div>
+      </div>
       <div class="glossary-grid">
         <div class="glossary-item">
           <div class="glossary-term">The Primary Shell</div>

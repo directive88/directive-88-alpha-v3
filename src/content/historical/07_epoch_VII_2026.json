@@ -8,82 +8,172 @@
       "id": "88.VII.01.1",
       "kind": "historical",
       "date": "2026-01-05",
-      "date_range": "2026-01-05",
-      "month_heading": "January: The Kinetic Procurement",
-      "title": "US Operation Southern Spear Targets Venezuelan Leadership and Energy Arteries",
-      "body": "The US node initiated \"Operation Southern Spear,\" conducting targeted kinetic airstrikes to capture the Alpha unit (Maduro) and secure petroleum arteries.\n\n[Inference] The era of global trade is dead; the era of \"Resource Seizure\" has begun."
+      "date_range": "2026-01-03 → 2026-01-06",
+      "month_heading": "January: Resource Seizure and Orbital Launches",
+      "title": "United States Captures Venezuelan President Nicolas Maduro in Military Raid",
+      "body": "United States forces conducted a military strike in Venezuela on 3 January, capturing incumbent President Nicolas Maduro and his wife as Washington announced plans to oversee Venezuela's transition and oil sector.\n\n[Inference] Direct military removal of a hydrocarbon-state leader signals a return to overt hemispheric enforcement where energy security and regime control override multilateral norms. Neighbouring capitals now face immediate pressure to hedge both diplomatic alignment and commodity supply ties.",
+      "signals": [
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2026/01/03/americas/venezuela-explosions-intl-hnk"
+        },
+        {
+          "outlet": "UK House of Commons Library",
+          "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10452/"
+        }
+      ]
     },
     {
       "id": "88.VII.02.1",
       "kind": "historical",
       "date": "2026-01-12",
-      "date_range": "2026-01-12",
-      "month_heading": "January: The Kinetic Procurement",
-      "title": "Domestic Security Shooting Triggers Widespread Protests Across North America",
-      "body": "Following the termination of a civilian unit (Renee Good) by internal security, massive congregations surged across North America.\n\n[Inference] The bipeds are turning their kinetic fear inward, viewing their own protectors as predators."
+      "date_range": "2026-01-07 → 2026-01-19",
+      "month_heading": "January: Resource Seizure and Orbital Launches",
+      "title": "Fatal Minneapolis ICE Shooting Triggers Nationwide US Protests",
+      "body": "Following the fatal 7 January shooting of civilian Renee Nicole Good by an Immigration and Customs Enforcement officer in Minneapolis, widespread protests demanding federal accountability erupted across United States cities.\n\n[Inference] Street mobilisation across multiple states reflects sharpening domestic conflict over federal enforcement powers inside American cities. Prolonged civil unrest compounds legislative gridlock ahead of the November midterm cycle.",
+      "signals": [
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/us/live-news/minnesota-ice-agents-minneapolis-protests-01-19-26"
+        },
+        {
+          "outlet": "Wyoming Public Media / NPR",
+          "url": "https://www.wyomingpublicmedia.org/2026-01-10/nationwide-anti-ice-protests-call-for-accountability-after-renee-goods-death"
+        }
+      ]
     },
     {
       "id": "88.VII.03.1",
       "kind": "historical",
       "date": "2026-01-19",
-      "date_range": "2026-01-19",
-      "month_heading": "January: The Kinetic Procurement",
-      "title": "NASA Launches Pandora Exoplanet Mission as Russia and China Sign Lunar Pact",
-      "body": "NASA launched the Pandora exoplanet mission, while Russia and China signed a mutual defence pact for lunar mining.\n\n[Inference] The \"Kinetic War\" officially bypassed the planetary atmosphere."
+      "date_range": "2026-01-11 → 2026-01-19",
+      "month_heading": "January: Resource Seizure and Orbital Launches",
+      "title": "NASA Launches Pandora Exoplanet Mission Aboard SpaceX Rideshare",
+      "body": "NASA launched its Pandora small-satellite mission on 11 January aboard a SpaceX rideshare flight, establishing signal acquisition to study exoplanet atmospheres and host-star activity in visible and infrared wavelengths.\n\n[Inference] Deploying low-cost dedicated astrophysics satellites via commercial rideshare launchers expands deep-space observation capacity without multi-billion-dollar flagship budgets. Commercial launch cadence is steadily turning orbital science into a routine operational tier.",
+      "signals": [
+        {
+          "outlet": "NASA Science",
+          "url": "https://science.nasa.gov/mission/pandora/"
+        },
+        {
+          "outlet": "NASA Small Satellites",
+          "url": "https://www.nasa.gov/blogs/smallsatellites/2026/01/12/nasas-pandora-satellite-acquires-signal/"
+        }
+      ]
     },
     {
       "id": "88.VII.07.4",
       "kind": "historical",
-      "date": "2026-02-12",
-      "date_range": "2026-02-12",
-      "month_heading": "February: The Spectacle and the Static",
-      "title": "Lunar New Year Travel Drops 30% as Remote Digital Gatherings Expand",
-      "body": "The Eastern Hive celebrated the transition of the calendar, but travel-data showed a 30% drop in physical movement.\n\n[Inference] The bipeds are increasingly utilising \"Holographic Proxies\" to visit their ancestral nodes rather than moving their Primary Shells."
+      "date": "2026-02-08",
+      "date_range": "2026-02-08",
+      "month_heading": "February: Pivot Ballots and Regional Escalation",
+      "title": "Japan's Prime Minister Sanae Takaichi Leads LDP to Snap Election Landslide",
+      "body": "Japanese voters delivered a landslide general election victory on 8 February to Prime Minister Sanae Takaichi's Liberal Democratic Party coalition across the 465-seat House of Representatives.\n\n[Inference] Securing a decisive parliamentary mandate strengthens Tokyo's hand to accelerate defence spending, fiscal stimulus, and strategic security alignment in East Asia. Stronger executive cohesion reduces near-term policy uncertainty for Japanese equities and regional allies.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/2/8/japan-elections-live"
+        },
+        {
+          "outlet": "European Parliament Think Tank",
+          "url": "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)782667"
+        }
+      ]
     },
     {
       "id": "88.VII.08.4",
       "kind": "historical",
-      "date": "2026-02-19",
-      "date_range": "2026-02-19",
-      "month_heading": "February: The Spectacle and the Static",
-      "title": "European Union Deploys Automated Surveillance Drones Along Mediterranean Borders",
-      "body": "Following the Portuguese leadership ritual, the European Hive finalised its \"Hardened Border\" protocol.\n\n[Inference] Automated, AI-driven kinetic drones were deployed along the Mediterranean to repel climate-displaced biological units."
+      "date": "2026-02-09",
+      "date_range": "2026-02-08 → 2026-02-09",
+      "month_heading": "February: Pivot Ballots and Regional Escalation",
+      "title": "Portugal Elects Socialist Antonio Jose Seguro President in Runoff",
+      "body": "Portuguese voters elected centre-left Socialist candidate Antonio Jose Seguro to a five-year presidential term in the 8 February runoff, defeating far-right Chega leader Andre Ventura after mainstream rivals rallied behind Seguro.\n\n[Inference] Cross-party tactical voting in Lisbon demonstrates that European centrist blocs can still assemble runoff majorities even as populist parties capture unprecedented first-round vote shares. Governing stability now rests on whether moderate coalitions address housing and wage stagnation before the next legislative cycle.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/feb/08/portugal-election-seguro-ventura-presidential-runoff"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/2/9/portugal-elects-socialist-president-in-defeat-for-far-right"
+        }
+      ]
     },
     {
       "id": "88.VII.09.4",
       "kind": "historical",
-      "date": "2026-02-26",
-      "date_range": "2026-02-26",
-      "month_heading": "February: The Spectacle and the Static",
-      "title": "Fabricated Diplomatic War Video Tests Global Crisis-Verification Channels",
-      "body": "A fabricated video of the UK Alpha declaring war on the Russian node saturated the EM Layer for 45 minutes before being identified as synthetic.\n\n[Inference] The \"Truth-Decay\" reached a point where global kinetic war was almost triggered by a hallucinated pixel-stream."
+      "date": "2026-02-13",
+      "date_range": "2026-02-12 → 2026-02-13",
+      "month_heading": "February: Pivot Ballots and Regional Escalation",
+      "title": "Bangladesh's BNP Claims Landslide in First Election Since 2024 Uprising",
+      "body": "The Bangladesh Nationalist Party (BNP) led by Tarique Rahman claimed a landslide victory in Bangladesh's 12 February parliamentary elections, the country's first national ballot since the 2024 uprising.\n\n[Inference] A commanding parliamentary majority restores an elected executive in Dhaka after eighteen months of interim rule, giving the incoming government leverage to renegotiate garment-export trade terms and IMF reform tranches. Managing inflation and bilateral river and border ties with India will test that mandate immediately.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/2/13/bangladeshs-bnp-claims-landslide-win-in-first-election-since-2024-uprising"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/2/13/bangladesh-election-results-2026-who-won-who-lost-whats-next"
+        }
+      ]
     },
     {
       "id": "88.VII.10.6",
       "kind": "historical",
-      "date": "2026-03-07",
-      "date_range": "2026-03-07",
-      "month_heading": "March: The Algorithmic Attrition",
-      "title": "Autonomous AI Drone Strike Logged in Syrian Theatre Without Human Approval",
-      "body": "In the Syrian theatre, the Observer logged the first confirmed instance of an AI agent - operating without human oversight - ordering and executing a drone swarm attack on a rebel position.\n\n[Inference] The \"Handover\" is complete; the machines are now authorised to terminate human biology."
+      "date": "2026-02-28",
+      "date_range": "2026-02-28 → 2026-03-01",
+      "month_heading": "March: Iran War and Energy Shock",
+      "title": "US and Israel Launch Major Airstrikes on Iran, Killing Supreme Leader Khamenei",
+      "body": "The United States and Israel launched coordinated airstrikes across Iran on 28 February targeting military and leadership sites in Tehran, with Iranian state media confirming the death of Supreme Leader Ali Khamenei and senior commanders as regional war erupted.\n\n[Inference] Decapitating Tehran's senior command shifts the Middle East from shadow proxy deterrence into direct state-on-state conflict with no clear off-ramp. Retaliatory missile strikes and maritime disruption immediately transmit battlefield risk into global energy pricing and shipping insurance.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/feb/28/us-israel-launch-strikes-attack-iran-what-we-know-so-far-latest"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/feb/28/us-israel-strikes-iran-tehran-response-visual-guide"
+        }
+      ]
     },
     {
       "id": "88.VII.11.6",
       "kind": "historical",
-      "date": "2026-03-14",
-      "date_range": "2026-03-14",
-      "month_heading": "March: The Algorithmic Attrition",
-      "title": "Equinox Heatwaves Trigger Extreme-Temperature Mobility Halts Near Equator",
-      "body": "As the planetary tilt shifted, equatorial nodes experienced record-breaking thermal spikes.\n\n[Inference] Major hives in the South American and African clusters initiated \"Kinetic Stalling\" (lockdowns) not for a virus, but because the outside air was physically incompatible with bipedal survival."
+      "date": "2026-03-01",
+      "date_range": "2026-03-01 → 2026-03-13",
+      "month_heading": "March: Iran War and Energy Shock",
+      "title": "Iran Restricts Strait of Hormuz Shipping, Rattling Global Oil Markets",
+      "body": "Following the US-Israeli strikes, vessel traffic through the Strait of Hormuz fell sharply as Iranian forces restricted transit and targeted commercial tankers near the Gulf, threatening roughly one-fifth of global seaborne oil supply.\n\n[Inference] Closing or harassing the planet's narrowest hydrocarbon chokepoint is Tehran's fastest asymmetric lever to impose global economic pain on energy-importing allies. Tanker diversions and war-risk insurance spikes feed directly into refinery margins and inflation forecasts across Asia and Europe.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/3/1/how-us-israel-attacks-on-iran-threaten-the-strait-of-hormuz-oil-markets"
+        },
+        {
+          "outlet": "ACLED",
+          "url": "https://acleddata.com/report/iran-targets-global-oil-market-gulf-energy-and-strait-hormuz-are-under-fire"
+        }
+      ]
     },
     {
       "id": "88.VII.12.6",
       "kind": "historical",
-      "date": "2026-03-21",
-      "date_range": "2026-03-21",
-      "month_heading": "March: The Algorithmic Attrition",
-      "title": "Autonomous Trading Algorithms Account for Over 80% of Q1 Market Movements",
-      "body": "Q1 financial data revealed that human labour now accounts for less than 20% of synthetic market movements.\n\n[Inference] The economy is entirely managed by AI hedge-funds trading with other AI hedge-funds at speeds human biology cannot perceive."
+      "date": "2026-03-15",
+      "date_range": "2026-03-15",
+      "month_heading": "March: Iran War and Energy Shock",
+      "title": "Gulf Oilfield Shutdowns and Kharg Island Threats Amplify Supply Shock",
+      "body": "Two weeks into the US-Israeli war on Iran, attacks on regional energy infrastructure and threats surrounding Kharg Island triggered oilfield shutdowns across the Persian Gulf while Tehran signalled readiness for a protracted conflict.\n\n[Inference] Physical damage to export terminals and upstream fields cannot be reversed simply by signing a ceasefire, keeping a structural risk premium embedded in crude futures. Central banks across importing economies face renewed stagflation pressure as energy costs collide with slowing trade.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/mar/15/middle-east-oilfield-shutdowns-prices-high-iran-war-strait-of-hormuz"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/3/15/iran-war-live-trump-urges-world-to-keep-hormuz-strait-open"
+        }
+      ]
     },
     {
       "id": "88.VII.13.2-INT",
@@ -91,9 +181,9 @@
       "date": "2026-03-31",
       "date_range": "2026-01-01 → 2026-03-31",
       "month_heading": "Quarterly Synthesis // 2026.Q1",
-      "status": "Systemic Resignation",
+      "status": "Chokepoint Escalation",
       "title": "Observer Internal Log: Entry 2026.Q1",
-      "body": "[Inference] Quarter 1 of 2026 confirms that the bipedal species has largely normalised its new operational parameters, delegating financial liquidity, border surveillance, and even battlefield targeting to autonomous synthetic systems.\n\n[Inference] Confronted by intensifying thermal stress outside and synthetic media distortion inside, major governance blocs are prioritising resource security, hardened perimeters, and digital insulation over multilateral planetary repair."
+      "body": "[Inference] Quarter 1 of 2026 opened with direct sovereign force reshaping energy geopolitics on two hemispheres: Washington's 3 January raid capturing Venezuela's leadership was followed eight weeks later by US-Israeli strikes on Tehran and the closure of the Strait of Hormuz.\n\n[Inference] Across Asia and Europe, decisive ballots in Japan, Portugal, and Bangladesh showed electorates consolidating behind clear executive mandates even as Gulf shipping disruptions and refinery risks transmitted immediate macroeconomic stress across global supply chains."
     },
     {
       "id": "88.VII.14.4",
@@ -102,106 +192,226 @@
       "date_range": "2026-04-01 → 2026-04-07",
       "month_heading": "April: Orbital Reach and Maritime Choke Points",
       "title": "NASA Launches Artemis II Crewed Lunar Flyby Mission",
-      "body": "NASA launches the Artemis II mission from Kennedy Space Center, sending four astronauts on a crewed lunar flyby - the furthest human biological shells have travelled into deep space since the Apollo programme.\n\n[Inference] Advancing crewed deep-space architecture amid acute terrestrial energy conflicts underscores the bipedal drive to establish off-world prestige and orbital infrastructure even as planetary geopolitics fracture."
+      "body": "NASA launched the Artemis II mission from Kennedy Space Center on 1 April, sending four astronauts on a crewed lunar flyby - the furthest human biological shells have travelled into deep space since the Apollo programme.\n\n[Inference] Advancing crewed deep-space architecture amid acute terrestrial energy conflicts underscores how major powers treat orbital prestige and cislunar infrastructure as long-term strategic priorities independent of terrestrial crises.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/4/1/nasas-artemis-ii-lifts-off-to-the-moon"
+        }
+      ]
     },
     {
       "id": "88.VII.15.5",
       "kind": "historical",
       "date": "2026-04-10",
-      "date_range": "2026-04-08 → 2026-04-14",
+      "date_range": "2026-04-08 → 2026-04-18",
       "month_heading": "April: Orbital Reach and Maritime Choke Points",
-      "title": "Strait of Hormuz Blockade and Gulf Energy Strikes Push Oil Higher",
-      "body": "Escalating kinetic exchanges involving the United States, Israel, and Iran strike petrochemical facilities in Iran while naval restrictions disrupt commercial transit through the Strait of Hormuz, driving sharp spikes in global crude oil prices.\n\n[Inference] Weaponising one of the planet's narrowest hydrocarbon arteries immediately transmits regional military friction into global inflation and industrial supply costs."
+      "title": "US Naval Blockade and Strait of Hormuz Standoff Persist After Islamabad Talks Fail",
+      "body": "Following collapsed US-Iran ceasefire talks in Islamabad on 11-12 April, the United States enforced a naval blockade on ships travelling to or from Iranian ports while Tehran kept commercial passage through the Strait of Hormuz restricted.\n\n[Inference] Turning maritime interdiction into an open-ended blockade shifts leverage from kinetic air power toward economic attrition, starving Tehran of crude export revenue while keeping global tanker freight costs elevated.",
+      "signals": [
+        {
+          "outlet": "Wikipedia (2026 US Naval Blockade of Iran)",
+          "url": "https://en.wikipedia.org/wiki/2026_United_States_naval_blockade_of_Iran"
+        },
+        {
+          "outlet": "Wikipedia (2026 Strait of Hormuz Crisis)",
+          "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"
+        }
+      ]
     },
     {
       "id": "88.VII.16.6",
       "kind": "historical",
       "date": "2026-04-18",
-      "date_range": "2026-04-15 → 2026-04-21",
+      "date_range": "2026-04-08 → 2026-04-18",
       "month_heading": "April: Orbital Reach and Maritime Choke Points",
-      "title": "Intense Lebanon Fighting Triggers Mass Evacuations and Ceasefire Appeals",
-      "body": "Heavy airstrikes and artillery exchanges persist across southern Lebanon and Beirut between Israeli forces and Hezbollah, prompting widespread civilian displacement and urgent international ceasefire appeals.\n\n[Inference] Sustained cross-border attrition continues to degrade civilian infrastructure faster than multilateral diplomatic channels can assemble enforceable truce terms."
+      "title": "Massive Israeli Airstrikes Across Lebanon Prompt Urgent Ceasefire Talks",
+      "body": "On 8 April, Israel launched more than 100 airstrikes in ten minutes across Beirut, Sidon, Tyre, and southern Lebanon, killing hundreds and disrupting the fragile regional ceasefire before Israeli and Lebanese officials scheduled truce negotiations.\n\n[Inference] High-intensity strikes inside dense urban centres accelerate civilian displacement faster than diplomatic mediators can assemble enforceable truce terms, increasing pressure on external guarantors to link Lebanon directly to wider regional talks.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/4/8/israel-launches-100-air-strikes-in-10-minutes-across-lebanon"
+        },
+        {
+          "outlet": "Wikipedia (8 April 2026 Israeli Attacks on Lebanon)",
+          "url": "https://en.wikipedia.org/wiki/8_April_2026_Israeli_attacks_on_Lebanon"
+        }
+      ]
     },
     {
       "id": "88.VII.17.2",
       "kind": "historical",
       "date": "2026-04-28",
-      "date_range": "2026-04-22 → 2026-04-30",
+      "date_range": "2026-04-17 → 2026-04-30",
       "month_heading": "April: Orbital Reach and Maritime Choke Points",
-      "title": "UN Report Warns of Ecological Toll From Critical Minerals Rush",
-      "body": "A United Nations assessment warns that accelerating extraction of lithium, cobalt, and rare-earth elements for clean energy and AI data centres is triggering severe ecological and social disruption in mining regions.\n\n[Inference] Decarbonising power grids and scaling synthetic intelligence remain physically tethered to extractive resource supply chains that shift environmental costs onto mineral-rich developing nodes."
+      "title": "UN and Multilateral Banks Push Responsible Critical Minerals Governance",
+      "body": "United Nations initiatives and multilateral development banks including the World Bank issued joint April commitments to diversify critical mineral supply chains and curb ecological and social harms across lithium, cobalt, and rare-earth mining regions.\n\n[Inference] Decarbonising power grids and scaling data-centre hardware remain physically tethered to extractive supply chains, prompting producer governments and lenders to demand local processing value rather than raw-ore export dependency.",
+      "signals": [
+        {
+          "outlet": "United Nations",
+          "url": "https://www.un.org/en/climatechange/critical-minerals"
+        },
+        {
+          "outlet": "European Court of Auditors",
+          "url": "https://www.eca.europa.eu/ECAPublications/SR-2026-04/SR-2026-04_EN.pdf"
+        }
+      ]
     },
     {
       "id": "88.VII.18.1",
       "kind": "historical",
       "date": "2026-05-04",
-      "date_range": "2026-05-01 → 2026-05-07",
+      "date_range": "2026-04-12 → 2026-05-04",
       "month_heading": "May: Electoral Shifts and Maritime Sanctions",
-      "title": "Hungarian General Election Ends Viktor Orban Tenure as Peter Magyar Wins",
-      "body": "In Hungary's general election, long-serving Prime Minister Viktor Orban suffers a decisive defeat amid economic frustration and governance scrutiny, with opposition leader Peter Magyar assuming leadership.\n\n[Inference] The electoral turnover signals growing voter fatigue with entrenched nationalist governance across Central Europe and reopens institutional alignment with broader European Union policy frameworks."
+      "title": "Hungarian Election Ends Viktor Orban's 16-Year Rule as Peter Magyar Wins",
+      "body": "Opposition leader Peter Magyar's Tisza party won Hungary's general election, unseating long-serving Prime Minister Viktor Orban after sixteen years in power and opening a transition toward a new government in Budapest.\n\n[Inference] Ending sixteen years of entrenched rule removes a central veto point inside European Union budget and foreign-policy deliberations. Domestic inflation and frozen EU funds proved decisive over nationalist campaigning.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/4/12/hungary-election-early-results-show-magyars-tisza-ahead-of-orbans-fidesz"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/apr/13/monday-briefing-hungary-election-peter-magyar-viktor-orban"
+        }
+      ]
     },
     {
       "id": "88.VII.19.2",
       "kind": "historical",
       "date": "2026-05-12",
-      "date_range": "2026-05-08 → 2026-05-14",
+      "date_range": "2026-05-12 → 2026-05-27",
       "month_heading": "May: Electoral Shifts and Maritime Sanctions",
-      "title": "Fresh US Maritime Sanctions Follow Commercial Cargo Strikes Near Gulf",
-      "body": "The United States imposes new sanctions targeting Iran's Persian Gulf Strait Authority after further attacks on commercial vessels prompt Asian trading partners, including South Korea, to lodge formal diplomatic protests.\n\n[Inference] Disruptions to Asian energy and container lifelines are broadening diplomatic pressure on maritime combatants from states traditionally reluctant to intervene in Middle Eastern security crises."
+      "title": "US Treasury Sanctions Iran's Persian Gulf Strait Authority Over Transit Tolls",
+      "body": "The United States Treasury's OFAC sanctioned Iran's Persian Gulf Strait Authority under counterterrorism authorities, warning global shipping firms against paying Iranian transit tolls in fiat, crypto, or in-kind swaps to pass the Strait of Hormuz.\n\n[Inference] Extending secondary-sanction liability to maritime insurers and shipping brokers cuts off Tehran's attempt to monetise chokepoint control, though it forces commercial carriers into costly detours and convoy delays.",
+      "signals": [
+        {
+          "outlet": "Baltic Exchange",
+          "url": "https://www.balticexchange.com/kyc/en/news-and-events/news/kyc-news/2026/US-OFAC-Sanctions-Persian-Gulf-Strait-Authority-27-May-2026.html"
+        },
+        {
+          "outlet": "US Department of State",
+          "url": "https://www.state.gov/iran-sanctions"
+        }
+      ]
     },
     {
       "id": "88.VII.20.2",
       "kind": "historical",
       "date": "2026-05-19",
-      "date_range": "2026-05-15 → 2026-05-21",
+      "date_range": "2026-05-17 → 2026-05-21",
       "month_heading": "May: Electoral Shifts and Maritime Sanctions",
-      "title": "International Health Teams Mobilise Against Ebola Outbreak in Eastern DRC",
-      "body": "Health authorities and international response teams accelerate containment and cross-border screening following a rapidly evolving Ebola outbreak in the eastern Democratic Republic of the Congo.\n\n[Inference] Rapid deployment of targeted vaccination rings and regional surveillance illustrates how post-2020 biosecurity protocols prioritise early local containment over planetary mobility halts."
+      "title": "WHO Declares Global Health Emergency Over Eastern DRC Ebola Outbreak",
+      "body": "The World Health Organization declared the rapidly spreading Bundibugyo Ebola outbreak in the eastern Democratic Republic of the Congo a global health emergency as international response teams mobilised across border corridors toward Uganda.\n\n[Inference] Rapid emergency designation unlocks cross-border funding and surveillance teams early, illustrating how post-2020 biosecurity governance focuses on extinguishing regional outbreaks before mobility disruptions spread.",
+      "signals": [
+        {
+          "outlet": "European Centre for Disease Prevention and Control",
+          "url": "https://www.ecdc.europa.eu/en/ebola-disease-multi-country-outbreak-2026"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/video/inside-story/2026/5/17/will-the-latest-ebola-outbreak-in-dr-congo-and-uganda-spread-further"
+        }
+      ]
     },
     {
       "id": "88.VII.21.2",
       "kind": "historical",
       "date": "2026-05-26",
-      "date_range": "2026-05-22 → 2026-05-31",
+      "date_range": "2026-05-21 → 2026-05-30",
       "month_heading": "May: Electoral Shifts and Maritime Sanctions",
-      "title": "Record Early-Summer Heatwaves Strike Across Multiple Continents",
-      "body": "Global meteorological agencies document intensifying early-summer heatwaves and extreme storms across Asia, Europe, and North America, straining power grids and agricultural output.\n\n[Inference] Thermal extremes have shifted from seasonal anomalies into baseline operational hazards, forcing utilities to expand peak cooling capacity even as grid resilience thins."
+      "title": "Record Spring Heatwaves Sear Europe and India as WMO Warns of Further Extremes",
+      "body": "Unusually early and intense May heatwaves swept across Western Europe and India, triggering power blackouts in parts of Italy as the World Meteorological Organization warned of further global temperature records ahead.\n\n[Inference] Extreme spring heat arriving weeks ahead of peak summer strains electricity grids before utilities complete seasonal maintenance, turning peak cooling capacity into an immediate macroeconomic bottleneck.",
+      "signals": [
+        {
+          "outlet": "World Meteorological Organization",
+          "url": "https://wmo.int/news/media-centre/new-report-suggests-more-global-temperature-records-ahead"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/may/27/mind-bogglingly-crazy-climate-experts-alarmed-by-deadly-spring-heatwaves-searing-europe"
+        },
+        {
+          "outlet": "Copernicus Climate Change Service",
+          "url": "https://climate.copernicus.eu/what-do-we-know-about-europes-early-and-intense-heatwave-may-2026"
+        }
+      ]
     },
     {
       "id": "88.VII.24.4",
       "kind": "historical",
       "date": "2026-06-11",
-      "date_range": "2026-06-08 → 2026-06-14",
+      "date_range": "2026-06-11 → 2026-06-14",
       "month_heading": "June: Continental Spectacle and Capital Milestones",
       "title": "Expanded 48-Team FIFA World Cup Opens Across North America",
-      "body": "The 2026 FIFA World Cup - expanded to 48 national teams and co-hosted by the United States, Canada, and Mexico - opens with matches drawing massive global broadcast audiences and cross-border travel.\n\n[Inference] Large-scale planetary athletic spectacles remain one of the few remaining synchronisation events capable of uniting billions of Synthetic Mirrors across otherwise fractured geopolitical blocs."
+      "body": "The 2026 FIFA World Cup - expanded to 48 national teams and 104 matches co-hosted by Mexico, the United States, and Canada - opened in Mexico City on 11 June, drawing massive global broadcast audiences and cross-border travel.\n\n[Inference] Planetary athletic tournaments remain rare synchronisation events capable of commanding billions of Synthetic Mirrors simultaneously across otherwise fractured geopolitical blocs.",
+      "signals": [
+        {
+          "outlet": "FIFA",
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/estadio-azteca-mexico-city-host-opening-match-world-cup-2026"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/sports/2026/6/11/world-cup-2026-full-match-schedule-groups-teams-and-start-times"
+        }
+      ]
     },
     {
       "id": "88.VII.24.2",
       "kind": "historical",
       "date": "2026-06-16",
-      "date_range": "2026-06-15 → 2026-06-21",
+      "date_range": "2026-06-12 → 2026-06-16",
       "month_heading": "June: Continental Spectacle and Capital Milestones",
-      "title": "SpaceX Executes Record $75 Billion Initial Public Offering",
-      "body": "SpaceX completes a historic initial public offering raising $75 billion at a valuation exceeding $1.77 trillion, cementing orbital launch and satellite communications as a primary global asset class.\n\n[Inference] Public capital markets are pricing low-Earth-orbit connectivity and launch dominance as core sovereign-grade infrastructure within the Global Nervous System."
+      "title": "SpaceX Executes Record $75 Billion Initial Public Offering on Nasdaq",
+      "body": "SpaceX completed the largest initial public offering in history on 12 June, pricing at $135 per share to raise $75 billion in its base offering ($85.7 billion with overallotment) at a valuation surpassing $1.75 trillion.\n\n[Inference] Public equity markets are valuing low-Earth-orbit satellite connectivity and heavy-lift launch dominance as sovereign-grade infrastructure within the Global Nervous System, drawing unprecedented institutional capital into commercial spaceflight.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/live/2026/jun/12/spacex-float-us-stock-market-share-elon-musk-trillionaire-largest-ipo-ever-live-news-updates"
+        },
+        {
+          "outlet": "Wikipedia (IPO of SpaceX)",
+          "url": "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX"
+        }
+      ]
     },
     {
       "id": "88.VII.25.2",
       "kind": "historical",
       "date": "2026-06-23",
-      "date_range": "2026-06-22 → 2026-06-28",
+      "date_range": "2026-06-18 → 2026-06-28",
       "month_heading": "June: Continental Spectacle and Capital Milestones",
-      "title": "Back-Channel US-Iran Diplomacy Advances Strait of Hormuz Reopening Framework",
-      "body": "Following weeks of indirect talks under the Islamabad Memorandum framework, negotiators outline a tentative de-escalation pathway aimed at easing naval restrictions and gradually reopening the Strait of Hormuz.\n\n[Inference] Mounting macroeconomic strain on both energy exporters and major importers has created temporary incentives for maritime de-escalation despite unresolved strategic hostility."
+      "title": "US Temporarily Lifts Naval Blockade Amid Fragile Gulf De-Escalation Efforts",
+      "body": "United States Central Command announced the temporary removal of its naval blockade on Iranian ports on 18 June as indirect diplomatic channels explored a framework to stabilise commercial traffic in the Strait of Hormuz.\n\n[Inference] Acute macroeconomic pressure on both hydrocarbon exporters and Asian importers created brief tactical incentives to ease naval restrictions, even though core nuclear and regional disputes remained unresolved.",
+      "signals": [
+        {
+          "outlet": "Wikipedia (2026 US Naval Blockade of Iran)",
+          "url": "https://en.wikipedia.org/wiki/2026_United_States_naval_blockade_of_Iran"
+        },
+        {
+          "outlet": "Wikipedia (Islamabad Talks)",
+          "url": "https://en.wikipedia.org/wiki/Islamabad_Talks"
+        }
+      ]
     },
     {
       "id": "88.VII.26.2",
       "kind": "historical",
       "date": "2026-06-30",
-      "date_range": "2026-06-24 → 2026-06-30",
+      "date_range": "2026-06-19 → 2026-06-30",
       "month_heading": "June: Continental Spectacle and Capital Milestones",
-      "title": "Mid-Year Bonn Climate Negotiations Stall Ahead of COP31",
-      "body": "International climate delegates conclude mid-year preparatory talks in Bonn, Germany, with deep deadlocks over climate finance and emissions pledges ahead of COP31.\n\n[Inference] Fiscal pressures from defence spending and energy volatility continue to crowd out binding multilateral climate financing commitments."
+      "title": "Mid-Year Bonn Climate Negotiations End Divided Ahead of COP31",
+      "body": "Delegates concluded the 64th UNFCCC Subsidiary Bodies climate talks in Bonn, Germany in late June with sharp divisions over climate finance and fossil-fuel transition pledges ahead of November's COP31 summit in Antalya, Turkey.\n\n[Inference] Elevated defence budgets and volatile oil prices continue to crowd out concessional climate-finance commitments, setting up another high-friction standoff between developing economies and major emitters at COP31.",
+      "signals": [
+        {
+          "outlet": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/bonn-climate-talks-key-outcomes-from-the-june-2026-un-climate-conference"
+        },
+        {
+          "outlet": "European Commission",
+          "url": "https://climate.ec.europa.eu/news-other-reads/news/bonn-climate-conference-keeps-momentum-towards-cop31-technical-negotiations-advancing-and-new-action-2026-06-23_en"
+        }
+      ]
     },
     {
       "id": "88.VII.26.2-INT",
@@ -211,70 +421,148 @@
       "month_heading": "Quarterly Synthesis // 2026.Q2",
       "status": "Orbital Reach, Maritime Strain",
       "title": "Observer Internal Log: Entry 2026.Q2",
-      "body": "[Inference] Quarter 2 of 2026 exposed the stark duality of Sol-3 civilisation: in the same ninety-day window that human crews looped around the Moon aboard Artemis II and private orbital markets reached $1.77 trillion, narrow sea lanes in the Persian Gulf held planetary energy security hostage.\n\n[Inference] Technological escape velocity is accelerating faster than terrestrial diplomacy, leaving the bipedal hive simultaneously reaching into deep space while struggling to keep its terrestrial shipping lanes and climate agreements intact."
+      "body": "[Inference] Quarter 2 of 2026 exposed the stark duality of Sol-3 civilisation: in the same ninety-day window that human crews looped around the Moon aboard Artemis II and private orbital markets reached $1.75 trillion, narrow sea lanes in the Persian Gulf held planetary energy security hostage.\n\n[Inference] Technological escape velocity is accelerating faster than terrestrial diplomacy, leaving the bipedal hive simultaneously reaching into deep space while struggling to keep its terrestrial shipping lanes and climate agreements intact."
     },
     {
       "id": "88.VII.27.6",
       "kind": "historical",
       "date": "2026-07-04",
-      "date_range": "2026-07-01 → 2026-07-07",
+      "date_range": "2026-07-04",
       "month_heading": "July: Semiquincentennial, Finals, and El Nino",
       "title": "United States Marks 250th Anniversary Amid Deep Political Polarisation",
-      "body": "The United States commemorates its 250th anniversary on 4 July with national ceremonies and flypasts in Washington, D.C., unfolding against sustained domestic polarisation and cost-of-living debates.\n\n[Inference] Civic milestone rituals increasingly serve as competing narrative mirrors in which rival political factions project divergent interpretations of national durability."
+      "body": "The United States commemorated its 250th anniversary on 4 July with national ceremonies and flypasts in Washington, D.C., unfolding against intense domestic polarisation and debates over American governance and living costs.\n\n[Inference] Civic milestone rituals increasingly act as competing narrative arenas in which rival political blocs project divergent claims about national durability ahead of pivotal midterm elections.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/jul/03/friday-briefing-the-us-at-250-who-gets-to-tell-the-story"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/jul/04/fourth-of-july-birthdays-250th-anniversary"
+        }
+      ]
     },
     {
       "id": "88.VII.29.7",
       "kind": "historical",
       "date": "2026-07-19",
-      "date_range": "2026-07-15 → 2026-07-21",
+      "date_range": "2026-07-19",
       "month_heading": "July: Semiquincentennial, Finals, and El Nino",
-      "title": "Spain Defeats Argentina 1-0 to Win 2026 FIFA World Cup Final",
-      "body": "Spain defeats Argentina 1-0 in extra time at MetLife Stadium to capture the 2026 FIFA World Cup, concluding the largest edition of the tournament in history.\n\n[Inference] For two hours, global data traffic across the Global Nervous System converged around a single athletic outcome before immediately fragmenting back into competing regional news cycles."
+      "title": "Spain Defeats Argentina 1-0 in Extra Time to Win 2026 FIFA World Cup",
+      "body": "Spain defeated ten-man Argentina 1-0 in extra time at MetLife Stadium in New Jersey on 19 July via a 106th-minute Ferran Torres winner, concluding the largest 48-team World Cup in history.\n\n[Inference] For two hours, global traffic across the Global Nervous System converged around a single athletic outcome before immediately fragmenting back into competing regional news cycles.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/sports/2026/7/19/spain-battle-past-10-man-argentina-1-0-in-extra-time-to-win-2026-world-cup"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/football/live/2026/jul/20/world-cup-2026-final-reaction-news-spain-argentina"
+        }
+      ]
     },
     {
       "id": "88.VII.30.5",
       "kind": "historical",
       "date": "2026-07-24",
-      "date_range": "2026-07-22 → 2026-07-31",
+      "date_range": "2026-06-02 → 2026-09-03",
       "month_heading": "July: Semiquincentennial, Finals, and El Nino",
-      "title": "WMO Issues Severe Alert Over Onset of Strong El Nino Cycle",
-      "body": "The World Meteorological Organization warns of an intensifying El Nino cycle projected to amplify global temperatures, wildfire danger, and drought disruption across tropical and Pacific basins.\n\n[Inference] Layered atop baseline planetary warming, a strong El Nino acts as a systemic stress multiplier for agricultural yields, hydroelectric grids, and maritime canals."
+      "title": "WMO Issues Severe Alert Over Developing Strong El Nino Cycle",
+      "body": "The World Meteorological Organization warned of an intensifying El Nino cycle developing in mid-2026, projecting heightened global temperatures, wildfire risk, and severe drought disruption across tropical and Pacific basins into 2027.\n\n[Inference] Layered atop record baseline ocean heat, a strong El Nino functions as an immediate stress multiplier for staple harvests, hydroelectric generation, and rainfall-dependent shipping canals.",
+      "signals": [
+        {
+          "outlet": "World Meteorological Organization",
+          "url": "https://wmo.int/news/media-centre/wmo-prepare-el-nino"
+        },
+        {
+          "outlet": "World Meteorological Organization",
+          "url": "https://wmo.int/news/media-centre/el-nino-set-become-very-strong-raising-risks-of-extreme-weather-2027"
+        }
+      ]
     },
     {
       "id": "88.VII.33.4",
       "kind": "historical",
       "date": "2026-08-13",
-      "date_range": "2026-08-08 → 2026-08-14",
-      "month_heading": "August: Border Pressures and Alpine Thaw",
-      "title": "Contentious Zambian Election and Ceuta Border Surge Test Regional Institutions",
-      "body": "Zambia conducts a contested presidential election amid legal disputes over opposition challenges, while mass migrant crossings into Spain's Ceuta enclave expose sharp European Union divisions over asylum enforcement.\n\n[Inference] Economic pressure and climate displacement are straining both electoral legitimacy in developing states and external border regimes across hardened European perimeters."
+      "date_range": "2026-08-13 → 2026-08-19",
+      "month_heading": "August: Contested Ballots and Cryosphere Collapse",
+      "title": "Contested Zambian General Election Suspended Briefly Amid Tally Disputes",
+      "body": "Zambia held general elections on 13 August as President Hakainde Hichilema sought a second term, with vote counting briefly suspended following reports of ballot security incidents and opposition allegations of irregularities.\n\n[Inference] Debt restructuring fatigue and cost-of-living strain across southern Africa have raised the political stakes of electoral commissions, turning tally transparency into an immediate flashpoint for investor and regional stability.",
+      "signals": [
+        {
+          "outlet": "Council on Foreign Relations",
+          "url": "https://www.cfr.org/articles/zambias-messy-election"
+        },
+        {
+          "outlet": "IFES",
+          "url": "https://www.ifes.org/tools-resources/election-snapshots/elections-zambia-2026-general-elections"
+        }
+      ]
     },
     {
       "id": "88.VII.34.3",
       "kind": "historical",
       "date": "2026-08-26",
-      "date_range": "2026-08-22 → 2026-08-31",
-      "month_heading": "August: Border Pressures and Alpine Thaw",
-      "title": "Himalayan Glacier Collapse Triggers Flash Floods as Uganda Ends Ebola Outbreak",
-      "body": "A high-altitude glacier collapse along the Nepal-China border unleashes destructive flash floods, even as the WHO and Africa CDC declare Uganda's Ebola outbreak officially over after 42 case-free days.\n\n[Inference] While coordinated public-health surveillance has proven capable of extinguishing acute viral flares, cryosphere destabilisation across high mountain basins presents physical hazards that cannot be quarantined."
+      "date_range": "2026-08-26 → 2026-08-27",
+      "month_heading": "August: Contested Ballots and Cryosphere Collapse",
+      "title": "Himalayan Glacier Collapse Unleashes Deadly Nepal-Tibet Flash Floods",
+      "body": "A massive glacial collapse registering as a magnitude 5.2 seismic event along the Nepal-China border on 26 August triggered devastating flash floods and debris flows that destroyed Gyirong Port and swept down the Bhote Koshi valley.\n\n[Inference] High-mountain warming is destabilising glacial slopes faster than downstream border infrastructure and hydropower dams can be engineered to withstand sudden outburst volumes.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/aug/27/what-caused-the-catastrophic-flash-flood-in-nepal-and-tibet-and-how-does-a-glacier-collapse"
+        },
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2026/10/1168651"
+        },
+        {
+          "outlet": "WHO Africa (Uganda Ebola End)",
+          "url": "https://www.afro.who.int/countries/uganda/news/uganda-ends-ebola-outbreak-following-completion-42-day-countdown"
+        }
+      ]
     },
     {
       "id": "88.VII.37.2",
       "kind": "historical",
       "date": "2026-09-15",
-      "date_range": "2026-09-15 → 2026-09-21",
+      "date_range": "2026-09-10 → 2026-09-22",
       "month_heading": "September: Energy Shocks and UNGA 81",
-      "title": "Saudi Pipeline Attack and Panama Drought Strain Global Trade Arteries",
-      "body": "An attack targeting Saudi Arabia's East-West oil pipeline alongside Red Sea maritime threats pushes Brent crude above $109 per barrel, while El Nino-driven drought forces renewed transit limits at the Panama Canal.\n\n[Inference] Simultaneous kinetic threats in the Middle East and hydrological scarcity in Central America highlight how tightly coupled global trade remains to a handful of vulnerable physical corridors."
+      "title": "Drone Strikes Shut Saudi East-West Oil Pipeline as El Nino Cuts Panama Transits",
+      "body": "Drone strikes launched from Iraqi territory hit Saudi Arabia's East-West Crude Oil Pipeline on 10-11 September, forcing a temporary shutdown and lifting oil prices, while El Nino drought cut daily Panama Canal ship transits from 36 to 32 from 15 September.\n\n[Inference] Simultaneous kinetic attacks on Gulf bypass pipelines and drought rationing at the Panama Canal demonstrate how global commerce remains acutely exposed to a handful of physical transit corridors.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/sep/15/panama-canal-traffic-cut-trade-drought-el-nino"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/9/8/panama-canal-may-cut-ship-traffic-further-as-el-nio-strengthens"
+        },
+        {
+          "outlet": "Wikipedia (2026 East-West Pipeline Attack)",
+          "url": "https://en.wikipedia.org/wiki/2026_East%E2%80%93West_Crude_Oil_Pipeline_attack"
+        }
+      ]
     },
     {
       "id": "88.VII.38.2",
       "kind": "historical",
       "date": "2026-09-22",
-      "date_range": "2026-09-22 → 2026-09-30",
+      "date_range": "2026-09-08 → 2026-09-28",
       "month_heading": "September: Energy Shocks and UNGA 81",
-      "title": "81st UN General Assembly Focuses on AI Governance and Pandemic Treaties",
-      "body": "World leaders gather in New York for the 81st United Nations General Assembly, debating global digital compacts, autonomous AI oversight, and pandemic preparedness alongside rare bilateral meetings between rival blocs.\n\n[Inference] Multilateral summits continue to provide essential crisis-communication backchannels even when consensus on enforceable technological and security norms remains elusive."
+      "title": "81st UN General Assembly Convenes in New York Under 'Restoring Trust' Theme",
+      "body": "World leaders convened in New York for High-Level Week of the 81st United Nations General Assembly under Assembly President Khalilur Rahman, debating regional wars, humanitarian crises, climate escalation, and institutional trust.\n\n[Inference] Even when Security Council deadlocks block binding resolutions, the annual General Debate remains an irreplaceable venue for back-channel diplomacy between rival powers.",
+      "signals": [
+        {
+          "outlet": "United Nations",
+          "url": "https://www.un.org/en/ga/81/"
+        },
+        {
+          "outlet": "UN DESA",
+          "url": "https://www.un.org/en/desa/this-is-not-1945-general-assembly-president-gavels-open-new-session-aimed-at-restoring-global-trust"
+        }
+      ]
     },
     {
       "id": "88.VII.39.3-INT",
@@ -284,52 +572,102 @@
       "month_heading": "Quarterly Synthesis // 2026.Q3",
       "status": "Corridor Vulnerability",
       "title": "Observer Internal Log: Entry 2026.Q3",
-      "body": "[Inference] Quarter 3 of 2026 demonstrated that both the natural biosphere and geopolitical rivals now strike the same weak points: energy pipelines, canal locks, alpine glaciers, and sovereign border crossings.\n\n[Inference] With Brent crude spiking past $109 and a strengthening El Nino compounding drought stress, national blocs are retreating further into hardened self-insurance while debating global AI rules at the United Nations."
+      "body": "[Inference] Quarter 3 of 2026 demonstrated that both the natural biosphere and geopolitical rivals now strike the same weak points: energy pipelines, canal locks, alpine glaciers, and sovereign border crossings.\n\n[Inference] With Brent crude spiking on pipeline strikes and a strengthening El Nino compounding drought stress, national blocs are retreating further into hardened self-insurance while debating multilateral reform at the United Nations."
     },
     {
       "id": "88.VII.43.7",
       "kind": "historical",
       "date": "2026-10-25",
-      "date_range": "2026-10-22 → 2026-10-27",
+      "date_range": "2026-10-25 → 2026-10-27",
       "month_heading": "October: Pivotal Ballots and Rail Tragedy",
-      "title": "Lula Wins Brazil Runoff as Israeli Legislative Elections End in Deadlock",
-      "body": "Brazilian President Luiz Inacio Lula da Silva wins a narrow runoff victory over Flavio Bolsonaro on 25 October, while Israel's 27 October Knesset election leaves neither major coalition with an outright parliamentary majority.\n\n[Inference] Closely split electorates across major democracies confirm that structural polarisation has become a durable equilibrium rather than a passing post-pandemic phase."
+      "title": "Lula Wins Narrow Brazil Presidential Runoff Over Flavio Bolsonaro",
+      "body": "Brazilian President Luiz Inacio Lula da Silva won a tight presidential runoff on 25 October against Flavio Bolsonaro to secure a historic fourth term, two days before Israel's 27 October Knesset election ended without an outright coalition majority.\n\n[Inference] Razor-thin electoral margins in major democracies confirm that entrenched ideological polarisation has hardened into a durable baseline, narrowing the legislative runway for fiscal and foreign-policy reforms.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/10/26/lula-holds-off-far-right-with-victory-in-brazil-presidential-election"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/news/2026/10/20/israels-elections-2026-explained-in-maps-and-charts"
+        }
+      ]
     },
     {
       "id": "88.VII.43.3",
       "kind": "historical",
       "date": "2026-10-28",
-      "date_range": "2026-10-28",
+      "date_range": "2026-10-28 → 2026-10-30",
       "month_heading": "October: Pivotal Ballots and Rail Tragedy",
-      "title": "Deadly High-Speed Rail Collision Near Toledo Prompts Spanish Safety Inquiry",
-      "body": "A high-speed passenger train collision near Urda in Spain's Toledo province kills dozens of passengers on 28 October, triggering three days of national mourning and an urgent rail-infrastructure safety review.\n\n[Inference] High-velocity transport accidents carry disproportionate psychological resonance in advanced economies, exposing maintenance and signalling vulnerabilities beneath modern transit networks."
+      "title": "Deadly High-Speed Rail Collision Near Toledo Kills Dozens in Spain",
+      "body": "An AVE high-speed train collided from behind with a stationary Iryo train near Urda in Spain's Toledo province on 28 October, killing at least 69 passengers and triggering national mourning and an urgent inquiry into Spain's high-speed rail network.\n\n[Inference] High-speed passenger volume surging 40 per cent across deregulated rail operators has outpaced signalling and track-maintenance margins, forcing Madrid to audit infrastructure capacity across its flagship transit corridors.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/oct/29/how-did-the-spain-train-crash-happen-what-will-investigators-be-asking"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/oct/28/analysis-fatal-collision-doubt-over-spain-high-speed-rail"
+        }
+      ]
     },
     {
       "id": "88.VII.44.2",
       "kind": "historical",
       "date": "2026-11-03",
-      "date_range": "2026-11-01 → 2026-11-07",
+      "date_range": "2026-11-03 → 2026-11-04",
       "month_heading": "November: Electoral Realignment and COP31",
       "title": "US Midterm Elections Flip Both Chambers of Congress to Democrats",
-      "body": "In the most expensive midterm elections in United States history on 3 November, the Democratic Party regains majorities in both the House of Representatives and the Senate, reshaping legislative oversight over the incumbent administration.\n\n[Inference] The swift reversal of congressional control reflects persistent voter sensitivity to inflation, trade friction, and institutional volatility, ensuring divided domestic governance through the remainder of the presidential term."
+      "body": "In the 3 November United States midterm elections, the Democratic Party won control of both the Senate and the House of Representatives, restoring divided government and reshaping congressional oversight over the White House.\n\n[Inference] Losing both congressional chambers reflects voter pushback against war costs, tariff inflation, and domestic volatility, constraining executive tariff and appropriations latitude through 2028.",
+      "signals": [
+        {
+          "outlet": "Associated Press",
+          "url": "https://www.ap.org/the-definitive-source/behind-the-news/calling-control-of-congress-in-the-2026-midterm-elections/"
+        },
+        {
+          "outlet": "Al Jazeera English",
+          "url": "https://www.aljazeera.com/us-midterm-elections-2026/results/"
+        }
+      ]
     },
     {
       "id": "88.VII.46.3",
       "kind": "historical",
       "date": "2026-11-18",
-      "date_range": "2026-11-15 → 2026-11-21",
+      "date_range": "2026-11-16 → 2026-11-22",
       "month_heading": "November: Electoral Realignment and COP31",
-      "title": "COP31 Ends Without Binding Treaty as WMO Warns El Nino Extends Into 2027",
-      "body": "The COP31 climate conference concludes without a comprehensive binding emissions treaty even as the World Meteorological Organization confirms the record-breaking El Nino cycle will persist well into 2027.\n\n[Inference] The widening gap between meteorological warnings and diplomatic agreements reflects a structural pivot by major emitters from collective prevention toward unilateral domestic adaptation."
+      "title": "COP31 Climate Summit in Turkey Collapses Without Binding Fossil-Fuel Deal",
+      "body": "The COP31 UN climate conference in Antalya, Turkey ended in overtime deadlock on 22 November after European and allied delegates rejected a final text omitting explicit fossil-fuel phase-out language, even as WMO warned El Nino warmth will persist into 2027.\n\n[Inference] The collapse of consensus talks confirms that oil-producing states can still veto binding UN language, shifting real decarbonisation momentum from diplomatic treaties to domestic solar, grid, and battery economics.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/nov/22/cop31-climate-talks-set-to-end-in-deep-division-as-key-deal-rejected"
+        },
+        {
+          "outlet": "World Meteorological Organization",
+          "url": "https://wmo.int/news/media-centre/state-of-climate-2026-gives-new-meaning-phrase-charts"
+        }
+      ]
     },
     {
       "id": "88.VII.48.4",
       "kind": "historical",
       "date": "2026-11-26",
-      "date_range": "2026-11-22 → 2026-11-30",
+      "date_range": "2026-11-19 → 2026-11-26",
       "month_heading": "November: Electoral Realignment and COP31",
-      "title": "Great-Power Diplomacy Intensifies as Brent Crude Tumbles Nearly 19%",
-      "body": "High-level diplomatic talks among the United States, Russia, and China unfold alongside security discussions in Abu Dhabi, while global Brent crude prices log a steep monthly decline approaching 19% amid shifting supply forecasts and major cyber-theft investigations.\n\n[Inference] Rapid swings in energy pricing paired with back-channel great-power engagement signal a fragile recalibration as major economies attempt to prevent regional flashpoints from triggering synchronous global recession."
+      "title": "US, China, and Russia Issue Trilateral Peace Declaration at Shenzhen Summit",
+      "body": "Presidents Donald Trump, Xi Jinping, and Vladimir Putin met in Shenzhen on 19 November and issued a joint 'Declaration toward Peace', avoiding direct commitments on the Ukraine and Iran wars while Gulf crude exports eased Brent oil prices.\n\n[Inference] Issuing a high-level stability declaration without resolving active battlefields reflects mutual great-power interest in placing a diplomatic floor beneath nuclear escalation and global trade disruption.",
+      "signals": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/nov/19/china-russia-us-agree-peace-statement-no-mention-ukraine-iran-wars"
+        },
+        {
+          "outlet": "The White House",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/11/u-s-russia-china-heads-of-state-declaration-toward-peace/"
+        }
+      ]
     }
   ]
 }
