@@ -84,7 +84,11 @@ jobs:
         run: |
           git config user.name "Observer Unit 11-Gamma [bot]"
           git config user.email "observer-11-gamma@users.noreply.github.com"
-          git add src/content/logs src/content/internal_logs src/content/digests site state.json
+          for path in src/content/logs src/content/internal_logs src/content/digests site state.json; do
+            if [ -e "$path" ]; then
+              git add "$path"
+            fi
+          done
           if git diff --cached --quiet; then
             echo "No archive changes detected."
           else
