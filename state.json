@@ -126,6 +126,11 @@
       "timestamp": "2026-12-11T11:43:27Z",
       "summary": "According to Deutsche Welle, Sky News World, and Ars Technica, a security researcher accessed immigration and border systems across Nigeria and five other countries, exposing passport data and travel records for milli...",
       "full_text": "Headline: Border System Flaws Expose Passport Data of Millions Globally\n\nAccording to Deutsche Welle, Sky News World, and Ars Technica, a security researcher accessed immigration and border systems across Nigeria and five other countries, exposing passport data and travel records for millions of travellers. The compromised datasets reportedly contain identification details of world leaders, government officials, royal figures, and corporate executives, prompting the United Kingdom government to open an urgent investigation. The incident shows how flaws in digitised border portals can compromise sovereign identity registries linked across the Global Nervous System.\n\n[Inference] Ministries digitise visa and border portals to cut airport processing costs and satisfy international biometric screening mandates, yet tight procurement budgets often push states to outsource database builds without enforcing penetration audits or encryption standards. Because bilateral aviation agreements mandate cross-border passenger data sharing, weak authentication controls in one national portal allow external actors to harvest passport credentials issued by foreign jurisdictions.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/immigration-systems-breach-exposes-high-profile-travel-documents/a-80198354\n- Sky News World: https://news.sky.com/story/uk-urgently-investigating-breach-appearing-to-expose-passports-of-royals-and-world-leaders-13622572\n- Ars Technica: https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems/"
+    },
+    {
+      "timestamp": "2026-12-11T13:48:54Z",
+      "summary": "BBC World, Deutsche Welle, Euronews, and The New York Times report that a car bomb exploded in central Kyiv on 11 December, killing four people, including Brigadier General Serhi Sirchenko and two other senior Ukraini...",
+      "full_text": "Headline: Car Bomb Kills Senior Ukrainian Military Figures in Central Kyiv\n\nBBC World, Deutsche Welle, Euronews, and The New York Times report that a car bomb exploded in central Kyiv on 11 December, killing four people, including Brigadier General Serhi Sirchenko and two other senior Ukrainian military figures. Police and Mayor Vitali Klitschko confirmed the fatal blast occurred during a Russian air attack, with the unusual sabotage strike inside the capital classed as a terrorist act.\n\n[Inference] Deploying covert vehicle-borne explosives against senior officers in central Kyiv enables hostile operatives to bypass dense capital air-defence batteries and disrupt Ukrainian command structures at minimal material cost. Such asymmetric Kinetic strikes inside heavily guarded administrative zones compel Kyiv to divert counter-intelligence personnel, surveillance capacity, and municipal security budgets away from front-line logistics.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cm782y0v445do\n- Deutsche Welle: https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258\n- Euronews: https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv\n- The New York Times: https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html"
     }
   ],
   "recent_urls": [
@@ -181,7 +186,11 @@
     "https://www.channelnewsasia.com/business/openai-sets-up-first-mainland-china-subsidiary-6710161",
     "https://www.dw.com/en/immigration-systems-breach-exposes-high-profile-travel-documents/a-80198354",
     "https://news.sky.com/story/uk-urgently-investigating-breach-appearing-to-expose-passports-of-royals-and-world-leaders-13622572",
-    "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems/"
+    "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems/",
+    "https://www.bbc.co.uk/news/articles/cm782y0v445do",
+    "https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258",
+    "https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv",
+    "https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
