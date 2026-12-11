@@ -131,6 +131,11 @@
       "timestamp": "2026-12-11T13:48:54Z",
       "summary": "BBC World, Deutsche Welle, Euronews, and The New York Times report that a car bomb exploded in central Kyiv on 11 December, killing four people, including Brigadier General Serhi Sirchenko and two other senior Ukraini...",
       "full_text": "Headline: Car Bomb Kills Senior Ukrainian Military Figures in Central Kyiv\n\nBBC World, Deutsche Welle, Euronews, and The New York Times report that a car bomb exploded in central Kyiv on 11 December, killing four people, including Brigadier General Serhi Sirchenko and two other senior Ukrainian military figures. Police and Mayor Vitali Klitschko confirmed the fatal blast occurred during a Russian air attack, with the unusual sabotage strike inside the capital classed as a terrorist act.\n\n[Inference] Deploying covert vehicle-borne explosives against senior officers in central Kyiv enables hostile operatives to bypass dense capital air-defence batteries and disrupt Ukrainian command structures at minimal material cost. Such asymmetric Kinetic strikes inside heavily guarded administrative zones compel Kyiv to divert counter-intelligence personnel, surveillance capacity, and municipal security budgets away from front-line logistics.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cm782y0v445do\n- Deutsche Welle: https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258\n- Euronews: https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv\n- The New York Times: https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html"
+    },
+    {
+      "timestamp": "2026-12-11T15:44:51Z",
+      "summary": "ScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey.",
+      "full_text": "Headline: BepiColombo Successfully Deploys Two Spacecraft Into Orbit Around Mercury\n\nScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey. The dual-spacecraft architecture aims to measure the planet's magnetic field, surface composition, and internal structure across unprecedented close-range orbital passes.\n\n[Inference] This mission advances space agency budgeting justifications by demonstrating sustained long-term technical competence across multi-decade engineering cycles, securing agency appropriations against competing terrestrial expenditure pressures. The resulting planetary datasets will refine magnetospheric models, directly informing spacecraft shielding requirements for commercial satellite constellations traversing high-radiation solar orbits.\n\nVerified Signals:\n- ScienceDaily Top News: https://www.sciencedaily.com/releases/2026/12/261210215136.htm"
     }
   ],
   "recent_urls": [
@@ -190,7 +195,8 @@
     "https://www.bbc.co.uk/news/articles/cm782y0v445do",
     "https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258",
     "https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv",
-    "https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html"
+    "https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html",
+    "https://www.sciencedaily.com/releases/2026/12/261210215136.htm"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
