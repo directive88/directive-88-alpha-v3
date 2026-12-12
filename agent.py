@@ -3684,6 +3684,9 @@ def render_platform_files(
 /feed.xml
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
+/rss
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
 /rss.html
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
@@ -3722,8 +3725,10 @@ def render_platform_files(
 """
     headers_path.write_text(headers_content, encoding="utf-8")
 
-    redirects_content = """/entry/88.VII.50.5.html /entry/88.VII.50.5-01.html 301
-/rss /rss.html 301
+    # Note: Cloudflare Pages automatically serves rss.html at /rss and redirects /rss.html -> /rss (308).
+    # Never add `/rss /rss.html 301` here or it creates an infinite redirect loop.
+    redirects_content = """/entry/88.VII.50.5 /entry/88.VII.50.5-01 301
+/entry/88.VII.50.5.html /entry/88.VII.50.5-01 301
 /feed /feed.xml 301
 """
     redirects_path.write_text(redirects_content, encoding="utf-8")
