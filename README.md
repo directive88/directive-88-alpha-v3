@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Automated Exo-Observer Global News Archive (2019–Present)</strong><br />
   <a href="https://directive88.org">directive88.org</a> ·
-  <a href="https://directive88.org/rss.html">RSS 2.0 Feed</a> ·
+  <a href="https://directive88.org/rss">RSS 2.0 Feed</a> ·
   <a href="observer_protocol.md">System Prompt</a> ·
   <a href="LICENSE">MIT License</a>
 </p>

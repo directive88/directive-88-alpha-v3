@@ -15,6 +15,8 @@ function jsonResponse(payload, status = 200, cacheControl = "no-store") {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": cacheControl,
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
     },
   });
 }

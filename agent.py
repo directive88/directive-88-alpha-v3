@@ -4279,6 +4279,12 @@ def render_platform_files(
 
 /site.webmanifest
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
 """
     headers_path.write_text(headers_content, encoding="utf-8")
 
