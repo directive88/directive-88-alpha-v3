@@ -1955,11 +1955,11 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta property="og:title" content="Directive 88-Alpha // RSS 2.0 Telemetry Feed">
   <meta property="og:description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://directive88.org/rss.html">
+  <meta property="og:url" content="https://directive88.org/rss">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
-  <link rel="canonical" href="https://directive88.org/rss.html">
+  <link rel="canonical" href="https://directive88.org/rss">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -2674,7 +2674,7 @@ def entry_slug(entry_id: str) -> str:
 
 def entry_permalink_url(entry_id: str) -> str:
     """Return canonical public URL for a static per-entry SEO page."""
-    return f"{SITE_URL}/entry/{entry_slug(entry_id)}.html"
+    return f"{SITE_URL}/entry/{entry_slug(entry_id)}"
 
 
 ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
@@ -3345,7 +3345,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       <a class="brand" href="../"><img src="../favicon-96x96.png" alt="" class="brand-logo" width="24" height="24" aria-hidden="true"><span>DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</span></a>
       <div class="top-actions">
         <a class="btn" href="../?entry={{ENTRY_ID_ENC}}">Open in Archive</a>
-        <a class="btn" href="../rss.html">RSS Feed</a>
+        <a class="btn" href="/rss">RSS Feed</a>
         <a class="btn" href="../">All Records</a>
       </div>
     </nav>
@@ -3397,7 +3397,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 
     <footer class="footer">
       <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="../">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
+      <span><a href="../">Full Archive (2019–Present)</a> · <a href="/rss">RSS 2.0</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
     </footer>
   </main>
 
@@ -3551,13 +3551,18 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         if (eid && !navigator.webdriver && document.visibilityState !== "prerender" && window.location.protocol.startsWith("http")) {
           const sk = "d88_v_" + eid;
           if (!window.sessionStorage.getItem(sk)) {
-            window.sessionStorage.setItem(sk, "1");
-            fetch("/api/views", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ id: eid }),
-              keepalive: true,
-            }).catch(() => {});
+            window.setTimeout(() => {
+              try {
+                if (document.visibilityState !== "visible" || window.sessionStorage.getItem(sk)) return;
+                window.sessionStorage.setItem(sk, "1");
+                fetch("/api/views", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ id: eid }),
+                  keepalive: true,
+                }).catch(() => {});
+              } catch (_) {}
+            }, 1500);
           }
         }
       } catch (_) {}
@@ -3732,7 +3737,7 @@ def render_entry_pages(
             older = entries[idx + 1]
             exclude_ids.add(str(older["id"]))
             prev_link = (
-                f'<a href="./{html.escape(entry_slug(older["id"]))}.html">'
+                f'<a href="/entry/{html.escape(entry_slug(older["id"]))}">'
                 f'<span class="pager-dir">← Earlier Record ({html.escape(str(older["id"]))})</span>'
                 f'<span>{html.escape(str(older["title"]))}</span></a>'
             )
@@ -3743,7 +3748,7 @@ def render_entry_pages(
             newer = entries[idx - 1]
             exclude_ids.add(str(newer["id"]))
             next_link = (
-                f'<a class="pager-next" href="./{html.escape(entry_slug(newer["id"]))}.html">'
+                f'<a class="pager-next" href="/entry/{html.escape(entry_slug(newer["id"]))}">'
                 f'<span class="pager-dir">Newer Record ({html.escape(str(newer["id"]))}) →</span>'
                 f'<span>{html.escape(str(newer["title"]))}</span></a>'
             )
@@ -3753,7 +3758,7 @@ def render_entry_pages(
         related_entries = _select_related_entries(entry, entries, exclude_ids, limit=3)
         if related_entries:
             rel_items = "".join(
-                f'<li><a href="./{html.escape(entry_slug(rel["id"]))}.html">'
+                f'<li><a href="/entry/{html.escape(entry_slug(rel["id"]))}">'
                 f'<span class="related-meta"><span class="related-code">[{html.escape(str(rel["id"]))}]</span> · {html.escape(str(rel.get("date", "")))}</span>'
                 f'<span class="related-title">{html.escape(str(rel.get("title", rel["id"])))}</span></a></li>'
                 for rel in related_entries
@@ -3942,7 +3947,7 @@ def render_rss_page(
         entry_id = str(entry["id"])
         kind = str(entry.get("kind", "historical"))
         kind_label = kind_labels.get(kind, "Field Intercept")
-        link = f"./entry/{html.escape(entry_slug(entry_id))}.html"
+        link = f"/entry/{html.escape(entry_slug(entry_id))}"
         date_range = html.escape(str(entry.get("date_range", entry.get("date", ""))))
         ctx = html.escape(str(entry.get("epoch_title", "")))
         if entry.get("month_heading"):
@@ -4041,7 +4046,7 @@ Sitemap: {SITE_URL}/sitemap.xml
     <priority>1.0</priority>
   </url>""",
         f"""  <url>
-    <loc>{SITE_URL}/rss.html</loc>
+    <loc>{SITE_URL}/rss</loc>
     <lastmod>{generated_date}</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
@@ -4186,7 +4191,7 @@ def render_platform_files(
     </form>
     <div class="actions">
       <a class="btn" href="/">Open Live Archive</a>
-      <a class="btn btn-secondary" href="/rss.html">RSS 2.0 Feed</a>
+      <a class="btn btn-secondary" href="/rss">RSS 2.0 Feed</a>
     </div>
   </main>
 </body>
@@ -4289,6 +4294,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="./archive-index.json" as="fetch" crossorigin="anonymous">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://directive88.org/#organization","name":"Directive 88-Alpha","url":"https://directive88.org/","logo":{"@type":"ImageObject","url":"https://directive88.org/logo-512.png","width":512,"height":512},"sameAs":["https://github.com/directive88/directive-88-alpha-v3"]},{"@type":"WebSite","@id":"https://directive88.org/#website","name":"Directive 88-Alpha","url":"https://directive88.org/","publisher":{"@id":"https://directive88.org/#organization"},"description":"Automated Exo-Observer global news archive logging Earth events from December 2019 to present into verified empirical facts and detached [Inference].","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
   <style>
     :root {
@@ -6748,7 +6754,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button type="button" id="toggle-telemetry-btn" class="util-btn">Planetary Telemetry</button>
           <button type="button" id="toggle-reader-prefs-btn" class="util-btn">Reader Mode</button>
           <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
-          <a href="./rss.html" class="util-btn">RSS Feed</a>
+          <a href="/rss" class="util-btn">RSS Feed</a>
           <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
       </div>
@@ -7067,7 +7073,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <footer class="station-footer">
       <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="./rss.html">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a> · ARCHIVE (2019–PRESENT)</span>
+      <span><a href="/rss">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a> · ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
 
@@ -7150,7 +7156,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       function entryPermalink(id) {
-        return `${window.location.origin}/entry/${entrySlug(id)}.html`;
+        return `${window.location.origin}/entry/${entrySlug(id)}`;
       }
 
       const GLOSSARY_DEFS = [
@@ -7550,7 +7556,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               </div>
             </header>
             <div class="card-context">${contextParts.join(" // ")}</div>
-            <h2 class="card-title"><a href="./entry/${escapeHtml(entrySlug(entry.id))}.html">${highlightText(entry.title, tokens, false)}</a></h2>
+            <h2 class="card-title"><a href="/entry/${escapeHtml(entrySlug(entry.id))}">${highlightText(entry.title, tokens, false)}</a></h2>
             <div class="card-body">${bodyHtml}${signalsHtml}</div>
             ${tagsHtml}
           </article>`;
@@ -8428,6 +8434,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         let lastCur = subpointAt(Date.now());
         let lastTrackDraw = 0;
         let lastSolarDraw = 0;
+        let lastFootprintDraw = 0;
+        let lastTransDraw = 0;
+        let lastSunlitState = null;
 
         function renderReadout() {
           if (hoverState && readoutEl && sectorEl) {
@@ -8459,7 +8468,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           });
         }
 
-        function updateTelemetry() {
+        function updateTelemetry(forceFull = false) {
+          if (!forceFull && document.hidden) return;
           const nowMs = Date.now();
           if (sweepEl) sweepEl.textContent = formatNextSweep(nowMs);
 
@@ -8476,7 +8486,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             phaseBadge.textContent = sunlit ? "SUNLIT" : "ECLIPSE";
             phaseBadge.classList.toggle("eclipse", !sunlit);
           }
-          if (transEl) {
+          if (transEl && (forceFull || sunlit !== lastSunlitState || nowMs - lastTransDraw > 15000)) {
+            lastTransDraw = nowMs;
+            lastSunlitState = sunlit;
             const mins = nextLightTransitionMin(nowMs, sunlit);
             transEl.textContent = mins ? `${sunlit ? "ECL IN" : "SUN IN"} ${mins}M` : "POLAR DAY";
           }
@@ -8496,14 +8508,17 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (chevronEl) {
             chevronEl.setAttribute("transform", `rotate(${headingDeg.toFixed(1)})`);
           }
-          if (footprintEl) {
-            footprintEl.setAttribute("d", buildClosedFootprintPath(cur, 20));
-          }
-          if (nadirEl) {
-            nadirEl.setAttribute("d", buildClosedFootprintPath(cur, 6.5));
+          if (forceFull || nowMs - lastFootprintDraw > 3000) {
+            lastFootprintDraw = nowMs;
+            if (footprintEl) {
+              footprintEl.setAttribute("d", buildClosedFootprintPath(cur, 20));
+            }
+            if (nadirEl) {
+              nadirEl.setAttribute("d", buildClosedFootprintPath(cur, 6.5));
+            }
           }
 
-          if (nightEl && twilightEl && nowMs - lastSolarDraw > 30000) {
+          if (nightEl && twilightEl && (forceFull || nowMs - lastSolarDraw > 30000)) {
             lastSolarDraw = nowMs;
             twilightEl.setAttribute("d", buildTerminatorPath(sun, 0));
             nightEl.setAttribute("d", buildTerminatorPath(sun, 8));
@@ -8513,7 +8528,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             }
           }
 
-          if (pastEl && nextEl && nowMs - lastTrackDraw > 10000) {
+          if (pastEl && nextEl && (forceFull || nowMs - lastTrackDraw > 15000)) {
             lastTrackDraw = nowMs;
             pastEl.setAttribute("d", buildTrackPath(nowMs - 45 * 60000, nowMs, 64));
             nextEl.setAttribute("d", buildTrackPath(nowMs, nowMs + 92 * 60000, 110));
@@ -8532,9 +8547,12 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           }
         }
 
-        updateTelemetry();
+        updateTelemetry(true);
         if (!REDUCED_MOTION) {
-          window.setInterval(updateTelemetry, 1000);
+          window.setInterval(() => updateTelemetry(false), 1000);
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) updateTelemetry(true);
+          });
         }
       }
 
@@ -8875,7 +8893,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         initOrbitalTelemetry();
         readUrlParams();
         try {
-          const resp = await fetch("./archive-index.json", { cache: "no-cache" });
+          const resp = await fetch("./archive-index.json", { cache: "default" });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const data = await resp.json();
           const todayUtc = new Date().toISOString().slice(0, 10);
@@ -9032,7 +9050,7 @@ def render_site(
           <time class="log-time" datetime="{html.escape(edate)}">{html.escape(edate_range)}</time>
         </header>
         <div class="card-context">{" // ".join(ctx_parts)}</div>
-        <h2 class="card-title"><a href="./entry/{html.escape(eslug)}.html">{html.escape(etitle)}</a></h2>
+        <h2 class="card-title"><a href="/entry/{html.escape(eslug)}">{html.escape(etitle)}</a></h2>
         <div class="card-body">
           {body_html}{signals_html}
         </div>

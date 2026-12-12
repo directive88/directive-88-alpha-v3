@@ -10,10 +10,12 @@ unconfigured-secret handling so scheduled GitHub Actions runs never break.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -104,7 +106,7 @@ def render_email_bodies(
     log_status = str(internal_log.get("status", "Weekly Orbital Synthesis"))
     log_range = str(internal_log.get("date_range", ""))
     log_body = str(internal_log.get("body", "")).strip()
-    log_url = f"{SITE_URL}/entry/{urllib.parse.quote(log_id)}.html"
+    log_url = f"{SITE_URL}/entry/{urllib.parse.quote(log_id)}"
 
     subject = f"[{log_id}] {log_title} // {log_status}"
 
@@ -128,7 +130,7 @@ def render_email_bodies(
         iid = str(item.get("id", ""))
         ititle = str(item.get("title", ""))
         idate = str(item.get("date", ""))
-        iurl = f"{SITE_URL}/entry/{urllib.parse.quote(iid)}.html"
+        iurl = f"{SITE_URL}/entry/{urllib.parse.quote(iid)}"
         intercept_html_items.append(
             f'<li style="margin:0 0 10px;">'
             f'<span style="color:#45e6a8;font-size:12px;">[{html.escape(iid)}]</span> '
@@ -176,7 +178,7 @@ def render_email_bodies(
     <hr style="border:none;border-top:1px solid #1e3a32;margin:22px 0 14px;">
     <p style="margin:0;font-size:11px;color:#84a498;">
       &copy; 2026 Directive 88-Alpha // Observer Unit 11-Gamma ·
-      <a href="{SITE_URL}/rss.html" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
+      <a href="{SITE_URL}/rss" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
       <a href="{html.escape(unsubscribe_url, quote=True)}" style="color:#84a498;">Unsubscribe</a>
     </p>
   </div>
@@ -198,41 +200,100 @@ def render_email_bodies(
     return subject, html_body, "\n".join(text_parts)
 
 
-def send_via_resend(
-    api_key: str,
+RESEND_BATCH_MAX = 100
+RESEND_CHUNK_PAUSE_SEC = 0.65
+RESEND_MAX_RETRIES = 4
+
+
+def recipient_week_hash(week_key: str, email: str) -> str:
+    """Privacy-safe opaque recipient token (no raw email stored in git state.json)."""
+    raw = f"d88-v1:{week_key}:{email.strip().lower()}".encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:16]
+
+
+def build_resend_message(
     from_address: str,
     to_email: str,
     subject: str,
     html_body: str,
     text_body: str,
     unsubscribe_url: str,
-) -> None:
-    payload = json.dumps(
-        {
-            "from": from_address,
-            "to": [to_email],
-            "subject": subject,
-            "html": html_body,
-            "text": text_body,
-            "headers": {
-                "List-Unsubscribe": f"<{unsubscribe_url}>",
-                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-            },
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        "https://api.resend.com/emails",
-        data=payload,
-        method="POST",
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "Directive88-Alpha/1.0 (+https://directive88.org)",
+) -> dict[str, Any]:
+    return {
+        "from": from_address,
+        "to": [to_email],
+        "subject": subject,
+        "html": html_body,
+        "text": text_body,
+        "headers": {
+            "List-Unsubscribe": f"<{unsubscribe_url}>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
         },
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        if resp.status >= 300:
-            raise RuntimeError(f"Resend returned HTTP {resp.status}")
+    }
+
+
+def send_batch_via_resend(
+    api_key: str,
+    messages: list[dict[str, Any]],
+    idempotency_key: str,
+) -> None:
+    """Send 1..100 personalised emails via Resend Batch API with 429/5xx retry backoff."""
+    if not messages:
+        return
+    if len(messages) == 1:
+        url = "https://api.resend.com/emails"
+        payload = json.dumps(messages[0]).encode("utf-8")
+    else:
+        url = "https://api.resend.com/emails/batch"
+        payload = json.dumps(messages).encode("utf-8")
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "User-Agent": "Directive88-Alpha/1.0 (+https://directive88.org)",
+        "Idempotency-Key": idempotency_key[:256],
+    }
+
+    for attempt in range(1, RESEND_MAX_RETRIES + 1):
+        req = urllib.request.Request(url, data=payload, method="POST", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                if resp.status < 300:
+                    return
+                raise RuntimeError(f"Resend returned HTTP {resp.status}")
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace").strip()
+            except Exception:
+                pass
+            retryable = exc.code in (429, 500, 502, 503, 504)
+            if retryable and attempt < RESEND_MAX_RETRIES:
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    wait_sec = float(retry_after) if retry_after else (1.5 * (2 ** (attempt - 1)))
+                except ValueError:
+                    wait_sec = 1.5 * (2 ** (attempt - 1))
+                wait_sec = max(0.5, min(wait_sec, 30.0))
+                print(
+                    f"[WARN] Resend HTTP {exc.code} (attempt {attempt}/{RESEND_MAX_RETRIES}); "
+                    f"retrying in {wait_sec:.1f}s...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_sec)
+                continue
+            raise RuntimeError(f"Resend HTTP {exc.code}: {err_body}") from exc
+        except (urllib.error.URLError, OSError) as exc:
+            if attempt < RESEND_MAX_RETRIES:
+                wait_sec = 1.5 * (2 ** (attempt - 1))
+                print(
+                    f"[WARN] Resend network error (attempt {attempt}/{RESEND_MAX_RETRIES}): {exc}; "
+                    f"retrying in {wait_sec:.1f}s...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_sec)
+                continue
+            raise
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -257,6 +318,8 @@ def main(argv: list[str] | None = None) -> int:
     if not latest_log:
         print("[INFO] No Observer Internal Log available yet; skipping email dispatch.")
         return 0
+
+    week_key = str(last_generated_week or latest_log.get("id") or "unknown")
 
     if not args.force and not args.dry_run:
         if not last_generated_week or last_generated_week == last_dispatched_week:
@@ -302,35 +365,83 @@ def main(argv: list[str] | None = None) -> int:
     subscribers = fetch_active_subscribers(cf_account, cf_db_id, cf_token)
     if not subscribers:
         print("[INFO] No active subscribers found in D1; marking week as dispatched.")
-        state["last_dispatched_email_week"] = last_generated_week or latest_log.get("id")
+        state["last_dispatched_email_week"] = week_key
+        state.pop("dispatched_email_progress", None)
+        save_json(STATE_PATH, state)
+        return 0
+
+    # Resume safely from partial runs without ever double-sending to already-dispatched recipients
+    progress = state.get("dispatched_email_progress")
+    if isinstance(progress, dict) and progress.get("week") == week_key and not args.force:
+        already_sent: set[str] = set(progress.get("hashes", []))
+    else:
+        already_sent = set()
+
+    pending = [
+        (sub, recipient_week_hash(week_key, sub["email"]))
+        for sub in subscribers
+        if recipient_week_hash(week_key, sub["email"]) not in already_sent
+    ]
+    if not pending:
+        print(f"[INFO] All {len(subscribers)} active subscribers already received week {week_key}.")
+        state["last_dispatched_email_week"] = week_key
+        state.pop("dispatched_email_progress", None)
         save_json(STATE_PATH, state)
         return 0
 
     sent_count = 0
-    for sub in subscribers:
-        unsub_url = f"{SITE_URL}/api/unsubscribe?token={urllib.parse.quote(sub['token'])}"
-        subject, html_body, text_body = render_email_bodies(latest_log, week_intercepts, unsub_url)
+    failed_chunks = 0
+    total_chunks = (len(pending) + RESEND_BATCH_MAX - 1) // RESEND_BATCH_MAX
+
+    for chunk_idx in range(0, len(pending), RESEND_BATCH_MAX):
+        chunk = pending[chunk_idx : chunk_idx + RESEND_BATCH_MAX]
+        batch_messages: list[dict[str, Any]] = []
+        chunk_hashes: list[str] = []
+        for sub, rhash in chunk:
+            unsub_url = f"{SITE_URL}/api/unsubscribe?token={urllib.parse.quote(sub['token'])}"
+            subject, html_body, text_body = render_email_bodies(latest_log, week_intercepts, unsub_url)
+            batch_messages.append(
+                build_resend_message(from_address, sub["email"], subject, html_body, text_body, unsub_url)
+            )
+            chunk_hashes.append(rhash)
+
+        chunk_num = (chunk_idx // RESEND_BATCH_MAX) + 1
+        idem_key = f"d88-{week_key}-c{chunk_num}-{chunk_hashes[0]}"
+        if args.force:
+            idem_key = f"{idem_key}-f{int(time.time())}"
+
         try:
-            send_via_resend(resend_key, from_address, sub["email"], subject, html_body, text_body, unsub_url)
-            sent_count += 1
-        except urllib.error.HTTPError as exc:
-            err_body = ""
-            try:
-                err_body = exc.read().decode("utf-8", errors="replace").strip()
-            except Exception:
-                pass
+            send_batch_via_resend(resend_key, batch_messages, idem_key)
+            sent_count += len(chunk)
+            already_sent.update(chunk_hashes)
+        except Exception as exc:
+            failed_chunks += 1
             print(
-                f"[WARN] Failed sending weekly dispatch to {sub['email']}: HTTP {exc.code} {err_body}",
+                f"[WARN] Failed sending weekly batch chunk {chunk_num}/{total_chunks} "
+                f"({len(chunk)} recipients): {exc}",
                 file=sys.stderr,
             )
-        except (urllib.error.URLError, RuntimeError, OSError) as exc:
-            print(f"[WARN] Failed sending weekly dispatch to {sub['email']}: {exc}", file=sys.stderr)
 
-    print(f"[INFO] Dispatched weekly Observer Internal Log to {sent_count}/{len(subscribers)} active subscribers.")
-    if sent_count > 0:
-        state["last_dispatched_email_week"] = last_generated_week or latest_log.get("id")
+        if chunk_num < total_chunks:
+            time.sleep(RESEND_CHUNK_PAUSE_SEC)
+
+    print(
+        f"[INFO] Dispatched weekly Observer Internal Log to {sent_count}/{len(pending)} pending "
+        f"({len(already_sent)}/{len(subscribers)} total active subscribers)."
+    )
+
+    if failed_chunks == 0:
+        state["last_dispatched_email_week"] = week_key
+        state.pop("dispatched_email_progress", None)
         save_json(STATE_PATH, state)
         return 0
+
+    # Persist partial progress hashes so the next cycle retries only unsent subscribers
+    state["dispatched_email_progress"] = {
+        "week": week_key,
+        "hashes": sorted(already_sent),
+    }
+    save_json(STATE_PATH, state)
     return 1
 
 
