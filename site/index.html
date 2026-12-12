@@ -1181,7 +1181,7 @@
       border-bottom: 2px solid var(--accent);
       border-right: 2px solid var(--accent);
     }
-    /* High-Precision Sol-3 Orbital Track Instrument */
+    /* Mission Control Sol-3 Orbital Track Instrument */
     .orbit-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1200,26 +1200,38 @@
       color: var(--cyan);
       font-weight: 700;
     }
-    .orbit-phase-badge {
+    .orbit-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .orbit-num {
       font-size: 0.62rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .orbit-phase-badge {
+      font-size: 0.6rem;
       letter-spacing: 0.08em;
-      padding: 0.1rem 0.42rem;
+      padding: 0.1rem 0.4rem;
       border: 1px solid var(--border-bright);
-      background: var(--surface-alt);
+      background: var(--accent-dim);
       color: var(--accent);
       font-weight: 700;
     }
     .orbit-phase-badge.eclipse {
+      background: var(--cyan-dim);
       color: var(--cyan);
-      border-color: var(--border-bright);
     }
     .orbit-svg-wrap {
-      background: var(--inset);
-      border: 1px solid var(--border);
+      background: radial-gradient(ellipse at 50% 45%, var(--surface-alt) 0%, var(--inset) 85%);
+      border: 1px solid var(--border-bright);
       padding: 0;
       margin-bottom: 0.5rem;
       overflow: hidden;
       position: relative;
+      cursor: crosshair;
     }
     .orbit-svg {
       display: block;
@@ -1227,85 +1239,159 @@
       height: auto;
     }
     .orbit-land {
-      fill: var(--surface-alt);
+      fill: var(--surface-hover);
       stroke: var(--border-bright);
       stroke-width: 0.65;
       stroke-linejoin: round;
     }
     .orbit-grid {
       stroke: var(--border);
-      stroke-width: 0.45;
+      stroke-width: 0.4;
       fill: none;
-      opacity: 0.7;
+      opacity: 0.6;
     }
     .orbit-equator {
       stroke: var(--border-bright);
-      stroke-width: 0.65;
+      stroke-width: 0.6;
       stroke-dasharray: 3 3;
-      opacity: 0.8;
+      opacity: 0.78;
     }
     .orbit-tropic {
       stroke: var(--border);
-      stroke-width: 0.4;
+      stroke-width: 0.38;
       stroke-dasharray: 2 3;
-      opacity: 0.55;
+      opacity: 0.5;
     }
     .orbit-label {
       fill: var(--text-muted);
       font-family: var(--mono);
-      font-size: 5.8px;
+      font-size: 5.5px;
       letter-spacing: 0.06em;
-      opacity: 0.72;
+      opacity: 0.75;
+      user-select: none;
+    }
+    .orbit-twilight {
+      fill: rgba(2, 6, 14, 0.22);
+      stroke: var(--cyan);
+      stroke-opacity: 0.28;
+      stroke-width: 0.55;
     }
     .orbit-night {
-      fill: rgba(2, 6, 12, 0.42);
-      stroke: var(--cyan);
-      stroke-opacity: 0.32;
-      stroke-width: 0.65;
+      fill: rgba(2, 5, 12, 0.34);
+      stroke: none;
+    }
+    :root[data-theme="manual"] .orbit-svg-wrap {
+      background: radial-gradient(ellipse at 50% 45%, #edf4f1 0%, #dce7e2 90%);
+    }
+    :root[data-theme="manual"] .orbit-land {
+      fill: #c7d6ce;
+      stroke: #6f8a7d;
+    }
+    :root[data-theme="manual"] .orbit-twilight {
+      fill: rgba(12, 28, 38, 0.11);
+      stroke: rgba(6, 90, 112, 0.35);
+    }
+    :root[data-theme="manual"] .orbit-night {
+      fill: rgba(12, 24, 34, 0.16);
+    }
+    :root[data-theme="manual"] .orbit-path-next,
+    :root[data-theme="manual"] .orbit-sat-group {
+      filter: none;
     }
     .orbit-sun-ring {
       fill: none;
       stroke: var(--inference);
-      stroke-width: 0.7;
-      opacity: 0.6;
+      stroke-width: 0.65;
+      opacity: 0.65;
     }
     .orbit-sun-dot {
       fill: var(--inference);
-      opacity: 0.85;
+      opacity: 0.9;
     }
     .orbit-footprint {
       fill: var(--accent-dim);
       stroke: var(--accent);
       stroke-width: 0.75;
-      stroke-dasharray: 2.2 1.8;
-      opacity: 0.88;
+      stroke-dasharray: 2.5 2;
+      opacity: 0.9;
+    }
+    .orbit-nadir {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 0.6;
+      opacity: 0.65;
     }
     .orbit-path-past {
       fill: none;
       stroke: var(--cyan);
-      stroke-width: 1.15;
-      stroke-dasharray: 3 2.5;
-      opacity: 0.68;
+      stroke-width: 1.05;
+      stroke-dasharray: 2.5 2.5;
+      opacity: 0.62;
     }
     .orbit-path-next {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 1.55;
+      stroke-width: 1.5;
       opacity: 0.95;
+      filter: url(#orb-glow);
     }
-    .orbit-sat-cross {
+    .orbit-tick-dot {
+      fill: var(--surface);
+      stroke: var(--accent);
+      stroke-width: 0.9;
+    }
+    .orbit-tick-label {
+      fill: var(--accent);
+      font-family: var(--mono);
+      font-size: 5.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+    .orbit-sat-group {
+      filter: url(#orb-glow);
+    }
+    .orbit-sat-ping {
+      fill: none;
       stroke: var(--inference);
-      stroke-width: 0.85;
-      opacity: 0.85;
+      stroke-width: 0.9;
+      opacity: 0.75;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbit-ping 2.8s ease-out infinite;
+    }
+    @keyframes orbit-ping {
+      0% { transform: scale(0.7); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-sat-ping { animation: none; opacity: 0.45; }
+    }
+    .orbit-sat-chevron {
+      fill: var(--inference);
+      stroke: var(--bg);
+      stroke-width: 0.45;
     }
     .orbit-sat-ring {
       fill: none;
       stroke: var(--inference);
-      stroke-width: 1.1;
+      stroke-width: 0.95;
       opacity: 0.85;
     }
-    .orbit-sat-dot {
-      fill: var(--inference);
+    .orbit-hover-cross {
+      stroke: var(--cyan);
+      stroke-width: 0.45;
+      stroke-dasharray: 2 2;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .orbit-svg-wrap.hovering .orbit-hover-cross {
+      opacity: 0.65;
+    }
+    .orbit-meta-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
     }
     .orbit-footer {
       display: flex;
@@ -1320,6 +1406,13 @@
     .orbit-footer strong {
       color: var(--heading);
       font-weight: 600;
+    }
+    .orbit-sector {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.64rem;
     }
 
     .signals-list {
@@ -2403,7 +2496,7 @@
         <span>Quarter: <strong>2026.Q4</strong></span>
         <span>Records: <strong id="telemetry-record-counts">382 (3 live today · 379 archived)</strong></span>
         <span>Span: <strong>2019-12-24 → 2026-12-12</strong></span>
-        <span>Sync: <strong>2026-12-12 · 08:15 UTC</strong></span>
+        <span>Sync: <strong>2026-12-12 · 08:22 UTC</strong></span>
         <span title="Countdown to next scheduled 2-hour RSS harvest (:15 UTC)">Next Sweep: <strong id="next-sweep-countdown">--h --m</strong></span>
         <span title="Simulated Unit 11-Gamma LEO sub-satellite position (422 km, 51.6° inc)">Sub-Point: <strong id="orbital-subpoint">--° --°</strong></span>
       </div>
@@ -2722,24 +2815,40 @@
           <ul id="popular-list" class="popular-list"></ul>
         </section>
 
-        <section id="orbital-track-panel" class="orbit-card" aria-label="Unit 11-Gamma Orbital Ground Track">
+        <section id="orbital-track-panel" class="orbit-card hud-frame" aria-label="Unit 11-Gamma Orbital Ground Track">
           <div class="orbit-header">
             <span>SOL-3 ORBITAL TRACK</span>
-            <span id="orbit-phase-badge" class="orbit-phase-badge">SUNLIT</span>
+            <span class="orbit-header-right">
+              <span id="orbit-num-badge" class="orbit-num">ORB #--</span>
+              <span id="orbit-phase-badge" class="orbit-phase-badge">SUNLIT</span>
+            </span>
           </div>
-          <div class="orbit-svg-wrap">
-            <svg class="orbit-svg" viewBox="0 0 360 180" role="img" aria-label="Real-time day-night terminator and simulated orbital ground track of Observer Unit 11-Gamma above Sol-3">
+          <div id="orbit-svg-wrap" class="orbit-svg-wrap">
+            <svg id="orbit-svg" class="orbit-svg" viewBox="0 0 360 180" role="img" aria-label="Real-time solar terminator and simulated orbital ground track of Observer Unit 11-Gamma above Sol-3">
               <defs>
                 <clipPath id="sol3-clip"><rect x="0" y="0" width="360" height="180"/></clipPath>
+                <filter id="orb-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="1.35" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
               </defs>
               <g clip-path="url(#sol3-clip)">
                 <!-- Degree graticule (30 deg steps) -->
                 <g class="orbit-grid">
+                  <line x1="30" y1="0" x2="30" y2="180"/>
                   <line x1="60" y1="0" x2="60" y2="180"/>
+                  <line x1="90" y1="0" x2="90" y2="180"/>
                   <line x1="120" y1="0" x2="120" y2="180"/>
+                  <line x1="150" y1="0" x2="150" y2="180"/>
                   <line x1="180" y1="0" x2="180" y2="180"/>
+                  <line x1="210" y1="0" x2="210" y2="180"/>
                   <line x1="240" y1="0" x2="240" y2="180"/>
+                  <line x1="270" y1="0" x2="270" y2="180"/>
                   <line x1="300" y1="0" x2="300" y2="180"/>
+                  <line x1="330" y1="0" x2="330" y2="180"/>
                   <line x1="0" y1="30" x2="360" y2="30"/>
                   <line x1="0" y1="60" x2="360" y2="60"/>
                   <line x1="0" y1="120" x2="360" y2="120"/>
@@ -2748,68 +2857,53 @@
                   <line class="orbit-tropic" x1="0" y1="113.5" x2="360" y2="113.5"/>
                   <line class="orbit-equator" x1="0" y1="90" x2="360" y2="90"/>
                 </g>
-                <!-- Simplified Natural Earth Sol-3 continents (x=lon+180, y=90-lat) -->
-                <g class="orbit-land">
-                  <!-- North & Central America -->
-                  <path d="M12,24 L26,20 L48,22 L68,20 L84,26 L96,24 L112,32 L124,42 L114,48 L106,56 L99,63 L92,62 L85,68 L83,75 L94,78 L101,82 L97,84 L89,80 L80,76 L71,69 L63,59 L56,50 L50,41 L42,32 L28,31 L16,33 Z"/>
-                  <!-- Greenland -->
-                  <path d="M116,10 L134,8 L156,12 L152,24 L142,30 L132,29 L124,20 Z"/>
-                  <!-- Cuba / Hispaniola -->
-                  <path d="M96,67 L105,69 L104,71 L96,70 Z"/>
-                  <!-- South America -->
-                  <path d="M101,81 L112,79 L126,84 L138,90 L146,96 L142,108 L136,116 L128,124 L119,134 L114,144 L110,145 L108,132 L107,114 L102,102 L99,92 Z"/>
-                  <!-- Europe & Scandinavia -->
-                  <path d="M170,54 L176,47 L182,42 L189,37 L193,26 L202,20 L211,22 L207,31 L215,32 L222,36 L220,44 L212,48 L204,50 L196,52 L192,48 L184,50 L177,54 Z"/>
-                  <!-- UK & Ireland -->
-                  <path d="M172,33 L178,32 L180,39 L174,40 Z"/>
-                  <!-- Iceland -->
-                  <path d="M157,24 L166,24 L165,27 L157,27 Z"/>
-                  <!-- Africa -->
-                  <path d="M164,58 L178,54 L192,56 L204,58 L212,60 L216,69 L224,78 L231,79 L226,89 L221,98 L219,108 L212,118 L204,124 L198,124 L193,112 L191,99 L187,90 L177,86 L168,85 L163,76 L162,67 Z"/>
-                  <!-- Madagascar -->
-                  <path d="M224,104 L229,104 L228,116 L223,115 Z"/>
-                  <!-- Asia (Arabia, India, Eurasia, SE Asia) -->
-                  <path d="M214,54 L225,52 L236,56 L241,66 L232,74 L223,76 L216,66 Z"/>
-                  <path d="M220,22 L252,18 L292,18 L328,22 L352,24 L350,32 L334,35 L322,42 L314,48 L306,56 L300,66 L290,70 L286,78 L280,76 L278,68 L268,68 L260,82 L254,82 L248,68 L238,62 L230,54 L218,50 L215,38 Z"/>
-                  <!-- Japan -->
-                  <path d="M312,47 L322,47 L324,54 L315,59 L311,55 Z"/>
-                  <!-- Indonesia / Maritime SE Asia -->
-                  <path d="M276,86 L286,93 L298,97 L312,97 L316,94 L302,92 L292,89 L282,84 Z"/>
-                  <path d="M313,92 L329,95 L331,100 L318,98 Z"/>
-                  <!-- Australia -->
-                  <path d="M294,112 L308,105 L322,103 L332,112 L334,124 L326,130 L316,126 L304,124 L294,122 Z"/>
-                  <!-- New Zealand -->
-                  <path d="M348,125 L356,128 L352,137 L346,135 Z"/>
-                  <!-- Antarctica -->
-                  <path d="M0,168 L52,164 L118,166 L186,162 L258,164 L322,166 L360,168 L360,180 L0,180 Z"/>
-                </g>
-                <!-- Live Solar Terminator (Night Shadow) & Sub-Solar Point -->
+                <!-- Public-domain Natural Earth 110m simplified Sol-3 coastlines -->
+                <path class="orbit-land" d="M120.4,170L120.1,170.5L119.8,171L113.7,170.3L119.4,169.6ZM20.8,169.5L16.3,168.6L20.5,169ZM134.8,168L136.7,170L125.8,170.6L133.3,167.8ZM81,161.9L83.8,162.5L77.7,161.9L79.6,161.9ZM111.5,161L111.2,162.2L105,162.1L107.9,161.2L108.8,159L111.3,160.5ZM121.4,154.2L118,154.8L117.9,156.2L114.3,158L118.2,160.7L119.2,163.7L109.4,166.6L102.8,166.7L106.3,167.9L102.1,168.4L102,168.8L102,169.2L121.8,173.2L151.5,170.3L150.3,169.3L144.4,169.5L144.1,169.1L144.2,168.3L162.5,165.1L163.4,164.8L164.3,164.5L164.6,164.1L163.5,163.9L163.9,163.5L164.6,163.1L173.1,160.9L179.8,161.6L187.7,159.9L190.8,160.8L197,159.9L207.1,160.5L213.9,158.5L218.6,159.8L234.5,155.8L241.4,158L248.9,157.9L249.6,159.7L248.6,159.9L247.8,160.3L247.9,160.7L249.1,160.7L247.9,161.9L248.7,162.2L249.9,162.3L253.9,159.9L268,156.2L269.7,157.2L275.8,157.4L279.7,157.2L282.8,155.6L287.2,157L293.6,155.9L299.8,157.3L314.8,156.2L315,155.7L315.1,155.3L317.5,157L325.5,156.9L328.8,158.4L351.2,161.7L349.3,163.7L343.6,166.2L344.7,168.2L346.6,168.3L347,168.8L341.8,169.2L339.8,170.9L349.4,173.8L360,174.7L360,180L0,180L0,174.7L0.1,174.7L0.9,174.1L10,173.9L21.9,175.4L36.9,175L26.4,173.7L27.1,172L23.2,171.1L33.6,170.3L24.7,169.1L21.9,168L21.6,166.9L28.7,167.4L33.9,166.5L33.8,165.4L44.8,164.3L66.1,163.7L72.4,165.2L79.9,164.9L76.3,162.6L82.3,163.6L90.8,162.6L105.1,163.9L112.6,162.5L111.5,159.7L112.7,156.9L117,154.6L122.4,153.9ZM112.2,143.8L113.5,144.4L115,144.7L110.8,145.5L105.3,142.8L108.9,144.1L110.7,142.5L111.8,143.1ZM121.5,141.1L122.2,141.6L122,141.9L118.8,141.8L120,141.2L120.8,141.5ZM325.4,130.8L328.3,130.9L327.9,133.2L326,133.5L324.7,130.7ZM353,130.9L354.2,131.3L353.1,133.9L352.3,133.9L351.5,134.2L349.3,136.6L346.7,136.2L352.8,130.5ZM354.6,126.2L356,127.6L358.5,127.7L355.2,131.7L354.9,129.9L353.8,129.5L354.7,127.4L352.6,124.5L354.3,125.3ZM230.1,103.6L230.4,105.7L227.1,114.9L224,115L223.3,112.1L224.4,110.1L224.4,106.2L227.7,104.6L229.2,102L229.5,102.5L229.8,102.9ZM323.6,103.8L325.4,105L326.4,109L332.9,115.3L333.1,120.9L330,127.4L326.3,129L325,127.9L324.5,128.1L323.6,128.8L320.6,128L318.1,125.6L318.4,125.1L318.2,124.4L317.7,125.1L316.8,125.3L317.8,122.9L316,124.9L314.3,122.6L311.3,121.5L306.1,122.2L303.7,123.9L299.9,124L298,125.1L295,124.2L295.7,121.6L293.3,116.1L294.2,116.3L293.4,114.4L294.1,111.8L294.2,112.5L296.7,110.7L300.9,109.7L305.7,104.2L309.6,105L310.6,102.5L312.6,102.1L312.4,101.1L316.5,101.9L315.5,105L320.2,107.7L322.5,100.7L323.6,103.4ZM304.4,100.1L303.6,100.4L303.5,100.2L307.3,98.4L305.1,99.4ZM288.6,96.8L292.6,96.9L295.7,98.4L285.4,96.9L286.1,95.9L288.5,96.4ZM332,95.5L330.2,96.3L328.3,95.7L330.8,95.5L331.5,94.2L332.3,94.9ZM314.1,91.2L314.4,92.8L315.5,93.4L318.3,91.7L324.6,93.9L327.6,96.1L327.2,97.4L330.7,100.6L327.9,100.1L324.7,97.6L322.6,99.3L317.6,98.4L318,97.6L318.7,97.3L318.4,96.2L317.9,95.4L313.7,93.5L313.4,94L313,94.1L312,92.8L313.7,92.2L310.5,90.9L314,90.8ZM305.2,88.6L304.4,89.6L303.7,89.8L300.2,89.8L300,90.5L300.9,91.4L301.5,91L303.3,90.6L301.5,91.9L303.2,95.3L301.7,94.9L301,92.6L300.4,95.5L299.8,95.7L299.4,95.4L298.8,92.8L300,89.4L305.1,88.4ZM308.7,88.9L308.1,90.9L307.7,90.3L307.4,89L307.6,88.2L307.9,87.8L308,88.4L308.6,88.5ZM285.8,95.9L282.6,94.2L275.3,84.5L275.9,84.6L277.5,84.8L282.5,88.6L286.1,93.1L285.9,94.3ZM297.9,88.2L299,89.1L297.8,89.2L296.1,94L290.2,92.9L289.1,90.5L289.7,88L293,86.9L296.7,83.1L299.2,84.6L297.3,86.8L298,87.7ZM306.4,81.6L305.4,84.4L303.6,82.2L301.9,82.8L305.5,81L305.4,80.2L306.2,80.7L306.3,81.2ZM261.2,83.8L260.3,84L259.9,83.2L259.7,81.8L260.1,80.2L261.6,83.5ZM301.3,71.5L301.9,71.8L302.2,71.5L302.5,72.9L301.7,75.7L304,76.2L304.1,77.5L300.6,76.1L299.9,73.6L300.7,71.5ZM107.4,70.1L111.7,71.4L108.6,72.4L105.5,71.7L107.7,71.3L106.8,70.1ZM290.3,71.3L289.5,71.8L288.7,71.5L288.6,70.6L290.8,69.9L291,70.3L290.6,70.7ZM100.3,67.2L105.8,69.7L102.2,70.1L102.9,69.6L101.3,68.4L98.2,67.4L95,68.1L99.4,66.9ZM301.2,67.2L300.7,68L300.2,67.2L300.1,66.4L300.7,65.5L301.5,64.7L302,65L301.8,65.6ZM195.5,51.8L195.1,53.4L192.4,52.4L194.8,51.9ZM189.2,48.8L189.8,49.5L189.7,50.8L189.2,50.8L188.8,51.1L188.7,49.1ZM321,52.9L320.3,54.9L315.8,56.5L315.1,56.2L315.1,55.4L311,56.1L312,56.9L311.3,58.5L310.7,59L310.2,58.6L309.4,56.7L312.6,54.6L314.6,54.3L315.7,54.5L316.7,52.7L317.4,53.2L318.9,52.2L319.4,51.8L320.1,50.6L319.9,49.4L320.3,48.8L321.4,48.6L321.9,50L321.9,50.8L321,51.8ZM323.9,45.8L324.6,46L325.3,45.6L325.5,46.7L320,48.4L322,44.4L323.1,45.5ZM56.5,41.5L51.6,39.2L56.1,40.9ZM123.9,39.3L123.2,40.2L126.9,41.3L126.9,43.3L126.5,43.4L125.8,43.2L126,42.4L125.8,42.2L124.6,43.1L120.7,42.4L122.6,39.3L124.4,38.7ZM323.6,39.3L324.7,41L323.2,40.7L322.6,42.1L323.5,43.2L323.5,43.9L322.7,43.3L322.1,44L321.7,36.7L322.7,35.6L323.2,38.2ZM173.2,37.7L171.4,38.3L170,38.2L170.8,37.1L170.3,36.1L173.3,34.8L174.3,35.4L173.8,36.1L174,36.8ZM177,31.4L175.9,32.4L176.9,32.3L178,32.3L177.8,33.1L176.9,34L181.7,37.3L181.4,38.7L174.8,40L176.6,38.6L175,38.4L174.7,38L175.8,37.7L175.2,37.2L175.4,36.5L176.9,36.6L177.1,36L175,34.2L174.4,34.7L174.4,33.7L173.9,33.2L175.8,31.4ZM94.8,24.3L99.9,26.3L92.8,26.5L94.1,24.3ZM165.5,23.5L165.3,24.2L166.4,24.9L161.3,26.5L160,26.4L157.2,26L158.2,25.6L156,25.1L157.8,24.9L157.8,24.6L155.7,24.4L163.8,23.5ZM5,23.4L10.1,24L9.1,24.5L7.5,24.6L7.4,25.5L7,25.7L1.3,23.9L0,25L0,21L2.4,21.8L5.1,22.8ZM84.4,20.9L80.2,20.6L83.7,20.5ZM89.5,20.5L89.4,21.5L90.8,20.7L92.6,22.8L94.5,20.1L95.9,20.2L97.4,20.3L98.7,20.8L98.8,21.3L98,21.9L98.7,22.4L98.6,22.9L96.7,23.6L95.3,23.7L94.2,23.4L92.7,25.2L86.8,28L85.3,31.1L86.8,31.2L87.2,32.2L87.7,32.9L97.7,34.9L97.6,35.7L97.9,36.7L98.6,37.8L100.1,38.8L100.9,38.5L101.4,37.4L100.9,35.9L100.2,35.3L103.5,33.5L101.5,31.2L102.7,30.1L102.2,29.2L101.9,27.7L106.2,27.6L110.4,28.9L110.4,29.8L110.7,31L111.6,31.2L112.4,31.8L115.4,29.7L118.6,33L118.2,33.7L122.7,35.4L124.3,37.9L120,39.8L113.6,39.8L108.9,43.2L114.9,40.8L115.8,41.3L114.9,41.9L115.2,43L115.5,43.8L116.8,44.3L118.5,44.1L119.5,43L119.6,43.7L120.2,44.1L114.6,46.5L113.9,46.4L113.8,45.5L115.6,44.7L109.9,46.3L109.2,47.7L110,48.4L106,49.2L105.1,51.1L104.5,50.5L104.1,52.8L103.7,50.8L103,51.8L104.3,54.4L98.7,58.6L99.6,64.8L95.9,59.9L90.8,59.7L89.8,60.9L86.8,60.2L83.4,61.7L82.1,67.6L83.7,70.7L85.6,71.9L89.2,70.7L90.4,68.7L93.2,68.7L91.1,74.1L95,74L96.9,75L96.1,78.6L97.8,81L101,80.4L103.2,81.4L105.1,78.9L108.2,77.6L108.6,77.6L108.9,77.9L108.3,80.9L108.6,79L110.1,77.8L111.8,79.4L118.1,79.3L117.3,79.6L117.6,80.1L121.5,83.2L128.7,85.8L130,88.3L129.6,90.1L135.1,91.6L135.6,92.1L135.4,92.7L140,92.9L144.4,95.1L145.3,97.3L141,103.8L139.1,111.9L132.4,114.9L131.1,118.7L126.2,124.4L123.8,124.9L121.6,123.9L123.2,126.9L122.3,128.2L117.7,128.8L117.9,130.7L114.9,131.1L116.5,132.6L112.4,136.3L113.4,137L114.4,137.2L114,138.1L110.9,140.7L111.2,141.8L111.8,142.3L108.6,143.9L105.1,142.3L104.4,138.7L104.8,137.7L105.9,136.9L104.4,136.6L105.3,135.8L105.6,134.1L106.8,134.5L107.3,132.4L105.7,133.2L106.4,127.2L108.6,122.4L109.8,109.8L109.6,108.3L104,104.6L98.8,96.1L99.1,95.7L98.6,94.7L100.2,92.7L99,92.2L99.2,92L99.1,91.1L102.9,86.2L101.8,81.7L100.4,81.1L99.1,82.8L94.3,80.1L92.5,76.7L76.5,71.7L74.5,70.1L74,67.2L68.2,61.5L66.9,58.8L65.2,58.2L65.3,59.8L70.6,66.8L67.8,65.3L67.9,64.5L67.7,64L64.9,62.3L65.8,61.4L62.7,57L59.4,55.4L55.6,49.7L56.1,44.5L55.3,41.8L57.4,42.9L57.2,41L52.6,39.2L45.9,31.9L32.9,29.1L28.3,30.8L29.4,28.7L21.6,34L15.2,35.6L21.3,33L23,31.1L18,31.3L17.9,30.7L18.1,30.4L13.9,28.5L15.4,26.9L19.2,26.2L19,25.8L18.5,25.6L19.2,25.2L15,25.6L11.9,24.3L18.3,23.9L13.2,21.6L23.4,18.6L43.5,21.1L51.9,19.5L52.6,19.6L54.2,20.5L55.6,19.8L55.7,20.6L58.5,20.2L66.1,21.6L64.7,22.1L71.1,22.6L72.2,22.1L71.2,21.7L71.8,21.3L73,21.3L73.8,21.2L78.5,22.4L82.3,21.4L83.9,21.8L83.9,22.7L85.8,20.9L84.7,20.3L83.5,19.9L83.6,18.8L84.8,18.1L88.5,19.8L87.6,20.3ZM65.8,16.9L70.1,17L71,17.4L71.8,18.3L72.3,17.9L71.6,16.9L72.5,16.8L73.5,16.9L78.9,20.4L77.3,20.5L77.9,20.9L77.6,21.2L66.7,21.5L62.7,20L67.6,19.6L62.1,19.5L61.6,19.1L63.9,18.7L62.3,18.7L60.6,18.4L64.8,16.7ZM103.7,16.9L99.1,16.7L101.9,16.3ZM93.4,16.8L94.2,17.5L95.1,16.7L97.7,16.2L99.4,17.3L99.3,17.9L101.2,17.6L102.2,17.3L107.8,18.4L113,20.8L111.2,21.3L118.1,23.1L117.8,23.8L116.1,25L112,23.7L115.3,26.6L115,27.3L113.7,27.1L111.2,26.3L113.8,28.1L105.2,25.3L105.2,25.6L102.3,25.8L101.4,25.4L102.1,24.7L104,24.7L106,24.5L107.1,22.3L101,19.8L95.1,20L90.1,18.8L89.8,17.8L90.6,16.9L91.6,16.5L94.2,16.2ZM79.6,16.2L80.8,16.4L82.6,16.2L82.9,16.5L81.9,17L83.5,17.4L83.3,18.3L77.5,17.5L77.5,17.2L79.6,17.3L78.5,16.6ZM86.8,17.2L85.7,18L84.6,17.9L84,17.1L84,16.6L89.5,16.1L88,17ZM59.5,18.6L56.9,19.1L56.4,18.7L54.1,18.1L56.1,16.3L55.1,15.7L64.5,16.5L59.5,18.2ZM86.4,15L83.2,15.1L86,14.7ZM325.1,14.4L319,15.4L317,14.7L321.5,13.9ZM81.5,13.3L82.3,13.7L82.3,14.3L81.8,15L77.5,14.4L77.4,13.7L81.4,13.4ZM71.8,13.8L74.3,14.5L67.8,15.6L66.3,15.6L66.1,15.3L68.2,14.8L63.7,15L62.3,14.8L63.7,13.8L64.6,13.5L70.9,14.5L69.5,13.6L70.4,13.2L71.5,13.3ZM237.5,19.3L236.9,19.4L233.7,19.2L231.5,18L235.6,14.9L248.9,13.5L238.5,15.7L237,16.7L235.4,17.6L235.6,18.5ZM85.3,12.9L90.8,14.4L98.9,14.3L99.9,14.7L100.2,15.1L87.6,15.2L87.2,14.6L87.1,14.1L83.3,12.8ZM63.8,12.4L63.7,13.1L62.9,13.5L57.1,13.9L62.4,12.5ZM287,13L294.1,14.2L289.4,15.8L299,16.9L307,16.4L311.3,19.2L312.3,18.2L319.9,18.5L319.1,17.6L320.5,17.2L329.5,17.8L330.4,18.4L333,19.2L337,19L339,19.1L340.9,20.6L347.8,20.4L349.6,21.3L350.8,21L350,20.3L350.5,19.9L353.6,20.2L355.7,20.1L358.6,20.6L360,21L360,25L357.4,25.4L359.2,27.7L353.7,28.3L350.3,30.1L348.9,29.4L343.5,30.1L343.2,30.8L342,31.8L342.1,32.2L343.2,32.4L343.1,33.8L336.8,39L335.4,34.6L335.9,33.2L343.7,28.9L344.5,27.4L340.1,29.5L339.3,28.2L336.7,28.6L334.2,30.2L335,30.9L322.2,31L319,32.9L315.1,35.3L319.9,35.8L321.3,36.9L321.4,37.8L320.1,41.6L316.9,44.9L313.5,47.2L310.9,47.4L307.5,50.2L309.5,53.2L309.5,54.4L309.1,54.9L306.5,55.6L306.1,53.3L306.9,53.1L304.7,51.9L305.3,50.4L301.1,51.1L302.2,49.6L301.6,49.1L298,50.8L298.9,52.6L302.4,52.5L299.2,55.1L301.9,58.3L301.7,61.8L295.9,67.2L290.8,68.6L290.4,69.7L289.9,68.6L288.5,68.3L288.1,68.4L286.7,69.3L285.9,70.2L288.9,74.7L289.3,76.6L289.2,78.3L285.2,81.4L284.8,80.8L285.1,80.1L280.1,76.6L279.2,80.8L283.4,85.1L284.2,88.7L281.4,87.2L280.1,83.5L278.3,82.2L278.8,78.6L277.2,73.1L274.2,74L273.7,70.3L271.4,67.2L267,68.5L262.2,73.4L260.3,74.1L259.9,79.6L257.5,82L253.5,74L252.6,68.6L251.2,69.2L250.5,69.1L246.4,64.6L237.4,64.3L237,63L233.5,63.2L230.1,59.9L228,60L230.8,65.2L231.6,64.2L231.8,66L234,65.9L236.4,63.6L236.8,65.8L239.8,67.7L235.3,72.8L223.5,77.4L222.3,72.5L214.6,61.9L215,60.6L213.9,62.4L212.4,60.1L216.9,68L217.5,71.4L223.1,77.3L222.7,78.3L224.6,79.6L231.1,78L231,79.4L228.6,84.7L219.2,94.7L218.7,95.9L220.8,104.7L219.5,106.7L214.8,109.8L215.5,114.1L212.6,115.7L212.2,118.8L205.8,123.9L200.1,124.8L198.4,124.1L198.2,121.7L195.2,117.1L194.3,112.1L191.8,108.1L193.7,100.7L191.9,95L188.8,91.1L189.8,86.9L188.5,85.2L185.9,85.7L184.3,83.7L178,85.3L171,85.2L163.3,77.6L162.4,75.3L163.9,71.9L163,68.1L165.6,63.7L170.4,60.1L170.7,57.4L174.1,54.2L177.8,54.8L181.5,53.4L189.5,52.6L191.1,53.1L190.3,56.2L199.1,59.7L201.5,57.2L208.9,59.1L213.8,59L216.2,53.3L209.7,53.9L208.7,53.3L207.6,53.3L206.2,50.5L213.5,48L218.3,49.1L221.7,48L216.7,44.8L219.1,42.7L215,43.7L216.3,44.9L215.2,45.1L213.9,45.6L212.5,44.7L212.6,44.5L213.6,44.1L210.7,43.4L207.7,47.4L208.8,48.9L202.6,49.7L204,52.3L203.1,52.1L202.5,53.6L199.4,49.7L199.4,48.1L193.1,44.3L192.6,45.9L198.5,49.8L196.9,49.6L196.1,52L195.4,50L188.9,45.6L186.5,46.9L184.6,46.6L183.1,46.9L177.9,53.3L174.6,54.1L171.1,53.1L170.6,47L178.6,46L178.8,44L175.4,41.3L176.7,41.1L178.4,41.4L178.1,40.2L179,40.7L181.3,39.9L184.7,36.9L188.1,36.5L188.5,32.9L190.6,32.3L190.9,33.5L189.7,34.5L190.9,36L199.7,35.6L199.9,35.1L201.3,34.8L201.6,32.6L204.1,33L204.3,32.2L204.4,31.6L203.3,30.8L209.1,30L202.9,30.2L202.3,29.6L201.3,29.3L201.5,26.8L205.4,24.9L202.2,24.3L197.8,27.3L197.1,28.7L197.8,29.4L198.8,29.9L197.9,31L196.8,31.3L196.4,33L195.9,33.9L192.9,34.6L190.4,30.5L188.4,31.7L187,31.9L185.7,31.4L185.3,30.3L185,28L196.4,21.4L204.5,19L206.4,19L208.2,18.8L211.3,19.5L210,19.8L211.1,20.4L221.1,22.5L218.4,24L213.9,23.2L213.2,23.4L214.8,24.1L214.9,25.6L216.2,25.9L217,26.2L217.2,24.9L219.6,25.5L222.1,23.5L223,23.6L223.9,23.9L224.5,23.2L223.5,21.4L226.3,21.7L226.8,22.3L225.6,22.4L225.6,23L226.3,23.3L233.7,21.1L234.5,21.2L233.5,21.8L239.9,21.7L241.1,21.1L240,20.5L240.6,20.1L248.5,21.9L249.2,21.4L246.9,20.5L246.7,19L248.5,18.1L249.2,17.2L249.9,17L252.6,17.2L252.8,17.8L251.8,18.6L253.7,21.6L253.2,22.3L251.3,23.7L252.4,23.8L255.1,22.2L253.6,20.4L254.4,19.4L253.1,18.6L254.9,17.9L254.7,17.2L255.2,17.1L255.7,17.7L255.3,18.7L257.6,17.7L259.7,17.7L261.5,18.2L260.6,17.4L260.5,16.4L286.1,12.6L284.7,12.9ZM204.7,12.1L202.5,12.6L200.7,12.3L203.3,11.9ZM84.2,11.9L81.4,11.1L84.4,11.6ZM79.9,11.7L74.8,11.6L75.8,11.3L74.6,11.1L74.5,10.7L76.5,10.8L79.2,11.2ZM285.1,11.7L279.4,12.1L281.3,10.8L285.4,11.3ZM198.3,10.3L201.5,11L195.9,13.2L190.4,10.3L197,9.9ZM205.4,9.6L207.4,9.9L205.9,10.5L203,10.6L197.4,9.7L202.9,9.3ZM231.1,9.5L224.8,9.4L231.5,9.3ZM279.9,11.1L271.2,9.7L273.8,9L275.9,8.7L277.9,9.3L280.2,10.2ZM93,10.3L94.2,10.7L87.1,11.7L86,11.2L86.1,10.9L86.9,10.6L83.3,9.8L87.6,8.7L92.2,9.7ZM111.5,6.9L118.2,7.4L108.8,10.2L103.1,10.7L104.6,11.5L99.4,13.8L90.5,13.5L90.4,13L92.2,12.8L91.7,12.1L92.3,12L95,12.5L93.7,11.8L92,11.6L94.9,10.7L93.5,10.3L93.1,9.7L98.2,9.5L95.9,9.4L92.4,9.5L88.4,8.1L109.3,6.8ZM152.9,6.5L159.2,7.3L148.1,7.8L167.8,8.7L160,9.8L162.3,9.9L161.1,10.6L160.3,11.2L160.3,12.4L161.5,13L160,13.1L158.3,13.4L160.2,13.9L160.4,14.8L159.3,14.8L160.6,15.7L156.4,16.7L157.7,17.4L157.7,17.8L155.7,17.4L155.2,17.7L158.2,19.3L154.5,18.6L154.8,19.2L153.6,19.8L156.3,19.8L157.7,19.9L140.2,24.5L137.2,27.3L136.6,29.9L131.7,29.1L128.4,26.4L126,22.8L129.1,20.1L125.3,20.4L125.2,19.7L125.6,19.2L126.6,19.2L128.6,19.4L124.2,18.3L125.3,17.4L121.4,14.5L111.5,13.9L110.3,13.6L108.6,13L111.2,12.7L113.2,12.6L109,12.4L106.7,12L114.3,10.6L114.7,10.2L112,9.9L117.8,8.7L117.3,8.2L135.5,8.3L133.1,7.8L133.2,7.4L144.9,6.4Z"/>
+                <!-- Dual-band Atmospheric Twilight & Night Umbra -->
+                <path id="orbit-twilight-path" class="orbit-twilight" d=""/>
                 <path id="orbit-night-path" class="orbit-night" d=""/>
-                <circle id="orbit-sun-ring" class="orbit-sun-ring" cx="180" cy="90" r="4"/>
-                <circle id="orbit-sun-dot" class="orbit-sun-dot" cx="180" cy="90" r="1.7"/>
-                <!-- Sensor Visibility Footprint & Orbital Pass -->
+                <!-- Live Sub-Solar Reticle -->
+                <g id="orbit-sun-group" transform="translate(180,90)">
+                  <circle class="orbit-sun-ring" cx="0" cy="0" r="4.2"/>
+                  <circle class="orbit-sun-dot" cx="0" cy="0" r="1.6"/>
+                  <text class="orbit-label" x="6" y="2">SOL</text>
+                </g>
+                <!-- Antimeridian-Safe AOS Sensor Footprint & Nadir Swath -->
                 <path id="orbit-footprint" class="orbit-footprint" d=""/>
+                <path id="orbit-nadir" class="orbit-nadir" d=""/>
+                <!-- Past 45m & Upcoming Full-Orbit Trajectory -->
                 <path id="orbit-track-past" class="orbit-path-past" d=""/>
                 <path id="orbit-track-next" class="orbit-path-next" d=""/>
-                <!-- Unit 11-Gamma Live Reticle -->
-                <g id="orbit-sat-group" transform="translate(180,90)">
-                  <line class="orbit-sat-cross" x1="-8" y1="0" x2="-4" y2="0"/>
-                  <line class="orbit-sat-cross" x1="4" y1="0" x2="8" y2="0"/>
-                  <line class="orbit-sat-cross" x1="0" y1="-8" x2="0" y2="-4"/>
-                  <line class="orbit-sat-cross" x1="0" y1="4" x2="0" y2="8"/>
-                  <circle class="orbit-sat-ring" cx="0" cy="0" r="5"/>
-                  <circle class="orbit-sat-dot" cx="0" cy="0" r="2.2"/>
+                <!-- Time-Ahead Waypoints (+20m, +40m, +60m) -->
+                <g id="orbit-ticks-group"></g>
+                <!-- Interactive Hover Crosshair -->
+                <line id="orbit-hover-x" class="orbit-hover-cross" x1="0" y1="0" x2="0" y2="180"/>
+                <line id="orbit-hover-y" class="orbit-hover-cross" x1="0" y1="0" x2="360" y2="0"/>
+                <!-- Unit 11-Gamma Live Beacon & Heading Chevron -->
+                <g id="orbit-sat-group" class="orbit-sat-group" transform="translate(180,90)">
+                  <circle class="orbit-sat-ping" cx="0" cy="0" r="5"/>
+                  <circle class="orbit-sat-ring" cx="0" cy="0" r="4.8"/>
+                  <polygon id="orbit-sat-chevron" class="orbit-sat-chevron" points="0,-3.8 2.8,2.8 0,1.4 -2.8,2.8"/>
                 </g>
-                <!-- Subtle latitude labels -->
+                <!-- Coordinate Graticule Micro-Labels -->
                 <text class="orbit-label" x="3" y="28">60N</text>
                 <text class="orbit-label" x="3" y="88">0&deg;</text>
                 <text class="orbit-label" x="3" y="148">60S</text>
+                <text class="orbit-label" x="53" y="176">120W</text>
+                <text class="orbit-label" x="176" y="176">0&deg;</text>
+                <text class="orbit-label" x="293" y="176">120E</text>
               </g>
             </svg>
           </div>
-          <div class="orbit-footer">
-            <strong id="orbit-coords-readout">LAT -- · LON --</strong>
-            <span>422 KM · 7.66 KM/S · 51.6&deg;</span>
+          <div class="orbit-meta-rows">
+            <div class="orbit-footer">
+              <strong id="orbit-coords-readout">LAT -- · LON --</strong>
+              <span id="orbit-sector-readout" class="orbit-sector">SECTOR: --</span>
+            </div>
+            <div class="orbit-footer">
+              <span>422 KM · 7.66 KM/S · 51.6&deg;</span>
+              <span id="orbit-transition-readout">ECL --</span>
+            </div>
           </div>
         </section>
 
@@ -3986,21 +4080,33 @@
         const sweepEl = document.getElementById("next-sweep-countdown");
         const subEl = document.getElementById("orbital-subpoint");
         const readoutEl = document.getElementById("orbit-coords-readout");
+        const sectorEl = document.getElementById("orbit-sector-readout");
+        const transEl = document.getElementById("orbit-transition-readout");
+        const orbitNumEl = document.getElementById("orbit-num-badge");
         const phaseBadge = document.getElementById("orbit-phase-badge");
+        const twilightEl = document.getElementById("orbit-twilight-path");
         const nightEl = document.getElementById("orbit-night-path");
-        const sunDot = document.getElementById("orbit-sun-dot");
-        const sunRing = document.getElementById("orbit-sun-ring");
+        const sunGroup = document.getElementById("orbit-sun-group");
         const footprintEl = document.getElementById("orbit-footprint");
+        const nadirEl = document.getElementById("orbit-nadir");
         const pastEl = document.getElementById("orbit-track-past");
         const nextEl = document.getElementById("orbit-track-next");
+        const ticksGroup = document.getElementById("orbit-ticks-group");
         const satGroup = document.getElementById("orbit-sat-group");
+        const chevronEl = document.getElementById("orbit-sat-chevron");
+        const svgWrap = document.getElementById("orbit-svg-wrap");
+        const svgEl = document.getElementById("orbit-svg");
+        const hoverX = document.getElementById("orbit-hover-x");
+        const hoverY = document.getElementById("orbit-hover-y");
         if (!sweepEl && !subEl && !satGroup) return;
 
         const DEG = Math.PI / 180;
         const INC = 51.6;
         const PERIOD_SEC = 92.8 * 60;
+        const EPOCH0_MS = Date.UTC(2019, 11, 1, 0, 0, 0);
         const EARTH_ROT_DEG_PER_SEC = 360 / 86164;
         const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let hoverState = null;
 
         function subpointAt(ms) {
           const tSec = ms / 1000;
@@ -4029,12 +4135,48 @@
           const sLat = sat.lat * DEG, sLon = sat.lon * DEG;
           const uLat = sun.lat * DEG, uLon = sun.lon * DEG;
           const cosAng = Math.sin(sLat) * Math.sin(uLat) + Math.cos(sLat) * Math.cos(uLat) * Math.cos(sLon - uLon);
-          // At 422 km altitude, orbital horizon dip is ~20 deg -> sunlit while cosAng > -0.34
           return cosAng > -0.34;
+        }
+
+        function nextLightTransitionMin(nowMs, curSunlit) {
+          const sun = solarSubpoint(nowMs);
+          for (let m = 1; m <= 94; m++) {
+            if (isSunlit(subpointAt(nowMs + m * 60000), sun) !== curSunlit) return m;
+          }
+          return null;
+        }
+
+        function sectorFor(lat, lon) {
+          if (lat >= 15 && lat <= 70 && lon >= -165 && lon <= -52) return "NORTH AMERICA";
+          if (lat >= -56 && lat < 15 && lon >= -85 && lon <= -34) return "SOUTH AMERICA";
+          if (lat >= 36 && lat <= 71 && lon >= -12 && lon <= 40) return "EUROPE";
+          if (lat >= -36 && lat < 36 && lon >= -18 && lon <= 52) return "AFRICA";
+          if (lat >= 12 && lat <= 42 && lon >= 34 && lon <= 63) return "MIDDLE EAST";
+          if (lat >= 6 && lat <= 36 && lon > 63 && lon <= 95) return "SOUTH ASIA";
+          if (lat >= 18 && lat <= 55 && lon > 95 && lon <= 150) return "EAST ASIA";
+          if (lat >= -10 && lat < 18 && lon > 95 && lon <= 145) return "SE ASIA";
+          if (lat >= 42 && lat <= 75 && lon > 40 && lon <= 180) return "EURASIA";
+          if (lat >= -47 && lat <= -10 && lon >= 112 && lon <= 179) return "OCEANIA";
+          if (lat < -56) return "SOUTHERN OCEAN";
+          if (lat > 66) return "ARCTIC SECTOR";
+          if (lon >= -75 && lon <= 20) return lat >= 0 ? "N. ATLANTIC" : "S. ATLANTIC";
+          if (lon > 20 && lon <= 115) return "INDIAN OCEAN";
+          return lat >= 0 ? "N. PACIFIC" : "S. PACIFIC";
+        }
+
+        function groundDistKm(a, b) {
+          const dLat = (b.lat - a.lat) * DEG;
+          const dLon = (b.lon - a.lon) * DEG;
+          const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * DEG) * Math.cos(b.lat * DEG) * Math.sin(dLon / 2) ** 2;
+          return Math.round(2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h))));
         }
 
         function toSvg(pt) {
           return { x: pt.lon + 180, y: 90 - pt.lat };
+        }
+
+        function formatLatLon(lat, lon) {
+          return `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? "N" : "S"} · ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? "E" : "W"}`;
         }
 
         function buildTrackPath(startMs, endMs, steps) {
@@ -4050,45 +4192,81 @@
           return d.trim();
         }
 
-        function buildNightPath(sun) {
-          const tanDec = Math.tan((Math.abs(sun.lat) < 0.2 ? 0.2 : sun.lat) * DEG);
+        function buildTerminatorPath(sun, zenithShiftDeg) {
+          const decRad = (Math.abs(sun.lat) < 0.25 ? (sun.lat >= 0 ? 0.25 : -0.25) : sun.lat) * DEG;
+          const sinD = Math.sin(decRad);
+          const cosD = Math.cos(decRad);
+          const target = Math.sin(-zenithShiftDeg * DEG);
           const pts = [];
-          for (let lon = -180; lon <= 180; lon += 5) {
-            const lat = Math.atan(-Math.cos((lon - sun.lon) * DEG) / tanDec) / DEG;
+          for (let lon = -180; lon <= 180; lon += 4) {
+            const h = (lon - sun.lon) * DEG;
+            // Solve sin(lat)*sinD + cos(lat)*cosD*cos(h) = target
+            const a = sinD;
+            const b = cosD * Math.cos(h);
+            const r = Math.hypot(a, b);
+            let lat;
+            if (r < 1e-6) {
+              lat = sun.lat >= 0 ? -90 : 90;
+            } else {
+              const clamped = Math.max(-1, Math.min(1, target / r));
+              const base = Math.atan2(a, b);
+              // Pick root closest to standard terminator
+              const r1 = Math.asin(clamped) - Math.atan2(b, a);
+              const r2 = Math.PI - Math.asin(clamped) - Math.atan2(b, a);
+              const norm = (v) => {
+                while (v > Math.PI / 2) v -= Math.PI;
+                while (v < -Math.PI / 2) v += Math.PI;
+                return v;
+              };
+              const ref = Math.atan(-Math.cos(h) / Math.tan(decRad));
+              const c1 = norm(r1), c2 = norm(r2);
+              lat = (Math.abs(c1 - ref) <= Math.abs(c2 - ref) ? c1 : c2) / DEG;
+            }
             pts.push(`${(lon + 180).toFixed(1)},${(90 - lat).toFixed(1)}`);
           }
           const nightEdgeY = sun.lat >= 0 ? "180" : "0";
           return `M0,${nightEdgeY} L${pts.join(" L")} L360,${nightEdgeY} Z`;
         }
 
-        function buildFootprintPath(sat, radiusDeg) {
+        function buildClosedFootprintPath(sat, radiusDeg) {
           const lat1 = sat.lat * DEG;
           const lon1 = sat.lon * DEG;
           const ang = radiusDeg * DEG;
-          const raw = [];
-          for (let b = 0; b <= 36; b++) {
-            const brng = (b * 10) * DEG;
+          const pts = [];
+          for (let b = 0; b < 48; b++) {
+            const brng = (b * 7.5) * DEG;
             const lat2 = Math.asin(Math.sin(lat1) * Math.cos(ang) + Math.cos(lat1) * Math.sin(ang) * Math.cos(brng));
             let lon2 = lon1 + Math.atan2(Math.sin(brng) * Math.sin(ang) * Math.cos(lat1), Math.cos(ang) - Math.sin(lat1) * Math.sin(lat2));
             let lonDeg = lon2 / DEG;
             while (lonDeg > 180) lonDeg -= 360;
             while (lonDeg < -180) lonDeg += 360;
-            raw.push({ x: lonDeg + 180, y: 90 - lat2 / DEG });
+            pts.push({ x: lonDeg + 180, y: 90 - lat2 / DEG });
           }
-          let d = "";
-          for (let i = 0; i < raw.length; i++) {
-            const prev = i > 0 ? raw[i - 1] : null;
-            const cmd = !prev || Math.abs(raw[i].x - prev.x) > 150 ? "M" : "L";
-            d += `${cmd}${raw[i].x.toFixed(1)},${raw[i].y.toFixed(1)} `;
+          // Check for antimeridian split
+          let splits = 0;
+          for (let i = 0; i < pts.length; i++) {
+            const nxt = pts[(i + 1) % pts.length];
+            if (Math.abs(nxt.x - pts[i].x) > 150) splits += 1;
           }
-          return d.trim();
+          if (splits === 0) {
+            return "M" + pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L") + " Z";
+          }
+          // Render two clean clipped rings shifted +/-360 so clipPath cuts cleanly at 0 and 360!
+          const unwrap = [pts[0]];
+          for (let i = 1; i < pts.length; i++) {
+            let x = pts[i].x;
+            while (x - unwrap[i - 1].x > 180) x -= 360;
+            while (x - unwrap[i - 1].x < -180) x += 360;
+            unwrap.push({ x, y: pts[i].y });
+          }
+          const mk = (shift) => "M" + unwrap.map((p) => `${(p.x + shift).toFixed(1)},${p.y.toFixed(1)}`).join(" L") + " Z";
+          return `${mk(0)} ${mk(360)} ${mk(-360)}`;
         }
 
         function formatNextSweep(nowMs) {
           const now = new Date(nowMs);
           const curUtcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
           const curSec = now.getUTCSeconds();
-          // Scheduled GitHub Actions cron: 15 */2 * * * (00:15, 02:15, ..., 22:15 UTC)
           let nextSweepMin = Math.floor(curUtcMin / 120) * 120 + 15;
           if (nextSweepMin < curUtcMin || (nextSweepMin === curUtcMin && curSec > 0)) {
             nextSweepMin += 120;
@@ -4101,46 +4279,110 @@
           return `${hh}h ${mm}m ${ss}s`;
         }
 
+        let lastCur = subpointAt(Date.now());
         let lastTrackDraw = 0;
         let lastSolarDraw = 0;
+
+        function renderReadout() {
+          if (hoverState && readoutEl && sectorEl) {
+            const dist = groundDistKm(lastCur, hoverState);
+            readoutEl.textContent = `CUR ${formatLatLon(hoverState.lat, hoverState.lon)}`;
+            sectorEl.textContent = `RNG ${dist.toLocaleString()} KM`;
+            return;
+          }
+          if (readoutEl) readoutEl.textContent = formatLatLon(lastCur.lat, lastCur.lon);
+          if (sectorEl) sectorEl.textContent = `OVER: ${sectorFor(lastCur.lat, lastCur.lon)}`;
+        }
+
+        if (svgEl && svgWrap) {
+          svgEl.addEventListener("mousemove", (ev) => {
+            const rect = svgEl.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = Math.max(0, Math.min(360, ((ev.clientX - rect.left) / rect.width) * 360));
+            const y = Math.max(0, Math.min(180, ((ev.clientY - rect.top) / rect.height) * 180));
+            hoverState = { lat: 90 - y, lon: x - 180 };
+            svgWrap.classList.add("hovering");
+            if (hoverX) { hoverX.setAttribute("x1", x.toFixed(1)); hoverX.setAttribute("x2", x.toFixed(1)); }
+            if (hoverY) { hoverY.setAttribute("y1", y.toFixed(1)); hoverY.setAttribute("y2", y.toFixed(1)); }
+            renderReadout();
+          });
+          svgEl.addEventListener("mouseleave", () => {
+            hoverState = null;
+            svgWrap.classList.remove("hovering");
+            renderReadout();
+          });
+        }
+
         function updateTelemetry() {
           const nowMs = Date.now();
           if (sweepEl) sweepEl.textContent = formatNextSweep(nowMs);
 
           const cur = subpointAt(nowMs);
+          lastCur = cur;
+          const ahead = subpointAt(nowMs + 15000);
           const sun = solarSubpoint(nowMs);
           const sunlit = isSunlit(cur, sun);
-          const latStr = `${Math.abs(cur.lat).toFixed(1)}°${cur.lat >= 0 ? "N" : "S"}`;
-          const lonStr = `${Math.abs(cur.lon).toFixed(1)}°${cur.lon >= 0 ? "E" : "W"}`;
-          if (subEl) subEl.textContent = `${latStr} ${lonStr}`;
-          if (readoutEl) readoutEl.textContent = `${latStr} · ${lonStr}`;
+
+          const orbitNum = Math.floor((nowMs - EPOCH0_MS) / (PERIOD_SEC * 1000));
+          if (orbitNumEl) orbitNumEl.textContent = `ORB #${orbitNum.toLocaleString()}`;
+          if (subEl) subEl.textContent = formatLatLon(cur.lat, cur.lon).replace(" · ", " ");
           if (phaseBadge) {
             phaseBadge.textContent = sunlit ? "SUNLIT" : "ECLIPSE";
             phaseBadge.classList.toggle("eclipse", !sunlit);
           }
+          if (transEl) {
+            const mins = nextLightTransitionMin(nowMs, sunlit);
+            transEl.textContent = mins ? `${sunlit ? "ECL IN" : "SUN IN"} ${mins}M` : "POLAR DAY";
+          }
+          renderReadout();
+
+          const xy = toSvg(cur);
+          const xy2 = toSvg(ahead);
+          let dx = xy2.x - xy.x;
+          if (dx > 180) dx -= 360;
+          if (dx < -180) dx += 360;
+          const dy = xy2.y - xy.y;
+          const headingDeg = (Math.atan2(dy, dx) / DEG) + 90;
 
           if (satGroup) {
-            const xy = toSvg(cur);
             satGroup.setAttribute("transform", `translate(${xy.x.toFixed(1)},${xy.y.toFixed(1)})`);
           }
-          if (footprintEl) {
-            footprintEl.setAttribute("d", buildFootprintPath(cur, 20));
+          if (chevronEl) {
+            chevronEl.setAttribute("transform", `rotate(${headingDeg.toFixed(1)})`);
           }
-          if (nightEl && nowMs - lastSolarDraw > 30000) {
+          if (footprintEl) {
+            footprintEl.setAttribute("d", buildClosedFootprintPath(cur, 20));
+          }
+          if (nadirEl) {
+            nadirEl.setAttribute("d", buildClosedFootprintPath(cur, 6.5));
+          }
+
+          if (nightEl && twilightEl && nowMs - lastSolarDraw > 30000) {
             lastSolarDraw = nowMs;
-            nightEl.setAttribute("d", buildNightPath(sun));
-            if (sunDot && sunRing) {
+            twilightEl.setAttribute("d", buildTerminatorPath(sun, 0));
+            nightEl.setAttribute("d", buildTerminatorPath(sun, 8));
+            if (sunGroup) {
               const sxy = toSvg(sun);
-              sunDot.setAttribute("cx", sxy.x.toFixed(1));
-              sunDot.setAttribute("cy", sxy.y.toFixed(1));
-              sunRing.setAttribute("cx", sxy.x.toFixed(1));
-              sunRing.setAttribute("cy", sxy.y.toFixed(1));
+              sunGroup.setAttribute("transform", `translate(${sxy.x.toFixed(1)},${sxy.y.toFixed(1)})`);
             }
           }
+
           if (pastEl && nextEl && nowMs - lastTrackDraw > 10000) {
             lastTrackDraw = nowMs;
-            pastEl.setAttribute("d", buildTrackPath(nowMs - 45 * 60000, nowMs, 54));
-            nextEl.setAttribute("d", buildTrackPath(nowMs, nowMs + 80 * 60000, 84));
+            pastEl.setAttribute("d", buildTrackPath(nowMs - 45 * 60000, nowMs, 64));
+            nextEl.setAttribute("d", buildTrackPath(nowMs, nowMs + 92 * 60000, 110));
+            if (ticksGroup) {
+              const marks = [20, 40, 60].map((m) => {
+                const mxy = toSvg(subpointAt(nowMs + m * 60000));
+                const lx = mxy.x > 334 ? mxy.x - 19 : mxy.x + 3.5;
+                const ly = mxy.y < 12 ? mxy.y + 7 : mxy.y - 3;
+                return (
+                  `<circle class="orbit-tick-dot" cx="${mxy.x.toFixed(1)}" cy="${mxy.y.toFixed(1)}" r="1.5"/>` +
+                  `<text class="orbit-tick-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">+${m}M</text>`
+                );
+              });
+              ticksGroup.innerHTML = marks.join("");
+            }
           }
         }
 
