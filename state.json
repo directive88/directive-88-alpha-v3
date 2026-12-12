@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-09T07:48:45Z",
-      "summary": "According to BBC World, Yemen's Houthi rebels launched a projectile that struck the landmark Kingdom Tower in Riyadh, injuring at least 13 people in a kinetic escalation targeting high-profile Saudi Arabian commercial...",
-      "full_text": "Headline: Houthi Projectile Strikes Riyadh Kingdom Tower, Injuring 13\n\nAccording to BBC World, Yemen's Houthi rebels launched a projectile that struck the landmark Kingdom Tower in Riyadh, injuring at least 13 people in a kinetic escalation targeting high-profile Saudi Arabian commercial infrastructure.\n\n[Inference] Targeting a prominent commercial tower in the Saudi capital shifts proxy pressure from military perimeters directly onto civilian economic centres. [Inference] Iran-backed factions appear to be demonstrating reach into Gulf financial hubs to raise the strategic cost of regional and Western sanctions without triggering full-scale state warfare.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cr782q4gv2glo"
-    },
-    {
       "timestamp": "2026-12-09T09:25:38Z",
       "summary": "According to Al Jazeera English, health authorities in southern India have quarantined more than 400 people following a Nipah virus outbreak that caused four fatalities, moving rapidly to isolate contacts and restrict...",
       "full_text": "Headline: Southern India Quarantines Over 400 After Fatal Nipah Outbreak\n\nAccording to Al Jazeera English, health authorities in southern India have quarantined more than 400 people following a Nipah virus outbreak that caused four fatalities, moving rapidly to isolate contacts and restrict local transmission.\n\n[Inference] Rapid mass quarantine reflects institutional muscle memory from earlier biological shocks, with regional authorities prioritising early containment to avoid wider casualties and a broader Kinetic Stall across dense urban commerce. [Inference] Decisive localised restrictions also aim to reassure neighbouring states and preserve internal transport corridors before panic disrupts trade.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/9/india-quarantines-over-400-people-after-nipah-outbreak-deaths"
@@ -181,6 +176,11 @@
       "timestamp": "2026-12-12T15:13:51Z",
       "summary": "Indian Prime Minister Narendra Modi addressed a diaspora rally in Toronto before starting talks in Ottawa on 12 December, as India and Canada pursue a trade deal and diplomatic reset, according to The Hindu and Deutsc...",
       "full_text": "Headline: India and Canada Pursue Trade Reset During Modi Visit\n\nIndian Prime Minister Narendra Modi addressed a diaspora rally in Toronto before starting talks in Ottawa on 12 December, as India and Canada pursue a trade deal and diplomatic reset, according to The Hindu and Deutsche Welle. Canadian Prime Minister Mark Carney did not attend the Toronto event, where local media questioned the propriety of a foreign leader holding a public rally, though Modi praised Carney for generating fresh bilateral momentum. Both governments are working to mend ties strained after the 2023 killing of a Sikh separatist in Canada sparked security concerns, even as underlying tensions remain.\n\n[Inference] Both capitals are prioritising tariff cuts and mineral supply chains over unresolved intelligence disputes because rising trade barriers compel Ottawa and New Delhi to diversify export markets. Securing bilateral investment pacts and diaspora voter support delivers tangible economic and electoral gains for Carney and Modi while compartmentalising security complaints.\n\nVerified Signals:\n- The Hindu: https://www.thehindu.com/news/national/pm-modi-canada-toronto-rally-speech-indian-diaspora-carney-india-ties/article71806775.ece\n- The Hindu: https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece\n- Deutsche Welle: https://www.dw.com/en/india-canada-seek-to-rebuild-ties-after-2023-killing-diplomatic-spat/a-80208203"
+    },
+    {
+      "timestamp": "2026-12-12T17:17:09Z",
+      "summary": "Authorities in Iran have closed schools and government offices for the second time in a week as worsening energy shortages force a partial public-sector shutdown across the country, according to Al Jazeera English and...",
+      "full_text": "Headline: Iran Shuts Schools and Government Offices Amid Severe Energy Shortages\n\nAuthorities in Iran have closed schools and government offices for the second time in a week as worsening energy shortages force a partial public-sector shutdown across the country, according to Al Jazeera English and The Washington Post. Iranian officials framed the recurring closures as declared holidays to weather a tough winter, while the Trump administration stated that the shutdown demonstrates its pressure campaign is working.\n\n[Inference] Curtailing institutional operating hours is a triage mechanism to shed non-essential electricity and natural gas loads so grid capacity can be preserved for residential heating during peak winter demand. Deprived of foreign capital and replacement parts by external sanctions, the state is rationing public-sector energy consumption to avoid uncontrolled blackouts and potential domestic unrest.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/12/iran-shuts-down-schools-offices-as-energy-shortage-bites\n- Washington Post World: https://www.washingtonpost.com/world/2026/12/12/holidays-declared-iran-amount-public-sector-shutdown-under-us-pressure/"
     }
   ],
   "recent_urls": [
@@ -265,7 +265,9 @@
     "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king",
     "https://www.thehindu.com/news/national/pm-modi-canada-toronto-rally-speech-indian-diaspora-carney-india-ties/article71806775.ece",
     "https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece",
-    "https://www.dw.com/en/india-canada-seek-to-rebuild-ties-after-2023-killing-diplomatic-spat/a-80208203"
+    "https://www.dw.com/en/india-canada-seek-to-rebuild-ties-after-2023-killing-diplomatic-spat/a-80208203",
+    "https://www.aljazeera.com/video/newsfeed/2026/12/12/iran-shuts-down-schools-offices-as-energy-shortage-bites",
+    "https://www.washingtonpost.com/world/2026/12/12/holidays-declared-iran-amount-public-sector-shutdown-under-us-pressure/"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
