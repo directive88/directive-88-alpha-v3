@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-09T09:25:38Z",
-      "summary": "According to Al Jazeera English, health authorities in southern India have quarantined more than 400 people following a Nipah virus outbreak that caused four fatalities, moving rapidly to isolate contacts and restrict...",
-      "full_text": "Headline: Southern India Quarantines Over 400 After Fatal Nipah Outbreak\n\nAccording to Al Jazeera English, health authorities in southern India have quarantined more than 400 people following a Nipah virus outbreak that caused four fatalities, moving rapidly to isolate contacts and restrict local transmission.\n\n[Inference] Rapid mass quarantine reflects institutional muscle memory from earlier biological shocks, with regional authorities prioritising early containment to avoid wider casualties and a broader Kinetic Stall across dense urban commerce. [Inference] Decisive localised restrictions also aim to reassure neighbouring states and preserve internal transport corridors before panic disrupts trade.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/9/india-quarantines-over-400-people-after-nipah-outbreak-deaths"
-    },
-    {
       "timestamp": "2026-12-09T11:49:05Z",
       "summary": "According to Deutsche Welle, Iranian authorities have ordered a widespread shutdown of public facilities and services due to acute winter fuel shortages compounded by a flu outbreak, with state leadership blaming the...",
       "full_text": "Headline: Iran Shuts Public Facilities Amid Severe Winter Energy Crisis\n\nAccording to Deutsche Welle, Iranian authorities have ordered a widespread shutdown of public facilities and services due to acute winter fuel shortages compounded by a flu outbreak, with state leadership blaming the shortfall on United States kinetic strikes against domestic gas infrastructure.\n\n[Inference] Suspending public operations conserves dwindling heating and power reserves for essential grid stability while limiting visible blackouts across residential centres. [Inference] Attributing the energy deficit exclusively to external attacks allows the state to deflect domestic frustration away from structural maintenance failures and chronic underinvestment in fuel distribution.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-flu-outbreak/a-80176996"
@@ -181,6 +176,11 @@
       "timestamp": "2026-12-12T17:17:09Z",
       "summary": "Authorities in Iran have closed schools and government offices for the second time in a week as worsening energy shortages force a partial public-sector shutdown across the country, according to Al Jazeera English and...",
       "full_text": "Headline: Iran Shuts Schools and Government Offices Amid Severe Energy Shortages\n\nAuthorities in Iran have closed schools and government offices for the second time in a week as worsening energy shortages force a partial public-sector shutdown across the country, according to Al Jazeera English and The Washington Post. Iranian officials framed the recurring closures as declared holidays to weather a tough winter, while the Trump administration stated that the shutdown demonstrates its pressure campaign is working.\n\n[Inference] Curtailing institutional operating hours is a triage mechanism to shed non-essential electricity and natural gas loads so grid capacity can be preserved for residential heating during peak winter demand. Deprived of foreign capital and replacement parts by external sanctions, the state is rationing public-sector energy consumption to avoid uncontrolled blackouts and potential domestic unrest.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/12/iran-shuts-down-schools-offices-as-energy-shortage-bites\n- Washington Post World: https://www.washingtonpost.com/world/2026/12/12/holidays-declared-iran-amount-public-sector-shutdown-under-us-pressure/"
+    },
+    {
+      "timestamp": "2026-12-12T19:20:48Z",
+      "summary": "United States President Donald Trump has urged Ukrainian President Volodymyr Zelenskyy to travel to Moscow for direct negotiations with Russian President Vladimir Putin, according to the Financial Times, Channel News...",
+      "full_text": "Headline: Trump Urges Zelenskyy to Travel to Moscow for Peace Talks\n\nUnited States President Donald Trump has urged Ukrainian President Volodymyr Zelenskyy to travel to Moscow for direct negotiations with Russian President Vladimir Putin, according to the Financial Times, Channel News Asia, and The Straits Times. During a 50-minute telephone call, Trump accused Zelenskyy of obstructing peace efforts and pressed Kyiv to secure a settlement ending the kinetic conflict, while publicly characterising the exchange as positive.\n\n[Inference] Washington is leveraging its control over future congressional weapons allocations and battlefield intelligence sharing to compel Kyiv into direct negotiations before Ukrainian front-line manpower deficits erode its bargaining position further. By demanding that Zelenskyy meet Putin on Russian soil, the White House aims to shift responsibility for any diplomatic breakdown onto Kyiv and clear fiscal headroom to redirect federal defence spending away from European theatre commitments.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722?syn-25a6b1a6=1\n- Channel News Asia: https://www.channelnewsasia.com/world/trump-urges-zelenskyy-moscow-peace-talks-6712381\n- The Straits Times: https://www.straitstimes.com/world/europe/trump-urges-zelenskiy-to-go-to-moscow-for-peace-talks-ft-reports"
     }
   ],
   "recent_urls": [
@@ -267,7 +267,10 @@
     "https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece",
     "https://www.dw.com/en/india-canada-seek-to-rebuild-ties-after-2023-killing-diplomatic-spat/a-80208203",
     "https://www.aljazeera.com/video/newsfeed/2026/12/12/iran-shuts-down-schools-offices-as-energy-shortage-bites",
-    "https://www.washingtonpost.com/world/2026/12/12/holidays-declared-iran-amount-public-sector-shutdown-under-us-pressure/"
+    "https://www.washingtonpost.com/world/2026/12/12/holidays-declared-iran-amount-public-sector-shutdown-under-us-pressure/",
+    "https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722?syn-25a6b1a6=1",
+    "https://www.channelnewsasia.com/world/trump-urges-zelenskyy-moscow-peace-talks-6712381",
+    "https://www.straitstimes.com/world/europe/trump-urges-zelenskiy-to-go-to-moscow-for-peace-talks-ft-reports"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
