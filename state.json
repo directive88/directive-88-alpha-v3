@@ -151,6 +151,11 @@
       "timestamp": "2026-12-12T03:36:08Z",
       "summary": "The United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shut...",
       "full_text": "Headline: US Senate Passes Funding Bill to Avert Government Shutdown\n\nThe United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shutdown, as reported by BBC World, South China Morning Post, and Japan Times. The bipartisan stopgap package funds most federal agencies through March 19, allowing legislative bodies to defer major budgetary battles into the new calendar year.\n\n[Inference] Lawmakers rely on continuing resolutions because polarized partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cwj0538ngd21o\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump\n- Japan Times: https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/"
+    },
+    {
+      "timestamp": "2026-12-12T05:39:04Z",
+      "summary": "According to The New York Times and The Straits Times, the administration of United States President Donald Trump has escalated pressure on Cuba's leadership to relinquish power and accept exile.",
+      "full_text": "Headline: United States Escalates Pressure on Cuban Leadership to Accept Exile\n\nAccording to The New York Times and The Straits Times, the administration of United States President Donald Trump has escalated pressure on Cuba's leadership to relinquish power and accept exile. The campaign follows earlier signals from Washington hinting that the administration could seek to overthrow Havana's ruling communist party. However, The New York Times reported that the plan has encountered obstacles, with Cuban leaders doubting that the United States will carry out its threat to invade the island.\n\n[Inference] Washington is attempting to induce elite defections and a negotiated exit through coercive ultimatums rather than incurring the financial, logistical, and congressional costs of a military occupation. Havana's refusal to capitulate reflects a calculated bet that domestic war-powers constraints, budgetary limits, and competing overseas commitments prevent the White House from converting invasion rhetoric into sustained Kinetic force.\n\nVerified Signals:\n- The New York Times: https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports"
     }
   ],
   "recent_urls": [
@@ -220,7 +225,9 @@
     "https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html",
     "https://www.bbc.co.uk/news/articles/cwj0538ngd21o",
     "https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump",
-    "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/"
+    "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/",
+    "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
+    "https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
