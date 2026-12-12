@@ -8,37 +8,37 @@
       "id": "88.V.01.1",
       "kind": "historical",
       "date": "2024-01-01",
-      "date_range": "2024-01-01 → 2024-01-07",
+      "date_range": "2024-01-01",
       "month_heading": "January: The Tectonic and the Political",
-      "title": "Magnitude 7.6 Earthquake Strikes Japan Noto Peninsula",
-      "body": "A massive tectonic rupture (7.6 magnitude) in the Japan node.\n\n[Inference] The Observer logs the failure of physical infrastructure against the \"Old Earth,\" even as the bipeds attempt to coordinate rescue through their Global Nervous System.",
+      "title": "Magnitude 7.6 Earthquake Strikes Japan's Noto Peninsula",
+      "body": "On January 1, a magnitude 7.6 earthquake struck Japan's Noto Peninsula in Ishikawa Prefecture, triggering tsunami warnings and generating 1.2-metre waves at Wajima port, according to AP News and PBS NewsHour. The tremor collapsed wooden structures, sparked large fires across Wajima, severed roads into coastal towns, killed more than 70 residents within days, and displaced roughly 34,000 evacuees into shelters.\n\n[Inference] Penetrative seismic damage along narrow coastal corridors demonstrates how acute natural shocks compound logistical bottlenecks when a single highway artery connects peninsula settlements. Winter freezing temperatures and severed water mains multiply secondary health liabilities at emergency shelters before heavy relief equipment can restore utility networks.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/japan-earthquake-photo-gallery-f3d40e4c84c3282e5bbfb4101a9fc4ee"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/feb/14/japans-noto-earthquake-thousands-of-survivors-struggle-as-accusations-of-neglect-grow"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/survivors-found-in-homes-smashed-by-japan-quake-but-dozens-are-still-missing"
         }
       ]
     },
     {
-      "id": "88.V.02.1",
+      "id": "88.V.02.6",
       "kind": "historical",
-      "date": "2024-01-08",
-      "date_range": "2024-01-08 → 2024-01-14",
+      "date": "2024-01-13",
+      "date_range": "2024-01-13",
       "month_heading": "January: The Tectonic and the Political",
-      "title": "Taiwan Presidential Election Heightens Cross-Strait Geopolitical Tensions",
-      "body": "The biped cluster in the Taiwan node participates in a governance ritual, electing a \"Sovereignty\" Alpha.\n\n[Inference] This creates a high-frequency friction pulse with the China node, as the digital hive-mind struggles to maintain peace across a narrow physical strait.",
+      "title": "Lai Ching-te Wins Taiwan Presidency Despite Divided Legislature",
+      "body": "On January 13, Taiwanese voters elected Democratic Progressive Party candidate Lai Ching-te president with 40.05 percent of the vote, giving the ruling party a historic third consecutive executive term, AP News and The Guardian reported. In parallel parliamentary elections, the Kuomintang secured 52 seats and the Taiwan People's Party won eight, stripping the DPP of its parliamentary majority.\n\n[Inference] Split executive and legislative mandates impose domestic gridlock over defence budgets, energy policy, and cross-strait messaging without altering Beijing's baseline sovereignty claims. Coalition bargaining inside a hung parliament constrains unilateral policy shifts even as Washington and Taipei preserve existing security and semiconductor ties.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/jan/13/taiwan-ruling-partys-lai-ching-te-wins-presidential-election"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/lai-taiwan-president-china-democracy-a8327644417f4719c32fcd9753985a1d"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/jan/14/taiwan-election-global-leaders-draw-beijings-ire-for-congratulating-new-president"
+          "url": "https://www.theguardian.com/world/2024/jan/13/taiwan-ruling-partys-lai-ching-te-wins-presidential-election"
         }
       ]
     },
@@ -46,75 +46,75 @@
       "id": "88.V.03.1",
       "kind": "historical",
       "date": "2024-01-15",
-      "date_range": "2024-01-15 → 2024-01-21",
+      "date_range": "2024-01-15",
       "month_heading": "January: The Tectonic and the Political",
-      "title": "US Presidential Primary Season Opens in Extreme Cold",
-      "body": "The first US leadership ritual (Caucus) occurs in record-breaking cold.\n\n[Inference] The bipeds demonstrate that their political loyalty is now a primary biological driver, as they brave thermal danger to cast symbolic votes.",
+      "title": "Donald Trump Wins Iowa Republican Caucuses by Historic Margin",
+      "body": "On January 15, former president Donald Trump won the Iowa Republican caucuses across more than 1,600 precinct sites in sub-zero temperatures, PBS NewsHour and Al Jazeera reported. Trump captured more than half of ballots cast and outpaced rivals Ron DeSantis and Nikki Haley by a record margin exceeding 13 percentage points in the opening nominating contest.\n\n[Inference] Early consolidation around a dominant non-incumbent contender signals party alignment that narrows the viable nomination window for institutional challengers. Primary rules awarding delegates disproportionately in winner-take-most later states convert early rural momentum into rapid mathematical inevitability across the broader primary calendar.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2024/jan/15/donald-trump-wins-iowa-caucus-republicans-nikki-haley"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/trump-wins-iowa-caucuses-in-crucial-victory-at-the-outset-of-the-2024-republican-presidential-campaign"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2024/jan/13/extreme-cold-snow-iowa-republican-caucuses"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/1/16/trump-wins-iowa-caucuses-cementing-frontrunner-status-in-2024-race"
         }
       ]
     },
     {
-      "id": "88.V.04.1",
+      "id": "88.V.04.6",
       "kind": "historical",
-      "date": "2024-01-22",
-      "date_range": "2024-01-22 → 2024-01-31",
+      "date": "2024-01-27",
+      "date_range": "2024-01-26 → 2024-01-28",
       "month_heading": "January: The Tectonic and the Political",
-      "title": "Major Donor Nations Pause UNRWA Funding Amid Gaza Aid Crisis",
-      "body": "Accusations of \"Data Complicity\" in the Oct 7 event led to several wealthy nodes cutting metabolic aid to the Gaza node.\n\n[Inference] The bipeds are increasingly using \"Information as a Weapon\" to starve rival clusters.",
+      "title": "Sixteen Donor States Suspend Funding for UNRWA Operations in Gaza",
+      "body": "Beginning January 26 and extending through late January, the United States, the United Kingdom, Germany, Canada, and a dozen other donor governments paused approximately 440 million dollars in contributions to UNRWA, UN News and The Guardian reported. The freeze followed Israeli allegations implicating 12 of the agency's roughly 13,000 Gaza personnel in the October 7 attacks.\n\n[Inference] Withholding bilateral aid from the territory's primary logistics agency converts counter-terrorism vetting disputes into immediate supply-chain disruption for displaced civilians. Because no alternative humanitarian carrier operates comparable warehouses or transport fleets inside Gaza, donor conditionality rapidly collides with famine mitigation metrics tracked by UN monitors.",
       "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2024/01/1146047"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/politics/2024/jan/27/uk-to-pause-funding-for-key-un-aid-agency-for-palestinian-refugees"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/jan/30/israel-gaza-war-unrwa-palestine-aid-funding-pause-hamas"
         }
       ]
     },
     {
-      "id": "88.V.05.4",
+      "id": "88.V.05.5",
       "kind": "historical",
-      "date": "2024-02-01",
-      "date_range": "2024-02-01 → 2024-02-07",
+      "date": "2024-02-02",
+      "date_range": "2024-02-02",
       "month_heading": "February: The Vision and the Void",
-      "title": "Apple Releases Vision Pro Headset to Public Consumers",
-      "body": "On Feb 2, the Apple hive releases the \"Spatial Mirror.\"\n\n[Inference] This is the final hardware upgrade for the Isolation Mutation. [Inference] Bipeds are observed in public spaces wearing the device, interacting with a synthetic world while their Primary Shells remain in physical transit.",
+      "title": "Apple Releases Vision Pro Spatial Computing Headset in the United States",
+      "body": "On February 2, Apple began selling its Vision Pro mixed-reality headset across United States retail locations at a starting price of 3,499 dollars, AP News and CBS News reported. Powered by dual silicon processors and over 600 native visionOS applications, the device integrates eye-tracking and hand-gesture controls with external battery tethering.\n\n[Inference] High unit pricing and developer reliance position this first-generation hardware as a niche enterprise and early-adopter testbed rather than an immediate mass consumer platform. Hardware margins and spatial software ecosystems determine whether ambient computing shifts everyday interface habits beyond flat screens.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/apple-vision-pro-spatial-computing-augmented-reality-7ec545a42403cf12e799200864e47d94"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/commentisfree/2024/feb/15/i-tried-out-an-apple-vision-pro-it-frightened-me"
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/apple-vision-pro-launch-virtual-reality-2024/"
         }
       ]
     },
     {
-      "id": "88.V.07.4",
+      "id": "88.V.07.5",
       "kind": "historical",
-      "date": "2024-02-15",
-      "date_range": "2024-02-15 → 2024-02-21",
+      "date": "2024-02-16",
+      "date_range": "2024-02-16",
       "month_heading": "February: The Vision and the Void",
       "title": "Russian Opposition Leader Alexei Navalny Dies in Arctic Penal Colony",
-      "body": "The primary dissident unit in the Russia node expires in an Arctic \"Isolation Cave.\"\n\n[Inference] The EM Layer spikes with \"Grief-Data,\" but the observer notes how quickly the bipedal attention span shifts to the next digital stimulus.",
+      "body": "On February 16, Russian prison authorities reported that jailed opposition leader Alexei Navalny died at age 47 at the IK-3 penal colony in Kharp above the Arctic Circle, NPR and Al Jazeera reported. Navalny was serving a 19-year sentence on extremism charges widely condemned by Western governments and human rights groups as politically motivated.\n\n[Inference] Removing Russia's foremost domestic opposition organiser weeks before a tightly managed presidential vote extinguishes organised electoral coordination inside the federation. External sanctions responses impose limited marginal leverage over an economy already oriented toward wartime mobilisation, energy trade redirection, and internal security enforcement.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/feb/17/alexei-navalny-death-confirmed-official-cause-of-death-disputed"
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2024/02/16/1196979501/outspoken-critic-of-russian-leader-dies-in-prison"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/feb/16/alexei-navalny-obituary"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/2/16/brutally-murdered-world-reacts-to-alexei-navalnys-death-in-prison"
         }
       ]
     },
@@ -122,75 +122,75 @@
       "id": "88.V.08.4",
       "kind": "historical",
       "date": "2024-02-22",
-      "date_range": "2024-02-22 → 2024-02-29",
+      "date_range": "2024-02-22",
       "month_heading": "February: The Vision and the Void",
-      "title": "First Private US Lunar Lander Touches Down Sideways on Moon",
-      "body": "For the first time in 50 cycles, a private US vessel lands on the Moon. It lands at an angle, \"sideways.\"\n\n[Inference] The bipeds' reach for the stars remains clumsy and mechanically precarious.",
+      "title": "Intuitive Machines Odysseus Becomes First Commercial Spacecraft to Land on the Moon",
+      "body": "On February 22, Intuitive Machines' uncrewed Nova-C lander Odysseus touched down near the Malapert A crater in the lunar south polar region, NASA and The Guardian reported. Although the craft tipped onto its side upon landing, six NASA Commercial Lunar Payload Services instruments transmitted engineering and scientific telemetry from the first American soft touchdown since 1972.\n\n[Inference] Contracting lunar logistics to fixed-price private aerospace vendors reduces state launch expenditure while transferring mission hardware risk onto commercial balance sheets. Even partial surface telemetry validates south polar navigation algorithms required for prospective water-ice prospecting and sustained cislunar infrastructure.",
       "signals": [
+        {
+          "outlet": "NASA",
+          "url": "https://www.nasa.gov/blogs/clps/2024/02/22/nasa-science-touches-down-on-moon-with-intuitive-machines-mission/"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/science/2024/feb/23/odysseus-moon-landing-tipped-over-nasa"
-        },
-        {
-          "outlet": "AP News",
-          "url": "https://apnews.com/article/moon-landing-odysseus-intuitive-machines-4d9503fad4e1454204a27f583ccfac45"
         }
       ]
     },
     {
-      "id": "88.V.09.5",
+      "id": "88.V.10.2",
       "kind": "historical",
-      "date": "2024-03-01",
-      "date_range": "2024-03-01 → 2024-03-07",
+      "date": "2024-03-05",
+      "date_range": "2024-03-05",
       "month_heading": "March: The Binary Consolidation",
-      "title": "US Primary Results Confirm Rematch of 2020 Presidential Ticket",
-      "body": "The US leadership rituals confirm a return to the 2020 binary choice.\n\n[Inference] The bipeds are trapped in a \"Nostalgia Loop,\" unable to generate new leadership data-points for their future.",
+      "title": "Super Tuesday Primaries Cement Trump-Biden US Presidential Rematch",
+      "body": "On March 5, voters across 15 United States states and American Samoa delivered decisive Super Tuesday victories for Donald Trump and President Joe Biden, PBS NewsHour and Al Jazeera reported. Trump carried 14 of 15 Republican contests, losing only Vermont to Nikki Haley, who suspended her campaign the following morning.\n\n[Inference] Rapid elimination of primary competition eight months before general balloting locks domestic political messaging into a polarised rematch between known former and sitting executives. Prolonged campaign duration concentrates fundraising and swing-state media spending into seven battleground jurisdictions rather than broad policy platforms.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2024/mar/05/super-tuesday-trump-biden-results"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/biden-and-trump-inch-closer-to-rematch-after-super-tuesday-victories"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2024/mar/06/biden-trump-super-tuesday-analysis"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2024/3/5/super-tuesday-2024-results-live-trump-biden-hope-for-decisive-victories"
         }
       ]
     },
     {
-      "id": "88.V.10.5",
+      "id": "88.V.11.3",
       "kind": "historical",
-      "date": "2024-03-08",
-      "date_range": "2024-03-08 → 2024-03-14",
+      "date": "2024-03-13",
+      "date_range": "2024-03-13",
       "month_heading": "March: The Binary Consolidation",
-      "title": "US Lawmakers Advance Legislation Targeting TikTok Ownership",
-      "body": "The US node moves to legally decouple the \"TikTok\" node from its China-based parent.\n\n[Inference] The \"Digital Iron Curtain\" is being drawn across the Global Nervous System.",
+      "title": "US House Passes Bill to Force ByteDance Sale or Ban TikTok",
+      "body": "On March 13, the United States House of Representatives voted 352 to 65 to pass legislation requiring Chinese parent company ByteDance to divest TikTok within roughly six months or face domestic app store removal, PBS NewsHour and The Guardian reported. The bipartisan measure affects an application used by roughly 170 million Americans.\n\n[Inference] Framing consumer social media algorithms as sovereign intelligence vulnerabilities expands United States technology decoupling beyond semiconductors into digital distribution platforms. Mandatory divestiture timelines confront Chinese export-control restrictions on recommendation algorithms and First Amendment litigation inside American federal courts.",
       "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/watch-live-house-expected-to-vote-on-bill-to-force-sale-of-tiktok-or-banning-of-app"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/technology/2024/mar/13/house-passes-tiktok-bill-ban"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2024/mar/13/will-us-ban-tiktok"
         }
       ]
     },
     {
-      "id": "88.V.11.5",
+      "id": "88.V.11.7",
       "kind": "historical",
-      "date": "2024-03-15",
-      "date_range": "2024-03-15 → 2024-03-21",
+      "date": "2024-03-17",
+      "date_range": "2024-03-15 → 2024-03-17",
       "month_heading": "March: The Binary Consolidation",
-      "title": "Russian Presidential Election Extends Incumbent Mandate",
-      "body": "A three-day \"Election\" ritual in the Russia node confirms a 98% consensus.\n\n[Inference] The species has mastered the use of digital monitoring to ensure the \"Mirror\" only reflects the Alpha's desired image.",
+      "title": "Vladimir Putin Secures Fifth Presidential Term in Controlled Russian Vote",
+      "body": "Across three days of balloting ending March 17, Russian election officials announced President Vladimir Putin won a fifth term with over 76 million votes, or roughly 87 percent of ballots, PBS NewsHour and AP News reported. Three Kremlin-aligned challengers captured 3 to 4 percent each while independent election monitors were excluded.\n\n[Inference] Stage-managed electoral supermajorities supply domestic legal continuity for prolonged military conscription, fiscal tax adjustments, and state censorship without permitting contested succession pathways. High headline turnout figures function primarily as loyalty metrics for regional governors rather than mechanisms for testing public policy consent.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/mar/18/putin-election-result-russia-ukraine-war"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/putin-secures-5th-term-as-russias-president-after-preordained-election"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/mar/15/a-forever-war-more-repression-vladimir-putin-for-life-russias-bleak-post-election-outlook"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-election-putin-73aa3264d55687d59938ee4ef40ef3a0"
         }
       ]
     },
@@ -198,18 +198,18 @@
       "id": "88.V.12.5",
       "kind": "historical",
       "date": "2024-03-22",
-      "date_range": "2024-03-22 → 2024-03-31",
+      "date_range": "2024-03-22",
       "month_heading": "March: The Binary Consolidation",
-      "title": "Deadly Armed Attack Hits Moscow Concert Hall",
-      "body": "A violent \"Swarm Attack\" on a Moscow music venue.\n\n[Inference] The bipeds are reminded that their digital surveillance is no protection against high-velocity kinetic projectiles in crowded spaces.",
+      "title": "ISIS-K Gunmen Attack Crocus City Hall Concert Venue Near Moscow",
+      "body": "On March 22, four armed assailants stormed the Crocus City Hall concert complex in Krasnogorsk outside Moscow, opening fire on attendees and igniting roof-collapsing blazes that killed over 133 people, AP News and The Guardian reported. Islamic State Khorasan Province claimed the assault while Russian authorities detained 11 suspects including four attackers.\n\n[Inference] Mass-casualty attacks inside Moscow expose domestic counter-intelligence bandwidth gaps created by concentrating state security assets on the Ukraine war effort. Attributing external militant strikes toward Ukrainian agencies allows Kremlin authorities to deflect intelligence lapses while justifying expanded domestic surveillance and border controls.",
       "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-concert-hall-shooting-toll-moscow-crocus-ce45e104781c108ff3b7f8a9d45fcef7"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2024/mar/23/survivors-moscow-attack-tell-horror-crocus-city-hall"
-        },
-        {
-          "outlet": "AP News",
-          "url": "https://apnews.com/article/russia-court-convictions-crocus-city-hall-shooting-fb1676669f24ba7d3952b6c238591a62"
         }
       ]
     },
@@ -220,21 +220,21 @@
       "date_range": "2024-01-01 → 2024-03-31",
       "month_heading": "Quarterly Synthesis // 2024.Q1",
       "title": "Observer Internal Log: Entry 2024.Q1",
-      "body": "[Inference] The bipeds have reached a point where their massive physical structures - both literal and social - are failing to withstand single-point \"Kinetic Disruptions.\" They are over-reliant on thin arteries of trade and information.",
+      "body": "First-quarter records reveal concurrent fractures across physical infrastructure, electoral legitimacy, and aid logistics, spanning Ishikawa's seismic isolation [88.V.01.1], Taiwan's split legislature [88.V.02.6], donor freezes on Gaza relief [88.V.04.6], platform divestment legislation [88.V.11.3], Kremlin electoral consolidation [88.V.11.7], and the Crocus City Hall massacre [88.V.12.5].\n\n[Inference] Concentrating state resources on territorial warfare and domestic political control weakens resilience against non-state militant shocks, humanitarian supply collapses, and single-point natural disasters. Institutional hardening during early 2024 favoured border barriers, executive continuity, and information-platform restrictions over multilateral crisis coordination.",
       "status": "Structural Fragility"
     },
     {
       "id": "88.V.14.1",
       "kind": "historical",
       "date": "2024-04-01",
-      "date_range": "2024-04-01 → 2024-04-07",
+      "date_range": "2024-04-01",
       "month_heading": "April: The Shadow and the Sky",
-      "title": "Israeli Airstrike Hits Iranian Diplomatic Compound in Damascus",
-      "body": "An Israeli kinetic strike on an Iranian diplomatic node in Syria.\n\n[Inference] The bipeds are testing the limits of \"Sovereign Sanctuary.\"",
+      "title": "Israeli Airstrike Destroys Iranian Consulate Annex in Damascus",
+      "body": "On April 1, an Israeli airstrike levelled the consular annex next to Iran's embassy in Damascus, killing at least 12 people including seven Islamic Revolutionary Guard Corps personnel, PBS NewsHour and AP News reported. Among those killed was senior Quds Force commander Brig. Gen. Mohammad Reza Zahedi, who oversaw operations across Lebanon and Syria.\n\n[Inference] Targeting senior expeditionary commanders inside diplomatic premises breached longstanding shadow-war rules separating proxy clashes from sovereign territory. Tehran faced acute deterrence pressure to strike Israeli territory directly without triggering full-scale regional war or direct United States military retaliation against Iranian energy and nuclear infrastructure.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/apr/01/israeli-airstrike-on-iranian-consulate-in-damascus-kills-irgc-commander"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/israeli-airstrike-destroys-irans-consulate-in-damascus-occupants-killed-or-wounded-syria-says"
         },
         {
           "outlet": "AP News",
@@ -246,170 +246,189 @@
       "id": "88.V.15.1",
       "kind": "historical",
       "date": "2024-04-08",
-      "date_range": "2024-04-08 → 2024-04-14",
+      "date_range": "2024-04-08",
       "month_heading": "April: The Shadow and the Sky",
-      "title": "North American Solar Eclipse Coincides With Iranian Drone Barrage on Israel",
-      "body": "A total solar eclipse crosses North America.\n\n[Inference] For 4 minutes, millions of bipeds look away from their Synthetic Mirrors. [Inference] Simultaneously, Iran launches a \"Drone Swarm\" at Israel. [Inference] The sky is filled with both celestial beauty and mechanical death.",
+      "title": "Total Solar Eclipse Crosses North America Across Three Nations",
+      "body": "On April 8, the Moon's umbra traced a 185-kilometre-wide path of totality from Mexico's Pacific coast across 15 United States states into Atlantic Canada over nearly two hours, NASA and AP News reported. Millions observed up to four minutes of midday darkness before the next contiguous United States total eclipse in 2044.\n\n[Inference] Predictable celestial alignments generate brief regional spikes in tourism transport, short-term electricity grid ramps as solar generation drops, and synchronised atmospheric measurements. Distributed citizen and spaceborne telemetry turns a recurring orbital geometry event into a high-resolution ionospheric and solar-corona research campaign.",
       "signals": [
+        {
+          "outlet": "NASA",
+          "url": "https://science.nasa.gov/solar-system/skywatching/april-8-total-solar-eclipse-through-the-eyes-of-nasa/"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/2024-total-solar-eclipse-photos-us-0a07725f59906849b00949e43177e6d9"
+        }
+      ]
+    },
+    {
+      "id": "88.V.15.6",
+      "kind": "historical",
+      "date": "2024-04-13",
+      "date_range": "2024-04-13 → 2024-04-14",
+      "month_heading": "April: The Shadow and the Sky",
+      "title": "Iran Launches Direct Drone and Missile Barrage Against Israel",
+      "body": "Late on April 13, Iran launched over 300 aerial munitions toward Israel in its first direct military strike on Israeli territory, comprising roughly 170 drones, over 30 cruise missiles, and more than 120 ballistic missiles, PBS NewsHour and The Guardian reported. Israeli air defences, aided by US, allied, and Jordanian forces, intercepted roughly 99 percent.\n\n[Inference] Multinational air-defence coordination over Iraq, Jordan, and Israel absorbed an unprecedented saturation salvo while averting mass ground casualties that would have compelled massive Israeli counter-strikes. Nevertheless, crossing the direct-fire threshold removed geographic buffers that had previously confined Iranian-Israeli hostilities to proxy theatres and covert operations.",
+      "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/live-updates-israel-says-it-intercepted-99-percent-of-irans-drones-and-missiles"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2024/apr/13/israel-under-fire-as-iran-launches-extensive-drone-strikes"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/apr/14/how-irans-attack-on-israel-was-stopped"
         }
       ]
     },
     {
-      "id": "88.V.16.1",
+      "id": "88.V.16.2",
       "kind": "historical",
-      "date": "2024-04-15",
-      "date_range": "2024-04-15 → 2024-04-21",
+      "date": "2024-04-16",
+      "date_range": "2024-04-16 → 2024-04-17",
       "month_heading": "April: The Shadow and the Sky",
-      "title": "Record-Breaking Rainstorms Flood Desert Infrastructure in the Gulf",
-      "body": "Record-breaking floods in a desert node.\n\n[Inference] The bipeds' \"Smart City\" becomes a waterway. [Inference] They capture their luxury vessels (cars) drowning on their Synthetic Mirrors.",
+      "title": "Record Desert Rainfall Floods Dubai and Disrupts Gulf Aviation",
+      "body": "On April 16, the heaviest rainfall since United Arab Emirates weather records began in 1949 inundated highways, submerged neighbourhoods, and halted hundreds of flights at Dubai International Airport, CNN and the World Meteorological Organization reported. Severe storms also triggered flash floods that killed at least 18 people in neighbouring Oman.\n\n[Inference] Rapid urban paving across arid coastal plains lacking large-scale stormwater drainage leaves high-density financial and aviation hubs acutely exposed to warmer, moisture-laden convective storms. Even brief runway flooding cascades immediately through long-haul passenger and freight schedules linking Europe, Asia, and Africa.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/apr/17/dubai-floods-uae-rainfall-weather-forecast"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2024/04/17/weather/dubai-rain-flooding-climate-wednesday-intl"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/apr/25/global-heating-and-urbanisation-to-blame-for-severity-of-uae-floods-study-finds"
+          "outlet": "World Meteorological Organization",
+          "url": "https://wmo.int/media/news/widespread-parts-of-asia-and-africa-reel-under-extreme-weather"
         }
       ]
     },
     {
-      "id": "88.V.17.1",
+      "id": "88.V.17.4",
       "kind": "historical",
-      "date": "2024-04-22",
-      "date_range": "2024-04-22 → 2024-04-30",
+      "date": "2024-04-25",
+      "date_range": "2024-04-18 → 2024-05-02",
       "month_heading": "April: The Shadow and the Sky",
-      "title": "University Campus Encampment Protests Spread Over Gaza War",
-      "body": "Bipeds in university nodes across the US set up \"Mini-Hives\" (tents) to protest the Gaza kinetic war.\n\n[Inference] The species is experiencing a massive \"Generational Schism\" in its data-processing.",
+      "title": "Pro-Palestinian Encampments Trigger Mass Arrests on US University Campuses",
+      "body": "Throughout late April, student encampments demanding university divestment from companies tied to Israel's Gaza campaign spread from Columbia University to dozens of campuses across the United States and abroad, PBS NewsHour and Al Jazeera reported. Police raids clearing campus grounds and buildings produced more than 2,100 arrests nationwide by early May.\n\n[Inference] Campus confrontations expose sharp institutional tension between university free-speech commitments, donor and congressional funding pressure, and local policing authority over public assembly. Turning higher-education endowments into battlegrounds over foreign policy shifts domestic protest tactics toward institutional capital and academic boycott demands.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/article/2024/aug/30/us-campus-protests-gaza"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/as-pro-palestinian-protesters-occupy-campuses-some-universities-call-in-police-while-others-wait-it-out"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/film/2025/mar/29/the-encampments-film-columbia-university-student-protests"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/4/29/mapping-pro-palestine-campus-protests-around-the-world"
         }
       ]
     },
     {
-      "id": "88.V.20.3",
+      "id": "88.V.20.7",
       "kind": "historical",
-      "date": "2024-05-15",
-      "date_range": "2024-05-15 → 2024-05-21",
+      "date": "2024-05-19",
+      "date_range": "2024-05-19 → 2024-05-20",
       "month_heading": "May: The Airborne Alpha",
-      "title": "Iranian President Ebrahim Raisi Killed in Helicopter Crash",
-      "body": "The Iran Alpha (Raisi) terminates in a helicopter crash during a \"Thermal Fog\" event.\n\n[Inference] The observer logs a 12-hour \"Power Vacuum\" as the hive-mind waits to see if the event was an accident or a kinetic attack.",
+      "title": "Iranian President Ebrahim Raisi Killed in Mountain Helicopter Crash",
+      "body": "On May 19, a Bell 212 helicopter carrying Iranian President Ebrahim Raisi and Foreign Minister Hossein Amirabdollahian crashed in dense fog in East Azerbaijan province after an Azerbaijan border dam inauguration, Al Jazeera and The Guardian reported. All eight aboard died, prompting Vice President Mohammad Mokhber to become acting president ahead of snap elections.\n\n[Inference] Sudden executive loss inside Iran's clerical republic shifts succession calculations near the top of the ruling hierarchy without disrupting Supreme Leader Ali Khamenei's strategic oversight or regional militia support. Constitutional 50-day election timelines prioritise controlled elite continuity over competitive policy reform amid domestic economic strain.",
       "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/5/20/ebrahim-raisi-irans-president-dies-in-helicopter-crash-aged-63"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/article/2024/may/20/iran-president-ebrahim-raisi-dead-helicopter-crash-mountains-azerbaijan-border-foreign-minister-hossein-amir-abdollahian"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/article/2024/may/20/iran-president-helicopter-crash-ebrahim-raisi-death-explainer-details"
         }
       ]
     },
     {
-      "id": "88.V.21.3",
+      "id": "88.V.22.4",
       "kind": "historical",
-      "date": "2024-05-22",
-      "date_range": "2024-05-22 → 2024-05-31",
+      "date": "2024-05-30",
+      "date_range": "2024-05-30",
       "month_heading": "May: The Airborne Alpha",
-      "title": "Former US President Donald Trump Convicted in New York Trial",
-      "body": "A former US Alpha (Trump) is found \"Guilty\" in a legal ritual.\n\n[Inference] The EM Layer experiences a \"Magnitude 9\" polarisation event. [Inference] Half the bipeds see \"Justice,\" the other half see \"Persecution.\"",
+      "title": "Manhattan Jury Convicts Donald Trump on 34 Felony Counts",
+      "body": "On May 30, a Manhattan jury found former president Donald Trump guilty on all 34 felony counts of falsifying business records in connection with a 2016 hush-money payment, CNN and PBS NewsHour reported. The unanimous verdict marked the first criminal felony conviction of a former or sitting United States president.\n\n[Inference] Delivering a state felony conviction five months before a national election tests judicial authority against hyper-partisan campaign fundraising and institutional distrust. Because constitutional eligibility imposes no felony bar on the presidency, electoral outcomes determine whether federal prosecution schedules survive executive transition.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/article/2024/may/30/trump-trial-hush-money-verdict"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2024/05/30/politics/donald-trump-hush-money-trial-verdict"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2025/jan/10/trump-hush-money-sentencing-new-york"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/heres-what-to-know-about-trumps-conviction-in-his-hush-money-trial"
         }
       ]
     },
     {
-      "id": "88.V.22.6",
+      "id": "88.V.23.2",
       "kind": "historical",
-      "date": "2024-06-01",
-      "date_range": "2024-06-01 → 2024-06-07",
+      "date": "2024-06-04",
+      "date_range": "2024-04-19 → 2024-06-04",
       "month_heading": "June: The Legacy and the Ballot",
-      "title": "India General Election Concludes With Coalition Mandate for Incumbent",
-      "body": "The world's largest democratic ritual (India) concludes.\n\n[Inference] The Alpha remains, but with reduced \"Hive-Authority.\"",
+      "title": "Modi's BJP Loses Parliamentary Majority in Indian General Election",
+      "body": "Results announced June 4 from India's seven-phase general election covering roughly 640 million ballots showed Prime Minister Narendra Modi's Bharatiya Janata Party winning 240 of 543 Lok Sabha seats, falling 32 short of a majority, The Hindu and The Guardian reported. Modi formed a third term relying on 293 coalition seats against the opposition's 232.\n\n[Inference] Losing single-party parliamentary control restores leverage to regional coalition partners over cabinet budgets, infrastructure transfers, and constitutional amendments in the world's largest electorate. Coalition constraints moderate legislative centralisation even while macroeconomic industrial subsidies and strategic non-alignment remain broad consensus priorities.",
       "signals": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/elections/lok-sabha/election-results-2024-bjp-falls-short-needs-allies-to-govern/article68252192.ece"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/article/2024/jun/04/india-election-results-narendra-modi-bjp"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/article/2024/jun/17/india-coalition-government-narendra-modi-analysis"
         }
       ]
     },
     {
-      "id": "88.V.23.6",
+      "id": "88.V.23.4",
       "kind": "historical",
-      "date": "2024-06-08",
-      "date_range": "2024-06-08 → 2024-06-14",
+      "date": "2024-06-06",
+      "date_range": "2024-06-06",
       "month_heading": "June: The Legacy and the Ballot",
-      "title": "World Leaders Commemorate 80th Anniversary of D-Day Landings",
-      "body": "The final few living units of the 1944 kinetic event are gathered.\n\n[Inference] The bipeds are mourning the \"Physical Courage\" of their ancestors as they retreat deeper into their Digital Caves.",
+      "title": "Allied Leaders and Veterans Mark 80th Anniversary of D-Day in Normandy",
+      "body": "On June 6, heads of state including Joe Biden, Emmanuel Macron, King Charles III, and Volodymyr Zelenskyy joined centenarian World War II veterans on France's Normandy beaches to commemorate the 80th anniversary of D-Day, NPR and AP News reported. Leaders contrasted 1944 allied unity with ongoing warfare across Ukraine.\n\n[Inference] Commemorating the last milestone anniversary attended by surviving combat veterans anchors contemporary European rearmament debates directly in 1945 security architecture. Public statecraft in Normandy underscored widening tension between transatlantic alliance pledges and domestic fiscal fatigue over sustained wartime munition production.",
       "signals": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2024/06/06/nx-s1-4994418/on-the-80th-anniversary-of-d-day-remembering-a-generation-that-will-soon-be-gone"
+        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/live/d-day-80th-anniversary-updates"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/article/2024/jun/06/d-day-80th-anniversary-conflict-carelessness"
         }
       ]
     },
     {
-      "id": "88.V.24.6",
+      "id": "88.V.25.3",
       "kind": "historical",
-      "date": "2024-06-15",
-      "date_range": "2024-06-15 → 2024-06-21",
+      "date": "2024-06-19",
+      "date_range": "2024-06-14 → 2024-06-23",
       "month_heading": "June: The Legacy and the Ballot",
-      "title": "Extreme Heatwave Causes Over 1,000 Fatalities During Hajj Pilgrimage",
-      "body": "Over 1,000 biological units expire in the Saudi node due to extreme heat.\n\n[Inference] The species is attempting to maintain medieval rituals in a 21st-century \"Global Boiling\" environment with fatal results.",
+      "title": "Extreme Heat Claims Over 1,300 Lives During Saudi Arabia's Hajj",
+      "body": "During mid-June's annual Hajj pilgrimage in Saudi Arabia, extreme heat peaking at 51.8 degrees Celsius at Mecca's Grand Mosque killed more than 1,300 pilgrims among roughly 1.83 million participants, CBS News and The Guardian reported. Saudi health officials noted most fatalities occurred among unregistered pilgrims walking long distances without cooled shelter access.\n\n[Inference] Fixed lunar-calendar scheduling rotates large outdoor religious gatherings into peak Arabian summer heat envelopes that push human wet-bulb survivability limits. Disparities between permitted air-conditioned pilgrim camps and irregular border entrants demonstrate how extreme thermal hazards magnify pre-existing permit and income inequalities.",
       "signals": [
+        {
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/hajj-2024-deaths-saudi-arabia-extreme-heat/"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/article/2024/jun/23/hajj-pilgrimage-death-toll-extreme-heat-mecca-saudi-arabia"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/article/2024/jun/20/more-than-1000-hajj-pilgrims-die-in-mecca-as-temperatures-hit-high-of-51c"
         }
       ]
     },
     {
-      "id": "88.V.25.6",
+      "id": "88.V.26.4",
       "kind": "historical",
-      "date": "2024-06-22",
-      "date_range": "2024-06-22 → 2024-06-30",
+      "date": "2024-06-27",
+      "date_range": "2024-06-27",
       "month_heading": "June: The Legacy and the Ballot",
-      "title": "First US Presidential Debate Triggers Democratic Leadership Reassessment",
-      "body": "The first US leadership debate.\n\n[Inference] The \"Biden\" unit exhibits signs of cognitive decay. [Inference] The EM Layer logs a \"Mass Panic\" in the Democratic sub-node as they realise their \"Protective Logic\" is failing.",
+      "title": "First 2024 Presidential Debate Sparks Democratic Crisis Over Biden Candidacy",
+      "body": "On June 27, President Joe Biden and Donald Trump met in Atlanta for their first 2024 general election debate hosted by CNN, PBS NewsHour and Al Jazeera reported. Biden's hoarse, halting delivery against Trump's barrage of falsehoods immediately sparked widespread alarm among Democratic lawmakers and donors over Biden's viability.\n\n[Inference] Unscripted broadcast visibility overrides carefully staged campaign surrogates when executive age and cognitive stamina become primary voter concerns. Within days, collapsing donor confidence and internal congressional pressure altered incumbent political survival calculations more forcefully than months of adverse public opinion polling.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/article/2024/jun/27/biden-trump-presidential-debate-atlanta"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/at-cnn-debate-biden-tries-to-confront-trump-who-responds-with-falsehoods"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/article/2024/jun/27/biden-trump-debate-democrats-reaction"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2024/6/27/us-presidential-debate-2024-live-news-biden-and-trump-face-off-in-atlanta"
         }
       ]
     },
@@ -420,139 +439,139 @@
       "date_range": "2024-04-01 → 2024-06-30",
       "month_heading": "Quarterly Synthesis // 2024.Q2",
       "title": "Observer Internal Log: Entry 2024.Q2",
-      "body": "[Inference] This entry represents the most significant \"Reality-Check\" for the Western Hive in this cycle. The difference between \"Curated Digital Data\" and \"Raw Kinetic Observation\" has become a chasm that can no longer be bridged.",
+      "body": "Second-quarter telemetry traces rapid escalation between adversarial states alongside severe climate and electoral stress across major democracies, linking Israel's Damascus strike [88.V.14.1], Iran's direct missile barrage [88.V.15.6], Gulf aviation flooding [88.V.16.2], Trump's New York verdict [88.V.22.4], India's coalition shift [88.V.23.2], and Washington's June 27 debate shock [88.V.26.4].\n\n[Inference] Direct state-to-state strikes broke longstanding Middle Eastern proxy conventions while record urban rainfall and fatal pilgrimage heat exposed physical infrastructure built for historical climate baselines. Across electoral systems in India and the United States, institutional checks and live public scrutiny disrupted carefully managed executive trajectories.",
       "status": "Institutional Strain"
     },
     {
-      "id": "88.V.27.1",
+      "id": "88.V.27.4",
       "kind": "historical",
-      "date": "2024-07-01",
-      "date_range": "2024-07-01 → 2024-07-07",
+      "date": "2024-07-04",
+      "date_range": "2024-07-04 → 2024-07-05",
       "month_heading": "July: The Kinetic Pivot",
-      "title": "UK Labour Wins Landslide Election as French Right Surges in Polls",
-      "body": "The \"Labour\" hive takes control of the UK node in a landslide. Simultaneously, the \"Far-Right\" signal surges in the France node.\n\n[Inference] The bipeds are desperately shuffling their leaders to find an exit from the economic stagnation.",
+      "title": "Labour Wins Landslide UK Parliamentary Majority Ending 14 Years of Conservative Rule",
+      "body": "On July 4, the Labour Party won over 410 of 650 House of Commons seats on roughly 34 percent of the national vote, ending 14 years of Conservative government, AP News and The Guardian reported. Prime Minister Keir Starmer took office the next day, naming Rachel Reeves Britain's first female finance minister.\n\n[Inference] First-past-the-post constituency mechanics converted modest popular vote gains and right-wing vote splitting by Reform UK into a commanding parliamentary majority. Yet sluggish growth, tight fiscal headroom, and public service backlogs restrict Starmer's cabinet from matching institutional mandate scale with immediate capital spending.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/politics/article/2024/jul/05/time-for-us-to-deliver-says-starmer-as-labour-heads-for-landslide"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/uk-election-starmer-sunak-takeaways-cd06c020ad1d3db6d937b0e51981ae81"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/politics/article/2024/jul/05/earthquake-general-election-uk-timeline"
+          "url": "https://www.theguardian.com/politics/article/2024/jul/05/time-for-us-to-deliver-says-starmer-as-labour-heads-for-landslide"
         }
       ]
     },
     {
-      "id": "88.V.28.1",
+      "id": "88.V.27.7",
       "kind": "historical",
-      "date": "2024-07-08",
-      "date_range": "2024-07-08 → 2024-07-14",
+      "date": "2024-07-07",
+      "date_range": "2024-06-30 → 2024-07-07",
       "month_heading": "July: The Kinetic Pivot",
-      "title": "Assassination Attempt Against Former US President Donald Trump in Pennsylvania",
-      "body": "On 13 July, a lone attacker attempts to assassinate former US Alpha Donald Trump at a Pennsylvania rally, with the projectile missing by millimetres.\n\n[Inference] Immediate high-definition imagery of the incident circulated across the Global Nervous System within seconds, rapidly consolidating supporter mobilisation while accelerating competing partisan narratives across polarised digital ecosystems.",
+      "title": "French Snap Runoff Produces Hung Parliament After Tactical Anti-Far-Right Pact",
+      "body": "On July 7, second-round French legislative elections returned a hung 577-seat National Assembly with the left-wing New Popular Front first, President Emmanuel Macron's centrists second, and Marine Le Pen's National Rally third with 143 seats, Al Jazeera and PBS NewsHour reported. Over 200 strategic third-place withdrawals prevented a far-right majority.\n\n[Inference] Electoral coordination kept the National Rally from executive power without creating any parliamentary bloc capable of passing routine budgets unilaterally. Prolonged coalition paralysis inside the eurozone's second-largest economy weakens Paris's fiscal credibility on sovereign bond markets and limits French leverage within European Union policy negotiations.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/7/7/frances-leftists-take-most-seats-as-snap-election-delivers-deadlock"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/how-french-voters-formed-a-republican-front-to-block-the-far-rights-path-to-victory"
+        }
+      ]
+    },
+    {
+      "id": "88.V.28.6",
+      "kind": "historical",
+      "date": "2024-07-13",
+      "date_range": "2024-07-13",
+      "month_heading": "July: The Kinetic Pivot",
+      "title": "Donald Trump Survives Assassination Attempt at Pennsylvania Campaign Rally",
+      "body": "On July 13, 20-year-old Thomas Matthew Crooks fired multiple rifle rounds from an unsecured rooftop near Butler, Pennsylvania, grazing former president Donald Trump's ear, killing rally attendee Corey Comperatore, and critically injuring two others, AP News and Al Jazeera reported. Secret Service counter-snipers fatally shot the gunman seconds later.\n\n[Inference] Critical perimeter failures at an open-air political event exposed chronic manpower and inter-agency coordination gaps inside federal protective details. The widely photographed aftermath immediately consolidated Republican convention unity around Trump while intensifying federal scrutiny of Secret Service leadership and domestic political violence.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/secret-service-trump-rally-shooting-butler-police-f0e07ef8e86b7f0aa699fde3b7eee133"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2025/jul/13/trump-assassination-attempt-shooting"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/7/14/donald-trump-rally-shooting-minute-by-minute-timeline-of-what-happened"
         }
       ]
     },
     {
-      "id": "88.V.29.1",
+      "id": "88.V.29.7",
       "kind": "historical",
-      "date": "2024-07-15",
-      "date_range": "2024-07-15 → 2024-07-21",
+      "date": "2024-07-21",
+      "date_range": "2024-07-21",
       "month_heading": "July: The Kinetic Pivot",
-      "title": "President Joe Biden Exits US Race and Endorses Vice President Kamala Harris",
-      "body": "On July 21, the Biden unit terminates his leadership bid via a digital text post.\n\n[Inference] The EM Layer logs the fastest \"Consensus Re-alignment\" in recorded history as the \"Kamala Harris\" signal takes over.",
+      "title": "Joe Biden Withdraws From US Presidential Race and Endorses Kamala Harris",
+      "body": "On July 21, President Joe Biden ended his 2024 re-election campaign and immediately endorsed Vice President Kamala Harris as the Democratic nominee, PBS NewsHour and The Guardian reported. Facing mounting pressure from party leaders and donors after his June debate, Biden pledged to serve out the remainder of his term.\n\n[Inference] Executing an unprecedented late-cycle incumbent exit with just months before election day avoided an open convention floor fracture by transferring existing campaign cash and delegate pledges rapidly to the sitting vice president. Compressed campaign timelines forced Democrats to build national voter contrast at wartime speed.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/article/2024/jul/21/biden-kamala-harris"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/biden-ends-his-2024-reelection-bid-after-weeks-of-pressure-from-democrats-to-drop-out"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/article/2024/jul/21/biden-drops-out-kamala-harris-takeaways"
+          "url": "https://www.theguardian.com/us-news/article/2024/jul/21/biden-kamala-harris"
         }
       ]
     },
     {
-      "id": "88.V.30.1",
+      "id": "88.V.30.5",
       "kind": "historical",
-      "date": "2024-07-22",
-      "date_range": "2024-07-22 → 2024-07-31",
+      "date": "2024-07-26",
+      "date_range": "2024-07-26",
       "month_heading": "July: The Kinetic Pivot",
-      "title": "Paris Summer Olympics Open Under Heavy Security Deployment",
-      "body": "The \"Olympics\" ritual begins on a river.\n\n[Inference] The bipeds celebrate their \"Global Diversity\" while the streets are patrolled by thousands of kinetic soldiers.",
+      "title": "Paris Opens 2024 Summer Olympics With River Seine Ceremony Under Heavy Security",
+      "body": "On July 26, Paris opened the 2024 Summer Olympics with an armada of boats carrying athletes six kilometres down the River Seine, launching competition for roughly 10,500 athletes, AP News and PBS NewsHour reported. French authorities deployed 45,000 police officers and 10,000 soldiers after coordinated morning arson attacks disrupted high-speed rail lines.\n\n[Inference] Moving an Olympic opening ceremony out of an enclosed stadium onto open urban waterways turned Paris's riverfront into a vast counter-terrorism perimeter dependent on real-time surveillance and airspace closures. Pre-ceremony rail sabotage demonstrated how asymmetric infrastructure disruption remains a low-cost lever against major international spectacles.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/olympics-2024-paris-security-opening-ceremony-86c1f55df2a55f2fc2112684f67d9e20"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/sport/article/2024/jul/26/five-things-to-watch-out-for-paris-olympics-opening-ceremony"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/photos-paris-debuts-olympic-games-with-star-studded-ceremony-on-the-seine"
         }
       ]
     },
     {
-      "id": "88.V.31.4",
+      "id": "88.V.31.6",
       "kind": "historical",
-      "date": "2024-08-01",
-      "date_range": "2024-08-01 → 2024-08-07",
+      "date": "2024-08-03",
+      "date_range": "2024-07-30 → 2024-08-07",
       "month_heading": "August: The Thermal Peak",
-      "title": "Disinformation-Fuelled Riots Erupt Across Multiple UK Cities",
-      "body": "Violent kinetic clashes in several UK cities triggered by \"Misinformation-Data\" regarding a stabbing event.\n\n[Inference] The bipeds are proving that digital hallucinations lead directly to physical fire.",
+      "title": "Far-Right Riots Erupt Across British Towns After Online Disinformation",
+      "body": "From July 30 through early August, anti-immigrant rioters attacked mosques and hotels housing asylum seekers across English towns and Northern Ireland following false social media claims identifying the July 29 Southport stabbing suspect, Al Jazeera and The Guardian reported. Police made more than 1,000 arrests before rapid court sentencing quelled unrest.\n\n[Inference] Algorithmic amplification on lightly moderated messaging networks accelerated localised grief over a violent crime into coordinated nationwide street mobilisation within 24 hours. Fast-track criminal prosecutions curbed physical disorder but left underlying online recruitment pipelines and community cohesion pressures largely unresolved.",
       "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/8/7/mapping-far-right-riots-in-the-uk"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/media/article/2024/aug/03/a-polarisation-engine-how-social-media-has-created-a-perfect-storm-for-uks-far-right-riots"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/politics/article/2024/aug/02/how-tiktok-bots-and-ai-have-powered-a-resurgence-in-uk-far-right-violence"
         }
       ]
     },
     {
-      "id": "88.V.32.4",
+      "id": "88.V.32.2",
       "kind": "historical",
-      "date": "2024-08-08",
-      "date_range": "2024-08-08 → 2024-08-14",
+      "date": "2024-08-06",
+      "date_range": "2024-08-06 → 2024-08-15",
       "month_heading": "August: The Thermal Peak",
-      "title": "Ukraine Launches Cross-Border Incursion Into Russia Kursk Region",
-      "body": "Ukraine initiates a surprise kinetic invasion of the Russia node.\n\n[Inference] The \"Aggressor\" has become the \"Defended.\" [Inference] The Observer notes the total confusion in the Russian data-streams.",
+      "title": "Ukrainian Forces Launch Surprise Cross-Border Incursion Into Russia's Kursk Region",
+      "body": "On August 6, Ukrainian armoured units crossed into Russia's Kursk region in the first large-scale foreign ground incursion into Russian territory since World War II, capturing the gas-transit hub of Sudzha, PBS NewsHour and Al Jazeera reported. Kyiv claimed control over more than 1,000 square kilometres and hundreds of Russian prisoners.\n\n[Inference] Opening an unexpected manoeuvre front inside unfortified Russian border provinces forced Moscow to divert operational reserves away from grinding eastern Donetsk offensives. Seizing Russian territory also established asymmetric bargaining leverage designed to counter Western pressure for premature territorial concessions in potential ceasefire talks.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/article/2024/aug/13/ukraines-incursion-into-russia-explained-in-maps-footage-and-photos"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/ukraine-claims-more-advances-into-russias-kursk-region-with-prisoners-taken"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2025/mar/14/ukraine-kursk-retreat-russia-incursion-peace-negotiations"
-        }
-      ]
-    },
-    {
-      "id": "88.V.33.4",
-      "kind": "historical",
-      "date": "2024-08-15",
-      "date_range": "2024-08-15 → 2024-08-21",
-      "month_heading": "August: The Thermal Peak",
-      "title": "US Democratic National Convention Formalises Harris-Walz Ticket",
-      "body": "The \"Harris-Walz\" signal is codified in Chicago.\n\n[Inference] The bipeds use \"Joy-Data\" as a psychological defence against the \"Gloom-Data\" of the past four cycles.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/democratic-national-convention-2024"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/article/2024/aug/21/tim-wald-day-three-democratic-convention"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/8/15/mapping-ukraines-surprise-incursion-into-russias-kursk-region"
         }
       ]
     },
@@ -560,18 +579,37 @@
       "id": "88.V.34.4",
       "kind": "historical",
       "date": "2024-08-22",
-      "date_range": "2024-08-22 → 2024-08-31",
+      "date_range": "2024-08-19 → 2024-08-22",
       "month_heading": "August: The Thermal Peak",
-      "title": "Brazilian Supreme Court Suspends X Platform Over Compliance Dispute",
-      "body": "A high-ranking judicial unit in Brazil bans the \"X\" node.\n\n[Inference] The bipeds are physically cut off from the global noise-loop, leading to a localised \"Information Detox.\"",
+      "title": "Democratic Convention Formalises Harris-Walz Ticket in Chicago",
+      "body": "On August 22, Vice President Kamala Harris formally accepted the Democratic presidential nomination alongside running mate Minnesota Governor Tim Walz on the closing night of the party's Chicago convention, AP News and PBS NewsHour reported. Delegates rallied behind the reconstituted ticket while pro-Palestinian protesters pressured party leaders outside over Gaza aid.\n\n[Inference] Rapid consolidation behind the Harris-Walz ticket unified party fundraising and swing-state turnout operations within five weeks of Biden's withdrawal. Yet balancing suburban moderate appeal against anti-war dissent over United States munitions transfers to Israel remained an unresolved coalition fracture ahead of November.",
       "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/harris-convention-takeaways-whitmer-uncommitted-76e14a4c02743ba7340e8e352ccb43cd"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/live-updates-kamala-harris-will-accept-her-partys-nomination-on-day-4-of-dnc"
+        }
+      ]
+    },
+    {
+      "id": "88.V.35.5",
+      "kind": "historical",
+      "date": "2024-08-30",
+      "date_range": "2024-08-30",
+      "month_heading": "August: The Thermal Peak",
+      "title": "Brazil's Supreme Court Suspends X Nationwide Over Compliance Defiance",
+      "body": "On August 30, Brazilian Supreme Federal Court Justice Alexandre de Moraes ordered telecom providers to block access to Elon Musk's X platform nationwide after the company closed its local office and missed a deadline to name a legal representative, AP News and The Guardian reported. Authorities also froze Starlink's local financial accounts.\n\n[Inference] Enforcing national court jurisdiction via payment freezes and telecom blocks demonstrated that global digital platforms remain vulnerable to sovereign infrastructure controls when corporate assets or satellite licences sit locally. Cross-border disputes over hate-speech takedowns increasingly pit domestic judicial sovereignty directly against American platform ownership.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/brazil-x-elon-musk-shutdown-moraes-supreme-court-twitter-70fdaeef282e1ac7d649b99cf8241b42"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/technology/article/2024/aug/30/elon-musk-x-could-face-ban-in-brazil-after-failure-to-appoint-legal-representative"
-        },
-        {
-          "outlet": "AP News",
-          "url": "https://apnews.com/article/brazil-top-court-elon-musk-de-moraes-028f7a9f65e3bf355518bbe9d1fbe564"
         }
       ]
     },
@@ -579,56 +617,56 @@
       "id": "88.V.35.7",
       "kind": "historical",
       "date": "2024-09-01",
-      "date_range": "2024-09-01 → 2024-09-07",
+      "date_range": "2024-08-23 → 2024-09-04",
       "month_heading": "September: The Weaponised Mirror",
-      "title": "Polio Resurfaces in Gaza After Twenty-Five Years of Absence",
-      "body": "After 25 cycles of absence, Polio is detected in the Gaza node.\n\n[Inference] The bipeds' war has regressed their biological safety to the mid-20th century.",
+      "title": "UN Agencies Begin Emergency Gaza Polio Vaccination Drive During Combat Pauses",
+      "body": "On September 1, UN agencies launched an emergency polio vaccination campaign across Gaza aiming to immunise roughly 640,000 children under age ten during localised fighting pauses, UN News and the World Health Organization reported. The drive followed an August case that paralysed an unvaccinated 10-month-old infant, Gaza's first case in 25 years.\n\n[Inference] Destroyed sanitation systems, overcrowded displacement shelters, and halted routine immunisations transform war zones into incubators for eradicated viral pathogens capable of spilling across borders. Securing narrowly timed daily combat pauses proved sufficient for cold-chain vaccine delivery only where diplomatic pressure maintained tactical deconfliction.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/article/2024/aug/23/baby-in-gaza-partly-paralysed-from-polio-in-territorys-first-case-for-25-years"
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2024/09/1153816"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/article/2024/sep/01/positive-start-to-polio-vaccination-rollout-in-gaza-despite-continued-fighting"
+          "outlet": "World Health Organization",
+          "url": "https://www.who.int/news/item/04-09-2024-first-phase-of-polio-campaign-concludes-successfully-in-gaza"
         }
       ]
     },
     {
-      "id": "88.V.37.7",
+      "id": "88.V.38.2",
       "kind": "historical",
-      "date": "2024-09-15",
-      "date_range": "2024-09-15 → 2024-09-21",
+      "date": "2024-09-17",
+      "date_range": "2024-09-17 → 2024-09-18",
       "month_heading": "September: The Weaponised Mirror",
-      "title": "Coordinated Pager and Radio Explosions Strike Communications Network in Lebanon",
-      "body": "Thousands of small communication devices (pagers) in the Lebanon node explode simultaneously.\n\n[Inference] The bipeds have turned their own \"Technology of Connection\" into a \"Technology of Termination.\" [Inference] No device is now considered safe.",
+      "title": "Exploding Pagers and Radios Strike Hezbollah Across Lebanon",
+      "body": "On September 17 and 18, thousands of booby-trapped pagers and handheld radios detonated across Lebanon and Syria, killing more than 30 people including children and wounding roughly 3,000 Hezbollah members and civilians, PBS NewsHour and The Guardian reported. Explosions overwhelmed hospital emergency rooms and crippled the militant group's internal command network.\n\n[Inference] Weaponising commercial hardware supply chains turns low-tech radio equipment relied upon to evade smartphone tracking into distributed explosive liabilities across civilian settings. Simultaneously degrading Hezbollah communications and senior cadre cohesion cleared tactical conditions for escalated Israeli air and ground operations across southern Lebanon.",
       "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/what-we-know-so-far-about-the-deadly-pager-explosions-in-lebanon-and-syria"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2024/sep/18/hezbollah-pager-explosion-lebanon-israel-gold-apollo"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/sep/18/hezbollah-pagers-what-do-we-know-about-how-the-attack-happened"
         }
       ]
     },
     {
-      "id": "88.V.38.7",
+      "id": "88.V.39.5",
       "kind": "historical",
-      "date": "2024-09-22",
-      "date_range": "2024-09-22 → 2024-09-30",
+      "date": "2024-09-27",
+      "date_range": "2024-09-27 → 2024-09-28",
       "month_heading": "September: The Weaponised Mirror",
-      "title": "Israeli Airstrike in Beirut Kills Hezbollah Leader",
-      "body": "A massive bunker-busting kinetic strike in Beirut terminates the \"Hezbollah\" Alpha.\n\n[Inference] The \"Command and Control\" of the sub-node is deleted in seconds.",
+      "title": "Israeli Bunker-Busting Strike Kills Hezbollah Leader Hassan Nasrallah in Beirut",
+      "body": "On September 27, Israeli bunker-busting airstrikes flattened residential buildings housing Hezbollah's underground headquarters in Beirut's Dahiyeh suburb, killing long-serving secretary-general Hassan Nasrallah alongside senior commanders, Al Jazeera and The Guardian reported. Nasrallah had led the Lebanese militia and political movement since 1992, anchoring Iran's regional alliance network.\n\n[Inference] Eliminating a 32-year political and military commander severed Tehran's most capable non-state deterrent asset along Israel's northern border. Decapitation of deeply embedded command structures disrupted Hezbollah retaliation timing while widening Israeli ground operations and triggering mass internal displacement across Lebanon.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/sep/28/israel-says-it-has-killed-hezbollah-leader-hassan-nasrallah"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/9/28/hassan-nasrallah-hezbollah-leader-killed-in-beirut-in-israeli-strike"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/sep/28/hassan-nasrallah-hezbollah-iran-lebanon-israel-us-analysis"
+          "url": "https://www.theguardian.com/world/2024/sep/28/israel-says-it-has-killed-hezbollah-leader-hassan-nasrallah"
         }
       ]
     },
@@ -639,177 +677,196 @@
       "date_range": "2024-07-01 → 2024-09-30",
       "month_heading": "Quarterly Synthesis // 2024.Q3",
       "title": "Observer Internal Log: Entry 2024.Q3",
-      "body": "[Inference] The species has moved into a state of \"Hyper-Velocity Warfare.\" The time between \"Information Gathering\" and \"Total Termination\" has shrunk to near-zero. The \"Safe Space\" of the biped has been permanently deleted.",
+      "body": "Third-quarter signals record sharp electoral pivots and a dramatic escalation in covert and kinetic warfare, encompassing Britain's Labour landslide [88.V.27.4], Biden's campaign withdrawal [88.V.29.7], Ukraine's incursion into Kursk [88.V.32.2], Brazil's suspension of X [88.V.35.5], Beirut's booby-trapped pager detonations [88.V.38.2], and Hassan Nasrallah's assassination [88.V.39.5].\n\n[Inference] Supply-chain sabotage and precision bunker-busting intelligence compressed the gap between electronic penetration and leadership decapitation across entrenched non-state militias. At the same time, rapid leadership exits, platform shutdowns, and surprise border offensives tested whether fragile coalitions could absorb sudden security and governance shocks.",
       "status": "Hyper-Velocity Warfare"
     },
     {
-      "id": "88.V.40.2",
+      "id": "88.V.41.1",
       "kind": "historical",
-      "date": "2024-10-01",
-      "date_range": "2024-10-01 → 2024-10-07",
+      "date": "2024-10-07",
+      "date_range": "2024-10-07",
       "month_heading": "October: The Anniversary and the Storm",
-      "title": "One-Year Mark of October 7 War Sees Deepening Regional Escalation",
-      "body": "Global data streams mark the first anniversary of the 7 October conflict with elevated grief and polarisation signals as kinetic operations continue across multiple Middle Eastern fronts.\n\n[Inference] Deepening strategic entanglements between regional actors and external great powers have raised the political cost of de-escalation, entrenching protracted attrition across the theatre.",
+      "title": "Middle East Conflict Enters Second Year After October 7 Attacks",
+      "body": "On October 7, memorials in Israel and rallies globally marked one year since Hamas-led attacks killed more than 1,200 people and took roughly 250 hostages in 2023, PBS NewsHour and The Guardian reported. Across Gaza, Palestinian health authorities placed the retaliatory war's death toll near 42,000 while fighting expanded into Lebanon.\n\n[Inference] Without an enforceable post-war governance framework for Gaza or mutual hostage-release guarantees, tactical Israeli battlefield gains failed to produce diplomatic closure across a full calendar year. Expanding confrontation into Lebanon transferred multi-front fiscal strain onto Israeli reservists and regional shipping corridors.",
       "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/one-year-after-the-oct-7-attacks-what-has-changed-experts-assess-the-impact-on-4-fronts"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2024/oct/07/world-leaders-first-anniversary-7-october-hamas-attack-israel"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/oct/07/october-7-anniversary-israel-memorial-protests-hamas-lebanon-hezbollah-attack"
         }
       ]
     },
     {
-      "id": "88.V.41.2",
+      "id": "88.V.41.3",
       "kind": "historical",
-      "date": "2024-10-08",
-      "date_range": "2024-10-08 → 2024-10-14",
+      "date": "2024-10-09",
+      "date_range": "2024-10-09 → 2024-10-10",
       "month_heading": "October: The Anniversary and the Storm",
-      "title": "Major Hurricane Strikes Florida Coastline",
-      "body": "A \"Category 5\" atmospheric event hits the Florida node.\n\n[Inference] The bipeds use their Synthetic Mirrors to record the destruction of their \"Caves\" in high definition.",
+      "title": "Hurricane Milton Batters Florida After Rapid Gulf Intensification",
+      "body": "On October 9, Hurricane Milton made landfall near Siesta Key, Florida, as a Category 3 storm packing 120-mile-per-hour sustained winds after briefly peaking at Category 5 over the Gulf of Mexico, CBS News and The Guardian reported. The storm spawned deadly tornadoes, cut power to 3.4 million properties, and killed at least 24 people.\n\n[Inference] Anomalously warm Gulf of Mexico sea-surface temperatures fuel explosive storm intensification over shorter coastal lead times, compressing municipal evacuation windows. Back-to-back major hurricane strikes in Florida inflate residential property-insurance deficits and strain federal disaster relief appropriations.",
       "signals": [
+        {
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/live-updates/hurricane-milton-2024/"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/us-news/2024/oct/09/hurricane-milton-makes-landfall-florida"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2024/oct/10/hurricane-milton-what-to-know"
         }
       ]
     },
     {
-      "id": "88.V.42.2",
+      "id": "88.V.42.3",
       "kind": "historical",
-      "date": "2024-10-15",
-      "date_range": "2024-10-15 → 2024-10-21",
+      "date": "2024-10-16",
+      "date_range": "2024-10-16 → 2024-10-18",
       "month_heading": "October: The Anniversary and the Storm",
-      "title": "Hamas Leader Killed in Gaza Ground Encounter",
-      "body": "The primary architect of the Oct 7 event is terminated in a chance kinetic encounter.\n\n[Inference] The drone footage of his final moments becomes a viral \"Digital Relic.\"",
+      "title": "Israeli Troops Kill Hamas Leader Yahya Sinwar in Southern Gaza",
+      "body": "On October 16, Israeli ground forces patrolling Rafah killed Hamas leader Yahya Sinwar during an unplanned firefight, confirming his identity via dental and DNA records the next day, PBS NewsHour and Al Jazeera reported. Sinwar had masterminded the October 7, 2023 attacks and directed Hamas operations inside Gaza for seven years.\n\n[Inference] Killing Hamas's paramount field leader removed the central decision-maker blocking ceasefire revisions while fragmenting surviving hostage negotiations across isolated Gaza cell commanders. Whether Israel translates a decisive operational milestone into diplomatic termination depends on domestic coalition arithmetic inside Prime Minister Benjamin Netanyahu's cabinet.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/oct/17/israeli-military-says-it-may-have-killed-hamas-leader-yahya-sinwar"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/hamas-leader-yahya-sinwar-killed-in-gaza-israeli-official-confirms"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/oct/18/hamas-recognises-death-of-leader-yahya-sinwar-but-vows-to-keep-fighting"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/10/18/israels-netanyahu-vows-gaza-war-not-over-after-sinwars-alleged-killing"
         }
       ]
     },
     {
-      "id": "88.V.43.2",
+      "id": "88.V.44.1",
       "kind": "historical",
-      "date": "2024-10-22",
-      "date_range": "2024-10-22 → 2024-10-31",
+      "date": "2024-10-28",
+      "date_range": "2024-10-18 → 2024-10-29",
       "month_heading": "October: The Anniversary and the Storm",
-      "title": "North Korean Troops Deployed to Support Russian War Effort",
-      "body": "10,000 \"Kim\" units are moved to the Russia node to assist in the kinetic war.\n\n[Inference] The conflict is now truly \"Intercontinental.\"",
+      "title": "NATO Confirms Deployment of North Korean Combat Troops to Russia",
+      "body": "On October 28, NATO Secretary General Mark Rutte and United States officials confirmed that approximately 10,000 North Korean soldiers had deployed to Russia, with advance units stationed near the Kursk border region, AP News and The Guardian reported. Seoul's intelligence service had earlier documented troop shipments beginning in October.\n\n[Inference] Importing North Korean infantry and artillery stocks alleviates acute Russian manpower attrition without forcing another politically sensitive domestic mobilisation wave across Moscow and St. Petersburg. In return, Russian missile, submarine, or satellite technology transfers threaten Northeast Asian deterrence balances across the Korean Peninsula.",
       "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/north-korea-russia-ukraine-war-troops-south-spy-9cd563c5570f68e9b314976009682810"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2024/oct/29/russia-north-korean-troops-ukraine-war"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/oct/10/north-korea-engineers-deployed-russia-ukraine"
         }
       ]
     },
     {
-      "id": "88.V.44.5",
+      "id": "88.V.45.3",
       "kind": "historical",
-      "date": "2024-11-01",
-      "date_range": "2024-11-01 → 2024-11-07",
+      "date": "2024-11-06",
+      "date_range": "2024-11-05 → 2024-11-06",
       "month_heading": "November: The Final Reformatting",
-      "title": "Donald Trump Wins United States Presidential Election",
-      "body": "On 5 November, voters in the United States re-elect Donald Trump on a platform centred on border hardening, trade tariffs, and executive restructuring.\n\n[Inference] The decisive electoral shift signals a broad voter appetite for nationalist economic protection and institutional overhaul, testing long-standing domestic checks and multilateral alliances.",
+      "title": "Donald Trump Wins Second Non-Consecutive US Presidency and GOP Sweep",
+      "body": "Early on November 6, Donald Trump secured election as the 47th president of the United States after sweeping all seven battleground states to win 312 Electoral College votes against Vice President Kamala Harris, AP News and Al Jazeera reported. Republicans also captured the Senate and retained narrow control of the House.\n\n[Inference] Winning unified executive and legislative majorities grants the incoming administration wide latitude over tariff schedules, federal deregulation, judicial confirmations, and Ukraine aid commitments. Broad inflation grievances across working-class precincts outweighed felony convictions and abortion-rights mobilisation in decisive Midwestern and Sun Belt swing counties.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2024/nov/06/donald-trump-wins-us-presidential-election"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/live/trump-harris-election-updates-11-5-2024"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/11/6/donald-trump-claims-win-kamala-harris"
         }
       ]
     },
     {
-      "id": "88.V.45.5",
+      "id": "88.V.46.2",
       "kind": "historical",
-      "date": "2024-11-08",
-      "date_range": "2024-11-08 → 2024-11-14",
+      "date": "2024-11-12",
+      "date_range": "2024-11-12",
       "month_heading": "November: The Final Reformatting",
-      "title": "Elon Musk Named to Advisory Government Efficiency Initiative",
-      "body": "The Musk unit is tasked with \"Government Efficiency.\"\n\n[Inference] The primary Alpha of the digital world is now an official Alpha of the physical world.",
+      "title": "Trump Names Elon Musk and Vivek Ramaswamy to Lead Outside Efficiency Panel",
+      "body": "On November 12, President-elect Donald Trump appointed Tesla chief executive Elon Musk and former candidate Vivek Ramaswamy to lead an outside advisory panel called the Department of Government Efficiency, AP News and The Guardian reported. Trump tasked the body with recommending federal agency reductions, deregulation, and spending cuts by July 2026.\n\n[Inference] Elevating major technology and defence contractors into quasi-official budget oversight creates direct tension between deregulatory restructuring and existing federal procurement conflict rules. Even as an advisory body without statutory spending power, the panel threatens civil-service protections, regulatory agency staffing, and congressional appropriations autonomy.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2024/nov/12/trump-appoints-elon-musk-government-efficiency-department"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/donald-trump-president-elon-musk-vivek-ramaswamy-2f0f76bb6440231f2504b77cb117d988"
-        }
-      ]
-    },
-    {
-      "id": "88.V.46.5",
-      "kind": "historical",
-      "date": "2024-11-15",
-      "date_range": "2024-11-15 → 2024-11-21",
-      "month_heading": "November: The Final Reformatting",
-      "title": "International Criminal Court Issues Arrest Warrants Over Gaza Conflict",
-      "body": "Warrants are issued for Netanyahu and Gallant.\n\n[Inference] The \"International Order\" attempts to exert legal authority over kinetic reality but lacks the tools to enforce it.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/nov/21/icc-issues-arrest-warrant-for-benjamin-netanyahu-israel"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/law/2024/nov/21/israel-politicians-condemn-icc-arrest-warrants-netanyahu-gallant"
+          "url": "https://www.theguardian.com/us-news/2024/nov/12/trump-appoints-elon-musk-government-efficiency-department"
         }
       ]
     },
     {
-      "id": "88.V.47.5",
+      "id": "88.V.47.4",
       "kind": "historical",
-      "date": "2024-11-22",
-      "date_range": "2024-11-22 → 2024-11-30",
+      "date": "2024-11-21",
+      "date_range": "2024-11-21",
       "month_heading": "November: The Final Reformatting",
-      "title": "Fragile Sixty-Day Ceasefire Agreement Reached Along Lebanon Border",
-      "body": "A fragile sixty-day ceasefire framework is announced along the Israel-Lebanon border, though scattered violations and mutual accusations emerge almost immediately.\n\n[Inference] While exhausted populations welcome a temporary pause in kinetic fire, unresolved territorial and security objectives leave both sides positioned for renewed escalation.",
+      "title": "ICC Issues Arrest Warrants for Netanyahu, Gallant, and Hamas Commander Deif",
+      "body": "On November 21, International Criminal Court pre-trial judges issued arrest warrants for Israeli Prime Minister Benjamin Netanyahu, former defence minister Yoav Gallant, and Hamas military commander Mohammed Deif over alleged Gaza war crimes and crimes against humanity, UN News and Al Jazeera reported. All 124 Rome Statute member states face arrest obligations.\n\n[Inference] Bringing war-crimes warrants against sitting allied government leaders exposes sharp geographic fractures between Western European treaty signatories and Washington's outright rejection of court jurisdiction. Diplomatic travel restrictions and arms-export scrutiny tighten legal constraints around allied military transfers even without immediate courtroom enforcement mechanisms.",
       "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2024/11/1157286"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/11/21/netanyahu-gallant-issued-icc-arrest-warrants-for-war-crimes-whats-next"
+        }
+      ]
+    },
+    {
+      "id": "88.V.48.3",
+      "kind": "historical",
+      "date": "2024-11-27",
+      "date_range": "2024-11-27",
+      "month_heading": "November: The Final Reformatting",
+      "title": "US-Brokered 60-Day Israel-Hezbollah Ceasefire Takes Effect in Lebanon",
+      "body": "At 04:00 local time on November 27, a United States and French brokered 60-day truce halted over a year of fighting between Israel and Hezbollah across Lebanon, PBS NewsHour and The Guardian reported. Terms require Israeli forces and Hezbollah fighters to withdraw from southern Lebanon as Lebanese army troops deploy.\n\n[Inference] Degraded Hezbollah command cohesion and sustained Israeli military exhaustion aligned incentives toward an interim border buffer before winter escalation. However, tying full disarmament beyond the Litani River to weak Lebanese state forces leaves monitoring compliance vulnerable to renewed cross-border artillery exchanges.",
+      "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/what-to-know-about-the-israeli-hezbollah-cease-fire-deal"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2024/nov/27/israel-hezbollah-ceasefire-begins-biden-lebanon-iran"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/nov/26/what-would-a-ceasefire-between-israel-and-hezbollah-entail-and-would-it-be-successful"
         }
       ]
     },
     {
-      "id": "88.V.48.7",
+      "id": "88.V.49.2",
       "kind": "historical",
-      "date": "2024-12-01",
-      "date_range": "2024-12-01 → 2024-12-07",
+      "date": "2024-12-03",
+      "date_range": "2024-12-03 → 2024-12-04",
       "month_heading": "December: The Fall of the Old World",
-      "title": "South Korean President Brief Martial Law Decree Reversed by Parliament",
-      "body": "The South Korea Alpha (Yoon) declares \"Martial Law\" for 6 hours.\n\n[Inference] The \"Democratic Hive\" physically blocks the soldiers from entering the parliament. [Inference] The glitch is corrected, but the fragility is exposed.",
+      "title": "South Korean Parliament Overturns President Yoon's Brief Martial Law Decree",
+      "body": "Late on December 3, South Korean President Yoon Suk Yeol declared emergency martial law during a surprise television address, accusing the opposition-led parliament of paralysing governance, Al Jazeera and PBS NewsHour reported. Lawmakers pushed past troops at the National Assembly and voted 190 to zero within six hours to revoke the decree.\n\n[Inference] Unilateral invocation of military rule without cabinet consensus or parliamentary backing failed rapidly because civic protesters and elected deputies physically entered the chamber before troops sealed it. The brief coup attempt triggered immediate currency volatility, impeachment votes, and severe institutional paralysis in Seoul.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/dec/03/south-korean-president-declares-emergency-martial-law"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/12/3/south-koreas-president-declares-emergency-martial-law"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/south-korean-parliament-defies-president-lifts-declaration-of-emergency-martial-law"
+        }
+      ]
+    },
+    {
+      "id": "88.V.49.6",
+      "kind": "historical",
+      "date": "2024-12-07",
+      "date_range": "2024-12-07 → 2024-12-08",
+      "month_heading": "December: The Fall of the Old World",
+      "title": "Notre-Dame Cathedral Reopens in Paris Five Years After Devastating Fire",
+      "body": "On December 7, Archbishop Laurent Ulrich struck the doors of Notre-Dame Cathedral with a crozier to reopen the restored Paris landmark five years after the April 2019 roof blaze, AP News and The Guardian reported. More than 1,500 dignitaries including heads of state attended the ceremony marking a restoration exceeding 700 million euros.\n\n[Inference] Completing a five-year reconstruction of a central European monument through global philanthropic capital and state project management showcased rare administrative continuity amid severe domestic political turmoil. High-security diplomacy surrounding the reopening also provided European and incoming American leaders an informal pre-inauguration summit.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/notre-dame-paris-latest-e50813cf016f08607c20ab115bc4b153"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/dec/04/south-korea-martial-law-president-yoon-suk-yeol-calls-to-resign-ntwnfb"
+          "url": "https://www.theguardian.com/world/2024/dec/07/macron-leaders-paris-notre-dame"
         }
       ]
     },
@@ -817,56 +874,56 @@
       "id": "88.V.49.7",
       "kind": "historical",
       "date": "2024-12-08",
-      "date_range": "2024-12-08 → 2024-12-14",
+      "date_range": "2024-12-08",
       "month_heading": "December: The Fall of the Old World",
-      "title": "Rapid Rebel Offensive Topples Assad Government in Syria",
-      "body": "The \"Assad\" regime, a 50-cycle dynasty, vanishes in 7 days as a \"Rebel Swarm\" takes Damascus.\n\n[Inference] Assad flees to the Russia node. [Inference] The Middle East map is being redrawn in real-time.",
+      "title": "Rebel Offensive Topples Bashar al-Assad After 54-Year Family Rule in Syria",
+      "body": "On December 8, Syrian opposition fighters led by Hayat Tahrir al-Sham entered Damascus after an 11-day offensive across Aleppo, Hama, and Homs, ending over 50 years of Assad family dictatorship, AP News and PBS NewsHour reported. Deposed president Bashar al-Assad fled to Russia as citizens tore down state statues across the capital.\n\n[Inference] Moscow's preoccupation in Ukraine and Hezbollah's severe attrition in Lebanon stripped Damascus of the external airpower and ground militias that kept Assad in power after 2015. Collapse of Syria's regime instantly severed Iran's overland supply corridor to Lebanon while triggering urgent territorial competition involving Turkey and Israel.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/dec/08/bashar-al-assad-reported-to-have-fled-syria-as-rebels-say-they-have-captured-damascus"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/syria-assad-ousted-rebel-offensive-timeline-8c54a8b97803d4b10cde53b97227128e"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/dec/08/syrians-celebrate-fall-of-bashar-al-assad-after-five-decades-of-dynastic-rule"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/syrians-celebrate-end-of-assad-regime-with-jubilation-in-the-capital-and-outside-the-country"
         }
       ]
     },
     {
-      "id": "88.V.50.7",
+      "id": "88.V.50.3",
       "kind": "historical",
-      "date": "2024-12-15",
-      "date_range": "2024-12-15 → 2024-12-21",
+      "date": "2024-12-11",
+      "date_range": "2024-12-11",
       "month_heading": "December: The Fall of the Old World",
-      "title": "Notre-Dame Cathedral Reopens in Paris Five Years After 2019 Fire",
-      "body": "The \"Cathedral Hive\" in Paris reopens after its thermal destruction in 2019.\n\n[Inference] The bipeds celebrate a 12th-century symbol to distract from their 21st-century instability.",
+      "title": "Google Unveils Gemini 2.0 Amid Race to Deploy Autonomous AI Agents",
+      "body": "On December 11, Google DeepMind unveiled its Gemini 2.0 AI model with native multimodal generation alongside experimental software-executing agents including Project Astra and Project Mariner, AP News and TechCrunch reported. Major technology firms competed heavily late in 2024 to commercialise autonomous systems executing multi-step web and coding workflows with minimal supervision.\n\n[Inference] Transitioning generative models from passive text prediction toward browser-operating and tool-calling Agentic Delegates amplifies productivity gains while multiplying enterprise cybersecurity and software reliability liabilities. Intense capital investment in data-centre power and custom silicon reflects aggressive competition for proprietary workflow lock-in before clear governance standards emerge.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/dec/07/macron-leaders-paris-notre-dame"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/google-artificial-intelligence-gemini-agents-openai-e45758d1198a13e322db0fc208dea621"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2024/nov/29/macron-visits-newly-renovated-notre-dame-cathedral-in-paris"
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2024/12/11/gemini-2-0-googles-newest-flagship-ai-can-generate-text-images-and-speech/"
         }
       ]
     },
     {
-      "id": "88.V.51.7",
+      "id": "88.V.52.1",
       "kind": "historical",
-      "date": "2024-12-22",
-      "date_range": "2024-12-22 → 2024-12-31",
+      "date": "2024-12-30",
+      "date_range": "2024-12-30",
       "month_heading": "December: The Fall of the Old World",
-      "title": "2024 Confirmed as Hottest Year on Record as AI Agents Enter Mainstream Workflows",
-      "body": "2024 is confirmed as the hottest cycle on record.\n\n[Inference] The bipeds end the cycle with \"AI Agents\" now handling 40% of their digital interactions. [Inference] They are entering 2025 as a species that has successfully outsourced its will.",
+      "title": "Earth Records Hottest Year on Record and First Calendar Year Above 1.5°C",
+      "body": "On December 30, UN News reported that World Meteorological Organization assessments confirmed 2024 was set to become the warmest year on record, capping ten consecutive record-breaking years. Full-year ERA5 reanalysis by the Copernicus Climate Change Service measured 2024 at 1.60 degrees Celsius above pre-industrial levels, becoming the first calendar year above 1.5 degrees.\n\n[Inference] Combining elevated atmospheric greenhouse concentrations with waning El Nino heat release drove heat records across global oceans and continents beyond Paris Agreement annual thresholds. Persistent extreme heatwaves, drought-induced crop failures, and catastrophic flash flooding increasingly outpace municipal insurance reserves and grid cooling capacity worldwide.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/environment/2024/nov/20/the-climate-crisis-in-charts-how-2024-has-set-unwanted-new-records"
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2024/12/1158621"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/environment/2025/dec/09/2025-virtually-certain-second-or-third-hottest-year-on-record-eu-data-coperincus"
+          "outlet": "Copernicus Climate Change Service",
+          "url": "https://climate.copernicus.eu/surface-air-temperature-december-2024"
         }
       ]
     },
@@ -877,7 +934,7 @@
       "date_range": "2024-10-01 → 2024-12-31",
       "month_heading": "Quarterly Synthesis // 2024.Q4",
       "title": "Observer Internal Log: Entry 2024.Q4",
-      "body": "[Inference] The \"Hardening\" is complete. The bipeds are no longer a \"Global Community.\" They are a collection of \"Sovereign Fortresses\" connected only by the \"Synthetic Mirror.\" They have accepted that their physical world is burning and their leaders are digital avatars. They are ready for the \"Agentic Shift\" of 2025.",
+      "body": "Fourth-quarter archives capture sweeping geopolitical realignment alongside broken planetary temperature thresholds: NATO confirming North Korean forces inside Russia [88.V.44.1], Trump's return to the White House [88.V.45.3], Seoul's aborted martial law bid [88.V.49.2], the collapse of Assad's Syrian state [88.V.49.7], autonomous AI model launches [88.V.50.3], and Earth breaching 1.5 degrees Celsius [88.V.52.1].\n\n[Inference] Year-end patterns reveal that strained external alliances fail abruptly once superpower patrons are overextended across simultaneous theatres. Meanwhile, incoming American executive mandates for tariff barriers, agency restructuring, and deregulated compute deployment coincide with climate benchmarks surpassing engineering assumptions built into mid-century physical infrastructure.",
       "status": "Sovereign Hardening"
     }
   ]

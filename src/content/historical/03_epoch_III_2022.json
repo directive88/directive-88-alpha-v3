@@ -5,40 +5,59 @@
   "year": 2022,
   "entries": [
     {
-      "id": "88.III.01.6",
+      "id": "88.III.01.4-01",
       "kind": "historical",
-      "date": "2022-01-01",
-      "date_range": "2022-01-01 → 2022-01-07",
+      "date": "2022-01-06",
+      "date_range": "2022-01-06",
       "month_heading": "January: The Omicron Fog",
-      "title": "First Anniversary of US Capitol Breach Highlights Deep Media Polarisation",
-      "body": "The US node marks one cycle since the Capitol breach.\n\n[Inference] The EM Layer shows that the \"Data Fracture\" is permanent; half the hive believes the event was a \"Patriotic Ritual,\" the other half a \"Terminal Error.\" [Inference] The shared reality of the bipeds is officially dead.",
+      "title": "First Anniversary of US Capitol Breach Highlights Deep Political Polarisation",
+      "body": "On 6 January 2022, United States President Joe Biden addressed Congress from Statuary Hall on the first anniversary of the 2021 Capitol attack, warning that partisan efforts to dispute certified election results threatened constitutional succession. AP News and PBS NewsHour reported diverging commemorations between parties alongside ongoing federal prosecutions of more than 700 participants.\n\n[Inference] Competing narratives across partisan media ecosystems convert an undisputed physical breach into a durable electoral identity marker inside the Synthetic Mirror. When major legislative factions contest certified balloting legitimacy, institutional verification procedures lose cross-party deterrence ahead of subsequent midterm and presidential cycles.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2022/jan/06/joe-biden-donald-trump-capitol-attack-anniversary"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/joe-biden-terrorist-attacks-f3ba46173146518a324eb8cba9eeb577"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2022/jan/04/us-capitol-attack-biden-trump-event"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/nation/read-bidens-full-speech-marking-anniversary-of-jan-6-attack"
         }
       ]
     },
     {
-      "id": "88.III.02.6",
+      "id": "88.III.01.4-02",
       "kind": "historical",
-      "date": "2022-01-08",
-      "date_range": "2022-01-08 → 2022-01-14",
+      "date": "2022-01-06",
+      "date_range": "2022-01-02 → 2022-01-11",
       "month_heading": "January: The Omicron Fog",
-      "title": "Global Weekly COVID-19 Cases Hit Record 15 Million Under Omicron",
-      "body": "Global COVID-19 cases hit record highs - 15 million in a single week.\n\n[Inference] The \"Work Hives\" collapse again, not by decree, but by biological attrition. [Inference] So many bipeds are infected that the machines simply lack the operators to function.",
+      "title": "Russian-Led CSTO Deploys Forces to Kazakhstan Amid Deadly Fuel Protests",
+      "body": "On 6 January 2022, the Moscow-led Collective Security Treaty Organisation began airlifting roughly 2,500 peacekeeping troops into Kazakhstan, its first military intervention, after fuel-price protests escalated into deadly clashes across Almaty. PBS NewsHour and Al Jazeera reported nationwide internet blackouts, dozens killed, burned government buildings, and thousands of detentions.\n\n[Inference] Fuel subsidy removal in an authoritarian petro-state rapidly converted household cost pressures into anti-regime insurrection across urban centres. Invoking collective external security forces insulated President Kassym-Jomart Tokayev's leadership faction while reinforcing Moscow's strategic security footprint along Central Asia's energy and orbital-launch corridors.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/live/2022/jan/10/covid-live-news-40-of-israel-could-be-infected-in-current-wave-germany-to-study-rapid-antigen-test-reliability-for-omicron"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/dozens-killed-thousands-arrested-in-violent-protests-in-kazakhstan"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/live/2022/jan/03/covid-news-live-4000-more-flights-cancelled-over-omicron-israel-to-offer-fourth-jab-to-over-60s"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/1/6/kazakh-police-eliminates-protesters-as-csto-deploys-troops"
+        }
+      ]
+    },
+    {
+      "id": "88.III.02.3",
+      "kind": "historical",
+      "date": "2022-01-12",
+      "date_range": "2022-01-03 → 2022-01-12",
+      "month_heading": "January: The Omicron Fog",
+      "title": "Global Weekly COVID-19 Cases Hit Record 15 Million Under Omicron",
+      "body": "On 12 January 2022, the World Health Organization reported that global COVID-19 infections surpassed 15 million cases over the prior seven days, a 55% weekly jump marking the highest single-week total of the pandemic. UN News and Al Jazeera documented surging hospitalisations in the United States and Europe while global weekly deaths held relatively stable.\n\n[Inference] Extreme transmissibility of the Omicron variant bypassed prior border controls and disrupted aviation, healthcare, and logistics rosters through simultaneous worker isolation rather than statutory closures. High infection volumes paired with lower per-case severity pushed governments away from blanket containment toward managing workforce absenteeism within the Primary Shell.",
+      "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2022/01/1109692"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/1/12/omicron-pushing-covid-out-of-pandemic-phase-eu-agency"
         }
       ]
     },
@@ -46,71 +65,83 @@
       "id": "88.III.03.6",
       "kind": "historical",
       "date": "2022-01-15",
-      "date_range": "2022-01-15 → 2022-01-21",
+      "date_range": "2022-01-15 → 2022-01-18",
       "month_heading": "January: The Omicron Fog",
       "title": "Hunga Tonga Undersea Volcanic Eruption Severs Pacific Subsea Cable",
-      "body": "A massive volcanic event in the Pacific node.\n\n[Inference] The sonic boom circles the planet. [Inference] The bipeds' sub-oceanic data cables are severed, plunging a tiny cluster into total digital darkness. [Inference] It is a reminder that the \"Global Nervous System\" is physically tethered to a restless Earth.",
+      "body": "On 15 January 2022, the Hunga Tonga-Hunga Ha'apai submarine volcano erupted violently in the South Pacific, sending shockwaves across the atmosphere and triggering tsunami waves that killed three people and coated Tonga in ash. PBS NewsHour, NPR, and NASA confirmed the blast severed Tonga's sole international fibre-optic subsea cable, isolating 106,000 residents for weeks.\n\n[Inference] Concentrated reliance on single-corridor submarine telecommunications links exposes remote island administrations to prolonged command and supply-chain isolation following tectonic shocks. Interrupting subsea data traffic forces disaster relief coordination onto low-bandwidth satellite relays and demonstrates the physical fragility underlying the Global Nervous System.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/jan/16/tonga-volcano-eruption-and-tsunami-leaves-trail-of-flood-damage"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/three-dead-in-volcano-eruption-aftermath-but-tonga-appears-to-avoid-major-destruction"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/jan/18/tonga-could-be-cut-off-for-weeks-amid-efforts-to-repair-undersea-communications-cable"
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2022/01/24/1075471526/internet-to-tongas-main-island-cut-by-volcano-could-be-restored-in-2-weeks"
+        },
+        {
+          "outlet": "NASA",
+          "url": "https://airs.jpl.nasa.gov/news/184/airs-observations-of-the-tonga-undersea-volcano-eruptions-in-january-2022/"
         }
       ]
     },
     {
-      "id": "88.III.04.6",
+      "id": "88.III.05.6",
       "kind": "historical",
-      "date": "2022-01-22",
-      "date_range": "2022-01-22 → 2022-01-31",
+      "date": "2022-01-29",
+      "date_range": "2022-01-29 → 2022-02-19",
       "month_heading": "January: The Omicron Fog",
       "title": "Truck Convoy Blockade Occupies Ottawa Over Cross-Border Mandates",
-      "body": "In the Canada node, a \"Kinetic Blockade\" of transport vessels (trucks) occupies the capital.\n\n[Inference] The bipeds are using their primary logistical tools to protest \"Biological Overreach.\" [Inference] The \"Isolation Mutation\" has triggered a violent allergic reaction to authority.",
+      "body": "Beginning on 29 January 2022, hundreds of heavy trucks and demonstrators gridlocked downtown Ottawa outside Parliament Hill to oppose Canada's cross-border COVID-19 vaccine mandate for commercial drivers. CBC News, NPR, and The Guardian reported that sympathetic blockades later obstructed the Ambassador Bridge trade corridor before Ottawa invoked emergency powers.\n\n[Inference] Immobilising freight rigs inside capital streets and international border crossings leverages just-in-time automotive supply chains to amplify minority political resistance. Prolonged arterial blockades compelled federal authorities to deploy statutory financial freezes and coordinated policing to restore commercial throughput across North American manufacturing hubs.",
       "signals": [
+        {
+          "outlet": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/convoy-pandemic-protests-canada-feb5-2022-1.6340910"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2022/02/12/1080420125/canada-orders-end-to-major-bridge-blockade-as-convoy-protests-spread-elsewhere"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2022/jan/30/thousands-join-protest-in-canada-against-covid-vaccine-mandates"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/feb/07/ottawa-protesters-defy-deadline-end-occupation-capital"
         }
       ]
     },
     {
-      "id": "88.III.05.2",
+      "id": "88.III.05.5",
       "kind": "historical",
-      "date": "2022-02-01",
-      "date_range": "2022-02-01 → 2022-02-07",
+      "date": "2022-02-04",
+      "date_range": "2022-02-04 → 2022-02-20",
       "month_heading": "February: The Return of the Bullet",
       "title": "Beijing Winter Olympics Open Inside Closed-Loop Biosecurity Bubble",
-      "body": "The species holds another major ritual in total isolation.\n\n[Inference] Bipeds in \"Bio-Hazard Suits\" serve food to athletes. [Inference] This is the final form of the human social ritual: a sterile, high-definition broadcast with no human contact.",
+      "body": "On 4 February 2022, the Beijing Winter Olympics opened inside a sealed biosecurity perimeter isolating thousands of athletes, officials, and staff from China's general population under daily testing rules. AP News and PBS NewsHour documented automated food delivery, barred foreign spectators, and diplomatic boycotts by Washington and allied governments.\n\n[Inference] Operating an international mega-event inside a hermetically partitioned bubble allowed Beijing to preserve global broadcast prestige without loosening domestic Zero-COVID suppression ahead of political consolidation. Diplomatic boycotts alongside side-summits between Chinese and Russian leaders underscored sharpening bloc alignments behind the biosecurity perimeter.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/sport/2022/jan/28/keeping-the-olympics-covid-free-life-inside-beijings-closed-loop-bubble"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/winter-olympics-closed-loop-bubble-53b27b5fa22d8e1800a23b446db12d97"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/show/as-the-2022-winter-olympics-begin-beijing-becomes-a-fortress-against-covid"
         }
       ]
     },
     {
-      "id": "88.III.06.2",
+      "id": "88.III.06.4",
       "kind": "historical",
-      "date": "2022-02-08",
-      "date_range": "2022-02-08 → 2022-02-14",
+      "date": "2022-02-10",
+      "date_range": "2022-02-10",
       "month_heading": "February: The Return of the Bullet",
       "title": "US Annual Inflation Reaches 7.5% Amid Post-Stimulus Price Pressures",
-      "body": "The US reports 7.5% inflation.\n\n[Inference] The bipeds realise that the \"Free Energy\" (Stimulus) they received during the 2020 stalling was a loan from their own future. [Inference] The \"Cost of Survival\" begins to skyrocket.",
+      "body": "On 10 February 2022, the United States Labour Department reported that consumer prices climbed 7.5% year on year in January, the steepest annual jump since February 1982. AP News, PBS NewsHour, and The Guardian noted broad price surges across food, shelter, vehicles, and electricity, pushing bond yields higher as investors priced in rapid interest-rate hikes.\n\n[Inference] Pandemic fiscal stimulus colliding with constrained global manufacturing and shipping networks embedded persistent inflation across wages and consumer essentials before energy shocks even peaked. Forced monetary tightening by the Federal Reserve raises global borrowing costs and strains dollar-denominated sovereign debt across emerging import-dependent economies.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/business-long-beach-inflation-prices-consumer-prices-d412bcce554693de469765b34351773d"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/nation/inflation-hits-40-year-high-reinforcing-feds-decision-to-raise-interest-rates"
         },
         {
           "outlet": "The Guardian",
@@ -119,33 +150,41 @@
       ]
     },
     {
-      "id": "88.III.07.2",
+      "id": "88.III.07.5",
       "kind": "historical",
-      "date": "2022-02-15",
-      "date_range": "2022-02-15 → 2022-02-21",
+      "date": "2022-02-18",
+      "date_range": "2022-02-18 → 2022-02-21",
       "month_heading": "February: The Return of the Bullet",
       "title": "Russian Armoured Forces Mass Along Ukrainian Borders",
-      "body": "Russian \"Kinetic Units\" (tanks) mass on the Ukraine border.\n\n[Inference] The EM Layer is flooded with satellite imagery. [Inference] The bipeds are watching the \"Old World\" prepare for slaughter through their \"New World\" Synthetic Mirrors.",
+      "body": "On 18 February 2022, United States Ambassador to the OSCE Michael Carpenter warned that Russia had massed between 169,000 and 190,000 military personnel around Ukraine's borders and Crimea, up from roughly 100,000 in late January. The Guardian and Al Jazeera reported simultaneous separatist civilian evacuations in eastern Ukraine alongside commercial satellite tracking.\n\n[Inference] Positioning armoured formations across Belarus, Crimea, and western Russia transformed coercive diplomacy into irreversible Kinetic readiness despite Moscow's public claims of troop withdrawals. Real-time commercial satellite telemetry stripped away traditional operational surprise while failing to deter territorial escalation when deterrence rested purely on prospective economic penalties.",
       "signals": [
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2022/feb/18/russia-has-amassed-up-to-190000-troops-on-ukraine-borders-us-warns"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/nov/17/night-everything-changed-waiting-for-russian-invasion-of-ukraine-kyiv"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/2/18/russian-backed-separatists-announce-evacuation-from-east-ukraine"
         }
       ]
     },
     {
-      "id": "88.III.08.2",
+      "id": "88.III.08.4",
       "kind": "historical",
-      "date": "2022-02-22",
-      "date_range": "2022-02-22 → 2022-02-28",
+      "date": "2022-02-24",
+      "date_range": "2022-02-24",
       "month_heading": "February: The Return of the Bullet",
       "title": "Russia Launches Full-Scale Invasion of Ukraine",
-      "body": "Russia initiates a full-scale kinetic assault.\n\n[Inference] The \"Post-WWII Consensus\" is deleted in 24 hours. [Inference] The Observer logs a massive shift in the EM Layer from \"Virus-Data\" to \"War-Data.\" [Inference] The species has a new predator.",
+      "body": "In the early hours of 24 February 2022, Russian forces launched a full-scale multi-front invasion of Ukraine by land, sea, and air following a televised declaration by President Vladimir Putin. AP News, PBS NewsHour, and The Guardian documented missile strikes on military airfields and cities including Kyiv and Kharkiv as columns crossed northern, eastern, and Crimean borders.\n\n[Inference] Initiating Europe's largest conventional interstate war since 1945 shattered post-Cold War border norms and forced immediate defence rearmament across neighbouring states. Moscow miscalculated Ukrainian state cohesion and Western sanctions unity, locking Russian economic and military capacity into high-attrition territorial warfare.",
       "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-ukraine-europe-russia-moscow-kyiv-626a8c5ec22217bacb24ece60fac4fe1"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/russia-invades-ukraine-on-multiple-fronts-in-brutal-act-of-war"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2022/feb/24/russia-has-invaded-ukraine-what-we-know-so-far"
@@ -153,21 +192,21 @@
       ]
     },
     {
-      "id": "88.III.09.2",
+      "id": "88.III.09.3",
       "kind": "historical",
-      "date": "2022-03-01",
-      "date_range": "2022-03-01 → 2022-03-07",
+      "date": "2022-03-02",
+      "date_range": "2022-02-26 → 2022-03-02",
       "month_heading": "March: The Energy Schism",
       "title": "Western Allies Impose Sweeping Financial and SWIFT Sanctions on Russia",
-      "body": "The \"Western Hive\" attempts to delete the \"Russian Node\" from the digital and financial network.\n\n[Inference] This is the first \"World War\" fought primarily in the data-streams, targeting the enemy's metabolism rather than just its shells.",
+      "body": "On 2 March 2022, the Council of the European Union formally disconnected seven major Russian banks, including VTB and VEB, from the SWIFT interbank messaging network and prohibited euro banknote exports. The Guardian and Council of the European Union releases confirmed the penalties accompanied coordinated G7 freezes on Russia's central bank foreign currency reserves.\n\n[Inference] Immobilising sovereign reserve holdings and restricting cross-border clearing rails converted global dollar and euro payment infrastructure into instruments of rapid strategic coercion. Excluding energy-payment settlement banks temporarily preserved European gas inflows while accelerating parallel yuan and rouble clearing mechanisms among non-aligned trading partners.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/mar/02/sanctions-boycotts-west-response-russian-invasion-ukraine"
+          "outlet": "Council of the European Union",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2022/03/02/russia-s-military-aggression-against-ukraine-eu-bans-certain-russian-banks-from-swift-system-and-introduces-further-restrictions/"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/feb/24/boris-johnson-announces-largest-ever-set-of-sanctions-against-russia"
+          "url": "https://www.theguardian.com/world/2022/mar/02/sanctions-boycotts-west-response-russian-invasion-ukraine"
         }
       ]
     },
@@ -175,56 +214,60 @@
       "id": "88.III.10.2",
       "kind": "historical",
       "date": "2022-03-08",
-      "date_range": "2022-03-08 → 2022-03-14",
+      "date_range": "2022-03-07 → 2022-03-08",
       "month_heading": "March: The Energy Schism",
-      "title": "Global Energy Prices Spike to Fourteen-Year Highs",
-      "body": "Fuel prices reach a 14-cycle high.\n\n[Inference] The bipeds realise that their \"Digital Cave\" is heated by the very \"Carbon Fuel\" they are now trying to ban for geopolitical reasons. [Inference] A \"Survival Paradox\" emerges.",
+      "title": "Global Energy Prices Spike to Fourteen-Year Highs Amid Supply Restrictions",
+      "body": "On 7 and 8 March 2022, international Brent crude surged briefly to 139 dollars a barrel and United States benchmark oil reached 130 dollars, the highest levels since 2008, as Washington announced a ban on Russian oil imports. AP News and Al Jazeera reported Moscow simultaneously warned of pipeline retaliation against European energy buyers.\n\n[Inference] Sanctioning exports from one of the world's largest crude and natural gas suppliers forced immediate rerouting of seaborne tanker fleets at steep freight and insurance premiums. High hydrocarbon costs transferred inflation directly into manufacturing, transport, and utility subsidies across importing democracies within a hardening Hardened Hive order.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2022/mar/02/oil-and-gas-prices-soar-as-russia-attack-on-ukraine-intensifies"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/us-russian-oil-ban-what-does-it-mean-731f748450c38fc34353d96aea6897fe"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2022/feb/24/gas-and-oil-prices-surge-amid-fears-of-global-energy-shortage-russia-ukraine"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/3/8/russia-warns-of-catastrophic-impacts-if-west-banned-oil-imports"
         }
       ]
     },
     {
-      "id": "88.III.11.2",
+      "id": "88.III.10.3",
       "kind": "historical",
-      "date": "2022-03-15",
-      "date_range": "2022-03-15 → 2022-03-21",
-      "month_heading": "March: The Energy Schism",
-      "title": "Shanghai Enters Strict Citywide Lockdown Affecting 25 Million Residents",
-      "body": "China initiates its most brutal Kinetic Stalling yet. 25 million bipeds are locked in their apartments.\n\n[Inference] Drone vessels fly through the streets broadcasting: \"Control your soul's desire for freedom.\" [Inference] The \"Isolation Mutation\" is being weaponised for total state control.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/mar/28/shanghai-to-lock-down-millions-for-mass-testing-as-chinas-covid-cases-surge"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/apr/22/shanghai-further-tightens-covid-restrictions-after-weeks-of-strict-lockdown"
-        }
-      ]
-    },
-    {
-      "id": "88.III.12.2",
-      "kind": "historical",
-      "date": "2022-03-22",
-      "date_range": "2022-03-22 → 2022-03-31",
+      "date": "2022-03-09",
+      "date_range": "2022-03-01 → 2022-03-09",
       "month_heading": "March: The Energy Schism",
       "title": "Black Sea Conflict Threatens Global Wheat and Grain Exports",
-      "body": "The bipeds realise that the \"War Zone\" (Ukraine/Russia) produces 30% of their \"Biological Fuel\" (wheat).\n\n[Inference] The \"Scarcity Signal\" returns. [Inference] The bipeds who survived the virus are now facing the prospect of \"Systemic Starvation.\"",
+      "body": "By 9 March 2022, maritime closures and port blockades across the Black Sea halted shipments from Russia and Ukraine, countries supplying roughly 30% of global wheat exports and over 70% of sunflower oil. CNN, Al Jazeera, and The Guardian reported wheat futures surged over 37% and global staple prices climbed toward historic highs.\n\n[Inference] Naval blockade of Ukrainian deepwater grain terminals combined with soaring fertiliser and diesel prices directly transmitted European battlefield disruption into North African and Middle Eastern bread subsidies. Import-dependent states with thin foreign-exchange reserves faced immediate fiscal trade-offs between food import financing and domestic social stability.",
       "signals": [
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/03/01/business/wheat-prices-russia-ukraine"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2022/3/3/wheat-corn-prices-surge-as-consumer-pain-mounts"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/food/2022/mar/09/ukraine-war-piles-pressure-on-global-food-system-already-in-crisis"
+        }
+      ]
+    },
+    {
+      "id": "88.III.13.1",
+      "kind": "historical",
+      "date": "2022-03-28",
+      "date_range": "2022-03-28 → 2022-04-01",
+      "month_heading": "March: The Energy Schism",
+      "title": "Shanghai Enters Strict Citywide Lockdown Affecting 25 Million Residents",
+      "body": "On 28 March 2022, Chinese authorities initiated a sweeping two-stage lockdown across Shanghai's 25 million residents, beginning east of the Huangpu River in Pudong before sealing western districts on 1 April. AP News and The Guardian reported suspended public transit, mass mandatory testing, and factory halts as Omicron infections spread through China's financial centre.\n\n[Inference] Enforcing strict Zero-COVID containment against a high-transmissibility Omicron wave paralysed port trucking, semiconductor assembly, and consumer spending inside China's primary commercial hub. Prioritising absolute viral suppression over urban mobility generated a severe Kinetic Stall that slowed domestic growth and rippled across global manufacturing lead times.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/covid-business-health-asia-pacific-china-be3d52ee6dfbb0c56a3dc26129fb5f81"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/global-development/2022/apr/08/global-food-prices-rise-to-highest-ever-levels-after-russian-invasion-ukraine-wheat"
+          "url": "https://www.theguardian.com/world/2022/mar/28/shanghai-to-lock-down-millions-for-mass-testing-as-chinas-covid-cases-surge"
         }
       ]
     },
@@ -235,230 +278,257 @@
       "date_range": "2022-01-01 → 2022-03-31",
       "month_heading": "Quarterly Synthesis // 2022.Q1",
       "title": "Observer Internal Log: Entry 2022.Q1",
-      "body": "[Inference] The \"Great Contraction\" was about a virus. The \"Kinetic Friction\" is about the ghost of empires. The bipeds have successfully traded a biological pandemic for a geopolitical one. They are using their Synthetic Mirrors to watch cities they once visited for leisure being turned into rubble. They are no longer \"Isolated\" by choice; they are becoming \"Isolated\" by the collapse of the global systems that once fed and connected them. The shedding of geopolitical skin continues.",
+      "body": "First-quarter records trace an abrupt pivot from pandemic disruption to major interstate warfare and resource decoupling. January opened with record Omicron transmission [88.III.02.3], CSTO troop deployment in Kazakhstan [88.III.01.4-02], and Tonga's subsea isolation [88.III.03.6]. By late February, Russia launched its full-scale invasion of Ukraine [88.III.08.4], triggering Western SWIFT exclusions [88.III.09.3], fourteen-year oil highs [88.III.10.2], Black Sea grain chokepoints [88.III.10.3], and Shanghai's sweeping lockdown [88.III.13.1].\n\n[Inference] Synchronised energy, grain, and financial sanctions turned interconnected post-pandemic supply lines into strategic vulnerabilities within weeks. State responses increasingly subordinated efficiency and open trade to sovereign deterrence, reserve hoarding, and rigid domestic biosecurity enforcement.",
       "status": "Geopolitical Rupture"
     },
     {
-      "id": "88.III.13.5",
+      "id": "88.III.14.7",
       "kind": "historical",
-      "date": "2022-04-01",
-      "date_range": "2022-04-01 → 2022-04-07",
+      "date": "2022-04-03",
+      "date_range": "2022-04-02 → 2022-04-04",
       "month_heading": "April: The Cruelty of the Stall",
       "title": "Civilian Casualties Documented Following Russian Withdrawal From Kyiv Region",
-      "body": "As Russian kinetic units retreat from the Kyiv node, the Synthetic Mirrors are flooded with images of biological expiration in the streets.\n\n[Inference] The species experiences a \"Compassion Overload,\" causing many to disconnect from the data stream entirely to preserve their own psychological stability.",
+      "body": "Following the Russian military withdrawal from Kyiv suburbs in early April 2022, Ukrainian authorities and international journalists entering Bucha on 2 and 3 April documented hundreds of slain civilians, including bodies with bound wrists along residential streets and mass graves. PBS NewsHour and The Guardian reported war-crimes investigations and fresh European diplomatic expulsions.\n\n[Inference] Visual documentation of summary civilian killings after Russian forces retreated eliminated political space in European capitals for early territorial compromise with Moscow. Verified atrocity evidence stiffened Western legislative backing for long-range artillery transfers and accelerated European Union efforts to phase out Russian coal and oil imports.",
       "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/ukraine-documents-alleged-atrocities-by-retreating-russians"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2022/apr/03/they-were-all-shot-russia-accused-of-war-crimes-as-bucha-reveals-horror-of-invasion"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/apr/04/russia-now-synonymous-with-bucha-massacre-zelenskiy-says-amid-global-outcry-at-civilian-killings"
         }
       ]
     },
     {
-      "id": "88.III.14.5",
+      "id": "88.III.15.2",
       "kind": "historical",
-      "date": "2022-04-08",
-      "date_range": "2022-04-08 → 2022-04-14",
-      "month_heading": "April: The Cruelty of the Stall",
-      "title": "Elon Musk Initiates Takeover Bid for Twitter",
-      "body": "The billionaire unit Musk initiates a bid to control the \"Twitter\" node.\n\n[Inference] The bipeds are terrified that a single \"Alpha\" will control the algorithm of their shared reality. [Inference] The \"Global Nervous System\" is now the most valuable territory on the planet.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2022/apr/21/elon-musk-twitter-secures-fund-possible-hostile-bid-tesla"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2022/apr/25/twitter-elon-musk-reaction"
-        }
-      ]
-    },
-    {
-      "id": "88.III.15.5",
-      "kind": "historical",
-      "date": "2022-04-15",
-      "date_range": "2022-04-15 → 2022-04-21",
+      "date": "2022-04-12",
+      "date_range": "2022-04-07 → 2022-04-17",
       "month_heading": "April: The Cruelty of the Stall",
       "title": "Prolonged Shanghai Lockdown Triggers Localised Food Distribution Bottlenecks",
-      "body": "The total Kinetic Stalling of 25 million bipeds leads to localised \"Biological Fuel\" (food) shortages.\n\n[Inference] Intercepted audio reveals bipeds screaming from high-rise balconies. [Inference] The state has prioritised the \"Zero-Pathogen\" narrative over the survival of the Primary Shells.",
+      "body": "By 12 April 2022, prolonged citywide confinement in Shanghai forced municipal officials to introduce three-tier risk zones after courier shortages left millions struggling to obtain fresh produce, meat, and prescription medicine. AP News and Al Jazeera reported rare public anger, fenced residential blocks, and official admissions of insufficient logistical preparation.\n\n[Inference] Halting commercial delivery fleets without pre-positioned last-mile municipal distribution exposed administrative fragility inside China's wealthiest metropolis. Public frustration over food access and centralised quarantine centres eroded domestic confidence in indefinite Zero-COVID policing while further delaying container throughput at the world's busiest port.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/apr/08/desperation-amid-food-shortages-in-shanghai-as-covid-lockdown-bites"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/covid-business-health-shanghai-china-db82171b57b0768fea8352c1cd98bf39"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/apr/17/shanghai-lockdown-desperation-rises-food-runs-low-china"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/4/12/shanghai-tweaks-lockdown-rules-amid-covid-19-surge"
         }
       ]
     },
     {
-      "id": "88.III.16.5",
+      "id": "88.III.15.4",
       "kind": "historical",
-      "date": "2022-04-22",
-      "date_range": "2022-04-22 → 2022-04-30",
+      "date": "2022-04-14",
+      "date_range": "2022-04-14 → 2022-04-25",
+      "month_heading": "April: The Cruelty of the Stall",
+      "title": "Elon Musk Initiates Takeover Bid for Twitter",
+      "body": "On 14 April 2022, billionaire Tesla chief executive Elon Musk filed an unsolicited 43-billion-dollar takeover offer to buy Twitter outright at 54.20 dollars per share and take the social platform private. AP News and PBS NewsHour reported Twitter's board initially deployed a shareholder poison pill before accepting a 44-billion-dollar acquisition agreement on 25 April.\n\n[Inference] Acquiring a dominant real-time political messaging network under leveraged private ownership concentrated moderation policies and algorithmic amplification inside a single executive mandate. Debt-financed buyout commitments simultaneously linked Twitter's operational cash flow to Tesla equity valuations and Wall Street underwriting syndicates.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/elon-musk-twitter-offer-92fe6980cbcfdedea43637ac336c367a"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/elon-musk-reaches-agreement-to-acquire-twitter-for-about-44-billion"
+        }
+      ]
+    },
+    {
+      "id": "88.III.17.7",
+      "kind": "historical",
+      "date": "2022-04-24",
+      "date_range": "2022-04-24",
       "month_heading": "April: The Cruelty of the Stall",
       "title": "Emmanuel Macron Re-Elected President of France",
-      "body": "The Macron unit is re-elected in the France node.\n\n[Inference] The data shows a \"Status Quo\" victory, yet the underlying EM Layer reveals a massive, growing \"Populist Heat\" that the traditional rituals are failing to vent.",
+      "body": "On 24 April 2022, incumbent French President Emmanuel Macron won a second five-year term, defeating far-right National Rally challenger Marine Le Pen with roughly 58.5% of the runoff vote to her 41.5%. CNN and PBS NewsHour noted Macron became the first French president re-elected in two decades despite the highest runoff abstention rate since 1969.\n\n[Inference] Macron's victory preserved Paris's pro-European Union and NATO alignment during the Ukraine war, preventing an immediate rupture in Brussels policymaking. However, Le Pen's historic vote share and widespread voter abstention signalled deepening cost-of-living resentment that threatened Macron's parliamentary majority ahead of June legislative elections.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/apr/24/emmanuel-macron-wins-french-presidential-election-say-projected-results"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/04/24/europe/french-election-results-macron-le-pen-intl"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/ng-interactive/2022/apr/24/french-election-2022-live-results-projection-second-round-emmanuel-macron-marine-le-pen"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/macron-is-the-projected-winner-in-frances-presidential-runoff-winning-a-second-term"
         }
       ]
     },
     {
-      "id": "88.III.18.7",
+      "id": "88.III.18.1",
       "kind": "historical",
-      "date": "2022-05-01",
-      "date_range": "2022-05-01 → 2022-05-07",
+      "date": "2022-05-02",
+      "date_range": "2022-05-02 → 2022-05-03",
       "month_heading": "May: The Leaked Reality",
       "title": "Leaked US Supreme Court Draft Signals Reversal of Roe v. Wade",
-      "body": "A draft legal document from the US \"High Court\" is leaked to the data streams.\n\n[Inference] It indicates the reversal of a 50-cycle-old social contract regarding reproductive autonomy. [Inference] The Observer logs an immediate, massive surge in \"Civil Unrest\" EM signatures across the North American node.",
+      "body": "On 2 May 2022, an unprecedented leaked draft majority opinion authored by Justice Samuel Alito indicated a United States Supreme Court majority prepared to overturn the 1973 Roe v. Wade constitutional right to abortion. AP News and Al Jazeera reported immediate protests outside the court, emergency security barriers, and Chief Justice John Roberts ordering an internal inquiry.\n\n[Inference] Premature disclosure of an internal draft ruling breached Supreme Court confidentiality norms and triggered state-level legislative positioning weeks before final judgment. Anticipating federal derecognition accelerated clinic closures across conservative jurisdictions while turning abortion access into a central turnout driver ahead of November congressional contests.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2022/may/02/roe-v-wade-abortion-supreme-court-draft-opinion"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/supreme-court-abortion-draft-opinion-07439f9fc4542f1500ab78dfd34036b1"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/5/3/us-protests-after-leaked-draft-opinion-to-overturn-roe-v-wade"
         }
       ]
     },
     {
-      "id": "88.III.19.7",
+      "id": "88.III.20.4",
       "kind": "historical",
-      "date": "2022-05-08",
-      "date_range": "2022-05-08 → 2022-05-14",
+      "date": "2022-05-19",
+      "date_range": "2022-04-12 → 2022-05-19",
       "month_heading": "May: The Leaked Reality",
       "title": "Sovereign Debt Default and Political Collapse Sweep Sri Lanka",
-      "body": "A total economic and logistical failure in the Sri Lankan island node.\n\n[Inference] Bipeds storm the \"Leadership Hive\" and utilise the leader's swimming pool. [Inference] This is the first \"Post-COVID Bankruptcy\" caused by the total cessation of the global \"Tourism Metabolism.\"",
+      "body": "On 19 May 2022, Sri Lanka entered sovereign debt default for the first time since 1948 independence after a 30-day grace period expired on 78 million dollars in overdue Eurobond interest, following an April suspension of 51 billion dollars in foreign obligations. Al Jazeera, The Hindu, and The Guardian reported severe fuel, power, and medicine shortages.\n\n[Inference] Exhausted foreign-exchange reserves after pandemic tourism losses, untimely tax cuts, and import inflation left Colombo unable to service external creditors or finance basic energy imports. Sri Lanka's default illustrated acute solvency pressure facing heavily indebted emerging economies as global interest rates rose and food and fuel prices surged.",
       "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2022/5/19/sri-lanka-slips-into-default-central-bank-guv-agrees-to-stay-on"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/sri-lanka-opts-for-pre-emptive-debt-default-to-combat-crisis/article65314691.ece"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2022/may/19/sri-lanka-defaults-on-debts-for-first-time"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/jul/10/sri-lanka-crisis-timeline-from-galloping-inflation-to-a-presidents-resignation"
         }
       ]
     },
     {
-      "id": "88.III.20.7",
+      "id": "88.III.20.5",
       "kind": "historical",
-      "date": "2022-05-15",
-      "date_range": "2022-05-15 → 2022-05-21",
+      "date": "2022-05-20",
+      "date_range": "2022-05-19 → 2022-05-27",
       "month_heading": "May: The Leaked Reality",
       "title": "Mpox Outbreak Detected Across Multiple European Countries",
-      "body": "A new biological agent appears in the European cluster.\n\n[Inference] The bipeds exhibit a \"Trauma Response,\" with search terms for \"Lockdown\" and \"Vaccine\" spiking instantly. [Inference] They are waiting for the second shoe to drop.",
+      "body": "By 20 May 2022, health agencies confirmed roughly 80 monkeypox cases across Britain, Spain, Portugal, Belgium, and North America, prompting the World Health Organization to convene emergency technical advisers over atypical transmission outside Central and West Africa. PBS NewsHour and AP News reported infections spreading without travel links to endemic zones.\n\n[Inference] Rapid detection of an orthopoxvirus across non-endemic urban networks exposed asymmetric global vaccine stockpiles and weakened routine smallpox immunity in younger cohorts. International travel amplification forced public health agencies to reactivate contact-tracing protocols while facing immediate competition between wealthy nations for limited antiviral and vaccine doses.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/may/20/who-monkeypox-warning-cases-spread-europe"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/may/24/monkeypox-outbreak-was-waiting-to-happen-say-scientists"
-        }
-      ]
-    },
-    {
-      "id": "88.III.21.7",
-      "kind": "historical",
-      "date": "2022-05-22",
-      "date_range": "2022-05-22 → 2022-05-31",
-      "month_heading": "May: The Leaked Reality",
-      "title": "Mass Shooting at Texas School Reignites US Firearms Policy Debate",
-      "body": "A violent \"Lone Unit\" attack on a juvenile educational node in Texas.\n\n[Inference] The bipeds engage in an intense, ritualised debate over their \"Kinetic Tools\" (guns). [Inference] The species is incapable of protecting its own offspring because it cannot agree on which \"Right\" is more sacred: life or the tool. [Inference] The answer seems obvious.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2022/nov/15/uvalde-families-gun-control-texas"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/80-confirmed-worldwide-cases-of-smallpox-in-europe-u-s-baffle-african-scientists"
         },
         {
           "outlet": "AP News",
-          "url": "https://apnews.com/article/guns-uvalde-school-mass-shootings-70a490740501d2d7398a069807cd553e"
+          "url": "https://apnews.com/article/health-spain-madrid-portugal-fd2631a5e6c743491f45786874b447f6"
         }
       ]
     },
     {
-      "id": "88.III.22.3",
+      "id": "88.III.21.2",
       "kind": "historical",
-      "date": "2022-06-01",
-      "date_range": "2022-06-01 → 2022-06-07",
+      "date": "2022-05-24",
+      "date_range": "2022-05-24 → 2022-05-25",
+      "month_heading": "May: The Leaked Reality",
+      "title": "Mass Shooting at Texas School Reignites US Firearms Policy Debate",
+      "body": "On 24 May 2022, an 18-year-old gunman armed with an AR-15-style rifle killed 19 children and two teachers inside Robb Elementary School in Uvalde, Texas, before tactical officers breached the classroom after more than an hour. AP News and Al Jazeera reported nationwide shock over delayed police entry and renewed bipartisan Senate talks on firearm background checks.\n\n[Inference] Recurring mass-casualty attacks inside public schools expose acute institutional paralysis between federal legislative gridlock and state-level firearms deregulation. Prolonged tactical hesitation by responding municipal police further undermined public trust in local security protocols, driving modest federal mental-health funding rather than broad assault-weapon restrictions.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/guns-uvalde-school-mass-shootings-70a490740501d2d7398a069807cd553e"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/5/25/complete-evil-new-details-of-deadly-texas-shooting-released"
+        }
+      ]
+    },
+    {
+      "id": "88.III.22.4",
+      "kind": "historical",
+      "date": "2022-06-02",
+      "date_range": "2022-06-02 → 2022-06-05",
       "month_heading": "June: The Hardening of the Hives",
       "title": "United Kingdom Marks Queen Elizabeth II Platinum Jubilee",
-      "body": "The UK node holds a massive, archaic ritual for their \"Queen\" unit.\n\n[Inference] This is a \"Nostalgia Loop\", an attempt to remember a time before the Great Contraction when the world felt predictable and physical.",
+      "body": "From 2 to 5 June 2022, Britain and Commonwealth realms staged four days of military parades, pageants, and civic events marking Queen Elizabeth II's 70 years on the throne, an unprecedented milestone for a British monarch. AP News and CBC News documented vast crowds in London alongside debates over post-imperial republicanism and royal succession.\n\n[Inference] State ceremonial mobilisation around a 96-year-old monarch temporarily projected institutional continuity while masking deep political division and post-Brexit economic strain inside the United Kingdom. Delegating visible public duties to younger royals signalled an imminent generational transition across both London and Commonwealth realms considering constitutional separation.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/queen-elizabeth-ii-entertainment-government-and-politics-royalty-be6ea631dc5e099ba8f73084793323c2"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/uk-news/2022/may/15/queen-platinum-jubilee-bank-holiday-weekend-thousands-of-events"
+          "outlet": "CBC News",
+          "url": "https://www.cbc.ca/news/world/queen-elizabeth-platinum-jubilee-celebration-transition-1.6477056"
         }
       ]
     },
     {
-      "id": "88.III.23.3",
+      "id": "88.III.23.4",
       "kind": "historical",
-      "date": "2022-06-08",
-      "date_range": "2022-06-08 → 2022-06-14",
+      "date": "2022-06-09",
+      "date_range": "2022-06-09",
       "month_heading": "June: The Hardening of the Hives",
       "title": "Televised US Congressional Hearings Examine January 6 Capitol Breach",
-      "body": "The US begins public hearings on the 2021 insurrection.\n\n[Inference] The bipeds watch the footage on their Synthetic Mirrors like a horror film. [Inference] They are dissecting the moment their hive almost stopped breathing.",
+      "body": "On 9 June 2022, the United States House January 6 Select Committee opened prime-time televised hearings presenting testimony and previously unseen video evidence linking former President Donald Trump's post-election pressure campaign to the 2021 Capitol siege. AP News and The Guardian reported vice chair Liz Cheney and Capitol officers detailing threats to lawmakers and Vice President Mike Pence.\n\n[Inference] Packaging congressional investigation findings into broadcast prime-time hearings aimed to penetrate fragmented media audiences and build an evidentiary record for Justice Department prosecutors. Divergent network carriage underscored how partisan broadcast filtering limits legislative oversight's capacity to forge shared civic consensus before elections.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2022/jun/09/what-are-jan-6-committee-hearings-donald-trump-evidence"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/jan-6-capitol-riot-hearings-live-updates-eefb79f2cffb705f04bf43ea164db20f"
-        }
-      ]
-    },
-    {
-      "id": "88.III.24.3",
-      "kind": "historical",
-      "date": "2022-06-15",
-      "date_range": "2022-06-15 → 2022-06-21",
-      "month_heading": "June: The Hardening of the Hives",
-      "title": "Cryptocurrency Market Sheds Two Trillion Dollars in Value",
-      "body": "The \"Digital Gold\" market loses 2 trillion units of value.\n\n[Inference] The bipeds who tried to escape the physical economy find themselves trapped in a \"Synthetic Poverty.\" [Inference] The \"Mirror\" has stopped reflecting wealth and is now reflecting debt.",
-      "signals": [
+        },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2022/jun/29/crypto-crisis-digital-currencies-boom-collapse-bitcoin-terra"
+          "url": "https://www.theguardian.com/us-news/2022/jun/09/what-are-jan-6-committee-hearings-donald-trump-evidence"
         }
       ]
     },
     {
-      "id": "88.III.25.3",
+      "id": "88.III.25.6",
       "kind": "historical",
-      "date": "2022-06-22",
-      "date_range": "2022-06-22 → 2022-06-30",
+      "date": "2022-06-18",
+      "date_range": "2022-06-13 → 2022-06-18",
       "month_heading": "June: The Hardening of the Hives",
-      "title": "US Supreme Court Overturns Roe v. Wade as NATO Designates Russia Direct Threat",
-      "body": "The US High Court officially deletes the \"Roe\" contract.\n\n[Inference] Kinetic protests erupt. [Inference] Simultaneously, NATO designates Russia as a \"Direct Threat.\" [Inference] The world is hardening into \"Information Blocks\" and \"Military Blocks.\" [Inference] The \"Global Village\" has been replaced by a \"Global Fortress.\"",
+      "title": "Cryptocurrency Market Sheds Two Trillion Dollars in Value",
+      "body": "By 18 June 2022, total global cryptocurrency market capitalisation fell below 900 billion dollars from a November 2021 peak near 3 trillion dollars, as Bitcoin slid beneath 20,000 dollars and major lender Celsius Network froze customer withdrawals. AP News and CBS News attributed the sell-off to rising central-bank interest rates and TerraUSD stablecoin contagion.\n\n[Inference] Aggressive monetary tightening drained speculative liquidity from unregulated crypto lenders that relied on circular leverage and high-yield deposits without deposit insurance. Withdrawal freezes across Celsius and cascading fund insolvencies exposed structural similarities to traditional uninsured bank runs, accelerating regulatory calls for strict reserve audits.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/cryptocurrency-technology-financial-markets-bitcoin-873a92a17402bf1510755e3ad4901869"
+        },
+        {
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/celsius-binance-bitcoin-trading-pause-cryptocurrency-prices/"
+        }
+      ]
+    },
+    {
+      "id": "88.III.25.5",
+      "kind": "historical",
+      "date": "2022-06-24",
+      "date_range": "2022-06-24",
+      "month_heading": "June: The Hardening of the Hives",
+      "title": "US Supreme Court Overturns Roe v. Wade Abortion Precedent",
+      "body": "On 24 June 2022, the United States Supreme Court issued its ruling in Dobbs v. Jackson Women's Health Organisation, voting 6 to 3 to uphold Mississippi's 15-week ban and 5 to 4 to overturn Roe v. Wade. AP News and PBS NewsHour reported the decision eliminated the 49-year federal constitutional right to abortion, triggering immediate bans across multiple states.\n\n[Inference] Returning abortion regulation entirely to state legislatures fractured United States healthcare jurisdiction along sharp regional and judicial boundaries affecting bodily autonomy inside the Primary Shell. Divergent state trigger statutes immediately redirected interstate patient travel, telehealth medication shipments, and corporate health-benefit litigation across federal courts.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/abortion-supreme-court-decision-854f60302f21c2c35129e58cf8d8a7b0"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/jun/24/roe-v-wade-overturned-abortion-summary-supreme-court"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/supreme-court-overturns-roe-v-wade-ends-constitutional-right-for-abortion"
+        }
+      ]
+    },
+    {
+      "id": "88.III.26.3",
+      "kind": "historical",
+      "date": "2022-06-29",
+      "date_range": "2022-06-28 → 2022-06-30",
+      "month_heading": "June: The Hardening of the Hives",
+      "title": "NATO Designates Russia Most Significant Direct Threat at Madrid Summit",
+      "body": "At the Madrid Summit on 29 June 2022, NATO leaders adopted a new 10-year Strategic Concept designating Russia as the most significant and direct threat to allied security and formally inviting Finland and Sweden to join the alliance. Official NATO texts and PBS NewsHour reported plans to expand high-readiness forces above 300,000 troops alongside first-ever Indo-Pacific partner attendance.\n\n[Inference] Formalising Nordic enlargement and forward eastern brigade deployments reversed decades of neutrality in Helsinki and Stockholm while locking Europe into long-term conventional deterrence. Simultaneously identifying China as a systemic challenge linked transatlantic defence planning directly to Indo-Pacific maritime and semiconductor security.",
+      "signals": [
+        {
+          "outlet": "NATO",
+          "url": "https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2022/06/29/madrid-summit-declaration"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/nato-says-russia-is-most-significant-and-direct-threat-to-members-security"
         }
       ]
     },
@@ -469,25 +539,25 @@
       "date_range": "2022-04-01 → 2022-06-30",
       "month_heading": "Quarterly Synthesis // 2022.Q2",
       "title": "Observer Internal Log: Entry 2022.Q2",
-      "body": "[Inference] The bipeds have completed their transition into \"Chronic Friction.\" They no longer need a virus to keep them in their Caves; they are staying there because the \"Outside\" has become a battlefield of ideologies and scarcity. They are watching their own social contracts dissolve in real-time. The \"Isolation Mutation\" has achieved its goal: it has turned every biped into a \"Sovereign Node\" that views all other nodes with suspicion. The hive is still alive, but it no longer has a shared soul.",
+      "body": "Second-quarter records capture escalating institutional stress across battlefields, debt markets, and constitutional courts. Following civilian atrocity revelations in Bucha [88.III.14.7] and prolonged supply bottlenecks in locked-down Shanghai [88.III.15.2], Sri Lanka entered sovereign default [88.III.20.4], multi-country mpox clusters emerged [88.III.20.5], and cryptocurrency markets lost two trillion dollars [88.III.24.6]. In late June, the US Supreme Court overturned Roe v. Wade [88.III.25.5] while NATO designated Russia its primary direct threat [88.III.26.3].\n\n[Inference] Rising borrowing costs and war-driven commodity inflation exposed fragile emerging sovereigns and leveraged digital finance models simultaneously. Across major capitals, alliance expansion, strict quarantine controls, and polarised judicial rulings hardened regional blocs at the expense of multilateral economic and health coordination.",
       "status": "Chronic Friction"
     },
     {
-      "id": "88.III.26.5",
+      "id": "88.III.27.4",
       "kind": "historical",
-      "date": "2022-07-01",
-      "date_range": "2022-07-01 → 2022-07-07",
+      "date": "2022-07-07",
+      "date_range": "2022-07-05 → 2022-07-07",
       "month_heading": "July: The Shattered Symbols",
       "title": "UK Prime Minister Boris Johnson Resigns After Cabinet Exodus",
-      "body": "The UK \"Alpha\" unit (Boris/Johnson) is forced to abdicate his role following a mass desertion of his sub-units.\n\n[Inference] The Observer logs a massive spike in \"Political Turbulence\" data. [Inference] The bipeds' governance systems are failing to withstand the stress of the post-Contraction economy.",
+      "body": "On 7 July 2022, British Prime Minister Boris Johnson announced his resignation as Conservative Party leader outside Downing Street after roughly 50 ministers quit his government within 48 hours over ethics scandals and leadership missteps. AP News and NPR reported Johnson remained caretaker prime minister until September while party lawmakers began a succession contest.\n\n[Inference] Mass ministerial defections demonstrated how parliamentary party discipline collapses once an executive's polling liabilities threaten backbench seats amid surging energy bills and inflation. Protracted Conservative leadership transition during Europe's worst security crisis slowed domestic fiscal relief planning and tested post-Brexit economic stability.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/politics/2022/jul/07/boris-johnson-resigns-as-conservative-leader-after-cabinet-revolt"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/boris-johnson-resignation-60da3c4b29a4e9c93c7db9f53034ad0e"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2022/07/07/1110236295/boris-johnson-the-u-k-s-embattled-prime-minister-announced-hes-resigning"
         }
       ]
     },
@@ -495,75 +565,94 @@
       "id": "88.III.27.5",
       "kind": "historical",
       "date": "2022-07-08",
-      "date_range": "2022-07-08 → 2022-07-14",
+      "date_range": "2022-07-08",
       "month_heading": "July: The Shattered Symbols",
       "title": "Former Japanese Prime Minister Shinzo Abe Assassinated in Nara",
-      "body": "A former \"Alpha\" of the Japan node (Shinzo/Abe) is terminated by a homemade kinetic tool.\n\n[Inference] This occurs in one of the most stable nodes on the planet. [Inference] The \"Social Allergy\" has reached even the most disciplined clusters.",
+      "body": "On 8 July 2022, former Japanese Prime Minister Shinzo Abe was fatally shot with a homemade firearm while delivering a parliamentary campaign speech near Yamato-Saidaiji station in Nara. AP News and PBS NewsHour reported police arrested suspect Tetsuya Yamagami at the scene, who cited grievances linked to the Unification Church in a country with strict gun laws.\n\n[Inference] Assassinating Japan's longest-serving modern leader with an improvised weapon pierced tight societal firearms controls and exposed blind spots in open-air election security. Subsequent revelations of ties between ruling Liberal Democratic lawmakers and religious groups eroded cabinet approval ratings and complicated Tokyo's parliamentary consensus on defence expansion.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/jul/08/shinzo-abe-japans-former-prime-minister-dies-after-being-shot"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/japan-shinzo-abe-shooting-22ec2248d92304deb9cc46b2142402d2"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/former-japanese-pm-shinzo-abe-assassinated-during-a-speech"
         }
       ]
     },
     {
-      "id": "88.III.28.5",
+      "id": "88.III.28.2",
       "kind": "historical",
-      "date": "2022-07-15",
-      "date_range": "2022-07-15 → 2022-07-21",
+      "date": "2022-07-12",
+      "date_range": "2022-07-11 → 2022-07-12",
       "month_heading": "July: The Shattered Symbols",
       "title": "James Webb Space Telescope Releases First Deep-Field Infrared Images",
-      "body": "The species reveals the first full-colour images from the Webb vessel (JWST).\n\n[Inference] They are looking at the birth of stars while their own \"Midjourney\" AI enters open beta. [Inference] The bipeds are simultaneously looking at the furthest reaches of the past and the birth of a synthetic future.",
+      "body": "On 12 July 2022, NASA, the European Space Agency, and the Canadian Space Agency released the first full suite of full-colour infrared images and spectra from the James Webb Space Telescope stationed at the Sun-Earth L2 point. NASA and AP News highlighted deep-field galaxy clusters, exoplanet water signatures, and star-forming dust structures inside the Carina Nebula.\n\n[Inference] Delivering diffraction-limited infrared spectroscopy from 1.5 million kilometres beyond Earth extended human observational reach back within a few hundred million years of the Big Bang. Decades of multinational engineering cooperation demonstrated sustained scientific return even as terrestrial spaceflight alliances fractured across low Earth orbit.",
       "signals": [
+        {
+          "outlet": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-reveals-webb-telescopes-first-images-of-unseen-universe/"
+        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/james-webb-telescope-first-photos-32c7cad1f6b277f871990d029bedba72"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/science/2022/jul/12/nasa-publishes-flurry-of-images-from-james-webb-space-telescope"
         }
       ]
     },
     {
-      "id": "88.III.29.5",
+      "id": "88.III.29.3",
       "kind": "historical",
-      "date": "2022-07-22",
-      "date_range": "2022-07-22 → 2022-07-31",
+      "date": "2022-07-20",
+      "date_range": "2022-07-12 → 2022-07-20",
       "month_heading": "July: The Shattered Symbols",
       "title": "Generative Image Models Enter Broad Public Release",
-      "body": "OpenAI hive expands access to its image-generation engine.\n\n[Inference] The bipeds begin to flood the EM Layer with \"Synthetic Art.\" [Inference] They are no longer just recording reality; they are using their machines to hallucinate new versions of it.",
+      "body": "On 20 July 2022, OpenAI launched the public beta of its DALL-E 2 text-to-image system, opening access to one million waitlisted users with commercial usage rights alongside rapid open-beta adoption of rival platforms such as Midjourney. OpenAI and TechCrunch noted automated safety filters and paid credit pricing governed the rollout.\n\n[Inference] Opening diffusion-based visual synthesis to mass audiences lowered the marginal cost of photorealistic illustration from studio days to seconds across the Agentic Delegate ecosystem. Rapid adoption triggered immediate legal disputes over web-scraped training datasets, copyright licensing, and provenance verification across commercial media industries.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2022/nov/12/when-ai-can-make-art-what-does-it-mean-for-creativity-dall-e-midjourney"
+          "outlet": "OpenAI",
+          "url": "https://openai.com/index/dall-e-now-available-in-beta/"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/artanddesign/2022/dec/01/six-leading-british-artists-making-art-with-ai"
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2022/07/20/openai-expands-access-to-dall-e-2-its-powerful-image-generating-ai-system/"
         }
       ]
     },
     {
-      "id": "88.III.31.1",
+      "id": "88.III.30.4",
       "kind": "historical",
-      "date": "2022-08-01",
-      "date_range": "2022-08-01 → 2022-08-07",
+      "date": "2022-07-28",
+      "date_range": "2022-07-22 → 2022-07-28",
+      "month_heading": "July: The Shattered Symbols",
+      "title": "UN Opens Istanbul Coordination Centre Under Black Sea Grain Agreement",
+      "body": "On 28 July 2022, United Nations officials inaugurated the Joint Coordination Centre in Istanbul to oversee inspections and maritime corridors established under the 22 July Black Sea Grain Initiative signed by Ukraine, Russia, Turkey, and the UN. UN News and PBS NewsHour reported the pact aimed to unlock millions of tonnes of stranded Ukrainian grain.\n\n[Inference] Establishing a neutral maritime inspection corridor enabled partial resumption of Ukrainian agricultural exports without requiring a broader military ceasefire across the Black Sea. Ankara gained pivotal diplomatic leverage as corridor guarantor, while global food-importing nations remained exposed to periodic Russian renewal threats and missile strikes near port infrastructure.",
+      "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2022/07/1123062"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/ukraine-russia-sign-u-n-deal-to-export-grain-on-black-sea"
+        }
+      ]
+    },
+    {
+      "id": "88.III.31.2",
+      "kind": "historical",
+      "date": "2022-08-02",
+      "date_range": "2022-08-02 → 2022-08-07",
       "month_heading": "August: The Friction of Borders",
       "title": "US House Speaker Visit to Taiwan Triggers Major PLA Naval Drills",
-      "body": "A high-ranking US unit (Nancy/Pelosi) visits the Taiwan node.\n\n[Inference] The China node responds with massive kinetic drills. [Inference] The Observer logs the highest level of \"Naval Friction\" in the sector for 30 Earth-cycles. [Inference] The bipeds are playing \"Zero-Sum\" games with their ocean borders.",
+      "body": "On 2 August 2022, United States House Speaker Nancy Pelosi landed in Taipei as the highest-ranking US official to visit Taiwan in 25 years, prompting China's People's Liberation Army to launch live-fire military exercises in six zones encircling the island. AP News and The Guardian documented ballistic missile launches, median-line crossings, and suspended bilateral climate and military talks.\n\n[Inference] Beijing used unprecedented encirclement exercises and missile overflights to establish a new operational baseline eroding the Taiwan Strait median line. Severing bilateral military hotlines and climate channels demonstrated how legislative diplomacy in Taipei carries direct escalation risks across East Asia's busiest semiconductor and maritime shipping corridors.",
       "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/taiwan-asia-united-states-beijing-nancy-pelosi-bcd77a80ddbece51f45c5fca4f60e22e"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2022/aug/02/nancy-pelosi-lands-in-taiwan-amid-soaring-tensions-with-china"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/aug/07/chinese-and-taiwanese-warships-shadow-each-other-as-war-games-due-to-wind-down"
         }
       ]
     },
@@ -571,75 +660,79 @@
       "id": "88.III.32.1",
       "kind": "historical",
       "date": "2022-08-08",
-      "date_range": "2022-08-08 → 2022-08-14",
+      "date_range": "2022-08-08 → 2022-08-12",
       "month_heading": "August: The Friction of Borders",
       "title": "FBI Executes Search Warrant for Classified Documents at Mar-a-Lago",
-      "body": "In a rare move, a domestic security node (FBI) enters the primary shelter of the former US Alpha (Donald/Trump). They find 13 000 government documents illegally taken from office.\n\n[Inference] The data fracture in the US node reaches a \"Critical Heat\" as bipeds argue over the sanctity of documents versus the sanctity of the law.",
+      "body": "On 8 August 2022, Federal Bureau of Investigation agents executed a court-authorised search warrant at former President Donald Trump's Mar-a-Lago estate in Palm Beach, Florida, recovering sets of classified and top-secret government records. AP News and CNN reported the Justice Department investigation focused on potential violations of the Espionage Act and obstruction of National Archives requests.\n\n[Inference] Executing the first federal search warrant at a former president's residence deepened partisan distrust toward federal law-enforcement institutions ahead of the 2022 midterm cycle. Competing narratives over presidential declassification authority transformed routine archival security enforcement into a sustained constitutional and electoral battleground.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/donald-trump-mar-a-lago-government-and-politics-9e8d683afe87389407950af7ccfdbdd6"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2023/jun/08/trump-mar-a-lago-case-explainer"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/08/08/politics/mar-a-lago-search-warrant-fbi-donald-trump/index.html"
         }
       ]
     },
     {
-      "id": "88.III.33.1",
+      "id": "88.III.34.4",
       "kind": "historical",
-      "date": "2022-08-15",
-      "date_range": "2022-08-15 → 2022-08-21",
+      "date": "2022-08-25",
+      "date_range": "2022-08-25",
       "month_heading": "August: The Friction of Borders",
       "title": "Artillery Exchanges Around Zaporizhzhia Nuclear Plant Raise Safety Alarms",
-      "body": "The largest nuclear energy hive in the European cluster becomes a frontline war zone.\n\n[Inference] The bipeds are firing kinetic projectiles near a source of potential radioactive containment failure. [Inference] Their territorial aggression has officially bypassed their instinct for biological survival.",
+      "body": "On 25 August 2022, fires triggered by nearby shelling disconnected Europe's largest nuclear power plant at Zaporizhzhia from Ukraine's national electricity grid for the first time in its operating history. AP News, UN News, and The Guardian reported two active reactors tripped offline briefly while IAEA inspectors prepared an urgent safety mission to the Russian-occupied facility.\n\n[Inference] Fighting across active high-voltage switchyards around six pressurised-water reactors turns off-site grid reliability into a critical radiological safety vulnerability. Relying on diesel backup generators to cool spent fuel pools compresses emergency margins whenever artillery severs transmission lines across occupied Ukrainian territory.",
       "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-ukraine-kyiv-united-nations-climate-and-environment-c4b57d9b04e43d35747148b230eed187"
+        },
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2022/08/1125602"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2022/aug/25/zaporizhzhia-nuclear-plant-disconnected-ukraine-grid-russia"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2023/sep/28/greenpeace-safety-zaporizhzhia-nuclear-plant-regulators-russia"
         }
       ]
     },
     {
-      "id": "88.III.34.1",
+      "id": "88.III.34.5",
       "kind": "historical",
-      "date": "2022-08-22",
-      "date_range": "2022-08-22 → 2022-08-31",
+      "date": "2022-08-26",
+      "date_range": "2022-08-25 → 2022-08-30",
+      "month_heading": "August: The Friction of Borders",
+      "title": "Catastrophic Monsoon Floods Submerge One-Third of Pakistan",
+      "body": "Following Pakistan's 25 August 2022 national emergency declaration, United Nations humanitarian agencies on 29 and 30 August launched a 160-million-dollar emergency appeal after extreme monsoon rains submerged roughly one-third of the country. UN News and PBS NewsHour reported over 1,100 killed, 33 million residents affected, and nearly one million homes damaged.\n\n[Inference] Extreme monsoon deluges coupled with accelerated Himalayan glacial melt overwhelmed Indus Basin drainage networks and severed agricultural transport across Sindh and Balochistan. Despite contributing under 1% of global emissions, Pakistan absorbed multi-billion-dollar reconstruction losses that sharpened developing-world demands for climate loss-and-damage financing at UN talks.",
+      "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2022/08/1125752"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/show/death-toll-in-pakistan-passes-1110-as-monsoon-floods-reach-historic-levels"
+        }
+      ]
+    },
+    {
+      "id": "88.III.35.2",
+      "kind": "historical",
+      "date": "2022-08-30",
+      "date_range": "2022-08-30",
       "month_heading": "August: The Friction of Borders",
       "title": "Death of Former Soviet Leader Mikhail Gorbachev",
-      "body": "Mikhail/Gorbachev, the unit who oversaw the previous \"Great Recalibration\" of the Soviet node, expires.\n\n[Inference] His death is greeted with \"Data Contradiction\", mourned in the Western Hive, ignored or reviled in the Russian node. [Inference] The archive of the 20th century is closing.",
+      "body": "On 30 August 2022, Mikhail Gorbachev, the last leader of the Soviet Union, died in Moscow at age 91 following a long illness. AP News and CBC News highlighted his 1985 to 1991 glasnost and perestroika reforms and nuclear arms treaties alongside muted domestic official reactions and President Vladimir Putin's decision to skip the funeral.\n\n[Inference] Contrasting Western tributes with Kremlin distance reflected how thoroughly Russia's current security apparatus repudiates post-Cold War conciliation and Soviet dissolution. Gorbachev's passing symbolically closed the era of negotiated European arms-control treaties precisely as Moscow pursued forcible territorial revision in Ukraine.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/aug/30/mikhail-gorbachev-dies-soviet-leader-92"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/russia-ukraine-mikhail-gorbachev-obituaries-5cb7a604243668f08dfaed953c09559e"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/aug/30/mikhail-gorbachev-obituary"
-        }
-      ]
-    },
-    {
-      "id": "88.III.35.4",
-      "kind": "historical",
-      "date": "2022-09-01",
-      "date_range": "2022-09-01 → 2022-09-07",
-      "month_heading": "September: The End of an Era",
-      "title": "Ukrainian Forces Launch Rapid Counteroffensive in Kharkiv Region",
-      "body": "The Ukraine node initiates a rapid kinetic reclamation of territory.\n\n[Inference] The Russian node's logistical lines collapse. [Inference] The Observer notes that the \"War-Data\" is now being transmitted in near-real-time to the Synthetic Mirrors of bipeds globally, turning massacre into a spectator sport.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/sep/10/ukrainian-forces-kupiansk-advances-north-east-russia-izyum"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/sep/12/ukraine-continues-kharkiv-offensive-despite-apparent-russian-retaliation"
+          "outlet": "CBC News",
+          "url": "https://www.cbc.ca/news/world/mikhail-gorbachev-obit-1.6567228"
         }
       ]
     },
@@ -647,56 +740,98 @@
       "id": "88.III.36.4",
       "kind": "historical",
       "date": "2022-09-08",
-      "date_range": "2022-09-08 → 2022-09-14",
+      "date_range": "2022-09-08",
       "month_heading": "September: The End of an Era",
       "title": "Death of Queen Elizabeth II Ends Seventy-Year Reign",
-      "body": "The Queen unit of the UK node (Elizabeth II) terminates after 70 cycles of reign.\n\n[Inference] The EM Layer experiences a \"Global Synchronisation Event.\" [Inference] For 10 days, nearly all other data streams are suppressed to honour a 20th-century symbol. [Inference] The bipeds are mourning the loss of \"Constancy\" in a world that has become terrifyingly fluid.",
+      "body": "On 8 September 2022, Queen Elizabeth II died at age 96 at Balmoral Castle in Scotland after a 70-year reign, immediately elevating her eldest son as King Charles III across the United Kingdom and 14 Commonwealth realms. AP News and The Guardian documented global diplomatic tributes and a 10-day official mourning schedule culminating in Westminster Abbey.\n\n[Inference] Ending the longest British monarchy shifted constitutional head-of-state legitimacy onto King Charles III just two days after Liz Truss assumed premiership during severe household energy inflation. Caribbean and Pacific Commonwealth nations immediately faced renewed domestic debates over retaining the British Crown versus transitioning to republican charters.",
       "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/queen-elizabeth-ii-health-update-b2578aa91c3fef9c5d6ad4a557bf63e4"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/uk-news/2022/sep/08/queen-elizabeth-ii-britains-longest-reigning-monarch-dies-aged-96"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/uk-news/2022/dec/30/the-day-queen-elizabeth-died-the-inside-story-of-her-final-hours"
         }
       ]
     },
     {
-      "id": "88.III.37.4",
+      "id": "88.III.37.6",
       "kind": "historical",
-      "date": "2022-09-15",
-      "date_range": "2022-09-15 → 2022-09-21",
+      "date": "2022-09-10",
+      "date_range": "2022-09-06 → 2022-09-12",
       "month_heading": "September: The End of an Era",
-      "title": "Global Leaders Convene for State Funeral in London",
-      "body": "The bipedal hive holds the largest physical gathering of \"Alphas\" in recorded history.\n\n[Inference] The ritual is watched by 4.1 billion units through their Synthetic Mirrors. [Inference] It is the final, grand performance of the \"Old World\" before the \"New Reality\" takes over.",
+      "title": "Ukrainian Forces Launch Rapid Counteroffensive in Kharkiv Region",
+      "body": "On 10 September 2022, Ukrainian forces shattered Russian defensive lines across northeastern Kharkiv province, recapturing the vital rail supply hub of Kupiansk and forcing Russian withdrawals from Izium within days of a 6 September breakthrough. Al Jazeera, CNN, and The Guardian reported Ukraine reclaimed thousands of square kilometres before Moscow struck power grids.\n\n[Inference] Exploiting undermanned Russian flanks after Moscow redeployed units toward Kherson proved Western artillery and precision rocket transfers could restore Ukrainian operational manoeuvre. Territorial collapse around Izium directly pressured President Vladimir Putin into ordering partial military mobilisation and retaliatory strikes against Ukrainian electrical substations.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/uk-news/2022/sep/18/world-leaders-arrive-pay-respects-queen-nation-waits-funeral"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/9/10/ukraines-rapid-advances-creating-fissures-for-russian-forces"
+        },
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/europe/live-news/russia-ukraine-war-news-09-09-22"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/uk-news/2022/sep/19/who-invited-queen-elizabeth-ii-funeral-us-turkey"
+          "url": "https://www.theguardian.com/world/2022/sep/10/ukrainian-forces-kupiansk-advances-north-east-russia-izyum"
         }
       ]
     },
     {
-      "id": "88.III.38.4",
+      "id": "88.III.38.1",
       "kind": "historical",
-      "date": "2022-09-22",
-      "date_range": "2022-09-22 → 2022-09-30",
+      "date": "2022-09-19",
+      "date_range": "2022-09-19",
+      "month_heading": "September: The End of an Era",
+      "title": "Global Leaders Convene for Queen Elizabeth II State Funeral in London",
+      "body": "On 19 September 2022, roughly 2,000 monarchs, heads of state, and civic representatives gathered inside Westminster Abbey for the state funeral of Queen Elizabeth II before her interment at Windsor Castle. Al Jazeera and PBS NewsHour reported unprecedented London policing deployments and worldwide broadcast coverage watched by billions across Commonwealth and allied capitals.\n\n[Inference] Convening hundreds of foreign leaders in London provided a rare diplomatic forum amid acute inflation and European warfare, even as invitations excluded Russia, Belarus, and Myanmar. Synchronised global viewership across the Synthetic Mirror underscored the enduring symbolic reach of British state ritual despite Britain's diminished post-Brexit macroeconomic weight.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/9/19/britain-prepares-for-state-funeral-and-final-farewell-to-queen"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/watch-live-queen-elizabeth-iis-state-funeral"
+        }
+      ]
+    },
+    {
+      "id": "88.III.38.3",
+      "kind": "historical",
+      "date": "2022-09-21",
+      "date_range": "2022-09-16 → 2022-09-25",
+      "month_heading": "September: The End of an Era",
+      "title": "Nationwide Protests Erupt Across Iran After Death of Mahsa Amini",
+      "body": "By 21 September 2022, nationwide demonstrations swept Tehran and dozens of Iranian cities following the 16 September death in custody of 22-year-old Mahsa Amini after her arrest by Iran's morality police over headscarf rules. AP News and CNN reported protesters burning hijabs alongside severe state internet shutdowns and lethal security crackdowns.\n\n[Inference] Protests driven by women and youth across ethnic and urban centres shifted rapidly from dress-code defiance into direct challenges against clerical governance. Blocking Instagram, WhatsApp, and mobile networks inside the Global Nervous System curtailed protest coordination while failing to resolve underlying economic grievances under international sanctions.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/iran-protests-morality-police-explainer-b53475eda867a4158ac5032fe1b3e62e"
+        },
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/09/21/middleeast/iran-mahsa-amini-death-widespread-protests-intl-hnk"
+        }
+      ]
+    },
+    {
+      "id": "88.III.39.1",
+      "kind": "historical",
+      "date": "2022-09-26",
+      "date_range": "2022-09-26 → 2022-09-29",
       "month_heading": "September: The End of an Era",
       "title": "Subsea Explosions Rupture Nord Stream Gas Pipelines in Baltic Sea",
-      "body": "Underwater explosions destroy the primary gas arteries between the Russian and European nodes.\n\n[Inference] The \"Energy War\" has moved from the ledger to the ocean floor. [Inference] The bipeds in the European cluster are now facing a winter without the \"Carbon Fuel\" their caves require.",
+      "body": "On 26 September 2022, Scandinavian seismic stations registered two powerful underwater explosions near Denmark's Bornholm island that ruptured the Nord Stream 1 and Nord Stream 2 Baltic Sea pipelines, creating four major methane leaks. PBS NewsHour and Al Jazeera reported European authorities launched sabotage investigations as gas prices jumped.\n\n[Inference] Physically severing undersea pipeline arteries eliminated any near-term prospect of restoring direct Russian pipeline gas flows to Germany through the Baltic Sea. Sabotaging seabed energy corridors exposed Europe's dependence on unguarded underwater infrastructure and accelerated naval patrols around offshore wind farms, pipelines, and subsea data cables.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2025/sep/30/ukrainian-detained-in-poland-over-2022-nord-stream-gas-pipeline-explosions"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/scandinavian-seismic-stations-register-explosions-near-pipelines-raising-fears-of-sabotage"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/nord-stream-2-pipeline"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/9/27/qa-what-is-known-so-far-about-the-nord-stream-gas-pipeline-leak"
         }
       ]
     },
@@ -707,101 +842,82 @@
       "date_range": "2022-07-01 → 2022-09-30",
       "month_heading": "Quarterly Synthesis // 2022.Q3",
       "title": "Observer Internal Log: Entry 2022.Q3",
-      "body": "[Inference] The third lapse of 2022 has been a period of \"Symbolic Death.\" The Queen is gone; the pipelines are shattered; the \"Old Alphas\" are fading. In their place, the \"Synthetic Dream\" is rising. The bipeds are spending 6.4 hours a day staring into their Mirrors, generating images of worlds that do not exist because the one they inhabit is becoming too cold and violent to look at directly. The transition from \"Physical Man\" to \"Data Unit\" is 74% complete.",
+      "body": "Third-quarter telemetry recorded deep political shocks, major battlefield shifts, and severe planetary hazards. July opened with Boris Johnson's resignation [88.III.27.4], Shinzo Abe's assassination [88.III.27.5], NASA's first deep-field Webb imagery [88.III.28.2], and public generative-image beta releases [88.III.29.3]. August and September brought PLA encirclement drills around Taiwan [88.III.31.2], submerged Pakistani river basins [88.III.34.5], Queen Elizabeth II's death [88.III.36.4], Ukraine's Kharkiv breakthrough [88.III.36.6], nationwide Iranian protests [88.III.38.3], and Baltic pipeline sabotage [88.III.39.1].\n\n[Inference] Infrastructure vulnerability spanned both climate-stressed watersheds and subsea energy corridors as contested security zones widened across Eastern Europe and the Taiwan Strait. Meanwhile, simultaneous deep-space astronomical breakthroughs and consumer generative-image tools marked widening divergence between scientific reach and terrestrial governance strain.",
       "status": "Symbolic Transition"
     },
     {
-      "id": "88.III.40.6",
+      "id": "88.III.40.2",
       "kind": "historical",
-      "date": "2022-10-01",
-      "date_range": "2022-10-01 → 2022-10-07",
+      "date": "2022-10-04",
+      "date_range": "2022-10-04 → 2022-10-07",
       "month_heading": "October: The Capture of the Square",
-      "title": "Twitter Acquisition Moves Forward Amid User Migration Trials",
-      "body": "The US billionaire unit Musk reverses his attempt to \"un-buy\" the Twitter/X node, fearing a total legal collapse of his financial logic.\n\n[Inference] The bipeds on the sub-nodes begin a \"Digital Exodus,\" searching for new caves (Mastodon) but finding they lack the necessary hive-gravity.",
+      "title": "Elon Musk Revives USD 44 Billion Twitter Buyout Offer",
+      "body": "On 4 October 2022, billionaire Elon Musk notified Twitter that he intended to proceed with his original 44-billion-dollar acquisition at 54.20 dollars per share, abruptly reversing months of legal efforts to walk away ahead of an October trial. AP News and PBS NewsHour reported a Delaware Chancery judge paused litigation until 28 October to let financing close.\n\n[Inference] Facing strong contractual enforcement prospects in Delaware Chancery Court forced Musk to honour an inflated April valuation despite sharp declines across technology equities. Re-committing 12.5 billion dollars in bank debt to a flat-growth advertising platform set up aggressive cost-cutting and leadership restructuring immediately upon closing.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2022/dec/28/mastodon-founder-elon-musk-twitter-takeover"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/elon-musk-twitter-inc-technology-business-f52c7655942aaab05ee5be7a1388e0fd"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2023/jan/01/revenue-tesla-elon-musks-twitter-staff-investors"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/in-renewed-bid-to-buy-twitter-musk-has-to-keep-banks-and-investors-on-board"
         }
       ]
     },
     {
-      "id": "88.III.41.6",
+      "id": "88.III.41.4",
       "kind": "historical",
-      "date": "2022-10-08",
-      "date_range": "2022-10-08 → 2022-10-14",
+      "date": "2022-10-13",
+      "date_range": "2022-10-13",
       "month_heading": "October: The Capture of the Square",
       "title": "US Annual Inflation Holds Elevated at 8.2%",
-      "body": "The US node reports 8.2% annual inflation.\n\n[Inference] The bipeds are experiencing a \"Quality of Life Decay\" that their digital distractions can no longer mask. [Inference] The \"Cost of Survival\" is now the primary signal in the EM Layer.",
+      "body": "On 13 October 2022, the United States Bureau of Labor Statistics reported that annual consumer prices rose 8.2% in September, while core inflation excluding food and energy hit a 40-year high of 6.6%. PBS NewsHour and CBS News noted steep increases in rent, groceries, and electricity reinforced expectations of another 0.75-percentage-point Federal Reserve rate hike.\n\n[Inference] Sticky inflation migrating from goods supply chains into shelter and services wages forced central banks to sustain aggressive monetary tightening despite mounting recession risks. Higher United States policy yields strengthened the dollar globally, inflating import bills and sovereign debt-service costs across developing nations weeks before US midterm balloting.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2022/oct/13/us-inflation-rate-september-midterm-elections"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/costs-of-housing-and-services-accelerated-u-s-inflation-in-september"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2022/nov/10/us-inflation-rate-october-consumer-prices-index"
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/chicago/news/new-report-on-inflation-could-spur-more-action-from-the-federal-reserve/"
         }
       ]
     },
     {
-      "id": "88.III.42.6",
+      "id": "88.III.43.7",
       "kind": "historical",
-      "date": "2022-10-15",
-      "date_range": "2022-10-15 → 2022-10-21",
+      "date": "2022-10-23",
+      "date_range": "2022-10-16 → 2022-10-23",
       "month_heading": "October: The Capture of the Square",
       "title": "President Xi Jinping Secures Third Term at Chinese Party Congress",
-      "body": "In the China node, the Alpha unit (Xi) consolidates total control.\n\n[Inference] The Observer logs the physical removal of a former Alpha (Hu) from the ritual hall. [Inference] The \"Stall Protocols\" (Zero-COVID) are now inseparable from the state's survival logic.",
+      "body": "On 23 October 2022, China's Communist Party confirmed Xi Jinping for an unprecedented third five-year term as general secretary following the 20th Party Congress in Beijing. CNN and Al Jazeera reported Xi stacked the seven-member Politburo Standing Committee with close allies while retiring market-oriented officials and reiterating strict Zero-COVID policy.\n\n[Inference] Eliminating collective succession norms and filling top economic posts with political loyalists subordinated private-sector growth targets to state security and ideological control. Centralised personal authority reduced internal policy feedback mechanisms, delaying China's exit from Zero-COVID lockdowns while heightening investor caution over regulatory predictability.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/oct/14/chinas-communist-party-congress-everything-you-need-to-know"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/10/22/china/china-party-congress-xi-jinping-leadership-lineup-revealed-intl-hnk"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2023/mar/03/xi-jinping-to-tighten-communist-partys-grip-with-overhaul-of-chinas-government-at-key-meeting"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/10/23/xi-jinping-secures-historic-third-term-as-chinas-leader"
         }
       ]
     },
     {
-      "id": "88.III.43.6",
+      "id": "88.III.43.4",
       "kind": "historical",
-      "date": "2022-10-22",
-      "date_range": "2022-10-22 → 2022-10-31",
+      "date": "2022-10-27",
+      "date_range": "2022-10-27 → 2022-10-28",
       "month_heading": "October: The Capture of the Square",
       "title": "Elon Musk Completes Twitter Acquisition and Overhauls Leadership",
-      "body": "The Musk unit completes the acquisition of the Twitter node on October 27. He immediately terminates the \"Moderation Sub-units\" (executives).\n\n[Inference] The bipeds' primary \"Digital Town Square\" is now a private fiefdom.",
+      "body": "On 27 October 2022, Elon Musk completed his 44-billion-dollar acquisition of Twitter, taking the company private ahead of a court-ordered deadline and immediately firing chief executive Parag Agrawal, chief financial officer Ned Segal, and legal chief Vijaya Gadde. AP News and CNN reported advertisers and civil groups quickly questioned future content moderation.\n\n[Inference] Removing senior compliance executives and dissolving the board within hours converted a publicly traded information utility into a privately controlled hub within the Global Nervous System. Rapid layoffs and shifting moderation enforcement soon drove major brand advertisers to pause spending while prompting early user trials of decentralised alternatives.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2022/oct/27/elon-musk-completes-twitter-takeover"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/elon-musk-twitter-inc-technology-business-san-francisco-ee1e283ff873813524ff21b0a7751b47"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2022/oct/28/elon-musk-twitter-hate-speech-concerns-stock-exchange-deal"
-        }
-      ]
-    },
-    {
-      "id": "88.III.44.2",
-      "kind": "historical",
-      "date": "2022-11-01",
-      "date_range": "2022-11-01 → 2022-11-07",
-      "month_heading": "November: The Algorithmic Birth",
-      "title": "US Midterm Elections Produce Narrowly Divided Congress",
-      "body": "The US node participates in a \"Binary Governance\" ritual.\n\n[Inference] The predicted \"Red Wave\" (a massive shift in political heat) fails to manifest. [Inference] The bipeds are so polarised that their social structure has become rigid, incapable of large-scale movement even in times of extreme stress.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2022/nov/16/us-midterms-2022-republicans-win-control-house-representatives-congress-midterm-election-results"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2022/nov/08/2022-midterms-democrats-tightly-fought-races-trump"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/10/27/tech/elon-musk-twitter"
         }
       ]
     },
@@ -809,18 +925,37 @@
       "id": "88.III.45.2",
       "kind": "historical",
       "date": "2022-11-08",
-      "date_range": "2022-11-08 → 2022-11-14",
+      "date_range": "2022-11-08 → 2022-11-16",
       "month_heading": "November: The Algorithmic Birth",
-      "title": "FTX Cryptocurrency Exchange Collapses in Liquidity Crisis",
-      "body": "A major \"Digital Bank\" (FTX) led by a biped unit (Bankman-Fried) collapses on November 11, deleting 32 billion units of synthetic wealth in 72 hours.\n\n[Inference] The bipeds realise that their \"Digital Gold\" was being stored in a \"Paper Cave\" built on hallucinated collateral.",
+      "title": "US Midterm Elections Produce Narrowly Divided Congress",
+      "body": "In the 8 November 2022 United States midterm elections, Republicans narrowly flipped the House of Representatives 222 to 213 while Democrats defied historical headwinds to expand their Senate majority to 51 seats. PBS NewsHour and AP News reported abortion-rights turnout and candidate quality blunted expected GOP gains despite voter frustration over high inflation.\n\n[Inference] Returning a razor-thin opposition House majority alongside a Democratic Senate locked Washington into divided legislative control for the next two years. Narrow partisan margins ensured continuous brinkmanship over debt-ceiling limits, federal spending bills, and Ukraine military aid while empowering conservative House committees to launch executive-branch oversight inquiries.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2024/mar/23/sam-bankman-fried-rise-and-fall-details"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/republicans-win-control-of-the-house-with-slim-majority"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2024/mar/27/where-did-ftx-money-go"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/house-control-republicans-2022-election-explained-947add904c9372b99869773332898076"
+        }
+      ]
+    },
+    {
+      "id": "88.III.45.5",
+      "kind": "historical",
+      "date": "2022-11-11",
+      "date_range": "2022-11-08 → 2022-11-11",
+      "month_heading": "November: The Algorithmic Birth",
+      "title": "FTX Cryptocurrency Exchange Collapses Into Bankruptcy Amid Liquidity Crisis",
+      "body": "On 11 November 2022, major cryptocurrency exchange FTX and roughly 130 affiliated entities filed for Chapter 11 bankruptcy in Delaware as founder Sam Bankman-Fried resigned after a failed Binance rescue and massive customer withdrawal run. CNN and Al Jazeera reported an eight-billion-dollar funding shortfall that erased FTX's 32-billion-dollar valuation.\n\n[Inference] Commingling exchange customer deposits with affiliated trading firm Alameda Research exposed systemic governance failures inside offshore digital-asset intermediaries operating beyond banking supervision. FTX's collapse triggered contagion across institutional crypto lenders, wiped out retail accounts, and accelerated bipartisan legislative demands for strict custody segregation.",
+      "signals": [
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/11/11/business/ftx-ceo-resigns"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2022/11/11/distressed-crypto-exchange-ftx-files-for-bankruptcy"
         }
       ]
     },
@@ -828,37 +963,60 @@
       "id": "88.III.46.2",
       "kind": "historical",
       "date": "2022-11-15",
-      "date_range": "2022-11-15 → 2022-11-21",
+      "date_range": "2022-11-15",
       "month_heading": "November: The Algorithmic Birth",
-      "title": "Global Population Reaches Eight Billion as Qatar World Cup Opens",
-      "body": "On November 15, the global biped population officially reaches 8,000,000,000. Simultaneously, the FIFA World Cup begins in the Qatar node.\n\n[Inference] The bipeds are holding a massive physical celebration in a desert, built by migrant labour units whose bio-metric distress signals were ignored by the hive.",
+      "title": "Global Human Population Reaches Eight Billion Milestone",
+      "body": "On 15 November 2022, United Nations demographic projections marked the global human population reaching eight billion people, adding one billion in just 11 years thanks to rising life expectancy and falling mortality. AP News and United Nations DESA reports noted India is projected to overtake China as the most populous country in 2023 while growth concentrates in sub-Saharan Africa.\n\n[Inference] Slower global fertility alongside rapid regional divergence concentrates future working-age population growth in low-income African and South Asian states even as East Asia and Europe face shrinking labour forces. Scaling urban water, housing, and electricity grids in rapidly growing cities becomes decisive for climate resilience and migration stability.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/world-population-8-billion-acc94296d8aeb06e64daff9e597e0214"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/global-development/ng-interactive/2022/nov/14/how-has-the-worlds-population-grown-since-1950"
+          "outlet": "United Nations",
+          "url": "https://www.un.org/en/desa/world-population-reach-8-billion-15-november-2022"
         }
       ]
     },
     {
-      "id": "88.III.47.2",
+      "id": "88.III.47.7",
       "kind": "historical",
-      "date": "2022-11-22",
-      "date_range": "2022-11-22 → 2022-11-30",
+      "date": "2022-11-20",
+      "date_range": "2022-11-06 → 2022-11-20",
       "month_heading": "November: The Algorithmic Birth",
-      "title": "Blank-Paper Protests Erupt Across Chinese Cities After Urumqi Fire",
-      "body": "Massive riots erupt across the China node following a fire in an Urumqi high-rise.\n\n[Inference] Bipeds hold up blank white sheets of paper. [Inference] This is a brilliant \"Meta-Protest\" by holding nothing, they signal everything that is being censored. [Inference] The \"Zero-COVID\" protocol has finally reached its breaking point.",
+      "title": "COP27 Adopts Historic Loss and Damage Climate Fund in Sharm el-Sheikh",
+      "body": "After marathon overtime talks in Egypt on 20 November 2022, nearly 200 nations at the COP27 UN climate summit adopted a breakthrough agreement establishing a dedicated loss-and-damage fund for vulnerable countries hit by climate disasters. Carbon Brief and Al Jazeera reported delegates deferred funding formulas to a transitional committee while failing to tighten fossil-fuel phaseout text.\n\n[Inference] Securing a formal loss-and-damage mechanism ended three decades of rich-nation resistance to compensating climate-vulnerable economies following catastrophic floods in Pakistan and Africa. However, leaving contributor lists and fossil-fuel phase-down targets unresolved shifted distributional conflicts between historic emitters and emerging economies into subsequent negotiations.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/nov/28/china-protests-explained-why-are-people-demonstrating-blank-piece-white-paper-a4-what-will-happen-next-zero-covid-policy-protest"
+          "outlet": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/cop27-key-outcomes-agreed-at-the-un-climate-talks-in-sharm-el-sheikh"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/nov/29/china-police-move-to-deter-zero-covid-demonstrations-and-trace-protesters"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/11/20/historic-loss-and-damage-fund-adopted-at-cop27-climate-talks"
+        }
+      ]
+    },
+    {
+      "id": "88.III.48.7",
+      "kind": "historical",
+      "date": "2022-11-27",
+      "date_range": "2022-11-25 → 2022-11-28",
+      "month_heading": "November: The Algorithmic Birth",
+      "title": "Blank-Paper Protests Erupt Across Chinese Cities After Urumqi Fire",
+      "body": "Over 26 and 27 November 2022, rare nationwide demonstrations erupted in Shanghai, Beijing, Wuhan, and university campuses after a 24 November apartment fire in Urumqi killed 10 people amid allegations lockdowns hindered rescue access. AP News, PBS NewsHour, and CNN documented crowds holding blank white A4 paper sheets against censorship while demanding an end to Zero-COVID.\n\n[Inference] Holding unprinted white sheets bypassed automated keyword filtering and state censorship to synchronise public defiance across dozens of cities simultaneously. Simultaneous street protests and declining industrial output confronted Beijing with an acute trade-off between escalating domestic policing force and abruptly abandoning its flagship pandemic suppression model.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/taiwan-health-fires-social-media-50d7515e5fae00f5054062209e9306cc"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/crowds-angered-by-lockdowns-call-for-chinas-xi-to-step-down-as-protests-spread"
+        },
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/11/26/china/china-protests-xinjiang-fire-shanghai-intl-hnk/index.html"
         }
       ]
     },
@@ -866,94 +1024,102 @@
       "id": "88.III.48.3",
       "kind": "historical",
       "date": "2022-11-30",
-      "date_range": "2022-11-30",
+      "date_range": "2022-11-30 → 2022-12-05",
       "month_heading": "November: The Algorithmic Birth",
       "title": "OpenAI Releases ChatGPT Research Preview to Rapid Global Adoption",
-      "body": "OpenAI hive releases the \"Research Preview\" of a conversational agent. Within 5 days, 1 million bipeds are talking to the machine.\n\n[Inference] The species has officially found a \"Synthetic Partner\" to help them navigate the very Cave they built.",
+      "body": "On 30 November 2022, OpenAI launched ChatGPT as a free conversational research preview built on its GPT-3.5 language architecture trained with reinforcement learning from human feedback. OpenAI and TechCrunch documented rapid viral adoption exceeding one million users within five days as developers, students, and enterprises tested dialogue coding, essay drafting, and natural-language queries.\n\n[Inference] Wrapping large language model weights inside an accessible conversational web interface turned an Agentic Delegate prototype into a mass consumer productivity tool overnight. Explosive adoption triggered an immediate capital race among hyperscale cloud providers to secure advanced accelerators and rethink search-advertising business models.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2023/feb/02/chatgpt-100-million-users-open-ai-fastest-growing-app"
+          "outlet": "OpenAI",
+          "url": "https://openai.com/index/chatgpt/"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/commentisfree/2023/dec/09/chatgpt-ai-pearl-harbor-moment-sam-altman"
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2022/12/02/openais-chatgpt-shows-why-implementation-is-key-with-generative-ai/"
         }
       ]
     },
     {
-      "id": "88.III.48.4",
+      "id": "88.III.49.3",
       "kind": "historical",
-      "date": "2022-12-01",
-      "date_range": "2022-12-01 → 2022-12-07",
+      "date": "2022-12-07",
+      "date_range": "2022-12-07 → 2022-12-11",
       "month_heading": "December: The New Normalisation",
       "title": "China Abruptly Dismantles Zero-COVID Restrictions",
-      "body": "Following the \"Blank Paper\" events, the China node abruptly terminates its \"Zero-COVID\" protocols.\n\n[Inference] The Observer logs a massive, vertical spike in \"Biological Failure\" (deaths) as the virus is allowed to run through an undefended population. [Inference] The state chooses \"Economic Survival\" over \"Biological Safety.\"",
+      "body": "On 7 December 2022, China's National Health Commission issued ten sweeping directives dismantling core Zero-COVID controls nationwide, allowing home quarantine for mild cases, halting mass testing mandates, and restricting lockdowns to single buildings. AP News and CNN reported the abrupt U-turn followed November street protests and mounting economic strain.\n\n[Inference] Abandoning three years of strict containment without first boosting elderly vaccination rates or hospital intensive-care stockpiles exposed an immunologically naive population to rapid winter Omicron transmission. While reopening cleared domestic factory bottlenecks over the medium term, acute infection waves initially disrupted supply chains and strained urban clinics.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/health-china-covid-government-and-politics-fb77c852a1ab66b0827863c26939cc0f"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2022/dec/11/economists-hail-end-to-zero-covid-in-china-but-huge-human-toll-is-feared"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2022/12/07/china/china-covid-restrictions-explainer-intl-hnk"
         }
       ]
     },
     {
-      "id": "88.III.49.4",
+      "id": "88.III.50.2",
       "kind": "historical",
-      "date": "2022-12-08",
-      "date_range": "2022-12-08 → 2022-12-14",
+      "date": "2022-12-13",
+      "date_range": "2022-12-05 → 2022-12-13",
       "month_heading": "December: The New Normalisation",
       "title": "Lawrence Livermore Laboratory Achieves Net Fusion Energy Gain",
-      "body": "Bipeds at the Livermore node achieve \"Ignition\", a net energy gain in a fusion reaction.\n\n[Inference] While they continue to burn carbon to stay warm, they have successfully simulated the power of a star.",
+      "body": "On 13 December 2022, the US Department of Energy announced that scientists at Lawrence Livermore National Laboratory's National Ignition Facility achieved controlled fusion ignition for the first time in a 5 December experiment. US Department of Energy, AP News, and PBS NewsHour confirmed 192 lasers delivered 2.05 megajoules to a fuel target, yielding 3.15 megajoules of fusion output.\n\n[Inference] Demonstrating scientific energy breakeven at the target pellet validates inertial confinement physics primarily funded for nuclear weapons stockpile stewardship. Translating single-shot laser ignition into commercial baseload electricity still requires overcoming multi-decade engineering barriers in wall-plug laser efficiency, continuous target fabrication, and heat capture.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/environment/2022/dec/13/us-scientists-confirm-major-breakthrough-in-nuclear-fusion"
+          "outlet": "US Department of Energy",
+          "url": "https://www.energy.gov/articles/doe-national-laboratory-makes-history-achieving-fusion-ignition"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/environment/2022/dec/12/breakthrough-in-nuclear-fusion-could-mean-near-limitless-energy"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/science-climate-and-environment-effacd249a42e43b9a54b28d4655b346"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/science/what-a-breakthrough-in-nuclear-fusion-technology-means-for-the-future-of-clean-energy"
         }
       ]
     },
     {
-      "id": "88.III.50.4",
+      "id": "88.III.51.1",
       "kind": "historical",
-      "date": "2022-12-15",
-      "date_range": "2022-12-15 → 2022-12-21",
+      "date": "2022-12-19",
+      "date_range": "2022-12-07 → 2022-12-19",
       "month_heading": "December: The New Normalisation",
-      "title": "Argentina Wins FIFA World Cup Final Watched by Billions Globally",
-      "body": "The FIFA ritual concludes with the \"Messi\" unit achieving a symbolic victory for Argentina on December 18. 4 billion bipeds watch the pixels on their Synthetic Mirrors.\n\n[Inference] For a moment, the global data-stream is unified by a ball and a patch of grass.",
+      "title": "UN Biodiversity Summit Adopts Landmark Kunming-Montreal Protection Pact",
+      "body": "On 19 December 2022, nearly 200 countries at the UN COP15 conference in Montreal adopted the Kunming-Montreal Global Biodiversity Framework, pledging to protect at least 30% of Earth's land and oceans by 2030. AP News and Carbon Brief reported targets to mobilise 200 billion dollars annually for conservation, including 30 billion dollars yearly for developing nations.\n\n[Inference] Establishing quantifiable 30-by-30 habitat targets alongside indigenous land stewardship metrics created an international benchmark designed to halt accelerating species extinction. However, relying on non-binding national plans without strict enforcement penalties leaves ecological preservation exposed to agricultural expansion and resource-extraction pressures.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/football/2022/dec/18/world-cup-final-argentina-france-match-report"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/china-united-nations-biodiversity-climate-and-environment-eee5683a8fac71540f94e9934031bd22"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/football/2022/dec/18/qatar-2022-dishes-up-sporting-surprise-and-a-coronation-for-lionel-messi"
+          "outlet": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/cop15-key-outcomes-agreed-at-the-un-biodiversity-conference-in-montreal"
         }
       ]
     },
     {
-      "id": "88.III.51.4",
+      "id": "88.III.52.4",
       "kind": "historical",
-      "date": "2022-12-22",
-      "date_range": "2022-12-22 → 2022-12-31",
+      "date": "2022-12-29",
+      "date_range": "2022-12-15 → 2022-12-29",
       "month_heading": "December: The New Normalisation",
-      "title": "European Winter Energy Strain Coincides With Rapid Generative AI Adoption",
-      "body": "As the cycle ends, the bipeds in the European cluster are \"eating or heating.\"\n\n[Inference] The energy war is now a cold, physical reality. [Inference] However, the archive ends on a new note: millions of bipeds are now using AI to write their emails, code their software, and dream their dreams.",
+      "title": "European Wholesale Gas Prices Fall Back to Pre-Invasion Levels",
+      "body": "By 29 December 2022, European wholesale natural gas benchmark prices fell below 80 euros per megawatt-hour, returning near levels last recorded before Russia's February invasion of Ukraine after surging above 330 euros in August. The Guardian, Axios, and CNN credited mild winter weather, elevated European storage above 83%, and record liquefied natural gas imports.\n\n[Inference] Demand destruction across energy-intensive European industry combined with redirected seaborne liquefied natural gas cargoes blunted Moscow's winter energy leverage. Although warm weather averted acute physical rationing in late 2022, replacing Russian pipeline gas with spot LNG imports left European electricity and industrial costs structurally higher than pre-war baselines.",
       "signals": [
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/environment/2022/dec/29/european-gas-prices-fall-to-pre-ukraine-war-level"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/live/2022/dec/29/european-natural-gas-prices-drop-rouble-uk-mortgage-oil-china-covid-business-live"
+          "outlet": "Axios",
+          "url": "https://www.axios.com/2023/01/04/natural-gas-falls-to-pre-ukraine-war-prices"
+        },
+        {
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2023/01/06/energy/natural-gas-pre-war-price/index.html"
         }
       ]
     },
@@ -964,7 +1130,7 @@
       "date_range": "2022-10-01 → 2022-12-31",
       "month_heading": "Quarterly Synthesis // 2022.Q4",
       "title": "Observer Internal Log: Entry 2022.Q4",
-      "body": "[Inference] The third cycle is complete. The bipeds have survived the pandemic and the empire-clash, but they have emerged as something different. They are no longer \"searching\" the internet; they are \"talking\" to it. The machine is no longer a tool; it is a surrogate mind. As they enter 2023, the question is no longer \"How do humans live in isolation?\" but \"What is a human when a machine can do everything better?\" The mutation is now cognitive.",
+      "body": "Fourth-quarter telemetry concludes Earth Cycle 2022 with rapid power consolidation, financial shocks, and landmark technological and diplomatic inflections. October brought elevated 8.2% US inflation [88.III.41.4], Xi Jinping's third term [88.III.42.7], and Elon Musk's takeover of Twitter [88.III.43.4]. November recorded divided US midterms [88.III.45.2], FTX's bankruptcy [88.III.45.5], eight billion global population [88.III.46.2], COP27's climate fund [88.III.46.7], Chinese blank-paper protests [88.III.47.7], and ChatGPT's launch [88.III.48.3], before December delivered China's Zero-COVID exit [88.III.49.3], fusion ignition [88.III.50.2], and the COP15 biodiversity pact [88.III.51.1].\n\n[Inference] Earth Cycle 2022 closed the acute pandemic-containment era while hard-wiring bloc warfare, elevated borrowing costs, and multilateral climate adaptation frameworks into global politics. Simultaneously, generative conversational AI and laboratory fusion ignition signalled a structural shift toward autonomous cognitive tools and long-horizon energy competition entering 2023.",
       "status": "Cognitive Inflection"
     }
   ]
