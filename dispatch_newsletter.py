@@ -73,6 +73,7 @@ def fetch_active_subscribers(
         headers={
             "Authorization": f"Bearer {cf_token}",
             "Content-Type": "application/json",
+            "User-Agent": "Directive88-Alpha/1.0 (+https://directive88.org)",
         },
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -226,6 +227,7 @@ def send_via_resend(
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "Directive88-Alpha/1.0 (+https://directive88.org)",
         },
     )
     with urllib.request.urlopen(req, timeout=20) as resp:

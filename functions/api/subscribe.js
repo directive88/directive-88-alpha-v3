@@ -43,8 +43,11 @@ async function sendWelcomeEmail(env, toEmail, token) {
 <html lang="en-AU">
 <body style="margin:0;padding:24px;background:#070b0a;color:#d7e7e0;font-family:Consolas,'Courier New',monospace;line-height:1.6;">
   <div style="max-width:600px;margin:0 auto;background:#0c1412;border:1px solid #2e6052;border-top:3px solid #45e6a8;padding:24px;">
-    <div style="font-size:11px;letter-spacing:0.1em;color:#45e6a8;text-transform:uppercase;margin-bottom:8px;">
-      DIRECTIVE 88-ALPHA // ORBITAL UPLINK CONFIRMED
+    <div style="margin-bottom:10px;">
+      <img src="${SITE_URL}/favicon-96x96.png" alt="Directive 88-Alpha" width="28" height="28" style="display:inline-block;vertical-align:middle;border-radius:5px;border:1px solid #2e6052;margin-right:8px;">
+      <span style="display:inline-block;vertical-align:middle;font-size:11px;letter-spacing:0.1em;color:#45e6a8;text-transform:uppercase;font-weight:700;">
+        DIRECTIVE 88-ALPHA // ORBITAL UPLINK CONFIRMED
+      </span>
     </div>
     <h1 style="margin:0 0 14px;font-size:20px;color:#f0faf6;">Welcome to Observer Unit 11-Gamma's Weekly Dispatch</h1>
     <p style="margin:0 0 12px;font-size:14px;color:#d7e7e0;">
@@ -62,7 +65,7 @@ async function sendWelcomeEmail(env, toEmail, token) {
     </div>
     <hr style="border:none;border-top:1px dashed #1e3a32;margin:20px 0;">
     <p style="margin:0;font-size:12px;color:#84a498;">
-      Zero trackers · Zero ads · <a href="${SITE_URL}/rss.html" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
+      &copy; 2026 Directive 88-Alpha · Zero trackers · Zero ads · <a href="${SITE_URL}/rss.html" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
       <a href="${unsubUrl}" style="color:#84a498;">Unsubscribe</a>
     </p>
   </div>
@@ -75,6 +78,7 @@ async function sendWelcomeEmail(env, toEmail, token) {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "User-Agent": "Directive88-Alpha/1.0 (+https://directive88.org)",
       },
       body: JSON.stringify({
         from: fromAddress,
@@ -94,24 +98,36 @@ async function sendWelcomeEmail(env, toEmail, token) {
   }
 }
 
-export async function onRequestGet({ env }) {
-  try {
-    if (!env.SUBSCRIBERS_DB) {
-      return jsonResponse({ ok: false, error: "Subscriber database not configured." }, 503);
-    }
-    const row = await env.SUBSCRIBERS_DB.prepare(
-      "SELECT COUNT(*) AS total FROM subscribers WHERE status = 'active'"
-    ).first();
-    return jsonResponse({ ok: true, subscribers: Number(row?.total || 0) });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: "Unable to query subscriber count." }, 500);
-  }
+export async function onRequestGet() {
+  return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+    status: 405,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      Allow: "POST",
+    },
+  });
 }
 
 const ALLOWED_ORIGINS = new Set([
   "https://directive88.org",
   "https://www.directive88.org",
 ]);
+
+function isAllowedRequestOrigin(request) {
+  const origin = request.headers.get("Origin");
+  if (origin) {
+    if (ALLOWED_ORIGINS.has(origin)) return true;
+    try {
+      const parsed = new URL(origin);
+      return parsed.protocol === "https:" && parsed.hostname.endsWith(".directive-88-alpha.pages.dev");
+    } catch {
+      return false;
+    }
+  }
+  const secFetchSite = request.headers.get("Sec-Fetch-Site");
+  return secFetchSite === "same-origin";
+}
 
 async function isRateLimited(request) {
   try {
@@ -141,8 +157,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       return jsonResponse({ ok: false, error: "Subscriber database not configured." }, 503);
     }
 
-    const origin = request.headers.get("Origin");
-    if (origin && !ALLOWED_ORIGINS.has(origin) && !origin.endsWith(".directive-88-alpha.pages.dev")) {
+    if (!isAllowedRequestOrigin(request)) {
       return jsonResponse({ ok: false, error: "Forbidden origin." }, 403);
     }
 
@@ -183,10 +198,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
     if (existing) {
       if (existing.status === "active") {
+        // Return identical confirmation payload to prevent subscriber email enumeration
         return jsonResponse({
           ok: true,
-          status: "already_subscribed",
-          message: "Signal already registered for weekly Observer Internal Log dispatches.",
+          status: "subscribed",
+          message: "Uplink confirmed. Weekly Observer Internal Log transmissions queued.",
         });
       }
       const nextToken = existing.unsubscribe_token || token;
@@ -202,8 +218,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
       return jsonResponse({
         ok: true,
-        status: "resubscribed",
-        message: "Uplink restored. Weekly Observer Internal Log transmissions resumed.",
+        status: "subscribed",
+        message: "Uplink confirmed. Weekly Observer Internal Log transmissions queued.",
       });
     }
 
