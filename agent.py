@@ -45,6 +45,9 @@ SITE_URL = "https://directive88.org"
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
 FEED_TIMEOUT_SECONDS = 15
+MAX_FEED_BYTES = 2 * 1024 * 1024
+FETCH_ALL_FEEDS_TIMEOUT_SECONDS = 45
+GEMINI_TIMEOUT_MS = 90_000
 ENTRIES_PER_FEED = 4
 MAX_RECENT_INTERCEPTS = 36
 MAX_RECENT_URLS = 120
@@ -158,7 +161,7 @@ def _fetch_single_feed(item: tuple[str, str]) -> list[dict[str, str]]:
     )
     try:
         with urllib.request.urlopen(req, timeout=FEED_TIMEOUT_SECONDS) as response:
-            raw_bytes = response.read()
+            raw_bytes = response.read(MAX_FEED_BYTES)
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         print(f"[WARN] Feed fetch failed for {source_name} ({url}): {exc}", file=sys.stderr)
         return []
@@ -198,9 +201,28 @@ def _fetch_single_feed(item: tuple[str, str]) -> list[dict[str, str]]:
 def fetch_signals() -> list[dict[str, str]]:
     """Fetch the latest entries from all configured RSS/RDF/Atom feeds concurrently."""
     signals: list[dict[str, str]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
-        for batch in executor.map(_fetch_single_feed, FEEDS):
-            signals.extend(batch)
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=10)
+    futures = {executor.submit(_fetch_single_feed, item): item[0] for item in FEEDS}
+    try:
+        done, not_done = concurrent.futures.wait(
+            futures.keys(),
+            timeout=FETCH_ALL_FEEDS_TIMEOUT_SECONDS,
+        )
+        for fut in done:
+            source_name = futures[fut]
+            try:
+                signals.extend(fut.result())
+            except Exception as exc:
+                print(f"[WARN] Feed worker failed for {source_name}: {exc}", file=sys.stderr)
+        if not_done:
+            slow_names = sorted(futures[fut] for fut in not_done)
+            print(
+                f"[WARN] Feed harvest timed out after {FETCH_ALL_FEEDS_TIMEOUT_SECONDS}s; "
+                f"skipped {len(slow_names)} slow feed(s): {', '.join(slow_names)}",
+                file=sys.stderr,
+            )
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
     return signals
 
 
@@ -648,7 +670,7 @@ def generate_intercept(
             "Export GEMINI_API_KEY or place it in a local .env file before running agent.py."
         )
 
-    client = genai.Client()
+    client = genai.Client(http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
     config = types.GenerateContentConfig(
         system_instruction=protocol,
         temperature=0.4,

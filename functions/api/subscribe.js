@@ -21,56 +21,76 @@ async function sendWelcomeEmail(env, toEmail, token) {
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey) return { sent: false, reason: "RESEND_API_KEY not configured" };
 
-  const fromAddress = env.EMAIL_FROM || "Observer Unit 11-Gamma <dispatch@relay.directive88.org>";
+  const fromAddress = env.EMAIL_FROM || "Directive 88-Alpha <dispatch@relay.directive88.org>";
+  const replyTo = typeof env.REPLY_TO === "string" ? env.REPLY_TO.trim() : "";
   const unsubUrl = `${SITE_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`;
 
   const textBody = [
-    "DIRECTIVE 88-ALPHA // ORBITAL UPLINK CONFIRMED",
+    "Directive 88-Alpha: Weekly Dispatch Confirmed",
     "",
-    "Your signal address is now registered for the weekly Observer Internal Log.",
+    "Your email address is now registered for the Directive 88-Alpha weekly Observer Internal Log, sent every Sunday after 18:00 UTC.",
     "",
-    "What you will receive:",
-    "- Every Sunday (18:00 UTC): Observer Unit 11-Gamma's clinical synthesis of the week's structural planetary shifts, plus the top verified global intercepts.",
-    "- Zero trackers, zero ads, plain-English empirical reporting separated from causal [Inference].",
+    "Each weekly dispatch pairs sourced global reporting from 29 international outlets with detached [Inference] analysis and top archive links from the cycle.",
     "",
-    `Browse the full archive (Dec 2019 to present): ${SITE_URL}/`,
+    `Open Live Archive (2019 to present): ${SITE_URL}/`,
     `RSS 2.0 Feed: ${SITE_URL}/rss`,
     "",
+    "You are receiving this confirmation because you subscribed at https://directive88.org.",
     `Unsubscribe with one click anytime: ${unsubUrl}`,
   ].join("\n");
 
   const htmlBody = `<!DOCTYPE html>
 <html lang="en-AU">
-<body style="margin:0;padding:24px;background:#070b0a;color:#d7e7e0;font-family:Consolas,'Courier New',monospace;line-height:1.6;">
-  <div style="max-width:600px;margin:0 auto;background:#0c1412;border:1px solid #2e6052;border-top:3px solid #45e6a8;padding:24px;">
-    <div style="margin-bottom:10px;">
-      <img src="${SITE_URL}/favicon-96x96.png" alt="Directive 88-Alpha" width="28" height="28" style="display:inline-block;vertical-align:middle;border-radius:5px;border:1px solid #2e6052;margin-right:8px;">
-      <span style="display:inline-block;vertical-align:middle;font-size:11px;letter-spacing:0.1em;color:#45e6a8;text-transform:uppercase;font-weight:700;">
-        DIRECTIVE 88-ALPHA // ORBITAL UPLINK CONFIRMED
-      </span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Directive 88-Alpha Subscription Confirmed</title>
+</head>
+<body style="margin:0;padding:24px 16px;background:#f6f8f7;color:#18221f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #d5dfdc;border-top:3px solid #1f7a5c;padding:28px;">
+    <div style="font-size:12px;letter-spacing:0.08em;color:#1f7a5c;text-transform:uppercase;font-weight:700;margin-bottom:8px;">
+      Directive 88-Alpha
     </div>
-    <h1 style="margin:0 0 14px;font-size:20px;color:#f0faf6;">Welcome to Observer Unit 11-Gamma's Weekly Dispatch</h1>
-    <p style="margin:0 0 12px;font-size:14px;color:#d7e7e0;">
-      Your address is registered for the weekly <strong>Observer Internal Log</strong>, transmitted every Sunday after 18:00 UTC.
+    <h1 style="margin:0 0 14px;font-size:20px;line-height:1.3;color:#0f1916;">Weekly Dispatch Confirmed</h1>
+    <p style="margin:0 0 12px;font-size:15px;color:#18221f;">
+      Your email address is now registered for the Directive 88-Alpha weekly <strong>Observer Internal Log</strong>, sent every Sunday after 18:00 UTC.
     </p>
-    <p style="margin:0 0 16px;font-size:14px;color:#d7e7e0;">
-      Each transmission pairs empirical global reporting from 29 international outlets with detached anthropological
-      <span style="color:#f2c14e;background:rgba(242,193,78,0.14);padding:1px 5px;font-weight:700;">[Inference]</span>
-      and a curated briefing of the week's most consequential events.
+    <p style="margin:0 0 18px;font-size:15px;color:#18221f;">
+      Each weekly dispatch pairs sourced global reporting from 29 international outlets with detached
+      <span style="font-family:Consolas,'Courier New',monospace;color:#744210;background:#fef9eb;border:1px solid #ecd69c;padding:1px 5px;font-weight:700;">[Inference]</span>
+      analysis and top archive links from the cycle.
     </p>
     <div style="margin:20px 0;">
-      <a href="${SITE_URL}/" style="display:inline-block;background:rgba(69,230,168,0.14);color:#45e6a8;border:1px solid #45e6a8;padding:10px 16px;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;">
-        Open Live Archive (2019–Present)
+      <a href="${SITE_URL}/" style="display:inline-block;background:#1f7a5c;color:#ffffff;padding:10px 18px;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">
+        Open Live Archive (2019 to present)
       </a>
     </div>
-    <hr style="border:none;border-top:1px dashed #1e3a32;margin:20px 0;">
-    <p style="margin:0;font-size:12px;color:#84a498;">
-      &copy; 2026 Directive 88-Alpha · Zero trackers · Zero ads · <a href="${SITE_URL}/rss" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
-      <a href="${unsubUrl}" style="color:#84a498;">Unsubscribe</a>
+    <hr style="border:none;border-top:1px solid #e3ebe8;margin:22px 0 14px;">
+    <p style="margin:0 0 6px;font-size:12px;color:#4a5e58;">
+      You are receiving this confirmation because you subscribed at <a href="${SITE_URL}/" style="color:#135e46;">directive88.org</a>.
+    </p>
+    <p style="margin:0;font-size:12px;color:#4a5e58;">
+      <a href="${SITE_URL}/rss" style="color:#135e46;">RSS 2.0 Feed</a> &middot;
+      <a href="${unsubUrl}" style="color:#4a5e58;">Unsubscribe with one click</a>
     </p>
   </div>
 </body>
 </html>`;
+
+  const emailPayload = {
+    from: fromAddress,
+    to: [toEmail],
+    subject: "Directive 88-Alpha: Weekly dispatch subscription confirmed",
+    html: htmlBody,
+    text: textBody,
+    headers: {
+      "List-Unsubscribe": `<${unsubUrl}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    },
+  };
+  if (replyTo) {
+    emailPayload.reply_to = replyTo;
+  }
 
   try {
     const resp = await fetch("https://api.resend.com/emails", {
@@ -80,17 +100,7 @@ async function sendWelcomeEmail(env, toEmail, token) {
         "Content-Type": "application/json",
         "User-Agent": "Directive88-Alpha/1.0 (+https://directive88.org)",
       },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: [toEmail],
-        subject: "Directive 88-Alpha // Orbital Uplink Confirmed",
-        html: htmlBody,
-        text: textBody,
-        headers: {
-          "List-Unsubscribe": `<${unsubUrl}>`,
-          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-        },
-      }),
+      body: JSON.stringify(emailPayload),
     });
     return { sent: resp.ok, status: resp.status };
   } catch (err) {
@@ -202,7 +212,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         return jsonResponse({
           ok: true,
           status: "subscribed",
-          message: "Uplink confirmed. Weekly Observer Internal Log transmissions queued.",
+          message: "Uplink confirmed. Weekly Observer Internal Log queued (check junk if the welcome note does not arrive shortly).",
         });
       }
       const nextToken = existing.unsubscribe_token || token;
@@ -219,7 +229,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       return jsonResponse({
         ok: true,
         status: "subscribed",
-        message: "Uplink confirmed. Weekly Observer Internal Log transmissions queued.",
+        message: "Uplink confirmed. Weekly Observer Internal Log queued (check junk if the welcome note does not arrive shortly).",
       });
     }
 
@@ -236,7 +246,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return jsonResponse({
       ok: true,
       status: "subscribed",
-      message: "Uplink confirmed. Weekly Observer Internal Log transmissions queued.",
+      message: "Uplink confirmed. Weekly Observer Internal Log queued (check junk if the welcome note does not arrive shortly).",
     });
   } catch (err) {
     return jsonResponse({ ok: false, error: "Transmission failed. Please try again shortly." }, 500);

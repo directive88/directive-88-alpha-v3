@@ -146,5 +146,5 @@ Never argue, never sell, never sound defensive. Short, plain answers disarm cyni
 Skip obsessing over conversion funnels. Just watch 4 quiet signals over the first month to see if real humans genuinely like it:
 - **Repeat readers & direct traffic** in Cloudflare Web Analytics (people coming back on their own).
 - **RSS & Sunday email retention** (Resend open rate staying above ~40% with very few unsubscribes).
-- **Organic Google Search Console indexing** across `/entry/<id>.html` pages.
+- **Organic Google Search Console indexing** across `/entry/<id>` pages.
 - **Unprompted shares or GitHub issues/PRs** from readers suggesting feeds or catching quirks.
