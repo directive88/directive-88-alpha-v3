@@ -29,6 +29,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: observer-archive
+  cancel-in-progress: false
+
 jobs:
   observe:
     runs-on: ubuntu-latest
@@ -84,14 +88,40 @@ jobs:
         run: |
           git config user.name "Observer Unit 11-Gamma [bot]"
           git config user.email "observer-11-gamma@users.noreply.github.com"
-          for path in src/content/logs src/content/internal_logs src/content/digests site state.json; do
-            if [ -e "$path" ]; then
-              git add "$path"
-            fi
-          done
+          stage_archive() {
+            for path in src/content/logs src/content/internal_logs src/content/digests site state.json; do
+              if [ -e "$path" ]; then
+                git add "$path"
+              fi
+            done
+          }
+          stage_archive
           if git diff --cached --quiet; then
             echo "No archive changes detected."
-          else
-            git commit -m "chore(archive): log field intercept $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-            git push
+            exit 0
           fi
+          COMMIT_MSG="chore(archive): log field intercept $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          git commit -m "$COMMIT_MSG"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); syncing with origin/main..."
+            git fetch origin main
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              git reset --soft HEAD~1
+              git stash push -u -m "observer-logs-retry" -- src/content state.json
+              git reset --hard origin/main
+              git stash pop
+              python agent.py --render-only
+              stage_archive
+              if git diff --cached --quiet; then
+                echo "No archive changes remaining after rebase."
+                exit 0
+              fi
+              git commit -m "$COMMIT_MSG"
+            fi
+          done
+          echo "Failed to push after 3 attempts." >&2
+          exit 1

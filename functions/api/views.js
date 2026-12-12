@@ -57,7 +57,6 @@ function utcDayOffset(daysAgo = 0) {
 }
 
 async function ensureSchema(db) {
-  if (schemaReady) return;
   await db.batch([
     db.prepare(
       "CREATE TABLE IF NOT EXISTS entry_views_daily (" +
@@ -70,6 +69,10 @@ async function ensureSchema(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS idx_entry_views_day ON entry_views_daily (day)"),
   ]);
   schemaReady = true;
+}
+
+function isMissingTableError(err) {
+  return /no such table/i.test(String(err?.message || err || ""));
 }
 
 async function isDuplicateOrRateLimited(request, entryId) {
@@ -88,7 +91,7 @@ async function isDuplicateOrRateLimited(request, entryId) {
       return true;
     }
 
-    // 2. Cap distinct view writes per IP to 40 per 10-minute window
+    // 2. Cap distinct view writes per IP to 25 per 10-minute window
     const rateWindow = Math.floor(Date.now() / 600000);
     const rateKey = new Request(
       `https://views-rate.directive88.internal/${encodeURIComponent(ip)}/${rateWindow}`,
@@ -96,7 +99,7 @@ async function isDuplicateOrRateLimited(request, entryId) {
     );
     const cachedCount = await caches.default.match(rateKey);
     const count = cachedCount ? Number(await cachedCount.text()) || 0 : 0;
-    if (count >= 40) return true;
+    if (count >= 25) return true;
 
     await Promise.all([
       caches.default.put(
@@ -114,14 +117,48 @@ async function isDuplicateOrRateLimited(request, entryId) {
   }
 }
 
+async function queryWindowAggregates(db, cut7d, cut30d, cut365d) {
+  const sql =
+    "SELECT entry_id AS id, " +
+    "SUM(CASE WHEN day >= ? THEN views ELSE 0 END) AS v7, " +
+    "SUM(CASE WHEN day >= ? THEN views ELSE 0 END) AS v30, " +
+    "SUM(CASE WHEN day >= ? THEN views ELSE 0 END) AS v365, " +
+    "SUM(views) AS vAll " +
+    "FROM entry_views_daily " +
+    "GROUP BY entry_id";
+  try {
+    return await db.prepare(sql).bind(cut7d, cut30d, cut365d).all();
+  } catch (err) {
+    if (!schemaReady && isMissingTableError(err)) {
+      await ensureSchema(db);
+      return await db.prepare(sql).bind(cut7d, cut30d, cut365d).all();
+    }
+    throw err;
+  }
+}
+
+function buildWindowSummary(rows, field, label) {
+  let total = 0;
+  const nonzero = [];
+  for (const row of rows) {
+    const views = Number(row[field] || 0);
+    if (views > 0) {
+      total += views;
+      nonzero.push({ id: String(row.id || ""), views });
+    }
+  }
+  nonzero.sort((a, b) => b.views - a.views || (b.id < a.id ? -1 : b.id > a.id ? 1 : 0));
+  return { label, total_views: total, items: nonzero.slice(0, 5) };
+}
+
 export async function onRequestGet({ env }) {
   try {
     if (!env.SUBSCRIBERS_DB) {
       return jsonResponse({ ok: false, error: "Telemetry database not configured." }, 503);
     }
 
-    // Serve from Cloudflare edge cache for 3 minutes to absorb traffic spikes cleanly
-    const cacheKey = new Request("https://views-leaderboard.directive88.internal/v1/bundle", {
+    // Serve from Cloudflare edge cache for 5 minutes to absorb traffic spikes cleanly
+    const cacheKey = new Request("https://views-leaderboard.directive88.internal/v2/bundle", {
       method: "GET",
     });
     if (typeof caches !== "undefined" && caches.default) {
@@ -129,63 +166,25 @@ export async function onRequestGet({ env }) {
       if (hit) return hit;
     }
 
-    await ensureSchema(env.SUBSCRIBERS_DB);
-
     const cut7d = utcDayOffset(6);    // 7 UTC days inclusive
     const cut30d = utcDayOffset(29);  // 30 UTC days inclusive
     const cut365d = utcDayOffset(364); // 365 UTC days inclusive
 
-    const topSinceSql =
-      "SELECT entry_id AS id, SUM(views) AS views " +
-      "FROM entry_views_daily " +
-      "WHERE day >= ? " +
-      "GROUP BY entry_id " +
-      "ORDER BY views DESC, entry_id DESC " +
-      "LIMIT 5";
-
-    const topAllSql =
-      "SELECT entry_id AS id, SUM(views) AS views " +
-      "FROM entry_views_daily " +
-      "GROUP BY entry_id " +
-      "ORDER BY views DESC, entry_id DESC " +
-      "LIMIT 5";
-
-    const totalSinceSql =
-      "SELECT COALESCE(SUM(views), 0) AS total FROM entry_views_daily WHERE day >= ?";
-    const totalAllSql =
-      "SELECT COALESCE(SUM(views), 0) AS total FROM entry_views_daily";
-
-    const [r7, r30, r365, rAll, t7, t30, t365, tAll] = await env.SUBSCRIBERS_DB.batch([
-      env.SUBSCRIBERS_DB.prepare(topSinceSql).bind(cut7d),
-      env.SUBSCRIBERS_DB.prepare(topSinceSql).bind(cut30d),
-      env.SUBSCRIBERS_DB.prepare(topSinceSql).bind(cut365d),
-      env.SUBSCRIBERS_DB.prepare(topAllSql),
-      env.SUBSCRIBERS_DB.prepare(totalSinceSql).bind(cut7d),
-      env.SUBSCRIBERS_DB.prepare(totalSinceSql).bind(cut30d),
-      env.SUBSCRIBERS_DB.prepare(totalSinceSql).bind(cut365d),
-      env.SUBSCRIBERS_DB.prepare(totalAllSql),
-    ]);
-
-    const normaliseRows = (res) =>
-      (res?.results || []).map((row) => ({
-        id: String(row.id || ""),
-        views: Number(row.views || 0),
-      }));
-
-    const readTotal = (res) => Number(res?.results?.[0]?.total || 0);
+    const aggRes = await queryWindowAggregates(env.SUBSCRIBERS_DB, cut7d, cut30d, cut365d);
+    const rows = aggRes?.results || [];
 
     const payload = {
       ok: true,
       updated_at: new Date().toISOString(),
       windows: {
-        "7d": { label: "7 Days", total_views: readTotal(t7), items: normaliseRows(r7) },
-        "30d": { label: "30 Days", total_views: readTotal(t30), items: normaliseRows(r30) },
-        "365d": { label: "1 Year", total_views: readTotal(t365), items: normaliseRows(r365) },
-        all: { label: "All Time", total_views: readTotal(tAll), items: normaliseRows(rAll) },
+        "7d": buildWindowSummary(rows, "v7", "7 Days"),
+        "30d": buildWindowSummary(rows, "v30", "30 Days"),
+        "365d": buildWindowSummary(rows, "v365", "1 Year"),
+        all: buildWindowSummary(rows, "vAll", "All Time"),
       },
     };
 
-    const resp = jsonResponse(payload, 200, "public, max-age=180, stale-while-revalidate=600");
+    const resp = jsonResponse(payload, 200, "public, max-age=300, stale-while-revalidate=900");
     if (typeof caches !== "undefined" && caches.default) {
       await caches.default.put(cacheKey, resp.clone());
     }
@@ -225,15 +224,21 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({ ok: true, counted: false });
     }
 
-    await ensureSchema(env.SUBSCRIBERS_DB);
     const todayUtc = utcDayOffset(0);
-
-    await env.SUBSCRIBERS_DB.prepare(
+    const upsertSql =
       "INSERT INTO entry_views_daily (entry_id, day, views) VALUES (?, ?, 1) " +
-        "ON CONFLICT(entry_id, day) DO UPDATE SET views = views + 1"
-    )
-      .bind(entryId, todayUtc)
-      .run();
+      "ON CONFLICT(entry_id, day) DO UPDATE SET views = views + 1";
+
+    try {
+      await env.SUBSCRIBERS_DB.prepare(upsertSql).bind(entryId, todayUtc).run();
+    } catch (err) {
+      if (!schemaReady && isMissingTableError(err)) {
+        await ensureSchema(env.SUBSCRIBERS_DB);
+        await env.SUBSCRIBERS_DB.prepare(upsertSql).bind(entryId, todayUtc).run();
+      } else {
+        throw err;
+      }
+    }
 
     return jsonResponse({ ok: true, counted: true });
   } catch (err) {

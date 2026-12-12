@@ -34,7 +34,7 @@ async function sendWelcomeEmail(env, toEmail, token) {
     "- Zero trackers, zero ads, plain-English empirical reporting separated from causal [Inference].",
     "",
     `Browse the full archive (Dec 2019 to present): ${SITE_URL}/`,
-    `RSS 2.0 Feed: ${SITE_URL}/rss.html`,
+    `RSS 2.0 Feed: ${SITE_URL}/rss`,
     "",
     `Unsubscribe with one click anytime: ${unsubUrl}`,
   ].join("\n");
@@ -65,7 +65,7 @@ async function sendWelcomeEmail(env, toEmail, token) {
     </div>
     <hr style="border:none;border-top:1px dashed #1e3a32;margin:20px 0;">
     <p style="margin:0;font-size:12px;color:#84a498;">
-      &copy; 2026 Directive 88-Alpha · Zero trackers · Zero ads · <a href="${SITE_URL}/rss.html" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
+      &copy; 2026 Directive 88-Alpha · Zero trackers · Zero ads · <a href="${SITE_URL}/rss" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
       <a href="${unsubUrl}" style="color:#84a498;">Unsubscribe</a>
     </p>
   </div>
