@@ -27,3 +27,27 @@
 
 /og-card.jpg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/logo-512.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/logo.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/favicon-48x48.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/favicon-96x96.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/icon-192.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/site.webmanifest
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
