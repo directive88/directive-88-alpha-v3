@@ -146,6 +146,11 @@
       "timestamp": "2026-12-11T19:32:41Z",
       "summary": "United States President Donald Trump announced on Friday that Russian President Vladimir Putin agreed during a telephone call to two short holiday ceasefires in the war in Ukraine, according to Deutsche Welle, PBS New...",
       "full_text": "Headline: Putin Agrees to Two Holiday Ceasefires in Ukraine Following Trump Call\n\nUnited States President Donald Trump announced on Friday that Russian President Vladimir Putin agreed during a telephone call to two short holiday ceasefires in the war in Ukraine, according to Deutsche Welle, PBS NewsHour, the Straits Times, and CNBC. The proposed truces are scheduled to cover the New Year period and Orthodox Christmas in early January, alongside a finalised arrangement for a 3,404-person prisoner exchange between Russian and Ukrainian forces.\n\n[Inference] Brief, time-bounded pauses in kinetic operations allow Moscow to rotate depleted front-line units and replenish artillery stocks during peak winter strain without conceding occupied territory. For Washington, brokering a bilateral truce and large-scale prisoner swap generates immediate diplomatic leverage to press Kyiv and Moscow into broader settlement talks while testing frontline compliance before committing to sanctions relief or defence-aid shifts.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-ukraine/live-80204878\n- PBS NewsHour World: https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month\n- Straits Times World: https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire\n- CNBC World Markets: https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html"
+    },
+    {
+      "timestamp": "2026-12-12T03:36:08Z",
+      "summary": "The United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shut...",
+      "full_text": "Headline: US Senate Passes Funding Bill to Avert Government Shutdown\n\nThe United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shutdown, as reported by BBC World, South China Morning Post, and Japan Times. The bipartisan stopgap package funds most federal agencies through March 19, allowing legislative bodies to defer major budgetary battles into the new calendar year.\n\n[Inference] Lawmakers rely on continuing resolutions because polarized partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cwj0538ngd21o\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump\n- Japan Times: https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/"
     }
   ],
   "recent_urls": [
@@ -212,7 +217,10 @@
     "https://www.dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-ukraine/live-80204878",
     "https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month",
     "https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire",
-    "https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html"
+    "https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html",
+    "https://www.bbc.co.uk/news/articles/cwj0538ngd21o",
+    "https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump",
+    "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
