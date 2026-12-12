@@ -3033,6 +3033,22 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         setTimeout(() => { cardBtn.textContent = orig; }, 1400);
       });
 
+      try {
+        const eid = cardData && cardData.id;
+        if (eid && !navigator.webdriver && document.visibilityState !== "prerender" && window.location.protocol.startsWith("http")) {
+          const sk = "d88_v_" + eid;
+          if (!window.sessionStorage.getItem(sk)) {
+            window.sessionStorage.setItem(sk, "1");
+            fetch("/api/views", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: eid }),
+              keepalive: true,
+            }).catch(() => {});
+          }
+        }
+      } catch (_) {}
+
       const subForm = document.getElementById("entry-subscribe-form");
       const subEmail = document.getElementById("entry-subscribe-email");
       const subHp = document.getElementById("entry-subscribe-hp");
@@ -3874,7 +3890,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .orbital-sidebar .internal-log-panel,
     .orbital-sidebar .subscribe-panel,
-    .orbital-sidebar .otd-panel {
+    .orbital-sidebar .otd-panel,
+    .orbital-sidebar .popular-panel {
       margin-bottom: 0;
       padding: 0.95rem 1.05rem;
     }
@@ -5435,6 +5452,130 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex: 1 1 100%;
     }
 
+    /* Most Accessed Dossiers Panel */
+    .popular-panel {
+      background: linear-gradient(135deg, rgba(69, 230, 168, 0.055), var(--surface) 45%);
+      border: 1px solid rgba(69, 230, 168, 0.34);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .popular-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .popular-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .popular-total {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .popular-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.3rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .pop-tab {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.25rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .pop-tab:hover {
+      border-color: var(--border-bright);
+      color: var(--text);
+    }
+
+    .pop-tab.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .popular-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .pop-item-btn {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.22rem 0.45rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.52rem 0.7rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--mono);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pop-item-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .pop-rank {
+      color: var(--inference);
+      font-weight: 700;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .pop-code {
+      color: var(--accent);
+      font-size: 0.71rem;
+      white-space: nowrap;
+    }
+
+    .pop-count {
+      margin-left: auto;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pop-headline {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: #edf7f3;
+      flex: 1 1 100%;
+    }
+
+    .pop-empty {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 0.4rem 0.2rem;
+    }
+
     .chart-header-row {
       display: grid;
       grid-template-columns: 150px 1fr 48px;
@@ -5813,6 +5954,20 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <ul id="otd-list" class="otd-list"></ul>
         </section>
 
+        <section id="popular-panel" class="popular-panel" aria-label="Most Accessed Dossiers" style="display:none;">
+          <div class="popular-header">
+            <span class="popular-kicker">Most Accessed</span>
+            <span id="popular-total" class="popular-total"></span>
+          </div>
+          <div id="popular-tabs" class="popular-tabs" role="tablist" aria-label="Access counter timeframe">
+            <button type="button" class="pop-tab active" role="tab" aria-selected="true" data-pop-window="7d">7D</button>
+            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="30d">30D</button>
+            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="365d">1Y</button>
+            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="all">All</button>
+          </div>
+          <ul id="popular-list" class="popular-list"></ul>
+        </section>
+
         <section class="sidebar-card" aria-label="Quick Archive Jumps">
           <div class="sidebar-card-title">Quick Orbital Jumps</div>
           <div class="sidebar-actions-stack">
@@ -5971,6 +6126,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         otdKicker: document.getElementById("otd-kicker"),
         otdList: document.getElementById("otd-list"),
         toggleOtd: document.getElementById("toggle-otd-btn"),
+        popularPanel: document.getElementById("popular-panel"),
+        popularTotal: document.getElementById("popular-total"),
+        popularTabs: document.getElementById("popular-tabs"),
+        popularList: document.getElementById("popular-list"),
         openGlossary: document.getElementById("open-glossary-btn"),
         closeGlossary: document.getElementById("close-glossary-btn"),
         glossaryBackdrop: document.getElementById("glossary-backdrop"),
@@ -6700,6 +6859,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             const snippet = inf.length > 220 ? inf.slice(0, 217).replace(/\s+\S*$/, "").replace(/[.,;:\s]+$/, "") + "..." : inf;
             const text = `[${entry.id}] ${entry.title}\n\n${snippet}\n\n${url}`;
             copyTextToClipboard(text);
+            trackEntryView(id);
             const orig = quoteBtn.textContent;
             quoteBtn.textContent = "Quoted!";
             setTimeout(() => { quoteBtn.textContent = orig; }, 1400);
@@ -6713,6 +6873,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const entry = state.index.entries.find((e) => e.id === id);
           if (entry) {
             downloadShareCardPng(entry);
+            trackEntryView(id);
             const orig = cardBtn.textContent;
             cardBtn.textContent = "Saved!";
             setTimeout(() => { cardBtn.textContent = orig; }, 1400);
@@ -6725,6 +6886,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const id = shareBtn.dataset.share;
           const url = entryPermalink(id);
           copyTextToClipboard(url);
+          trackEntryView(id);
           const orig = shareBtn.textContent;
           shareBtn.textContent = "Copied!";
           setTimeout(() => { shareBtn.textContent = orig; }, 1400);
@@ -6734,6 +6896,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const focusBtn = ev.target.closest(".log-id-btn[data-focus]");
         if (focusBtn) {
           state.focusEntry = focusBtn.dataset.focus;
+          trackEntryView(state.focusEntry);
           render();
           window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
           return;
@@ -7102,11 +7265,124 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
       }
 
+      const popularState = {
+        activeWindow: "7d",
+        data: null,
+      };
+
+      function formatCompactViews(n) {
+        const num = Number(n || 0);
+        if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+        if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+        return String(num);
+      }
+
+      function trackEntryView(entryId) {
+        try {
+          if (!entryId || navigator.webdriver || document.visibilityState === "prerender") return;
+          if (!window.location.protocol.startsWith("http")) return;
+          const sk = "d88_v_" + entryId;
+          if (window.sessionStorage.getItem(sk)) return;
+          window.sessionStorage.setItem(sk, "1");
+          fetch("/api/views", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: entryId }),
+            keepalive: true,
+          }).catch(() => {});
+        } catch (_) {}
+      }
+
+      function renderPopularViews() {
+        if (!els.popularPanel || !els.popularList || !popularState.data || !state.index) return;
+        const windows = popularState.data.windows || {};
+        const allInfo = windows.all || { total_views: 0, items: [] };
+        if (!allInfo.total_views || !(allInfo.items && allInfo.items.length)) {
+          els.popularPanel.style.display = "none";
+          return;
+        }
+
+        const winKey = windows[popularState.activeWindow] ? popularState.activeWindow : "all";
+        const win = windows[winKey] || allInfo;
+        const byId = new Map((state.index.entries || []).map((e) => [e.id, e]));
+
+        if (els.popularTabs) {
+          els.popularTabs.querySelectorAll(".pop-tab").forEach((btn) => {
+            const active = btn.dataset.popWindow === winKey;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-selected", String(active));
+          });
+        }
+
+        if (els.popularTotal) {
+          const tot = Number(win.total_views || 0);
+          els.popularTotal.textContent = `${formatCompactViews(tot)} ${tot === 1 ? "read" : "reads"}`;
+        }
+
+        const resolved = (win.items || [])
+          .map((row) => ({ entry: byId.get(row.id), views: Number(row.views || 0) }))
+          .filter((item) => item.entry && item.views > 0);
+
+        if (resolved.length === 0) {
+          els.popularList.innerHTML = `<li class="pop-empty">No accesses logged in this window yet.</li>`;
+        } else {
+          els.popularList.innerHTML = resolved
+            .map(
+              (item, idx) =>
+                `<li><button type="button" class="pop-item-btn" data-pop-focus="${escapeHtml(item.entry.id)}">` +
+                `<span class="pop-rank">#${idx + 1}</span>` +
+                `<span class="pop-code">[${escapeHtml(item.entry.id)}]</span>` +
+                `<span class="pop-count">${escapeHtml(formatCompactViews(item.views))} ${item.views === 1 ? "view" : "views"}</span>` +
+                `<span class="pop-headline">${escapeHtml(item.entry.title)}</span>` +
+                `</button></li>`
+            )
+            .join("");
+        }
+
+        els.popularPanel.style.display = "block";
+      }
+
+      async function loadPopularViews() {
+        if (!els.popularPanel || !window.location.protocol.startsWith("http")) return;
+        try {
+          const resp = await fetch("/api/views", { cache: "default" });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (!data || !data.ok || !data.windows) return;
+          popularState.data = data;
+          if (!(data.windows["7d"] && data.windows["7d"].items && data.windows["7d"].items.length)) {
+            popularState.activeWindow = "all";
+          }
+          renderPopularViews();
+        } catch (_) {}
+      }
+
+      if (els.popularTabs) {
+        els.popularTabs.addEventListener("click", (ev) => {
+          const tab = ev.target.closest("[data-pop-window]");
+          if (!tab) return;
+          popularState.activeWindow = tab.dataset.popWindow;
+          renderPopularViews();
+        });
+      }
+
+      if (els.popularList) {
+        els.popularList.addEventListener("click", (ev) => {
+          const btn = ev.target.closest("[data-pop-focus]");
+          if (!btn) return;
+          state.focusEntry = btn.dataset.popFocus;
+          trackEntryView(state.focusEntry);
+          render();
+          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        });
+      }
+
       if (els.otdList) {
         els.otdList.addEventListener("click", (ev) => {
           const btn = ev.target.closest("[data-otd-focus]");
           if (!btn) return;
           state.focusEntry = btn.dataset.otdFocus;
+          trackEntryView(state.focusEntry);
           render();
           window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
         });
@@ -7119,6 +7395,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (pool.length === 0) return;
           const pick = pool[Math.floor(Math.random() * pool.length)];
           state.focusEntry = pick.id;
+          trackEntryView(state.focusEntry);
           render();
           window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
         });
@@ -7207,7 +7484,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           populateTopics();
           renderTelemetryChart();
           renderOnThisDay();
+          if (state.focusEntry) trackEntryView(state.focusEntry);
           render();
+          loadPopularViews();
         } catch (err) {
           els.resultsSummary.textContent = "Live telemetry fallback active (archive-index.json unavailable over file://; serve over HTTP or Cloudflare Pages)";
           console.error("Failed to load archive-index.json:", err);
