@@ -28,7 +28,7 @@ ARCHIVE_INDEX_PATH = BASE_DIR / "site" / "archive-index.json"
 ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive88.org"
-DEFAULT_FROM = "Observer Unit 11-Gamma <dispatch@relay.directive88.org>"
+DEFAULT_FROM = "Directive 88-Alpha <dispatch@relay.directive88.org>"
 
 
 def load_local_env(env_path: Path) -> None:
@@ -108,19 +108,19 @@ def render_email_bodies(
     log_body = str(internal_log.get("body", "")).strip()
     log_url = f"{SITE_URL}/entry/{urllib.parse.quote(log_id)}"
 
-    subject = f"[{log_id}] {log_title} // {log_status}"
+    subject = f"Directive 88-Alpha Weekly Log [{log_id}]: {log_title}"
 
     paras = [p.strip() for p in log_body.split("\n\n") if p.strip()]
     html_paras: list[str] = []
     for p in paras:
         escaped = html.escape(p).replace(
             "[Inference]",
-            '<span style="color:#f2c14e;background:rgba(242,193,78,0.15);padding:1px 5px;font-weight:700;">[Inference]</span>',
+            '<span style="font-family:Consolas,\'Courier New\',monospace;color:#744210;background:#fef9eb;border:1px solid #ecd69c;padding:1px 5px;font-weight:700;">[Inference]</span>',
         )
         style = (
-            "margin:0 0 12px;padding:10px 14px;background:rgba(242,193,78,0.06);border-left:2px solid #f2c14e;font-size:14px;color:#e6f0ec;"
+            "margin:0 0 14px;padding:12px 14px;background:#fefcf5;border-left:3px solid #b7791f;font-size:15px;color:#18221f;"
             if p.startswith("[Inference]")
-            else "margin:0 0 12px;font-size:14px;color:#d7e7e0;"
+            else "margin:0 0 14px;font-size:15px;color:#18221f;"
         )
         html_paras.append(f'<p style="{style}">{escaped}</p>')
 
@@ -133,9 +133,9 @@ def render_email_bodies(
         iurl = f"{SITE_URL}/entry/{urllib.parse.quote(iid)}"
         intercept_html_items.append(
             f'<li style="margin:0 0 10px;">'
-            f'<span style="color:#45e6a8;font-size:12px;">[{html.escape(iid)}]</span> '
-            f'<a href="{iurl}" style="color:#f0faf6;text-decoration:none;font-weight:700;">{html.escape(ititle)}</a> '
-            f'<span style="color:#84a498;font-size:12px;">({html.escape(idate)})</span>'
+            f'<span style="font-family:Consolas,\'Courier New\',monospace;color:#135e46;font-size:12px;font-weight:700;">[{html.escape(iid)}]</span> '
+            f'<a href="{iurl}" style="color:#0f1916;text-decoration:none;font-weight:600;">{html.escape(ititle)}</a> '
+            f'<span style="color:#4a5e58;font-size:12px;">({html.escape(idate)})</span>'
             f"</li>"
         )
         intercept_text_items.append(f"- [{iid}] {ititle} ({idate})\n  {iurl}")
@@ -143,50 +143,55 @@ def render_email_bodies(
     intercepts_section_html = ""
     if intercept_html_items:
         intercepts_section_html = (
-            '<div style="margin-top:22px;padding-top:16px;border-top:1px dashed #1e3a32;">'
-            '<div style="font-size:11px;letter-spacing:0.1em;color:#45e6a8;text-transform:uppercase;margin-bottom:10px;font-weight:700;">'
-            "TOP VERIFIED SIGNALS FROM THIS CYCLE"
+            '<div style="margin-top:22px;padding-top:16px;border-top:1px solid #e3ebe8;">'
+            '<div style="font-size:11px;letter-spacing:0.08em;color:#1f7a5c;text-transform:uppercase;margin-bottom:10px;font-weight:700;">'
+            "Top Verified Signals From This Cycle"
             "</div>"
-            f'<ul style="list-style:none;padding:0;margin:0;">{"".join(intercept_html_items)}</ul>'
+            f'<ul style="list-style:none;padding:0;margin:0;font-size:14px;">{"".join(intercept_html_items)}</ul>'
             "</div>"
         )
 
     html_body = f"""<!DOCTYPE html>
 <html lang="en-AU">
-<body style="margin:0;padding:24px;background:#070b0a;color:#d7e7e0;font-family:Consolas,'Courier New',monospace;line-height:1.65;">
-  <div style="max-width:620px;margin:0 auto;background:#0c1412;border:1px solid #2e6052;border-top:3px solid #f2c14e;padding:24px;">
-    <div style="margin-bottom:10px;">
-      <img src="{SITE_URL}/favicon-96x96.png" alt="Directive 88-Alpha" width="28" height="28" style="display:inline-block;vertical-align:middle;border-radius:5px;border:1px solid #2e6052;margin-right:8px;">
-      <span style="display:inline-block;vertical-align:middle;font-size:11px;letter-spacing:0.1em;color:#f2c14e;text-transform:uppercase;font-weight:700;">
-        DIRECTIVE 88-ALPHA // WEEKLY OBSERVER INTERNAL LOG
-      </span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{html.escape(subject)}</title>
+</head>
+<body style="margin:0;padding:24px 16px;background:#f6f8f7;color:#18221f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;">
+  <div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #d5dfdc;border-top:3px solid #1f7a5c;padding:28px;">
+    <div style="font-size:12px;letter-spacing:0.08em;color:#1f7a5c;text-transform:uppercase;font-weight:700;margin-bottom:6px;">
+      Directive 88-Alpha · Weekly Observer Internal Log
     </div>
-    <div style="font-size:12px;color:#84a498;margin-bottom:14px;">
-      [{html.escape(log_id)}] · Status: {html.escape(log_status)} · {html.escape(log_range)}
+    <div style="font-family:Consolas,'Courier New',monospace;font-size:12px;color:#4a5e58;margin-bottom:14px;">
+      [{html.escape(log_id)}] &middot; Status: {html.escape(log_status)} &middot; {html.escape(log_range)}
     </div>
-    <h1 style="margin:0 0 16px;font-size:20px;color:#f0faf6;">{html.escape(log_title)}</h1>
+    <h1 style="margin:0 0 16px;font-size:21px;line-height:1.3;color:#0f1916;">{html.escape(log_title)}</h1>
     {"".join(html_paras)}
-    <div style="margin:18px 0 8px;">
-      <a href="{log_url}" style="display:inline-block;background:rgba(242,193,78,0.14);color:#f2c14e;border:1px solid #f2c14e;padding:9px 15px;text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase;">
+    <div style="margin:20px 0 8px;">
+      <a href="{log_url}" style="display:inline-block;background:#1f7a5c;color:#ffffff;padding:10px 16px;text-decoration:none;font-size:13px;font-weight:600;border-radius:4px;">
         Read Log in Archive
       </a>
-      <a href="{SITE_URL}/" style="display:inline-block;margin-left:8px;background:rgba(69,230,168,0.12);color:#45e6a8;border:1px solid #2e6052;padding:9px 15px;text-decoration:none;font-size:12px;text-transform:uppercase;">
+      <a href="{SITE_URL}/" style="display:inline-block;margin-left:8px;background:#ffffff;color:#135e46;border:1px solid #bcd0ca;padding:9px 15px;text-decoration:none;font-size:13px;font-weight:600;border-radius:4px;">
         Browse Full Archive
       </a>
     </div>
     {intercepts_section_html}
-    <hr style="border:none;border-top:1px solid #1e3a32;margin:22px 0 14px;">
-    <p style="margin:0;font-size:11px;color:#84a498;">
-      &copy; 2026 Directive 88-Alpha // Observer Unit 11-Gamma ·
-      <a href="{SITE_URL}/rss" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
-      <a href="{html.escape(unsubscribe_url, quote=True)}" style="color:#84a498;">Unsubscribe</a>
+    <hr style="border:none;border-top:1px solid #e3ebe8;margin:22px 0 14px;">
+    <p style="margin:0 0 6px;font-size:12px;color:#4a5e58;">
+      You are receiving this weekly dispatch because you subscribed at <a href="{SITE_URL}/" style="color:#135e46;">directive88.org</a>.
+    </p>
+    <p style="margin:0;font-size:12px;color:#4a5e58;">
+      &copy; 2026 Directive 88-Alpha &middot;
+      <a href="{SITE_URL}/rss" style="color:#135e46;">RSS 2.0 Feed</a> &middot;
+      <a href="{html.escape(unsubscribe_url, quote=True)}" style="color:#4a5e58;">Unsubscribe with one click</a>
     </p>
   </div>
 </body>
 </html>"""
 
     text_parts = [
-        "DIRECTIVE 88-ALPHA // WEEKLY OBSERVER INTERNAL LOG",
+        "Directive 88-Alpha: Weekly Observer Internal Log",
         f"[{log_id}] Status: {log_status} | {log_range}",
         log_title,
         "",
@@ -195,8 +200,15 @@ def render_email_bodies(
         f"Read in archive: {log_url}",
     ]
     if intercept_text_items:
-        text_parts.extend(["", "TOP VERIFIED SIGNALS FROM THIS CYCLE:", *intercept_text_items])
-    text_parts.extend(["", f"Full archive: {SITE_URL}/", f"Unsubscribe: {unsubscribe_url}"])
+        text_parts.extend(["", "Top Verified Signals From This Cycle:", *intercept_text_items])
+    text_parts.extend(
+        [
+            "",
+            f"Full archive: {SITE_URL}/",
+            f"You are receiving this weekly dispatch because you subscribed at {SITE_URL}/.",
+            f"Unsubscribe: {unsubscribe_url}",
+        ]
+    )
     return subject, html_body, "\n".join(text_parts)
 
 
@@ -218,8 +230,9 @@ def build_resend_message(
     html_body: str,
     text_body: str,
     unsubscribe_url: str,
+    reply_to: str = "",
 ) -> dict[str, Any]:
-    return {
+    msg: dict[str, Any] = {
         "from": from_address,
         "to": [to_email],
         "subject": subject,
@@ -230,6 +243,9 @@ def build_resend_message(
             "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
         },
     }
+    if reply_to:
+        msg["reply_to"] = reply_to
+    return msg
 
 
 def send_batch_via_resend(
@@ -345,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     cf_db_id = os.environ.get("CLOUDFLARE_D1_DATABASE_ID", "").strip()
     cf_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
     from_address = os.environ.get("EMAIL_FROM", "").strip() or DEFAULT_FROM
+    reply_to = os.environ.get("REPLY_TO", "").strip()
 
     missing = [
         name
@@ -401,7 +418,15 @@ def main(argv: list[str] | None = None) -> int:
             unsub_url = f"{SITE_URL}/api/unsubscribe?token={urllib.parse.quote(sub['token'])}"
             subject, html_body, text_body = render_email_bodies(latest_log, week_intercepts, unsub_url)
             batch_messages.append(
-                build_resend_message(from_address, sub["email"], subject, html_body, text_body, unsub_url)
+                build_resend_message(
+                    from_address,
+                    sub["email"],
+                    subject,
+                    html_body,
+                    text_body,
+                    unsub_url,
+                    reply_to=reply_to,
+                )
             )
             chunk_hashes.append(rhash)
 
