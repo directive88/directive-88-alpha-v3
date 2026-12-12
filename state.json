@@ -171,6 +171,11 @@
       "timestamp": "2026-12-12T11:15:15Z",
       "summary": "Former Catalan leader Carles Puigdemont returned to Barcelona on Saturday after nine years of self-imposed exile in Belgium, according to France 24, Euronews, and Deutsche Welle.",
       "full_text": "Headline: Catalan Separatist Leader Carles Puigdemont Returns to Spain From Exile\n\nFormer Catalan leader Carles Puigdemont returned to Barcelona on Saturday after nine years of self-imposed exile in Belgium, according to France 24, Euronews, and Deutsche Welle. Puigdemont fled Spain in 2017 to avoid arrest on rebellion charges following Catalonia's failed declaration of independence. His return as a free citizen became possible after Spain's Supreme Court granted him amnesty in November and the investigating judge withdrew his outstanding extradition and arrest warrants.\n\n[Inference] Securing amnesty and withdrawing judicial arrest warrants functioned as the transactional price paid by Madrid's outgoing governing coalition to retain Catalan separatist votes in the national legislature. With Catalonia's secessionist momentum receding and a right-wing administration preparing to assume office in Madrid, Puigdemont is capitalising on this legal window to re-enter domestic party politics before regional coalition leverage evaporates.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/europe/20261212-catalan-separatist-leader-puigdemont-arrives-in-spain-after-self-imposed-exile\n- Euronews: https://www.euronews.com/2026/12/12/puigdemont-returns-to-barcelona-a-free-man-as-catalan-independence-movement-loses-momentum\n- Deutsche Welle: https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334"
+    },
+    {
+      "timestamp": "2026-12-12T13:27:19Z",
+      "summary": "Belgian Prime Minister Bart De Wever is preparing to resubmit his government's resignation to King Philippe after austerity and budget negotiations collapsed without an agreement in the early hours of Saturday, accord...",
+      "full_text": "Headline: Belgian Prime Minister Moves to Resign After Budget Talks Collapse\n\nBelgian Prime Minister Bart De Wever is preparing to resubmit his government's resignation to King Philippe after austerity and budget negotiations collapsed without an agreement in the early hours of Saturday, according to Politico Europe and Al Jazeera English. The latest breakdown in Belgium follows repeated failures to resolve a persistent budget deadlock, leaving the monarchy to manage a renewed political crisis at the centre of the European Union's institutional apparatus.\n\n[Inference] Fragmented Belgian coalition arithmetic pits regional and ideological parties against one another over whether to close fiscal deficits through social spending cuts or higher capital taxes, preventing any faction from securing the parliamentary votes needed to pass a budget. Prolonged caretaker governance without an approved fiscal framework risks widening Belgian sovereign bond yields and delaying compliance with European Union deficit-reduction rules, further narrowing the spending margin for whichever coalition eventually forms.\n\nVerified Signals:\n- Politico Europe: https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king"
     }
   ],
   "recent_urls": [
@@ -250,7 +255,9 @@
     "https://www.channelnewsasia.com/world/serbia-belgrade-explosion-prva-iskra-industrial-6711821",
     "https://www.france24.com/en/europe/20261212-catalan-separatist-leader-puigdemont-arrives-in-spain-after-self-imposed-exile",
     "https://www.euronews.com/2026/12/12/puigdemont-returns-to-barcelona-a-free-man-as-catalan-independence-movement-loses-momentum",
-    "https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334"
+    "https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334",
+    "https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/",
+    "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
