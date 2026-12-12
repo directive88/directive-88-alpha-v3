@@ -161,6 +161,11 @@
       "timestamp": "2026-12-12T06:20:16Z",
       "summary": "Channel News Asia reports that Japan has set a US$410 billion defence plan to bolster its kinetic readiness as the United States presses allies to increase military expenditure.",
       "full_text": "Headline: Japan Sets US$410 Billion Defence Plan Under US Spending Pressure\n\nChannel News Asia reports that Japan has set a US$410 billion defence plan to bolster its kinetic readiness as the United States presses allies to increase military expenditure. The newly established spending target represents a 54 per cent increase from Tokyo's previous defence framework. However, the expanded budget allocation still falls short of the 3.5 per cent of gross domestic product threshold that Washington has asked its security partners to commit to defence.\n\n[Inference] Tokyo is expanding military procurement to retain US security guarantees and avoid retaliatory US tariffs or diplomatic concessions over alliance burden-sharing. At the same time, capping outlays below the 3.5 per cent GDP benchmark limits new government bond issuance, protecting Japan's sovereign debt yields and domestic budget priorities from unsustainable borrowing costs.\n\nVerified Signals:\n- Channel News Asia: https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676"
+    },
+    {
+      "timestamp": "2026-12-12T09:32:04Z",
+      "summary": "A series of powerful explosions tore through the Prva Iskra explosives drying facility in Baric, a southwestern suburb of Belgrade, Serbia, on Saturday morning, killing several people including a firefighter and injur...",
+      "full_text": "Headline: Powerful Blasts at Serbian Explosives Factory Injure 700 Near Belgrade\n\nA series of powerful explosions tore through the Prva Iskra explosives drying facility in Baric, a southwestern suburb of Belgrade, Serbia, on Saturday morning, killing several people including a firefighter and injuring at least 700 people. According to Al Jazeera English, Deutsche Welle, South China Morning Post, and Channel News Asia, the blasts damaged surrounding homes in the town of roughly 6,000 inhabitants and forced widespread civilian evacuations as emergency crews battled fires at the defence plant.\n\n[Inference] Accelerated ammunition export contracts to European and global buyers have pushed Serbian state-linked defence plants to run continuous drying cycles through ageing industrial infrastructure without pausing for safety retrofits. Retaining hazardous energetic-material lines inside dense urban corridors allows Belgrade to maximise foreign-exchange revenue and preserve industrial employment while deferring the capital cost of relocating Kinetic production to isolated sites.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/liveblog/2026/12/12/serbia-live-explosion-at-serbia-defence-facility-injures-700\n- Deutsche Welle: https://www.dw.com/en/several-killed-hundreds-hurt-by-blast-at-serbian-explosives-factory/a-80206839\n- South China Morning Post: https://www.scmp.com/news/world/europe/article/3377833/blast-serbia-explosives-factory-leaves-fatalities-hundreds-injured\n- Channel News Asia: https://www.channelnewsasia.com/world/serbia-belgrade-explosion-prva-iskra-industrial-6711821"
     }
   ],
   "recent_urls": [
@@ -233,7 +238,11 @@
     "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/",
     "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
     "https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports",
-    "https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676"
+    "https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676",
+    "https://www.aljazeera.com/news/liveblog/2026/12/12/serbia-live-explosion-at-serbia-defence-facility-injures-700",
+    "https://www.dw.com/en/several-killed-hundreds-hurt-by-blast-at-serbian-explosives-factory/a-80206839",
+    "https://www.scmp.com/news/world/europe/article/3377833/blast-serbia-explosives-factory-leaves-fatalities-hundreds-injured",
+    "https://www.channelnewsasia.com/world/serbia-belgrade-explosion-prva-iskra-industrial-6711821"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
