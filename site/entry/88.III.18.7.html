@@ -629,6 +629,22 @@
         setTimeout(() => { cardBtn.textContent = orig; }, 1400);
       });
 
+      try {
+        const eid = cardData && cardData.id;
+        if (eid && !navigator.webdriver && document.visibilityState !== "prerender" && window.location.protocol.startsWith("http")) {
+          const sk = "d88_v_" + eid;
+          if (!window.sessionStorage.getItem(sk)) {
+            window.sessionStorage.setItem(sk, "1");
+            fetch("/api/views", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: eid }),
+              keepalive: true,
+            }).catch(() => {});
+          }
+        }
+      } catch (_) {}
+
       const subForm = document.getElementById("entry-subscribe-form");
       const subEmail = document.getElementById("entry-subscribe-email");
       const subHp = document.getElementById("entry-subscribe-hp");
