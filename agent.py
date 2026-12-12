@@ -1973,6 +1973,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #0c1412;
       --surface-alt: #101c19;
       --surface-hover: #142420;
+      --inset: #060a09;
       --border: #1e3a32;
       --border-bright: #2e6052;
       --text: #d7e7e0;
@@ -1993,17 +1994,18 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #140e07;
       --surface-alt: #1b130a;
       --surface-hover: #24190d;
+      --inset: #080502;
       --border: #3d2a14;
       --border-bright: #66461f;
       --text: #ead9be;
-      --text-muted: #a68c69;
-      --heading: #fff3de;
+      --text-muted: #ad926e;
+      --heading: #fff4e0;
       --accent: #ffb84d;
       --accent-dim: rgba(255, 184, 77, 0.14);
       --cyan: #f59e0b;
       --cyan-dim: rgba(245, 158, 11, 0.14);
-      --inference: #ff7b54;
-      --inference-bg: rgba(255, 123, 84, 0.13);
+      --inference: #ff8559;
+      --inference-bg: rgba(255, 133, 89, 0.14);
       --hit-bg: rgba(255, 184, 77, 0.34);
       --hit-text: #fff7e6;
       --link: #ffd080;
@@ -2014,10 +2016,11 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #0d121d;
       --surface-alt: #131b2b;
       --surface-hover: #192338;
+      --inset: #05080d;
       --border: #20304a;
       --border-bright: #334c75;
       --text: #d6e2f5;
-      --text-muted: #8499bd;
+      --text-muted: #8ea3c7;
       --heading: #f0f6ff;
       --accent: #7dd3fc;
       --accent-dim: rgba(125, 211, 252, 0.13);
@@ -2030,40 +2033,133 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --link: #93c5fd;
     }
 
+    :root[data-theme="violet"] {
+      --bg: #090612;
+      --surface: #120d21;
+      --surface-alt: #1a1230;
+      --surface-hover: #241942;
+      --inset: #06040d;
+      --border: #332459;
+      --border-bright: #583f96;
+      --text: #e3dbf7;
+      --text-muted: #a697cc;
+      --heading: #f8f5ff;
+      --accent: #c084fc;
+      --accent-dim: rgba(192, 132, 252, 0.15);
+      --cyan: #67e8f9;
+      --cyan-dim: rgba(103, 232, 249, 0.14);
+      --inference: #fbbf24;
+      --inference-bg: rgba(251, 191, 36, 0.14);
+      --hit-bg: rgba(192, 132, 252, 0.34);
+      --hit-text: #faf5ff;
+      --link: #d8b4fe;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0c;
+      --surface: #131317;
+      --surface-alt: #1c1c22;
+      --surface-hover: #25252d;
+      --inset: #070709;
+      --border: #2c2c35;
+      --border-bright: #4b4b59;
+      --text: #e4e4e9;
+      --text-muted: #9e9eab;
+      --heading: #ffffff;
+      --accent: #e4e4e9;
+      --accent-dim: rgba(228, 228, 233, 0.12);
+      --cyan: #93c5fd;
+      --cyan-dim: rgba(147, 197, 253, 0.13);
+      --inference: #f5c249;
+      --inference-bg: rgba(245, 194, 73, 0.14);
+      --hit-bg: rgba(245, 194, 73, 0.32);
+      --hit-text: #fffbeb;
+      --link: #93c5fd;
+    }
+
     :root[data-theme="manual"] {
-      --bg: #f3f2ec;
-      --surface: #fbfaf6;
-      --surface-alt: #efede5;
-      --surface-hover: #e5e2d7;
-      --border: #d2cfc2;
-      --border-bright: #a6a293;
-      --text: #1c2824;
-      --text-muted: #52635d;
-      --heading: #0e1a16;
-      --accent: #0f6b4a;
-      --accent-dim: rgba(15, 107, 74, 0.11);
-      --cyan: #0b6e84;
-      --cyan-dim: rgba(11, 110, 132, 0.11);
-      --inference: #9a5b00;
-      --inference-bg: rgba(180, 108, 0, 0.12);
-      --hit-bg: rgba(217, 140, 0, 0.25);
-      --hit-text: #1c2824;
-      --link: #0b5c73;
+      --bg: #f2f3ef;
+      --surface: #ffffff;
+      --surface-alt: #eaede8;
+      --surface-hover: #dfe4dc;
+      --inset: #f6f8f5;
+      --border: #c6cec8;
+      --border-bright: #7d8d84;
+      --text: #14201c;
+      --text-muted: #42544d;
+      --heading: #08120e;
+      --accent: #095c3f;
+      --accent-dim: rgba(9, 92, 63, 0.11);
+      --cyan: #065a70;
+      --cyan-dim: rgba(6, 90, 112, 0.11);
+      --inference: #8a4b00;
+      --inference-bg: rgba(138, 75, 0, 0.11);
+      --hit-bg: rgba(217, 140, 0, 0.28);
+      --hit-text: #08120e;
+      --link: #074f6b;
     }
 
     :root[data-theme="manual"] body {
-      background-image: radial-gradient(circle at top center, rgba(15, 107, 74, 0.04), transparent 60%) !important;
-      background-size: 100% 100% !important;
+      background-image: none !important;
+      background-color: var(--bg) !important;
     }
 
     :root[data-theme="manual"] .station-header,
     :root[data-theme="manual"] .glossary-modal,
-    :root[data-theme="manual"] .card {
-      box-shadow: 0 8px 24px rgba(15, 26, 22, 0.08);
+    :root[data-theme="manual"] .card,
+    :root[data-theme="manual"] .intercept-card,
+    :root[data-theme="manual"] .search-console,
+    :root[data-theme="manual"] .sidebar-card,
+    :root[data-theme="manual"] .orbit-card {
+      box-shadow: 0 2px 10px rgba(10, 22, 18, 0.06);
     }
 
     :root[data-theme="manual"] .inference-para {
-      background: rgba(180, 108, 0, 0.07);
+      background: #fdf6ea;
+      border-left-color: var(--inference);
+    }
+
+    :root[data-theme="manual"] .internal-log-panel,
+    :root[data-theme="manual"] .intercept-card.kind-internal_log {
+      background: #fffcf5;
+      border-color: #d9b87a;
+    }
+
+    :root[data-theme="manual"] .otd-panel {
+      background: #f5fbfc;
+      border-color: #8cc2cf;
+    }
+
+    :root[data-theme="manual"] .popular-panel,
+    :root[data-theme="manual"] .subscribe-panel {
+      background: #f4fbf8;
+      border-color: #86c2ab;
+    }
+
+    :root[data-theme="manual"] .topic-badge {
+      background: #e6f4ee;
+      border-color: #7ab89f;
+      color: var(--accent);
+    }
+
+    :root[data-theme="manual"] .tax-term::after {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-bright);
+      box-shadow: 0 10px 26px rgba(10, 22, 18, 0.16);
+    }
+
+    :root[data-theme="manual"] .orbit-svg-wrap {
+      background: #e9f0ed;
+    }
+
+    :root[data-theme="manual"] .orbit-land {
+      fill: #d4dfd9;
+      stroke: #7a9488;
+    }
+
+    :root[data-theme="manual"] .orbit-night {
+      fill: rgba(15, 28, 36, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -2213,7 +2309,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .rss-url-code {
       flex: 1;
       min-width: 240px;
-      background: #060a09;
+      background: var(--inset);
       color: var(--accent);
       border: 1px solid var(--border-bright);
       padding: 0.48rem 0.7rem;
@@ -2424,7 +2520,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       bottom: calc(100% + 6px);
       width: max-content;
       max-width: 260px;
-      background: #060a09;
+      background: var(--inset);
       color: #e8faf4;
       border: 1px solid var(--cyan);
       padding: 0.45rem 0.65rem;
@@ -2440,8 +2536,8 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .topic-badge {
       font-size: 0.68rem;
       color: var(--accent);
-      background: rgba(69, 230, 168, 0.08);
-      border: 1px solid rgba(69, 230, 168, 0.3);
+      background: var(--accent-dim);
+      border: 1px solid var(--border-bright);
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
@@ -2547,7 +2643,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         const raw = window.localStorage.getItem("d88_reader_prefs");
         if (raw) {
           const p = JSON.parse(raw);
-          if (p.theme && ["phosphor", "amber", "slate", "manual"].includes(p.theme)) {
+          if (p.theme && ["phosphor", "amber", "slate", "violet", "dark", "manual"].includes(p.theme)) {
             document.documentElement.dataset.theme = p.theme;
           }
         }
@@ -2616,6 +2712,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #0c1412;
       --surface-alt: #101c19;
       --surface-hover: #142420;
+      --inset: #060a09;
       --border: #1e3a32;
       --border-bright: #2e6052;
       --text: #d7e7e0;
@@ -2636,17 +2733,18 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #140e07;
       --surface-alt: #1b130a;
       --surface-hover: #24190d;
+      --inset: #080502;
       --border: #3d2a14;
       --border-bright: #66461f;
       --text: #ead9be;
-      --text-muted: #a68c69;
-      --heading: #fff3de;
+      --text-muted: #ad926e;
+      --heading: #fff4e0;
       --accent: #ffb84d;
       --accent-dim: rgba(255, 184, 77, 0.14);
       --cyan: #f59e0b;
       --cyan-dim: rgba(245, 158, 11, 0.14);
-      --inference: #ff7b54;
-      --inference-bg: rgba(255, 123, 84, 0.13);
+      --inference: #ff8559;
+      --inference-bg: rgba(255, 133, 89, 0.14);
       --hit-bg: rgba(255, 184, 77, 0.34);
       --hit-text: #fff7e6;
       --link: #ffd080;
@@ -2657,10 +2755,11 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #0d121d;
       --surface-alt: #131b2b;
       --surface-hover: #192338;
+      --inset: #05080d;
       --border: #20304a;
       --border-bright: #334c75;
       --text: #d6e2f5;
-      --text-muted: #8499bd;
+      --text-muted: #8ea3c7;
       --heading: #f0f6ff;
       --accent: #7dd3fc;
       --accent-dim: rgba(125, 211, 252, 0.13);
@@ -2673,40 +2772,133 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --link: #93c5fd;
     }
 
+    :root[data-theme="violet"] {
+      --bg: #090612;
+      --surface: #120d21;
+      --surface-alt: #1a1230;
+      --surface-hover: #241942;
+      --inset: #06040d;
+      --border: #332459;
+      --border-bright: #583f96;
+      --text: #e3dbf7;
+      --text-muted: #a697cc;
+      --heading: #f8f5ff;
+      --accent: #c084fc;
+      --accent-dim: rgba(192, 132, 252, 0.15);
+      --cyan: #67e8f9;
+      --cyan-dim: rgba(103, 232, 249, 0.14);
+      --inference: #fbbf24;
+      --inference-bg: rgba(251, 191, 36, 0.14);
+      --hit-bg: rgba(192, 132, 252, 0.34);
+      --hit-text: #faf5ff;
+      --link: #d8b4fe;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0c;
+      --surface: #131317;
+      --surface-alt: #1c1c22;
+      --surface-hover: #25252d;
+      --inset: #070709;
+      --border: #2c2c35;
+      --border-bright: #4b4b59;
+      --text: #e4e4e9;
+      --text-muted: #9e9eab;
+      --heading: #ffffff;
+      --accent: #e4e4e9;
+      --accent-dim: rgba(228, 228, 233, 0.12);
+      --cyan: #93c5fd;
+      --cyan-dim: rgba(147, 197, 253, 0.13);
+      --inference: #f5c249;
+      --inference-bg: rgba(245, 194, 73, 0.14);
+      --hit-bg: rgba(245, 194, 73, 0.32);
+      --hit-text: #fffbeb;
+      --link: #93c5fd;
+    }
+
     :root[data-theme="manual"] {
-      --bg: #f3f2ec;
-      --surface: #fbfaf6;
-      --surface-alt: #efede5;
-      --surface-hover: #e5e2d7;
-      --border: #d2cfc2;
-      --border-bright: #a6a293;
-      --text: #1c2824;
-      --text-muted: #52635d;
-      --heading: #0e1a16;
-      --accent: #0f6b4a;
-      --accent-dim: rgba(15, 107, 74, 0.11);
-      --cyan: #0b6e84;
-      --cyan-dim: rgba(11, 110, 132, 0.11);
-      --inference: #9a5b00;
-      --inference-bg: rgba(180, 108, 0, 0.12);
-      --hit-bg: rgba(217, 140, 0, 0.25);
-      --hit-text: #1c2824;
-      --link: #0b5c73;
+      --bg: #f2f3ef;
+      --surface: #ffffff;
+      --surface-alt: #eaede8;
+      --surface-hover: #dfe4dc;
+      --inset: #f6f8f5;
+      --border: #c6cec8;
+      --border-bright: #7d8d84;
+      --text: #14201c;
+      --text-muted: #42544d;
+      --heading: #08120e;
+      --accent: #095c3f;
+      --accent-dim: rgba(9, 92, 63, 0.11);
+      --cyan: #065a70;
+      --cyan-dim: rgba(6, 90, 112, 0.11);
+      --inference: #8a4b00;
+      --inference-bg: rgba(138, 75, 0, 0.11);
+      --hit-bg: rgba(217, 140, 0, 0.28);
+      --hit-text: #08120e;
+      --link: #074f6b;
     }
 
     :root[data-theme="manual"] body {
-      background-image: radial-gradient(circle at top center, rgba(15, 107, 74, 0.04), transparent 60%) !important;
-      background-size: 100% 100% !important;
+      background-image: none !important;
+      background-color: var(--bg) !important;
     }
 
     :root[data-theme="manual"] .station-header,
     :root[data-theme="manual"] .glossary-modal,
-    :root[data-theme="manual"] .card {
-      box-shadow: 0 8px 24px rgba(15, 26, 22, 0.08);
+    :root[data-theme="manual"] .card,
+    :root[data-theme="manual"] .intercept-card,
+    :root[data-theme="manual"] .search-console,
+    :root[data-theme="manual"] .sidebar-card,
+    :root[data-theme="manual"] .orbit-card {
+      box-shadow: 0 2px 10px rgba(10, 22, 18, 0.06);
     }
 
     :root[data-theme="manual"] .inference-para {
-      background: rgba(180, 108, 0, 0.07);
+      background: #fdf6ea;
+      border-left-color: var(--inference);
+    }
+
+    :root[data-theme="manual"] .internal-log-panel,
+    :root[data-theme="manual"] .intercept-card.kind-internal_log {
+      background: #fffcf5;
+      border-color: #d9b87a;
+    }
+
+    :root[data-theme="manual"] .otd-panel {
+      background: #f5fbfc;
+      border-color: #8cc2cf;
+    }
+
+    :root[data-theme="manual"] .popular-panel,
+    :root[data-theme="manual"] .subscribe-panel {
+      background: #f4fbf8;
+      border-color: #86c2ab;
+    }
+
+    :root[data-theme="manual"] .topic-badge {
+      background: #e6f4ee;
+      border-color: #7ab89f;
+      color: var(--accent);
+    }
+
+    :root[data-theme="manual"] .tax-term::after {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-bright);
+      box-shadow: 0 10px 26px rgba(10, 22, 18, 0.16);
+    }
+
+    :root[data-theme="manual"] .orbit-svg-wrap {
+      background: #e9f0ed;
+    }
+
+    :root[data-theme="manual"] .orbit-land {
+      fill: #d4dfd9;
+      stroke: #7a9488;
+    }
+
+    :root[data-theme="manual"] .orbit-night {
+      fill: rgba(15, 28, 36, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -2962,7 +3154,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       bottom: calc(100% + 6px);
       width: max-content;
       max-width: 280px;
-      background: #060a09;
+      background: var(--inset);
       color: #e8faf4;
       border: 1px solid var(--cyan);
       padding: 0.45rem 0.65rem;
@@ -2977,8 +3169,8 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .topic-badge {
       font-size: 0.7rem;
       color: var(--accent);
-      background: rgba(69, 230, 168, 0.08);
-      border: 1px solid rgba(69, 230, 168, 0.3);
+      background: var(--accent-dim);
+      border: 1px solid var(--border-bright);
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
@@ -3215,7 +3407,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         const raw = window.localStorage.getItem("d88_reader_prefs");
         if (raw) {
           const p = JSON.parse(raw);
-          if (p.theme && ["phosphor", "amber", "slate", "manual"].includes(p.theme)) {
+          if (p.theme && ["phosphor", "amber", "slate", "violet", "dark", "manual"].includes(p.theme)) {
             document.documentElement.dataset.theme = p.theme;
           }
           if (p.size === "large") document.body.classList.add("text-large");
@@ -4104,6 +4296,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #0c1412;
       --surface-alt: #101c19;
       --surface-hover: #142420;
+      --inset: #060a09;
       --border: #1e3a32;
       --border-bright: #2e6052;
       --text: #d7e7e0;
@@ -4126,17 +4319,18 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #140e07;
       --surface-alt: #1b130a;
       --surface-hover: #24190d;
+      --inset: #080502;
       --border: #3d2a14;
       --border-bright: #66461f;
       --text: #ead9be;
-      --text-muted: #a68c69;
-      --heading: #fff3de;
+      --text-muted: #ad926e;
+      --heading: #fff4e0;
       --accent: #ffb84d;
       --accent-dim: rgba(255, 184, 77, 0.14);
       --cyan: #f59e0b;
       --cyan-dim: rgba(245, 158, 11, 0.14);
-      --inference: #ff7b54;
-      --inference-bg: rgba(255, 123, 84, 0.13);
+      --inference: #ff8559;
+      --inference-bg: rgba(255, 133, 89, 0.14);
       --hit-bg: rgba(255, 184, 77, 0.34);
       --hit-text: #fff7e6;
       --link: #ffd080;
@@ -4147,10 +4341,11 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       --surface: #0d121d;
       --surface-alt: #131b2b;
       --surface-hover: #192338;
+      --inset: #05080d;
       --border: #20304a;
       --border-bright: #334c75;
       --text: #d6e2f5;
-      --text-muted: #8499bd;
+      --text-muted: #8ea3c7;
       --heading: #f0f6ff;
       --accent: #7dd3fc;
       --accent-dim: rgba(125, 211, 252, 0.13);
@@ -4163,40 +4358,133 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       --link: #93c5fd;
     }
 
+    :root[data-theme="violet"] {
+      --bg: #090612;
+      --surface: #120d21;
+      --surface-alt: #1a1230;
+      --surface-hover: #241942;
+      --inset: #06040d;
+      --border: #332459;
+      --border-bright: #583f96;
+      --text: #e3dbf7;
+      --text-muted: #a697cc;
+      --heading: #f8f5ff;
+      --accent: #c084fc;
+      --accent-dim: rgba(192, 132, 252, 0.15);
+      --cyan: #67e8f9;
+      --cyan-dim: rgba(103, 232, 249, 0.14);
+      --inference: #fbbf24;
+      --inference-bg: rgba(251, 191, 36, 0.14);
+      --hit-bg: rgba(192, 132, 252, 0.34);
+      --hit-text: #faf5ff;
+      --link: #d8b4fe;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0c;
+      --surface: #131317;
+      --surface-alt: #1c1c22;
+      --surface-hover: #25252d;
+      --inset: #070709;
+      --border: #2c2c35;
+      --border-bright: #4b4b59;
+      --text: #e4e4e9;
+      --text-muted: #9e9eab;
+      --heading: #ffffff;
+      --accent: #e4e4e9;
+      --accent-dim: rgba(228, 228, 233, 0.12);
+      --cyan: #93c5fd;
+      --cyan-dim: rgba(147, 197, 253, 0.13);
+      --inference: #f5c249;
+      --inference-bg: rgba(245, 194, 73, 0.14);
+      --hit-bg: rgba(245, 194, 73, 0.32);
+      --hit-text: #fffbeb;
+      --link: #93c5fd;
+    }
+
     :root[data-theme="manual"] {
-      --bg: #f3f2ec;
-      --surface: #fbfaf6;
-      --surface-alt: #efede5;
-      --surface-hover: #e5e2d7;
-      --border: #d2cfc2;
-      --border-bright: #a6a293;
-      --text: #1c2824;
-      --text-muted: #52635d;
-      --heading: #0e1a16;
-      --accent: #0f6b4a;
-      --accent-dim: rgba(15, 107, 74, 0.11);
-      --cyan: #0b6e84;
-      --cyan-dim: rgba(11, 110, 132, 0.11);
-      --inference: #9a5b00;
-      --inference-bg: rgba(180, 108, 0, 0.12);
-      --hit-bg: rgba(217, 140, 0, 0.25);
-      --hit-text: #1c2824;
-      --link: #0b5c73;
+      --bg: #f2f3ef;
+      --surface: #ffffff;
+      --surface-alt: #eaede8;
+      --surface-hover: #dfe4dc;
+      --inset: #f6f8f5;
+      --border: #c6cec8;
+      --border-bright: #7d8d84;
+      --text: #14201c;
+      --text-muted: #42544d;
+      --heading: #08120e;
+      --accent: #095c3f;
+      --accent-dim: rgba(9, 92, 63, 0.11);
+      --cyan: #065a70;
+      --cyan-dim: rgba(6, 90, 112, 0.11);
+      --inference: #8a4b00;
+      --inference-bg: rgba(138, 75, 0, 0.11);
+      --hit-bg: rgba(217, 140, 0, 0.28);
+      --hit-text: #08120e;
+      --link: #074f6b;
     }
 
     :root[data-theme="manual"] body {
-      background-image: radial-gradient(circle at top center, rgba(15, 107, 74, 0.04), transparent 60%) !important;
-      background-size: 100% 100% !important;
+      background-image: none !important;
+      background-color: var(--bg) !important;
     }
 
     :root[data-theme="manual"] .station-header,
     :root[data-theme="manual"] .glossary-modal,
-    :root[data-theme="manual"] .card {
-      box-shadow: 0 8px 24px rgba(15, 26, 22, 0.08);
+    :root[data-theme="manual"] .card,
+    :root[data-theme="manual"] .intercept-card,
+    :root[data-theme="manual"] .search-console,
+    :root[data-theme="manual"] .sidebar-card,
+    :root[data-theme="manual"] .orbit-card {
+      box-shadow: 0 2px 10px rgba(10, 22, 18, 0.06);
     }
 
     :root[data-theme="manual"] .inference-para {
-      background: rgba(180, 108, 0, 0.07);
+      background: #fdf6ea;
+      border-left-color: var(--inference);
+    }
+
+    :root[data-theme="manual"] .internal-log-panel,
+    :root[data-theme="manual"] .intercept-card.kind-internal_log {
+      background: #fffcf5;
+      border-color: #d9b87a;
+    }
+
+    :root[data-theme="manual"] .otd-panel {
+      background: #f5fbfc;
+      border-color: #8cc2cf;
+    }
+
+    :root[data-theme="manual"] .popular-panel,
+    :root[data-theme="manual"] .subscribe-panel {
+      background: #f4fbf8;
+      border-color: #86c2ab;
+    }
+
+    :root[data-theme="manual"] .topic-badge {
+      background: #e6f4ee;
+      border-color: #7ab89f;
+      color: var(--accent);
+    }
+
+    :root[data-theme="manual"] .tax-term::after {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border-bright);
+      box-shadow: 0 10px 26px rgba(10, 22, 18, 0.16);
+    }
+
+    :root[data-theme="manual"] .orbit-svg-wrap {
+      background: #e9f0ed;
+    }
+
+    :root[data-theme="manual"] .orbit-land {
+      fill: #d4dfd9;
+      stroke: #7a9488;
+    }
+
+    :root[data-theme="manual"] .orbit-night {
+      fill: rgba(15, 28, 36, 0.22);
     }
 
     * {
@@ -4713,7 +5001,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .search-input {
       width: 100%;
-      background: #060a09;
+      background: var(--inset);
       color: var(--heading);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
@@ -4823,7 +5111,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .control-select,
     .control-date {
-      background: #060a09;
+      background: var(--inset);
       color: var(--text);
       border: 1px solid var(--border);
       font-family: var(--mono);
@@ -5159,7 +5447,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-bottom: 2px solid var(--accent);
       border-right: 2px solid var(--accent);
     }
-    /* Minimalist Sol-3 Orbital Track Instrument */
+    /* High-Precision Sol-3 Orbital Track Instrument */
     .orbit-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -5178,16 +5466,26 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--cyan);
       font-weight: 700;
     }
-    .orbit-alt {
-      color: var(--text-muted);
-      font-weight: 600;
+    .orbit-phase-badge {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      padding: 0.1rem 0.42rem;
+      border: 1px solid var(--border-bright);
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .orbit-phase-badge.eclipse {
+      color: var(--cyan);
+      border-color: var(--border-bright);
     }
     .orbit-svg-wrap {
-      background: var(--bg);
+      background: var(--inset);
       border: 1px solid var(--border);
-      padding: 0.2rem;
-      margin-bottom: 0.45rem;
+      padding: 0;
+      margin-bottom: 0.5rem;
       overflow: hidden;
+      position: relative;
     }
     .orbit-svg {
       display: block;
@@ -5197,46 +5495,90 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .orbit-land {
       fill: var(--surface-alt);
       stroke: var(--border-bright);
-      stroke-width: 0.55;
-      opacity: 0.85;
+      stroke-width: 0.65;
+      stroke-linejoin: round;
     }
     .orbit-grid {
       stroke: var(--border);
       stroke-width: 0.45;
       fill: none;
+      opacity: 0.7;
     }
     .orbit-equator {
       stroke: var(--border-bright);
-      stroke-width: 0.6;
-      stroke-dasharray: 2.5 2.5;
+      stroke-width: 0.65;
+      stroke-dasharray: 3 3;
+      opacity: 0.8;
+    }
+    .orbit-tropic {
+      stroke: var(--border);
+      stroke-width: 0.4;
+      stroke-dasharray: 2 3;
+      opacity: 0.55;
+    }
+    .orbit-label {
+      fill: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 5.8px;
+      letter-spacing: 0.06em;
+      opacity: 0.72;
+    }
+    .orbit-night {
+      fill: rgba(2, 6, 12, 0.42);
+      stroke: var(--cyan);
+      stroke-opacity: 0.32;
+      stroke-width: 0.65;
+    }
+    .orbit-sun-ring {
+      fill: none;
+      stroke: var(--inference);
+      stroke-width: 0.7;
+      opacity: 0.6;
+    }
+    .orbit-sun-dot {
+      fill: var(--inference);
+      opacity: 0.85;
+    }
+    .orbit-footprint {
+      fill: var(--accent-dim);
+      stroke: var(--accent);
+      stroke-width: 0.75;
+      stroke-dasharray: 2.2 1.8;
+      opacity: 0.88;
     }
     .orbit-path-past {
       fill: none;
       stroke: var(--cyan);
-      stroke-width: 1.1;
-      stroke-dasharray: 2.5 2.5;
-      opacity: 0.65;
+      stroke-width: 1.15;
+      stroke-dasharray: 3 2.5;
+      opacity: 0.68;
     }
     .orbit-path-next {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 1.35;
-      opacity: 0.9;
+      stroke-width: 1.55;
+      opacity: 0.95;
+    }
+    .orbit-sat-cross {
+      stroke: var(--inference);
+      stroke-width: 0.85;
+      opacity: 0.85;
     }
     .orbit-sat-ring {
       fill: none;
       stroke: var(--inference);
-      stroke-width: 1;
-      opacity: 0.7;
+      stroke-width: 1.1;
+      opacity: 0.85;
     }
     .orbit-sat-dot {
       fill: var(--inference);
     }
     .orbit-footer {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.25rem 0.5rem;
       font-size: 0.66rem;
       letter-spacing: 0.04em;
       color: var(--text-muted);
@@ -5360,7 +5702,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .view-switcher {
       display: inline-flex;
       border: 1px solid var(--border-bright);
-      background: #060a09;
+      background: var(--inset);
     }
 
     .view-btn {
@@ -5422,8 +5764,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .topic-badge {
       font-size: 0.68rem;
       color: var(--accent);
-      background: rgba(69, 230, 168, 0.08);
-      border: 1px solid rgba(69, 230, 168, 0.3);
+      background: var(--accent-dim);
+      border: 1px solid var(--border-bright);
       padding: 0.1rem 0.42rem;
       cursor: pointer;
       font-family: var(--mono);
@@ -5539,7 +5881,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       bottom: calc(100% + 6px);
       width: max-content;
       max-width: 280px;
-      background: #060a09;
+      background: var(--inset);
       color: #e8faf4;
       border: 1px solid var(--cyan);
       padding: 0.45rem 0.65rem;
@@ -5679,7 +6021,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .pref-btn {
-      background: #060a09;
+      background: var(--inset);
       color: var(--text-muted);
       border: 1px solid var(--border);
       font-family: var(--mono);
@@ -5794,7 +6136,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .chart-bar-track {
       height: 18px;
-      background: #060a09;
+      background: var(--inset);
       border: 1px solid var(--border);
       display: flex;
       overflow: hidden;
@@ -5862,7 +6204,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .subscribe-input {
       flex: 1;
       min-width: 220px;
-      background: #060a09;
+      background: var(--inset);
       color: var(--heading);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
@@ -6337,6 +6679,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button type="button" class="pref-btn" data-pref-theme="phosphor">Phosphor</button>
           <button type="button" class="pref-btn" data-pref-theme="amber">Amber</button>
           <button type="button" class="pref-btn" data-pref-theme="slate">Slate</button>
+          <button type="button" class="pref-btn" data-pref-theme="violet">Violet</button>
+          <button type="button" class="pref-btn" data-pref-theme="dark">Dark</button>
           <button type="button" class="pref-btn" data-pref-theme="manual">Light</button>
         </span>
         <span class="pref-group">
@@ -6527,35 +6871,91 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <section id="orbital-track-panel" class="orbit-card" aria-label="Unit 11-Gamma Orbital Ground Track">
           <div class="orbit-header">
             <span>SOL-3 ORBITAL TRACK</span>
-            <span class="orbit-alt">LEO 422 KM</span>
+            <span id="orbit-phase-badge" class="orbit-phase-badge">SUNLIT</span>
           </div>
           <div class="orbit-svg-wrap">
-            <svg class="orbit-svg" viewBox="0 0 280 100" role="img" aria-label="Simulated ground track of Observer Unit 11-Gamma above Sol-3">
-              <g class="orbit-grid">
-                <line x1="70" y1="0" x2="70" y2="100"/>
-                <line x1="140" y1="0" x2="140" y2="100"/>
-                <line x1="210" y1="0" x2="210" y2="100"/>
-                <line x1="0" y1="25" x2="280" y2="25"/>
-                <line x1="0" y1="75" x2="280" y2="75"/>
-                <line class="orbit-equator" x1="0" y1="50" x2="280" y2="50"/>
+            <svg class="orbit-svg" viewBox="0 0 360 180" role="img" aria-label="Real-time day-night terminator and simulated orbital ground track of Observer Unit 11-Gamma above Sol-3">
+              <defs>
+                <clipPath id="sol3-clip"><rect x="0" y="0" width="360" height="180"/></clipPath>
+              </defs>
+              <g clip-path="url(#sol3-clip)">
+                <!-- Degree graticule (30 deg steps) -->
+                <g class="orbit-grid">
+                  <line x1="60" y1="0" x2="60" y2="180"/>
+                  <line x1="120" y1="0" x2="120" y2="180"/>
+                  <line x1="180" y1="0" x2="180" y2="180"/>
+                  <line x1="240" y1="0" x2="240" y2="180"/>
+                  <line x1="300" y1="0" x2="300" y2="180"/>
+                  <line x1="0" y1="30" x2="360" y2="30"/>
+                  <line x1="0" y1="60" x2="360" y2="60"/>
+                  <line x1="0" y1="120" x2="360" y2="120"/>
+                  <line x1="0" y1="150" x2="360" y2="150"/>
+                  <line class="orbit-tropic" x1="0" y1="66.5" x2="360" y2="66.5"/>
+                  <line class="orbit-tropic" x1="0" y1="113.5" x2="360" y2="113.5"/>
+                  <line class="orbit-equator" x1="0" y1="90" x2="360" y2="90"/>
+                </g>
+                <!-- Simplified Natural Earth Sol-3 continents (x=lon+180, y=90-lat) -->
+                <g class="orbit-land">
+                  <!-- North & Central America -->
+                  <path d="M12,24 L26,20 L48,22 L68,20 L84,26 L96,24 L112,32 L124,42 L114,48 L106,56 L99,63 L92,62 L85,68 L83,75 L94,78 L101,82 L97,84 L89,80 L80,76 L71,69 L63,59 L56,50 L50,41 L42,32 L28,31 L16,33 Z"/>
+                  <!-- Greenland -->
+                  <path d="M116,10 L134,8 L156,12 L152,24 L142,30 L132,29 L124,20 Z"/>
+                  <!-- Cuba / Hispaniola -->
+                  <path d="M96,67 L105,69 L104,71 L96,70 Z"/>
+                  <!-- South America -->
+                  <path d="M101,81 L112,79 L126,84 L138,90 L146,96 L142,108 L136,116 L128,124 L119,134 L114,144 L110,145 L108,132 L107,114 L102,102 L99,92 Z"/>
+                  <!-- Europe & Scandinavia -->
+                  <path d="M170,54 L176,47 L182,42 L189,37 L193,26 L202,20 L211,22 L207,31 L215,32 L222,36 L220,44 L212,48 L204,50 L196,52 L192,48 L184,50 L177,54 Z"/>
+                  <!-- UK & Ireland -->
+                  <path d="M172,33 L178,32 L180,39 L174,40 Z"/>
+                  <!-- Iceland -->
+                  <path d="M157,24 L166,24 L165,27 L157,27 Z"/>
+                  <!-- Africa -->
+                  <path d="M164,58 L178,54 L192,56 L204,58 L212,60 L216,69 L224,78 L231,79 L226,89 L221,98 L219,108 L212,118 L204,124 L198,124 L193,112 L191,99 L187,90 L177,86 L168,85 L163,76 L162,67 Z"/>
+                  <!-- Madagascar -->
+                  <path d="M224,104 L229,104 L228,116 L223,115 Z"/>
+                  <!-- Asia (Arabia, India, Eurasia, SE Asia) -->
+                  <path d="M214,54 L225,52 L236,56 L241,66 L232,74 L223,76 L216,66 Z"/>
+                  <path d="M220,22 L252,18 L292,18 L328,22 L352,24 L350,32 L334,35 L322,42 L314,48 L306,56 L300,66 L290,70 L286,78 L280,76 L278,68 L268,68 L260,82 L254,82 L248,68 L238,62 L230,54 L218,50 L215,38 Z"/>
+                  <!-- Japan -->
+                  <path d="M312,47 L322,47 L324,54 L315,59 L311,55 Z"/>
+                  <!-- Indonesia / Maritime SE Asia -->
+                  <path d="M276,86 L286,93 L298,97 L312,97 L316,94 L302,92 L292,89 L282,84 Z"/>
+                  <path d="M313,92 L329,95 L331,100 L318,98 Z"/>
+                  <!-- Australia -->
+                  <path d="M294,112 L308,105 L322,103 L332,112 L334,124 L326,130 L316,126 L304,124 L294,122 Z"/>
+                  <!-- New Zealand -->
+                  <path d="M348,125 L356,128 L352,137 L346,135 Z"/>
+                  <!-- Antarctica -->
+                  <path d="M0,168 L52,164 L118,166 L186,162 L258,164 L322,166 L360,168 L360,180 L0,180 Z"/>
+                </g>
+                <!-- Live Solar Terminator (Night Shadow) & Sub-Solar Point -->
+                <path id="orbit-night-path" class="orbit-night" d=""/>
+                <circle id="orbit-sun-ring" class="orbit-sun-ring" cx="180" cy="90" r="4"/>
+                <circle id="orbit-sun-dot" class="orbit-sun-dot" cx="180" cy="90" r="1.7"/>
+                <!-- Sensor Visibility Footprint & Orbital Pass -->
+                <path id="orbit-footprint" class="orbit-footprint" d=""/>
+                <path id="orbit-track-past" class="orbit-path-past" d=""/>
+                <path id="orbit-track-next" class="orbit-path-next" d=""/>
+                <!-- Unit 11-Gamma Live Reticle -->
+                <g id="orbit-sat-group" transform="translate(180,90)">
+                  <line class="orbit-sat-cross" x1="-8" y1="0" x2="-4" y2="0"/>
+                  <line class="orbit-sat-cross" x1="4" y1="0" x2="8" y2="0"/>
+                  <line class="orbit-sat-cross" x1="0" y1="-8" x2="0" y2="-4"/>
+                  <line class="orbit-sat-cross" x1="0" y1="4" x2="0" y2="8"/>
+                  <circle class="orbit-sat-ring" cx="0" cy="0" r="5"/>
+                  <circle class="orbit-sat-dot" cx="0" cy="0" r="2.2"/>
+                </g>
+                <!-- Subtle latitude labels -->
+                <text class="orbit-label" x="3" y="28">60N</text>
+                <text class="orbit-label" x="3" y="88">0&deg;</text>
+                <text class="orbit-label" x="3" y="148">60S</text>
               </g>
-              <g class="orbit-land">
-                <path d="M18,16 L54,14 L76,20 L70,34 L56,42 L48,48 L42,42 L26,34 L16,24 Z"/>
-                <path d="M62,50 L82,53 L92,66 L82,84 L74,90 L68,78 L64,62 Z"/>
-                <path d="M126,18 L158,15 L170,22 L160,31 L142,33 L130,30 Z"/>
-                <path d="M132,35 L160,36 L172,50 L164,74 L152,82 L144,68 L134,54 Z"/>
-                <path d="M168,16 L236,16 L254,28 L242,44 L220,48 L200,44 L182,46 L170,34 Z"/>
-                <path d="M222,62 L248,60 L256,74 L244,82 L226,78 Z"/>
-              </g>
-              <path id="orbit-track-past" class="orbit-path-past" d=""/>
-              <path id="orbit-track-next" class="orbit-path-next" d=""/>
-              <circle id="orbit-sat-ring" class="orbit-sat-ring" cx="140" cy="50" r="5.5"/>
-              <circle id="orbit-sat-dot" class="orbit-sat-dot" cx="140" cy="50" r="2.6"/>
             </svg>
           </div>
           <div class="orbit-footer">
             <strong id="orbit-coords-readout">LAT -- · LON --</strong>
-            <span>INC 51.6&deg; · 92.8M</span>
+            <span>422 KM · 7.66 KM/S · 51.6&deg;</span>
           </div>
         </section>
 
@@ -7684,7 +8084,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       });
 
-      const VALID_THEMES = new Set(["phosphor", "amber", "slate", "manual"]);
+      const VALID_THEMES = new Set(["phosphor", "amber", "slate", "violet", "dark", "manual"]);
 
       function loadReaderPrefs() {
         try {
@@ -7732,11 +8132,15 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const sweepEl = document.getElementById("next-sweep-countdown");
         const subEl = document.getElementById("orbital-subpoint");
         const readoutEl = document.getElementById("orbit-coords-readout");
+        const phaseBadge = document.getElementById("orbit-phase-badge");
+        const nightEl = document.getElementById("orbit-night-path");
+        const sunDot = document.getElementById("orbit-sun-dot");
+        const sunRing = document.getElementById("orbit-sun-ring");
+        const footprintEl = document.getElementById("orbit-footprint");
         const pastEl = document.getElementById("orbit-track-past");
         const nextEl = document.getElementById("orbit-track-next");
-        const dotEl = document.getElementById("orbit-sat-dot");
-        const ringEl = document.getElementById("orbit-sat-ring");
-        if (!sweepEl && !subEl && !dotEl) return;
+        const satGroup = document.getElementById("orbit-sat-group");
+        if (!sweepEl && !subEl && !satGroup) return;
 
         const DEG = Math.PI / 180;
         const INC = 51.6;
@@ -7755,11 +8159,28 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           return { lat, lon };
         }
 
+        function solarSubpoint(ms) {
+          const d = new Date(ms);
+          const startOfYear = Date.UTC(d.getUTCFullYear(), 0, 1);
+          const dayOfYear = (ms - startOfYear) / 86400000 + 1;
+          const dec = -23.44 * Math.cos(((2 * Math.PI) / 365.24) * (dayOfYear + 10));
+          const utcHours = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+          let sunLon = (12 - utcHours) * 15;
+          while (sunLon > 180) sunLon -= 360;
+          while (sunLon < -180) sunLon += 360;
+          return { lat: dec, lon: sunLon };
+        }
+
+        function isSunlit(sat, sun) {
+          const sLat = sat.lat * DEG, sLon = sat.lon * DEG;
+          const uLat = sun.lat * DEG, uLon = sun.lon * DEG;
+          const cosAng = Math.sin(sLat) * Math.sin(uLat) + Math.cos(sLat) * Math.cos(uLat) * Math.cos(sLon - uLon);
+          // At 422 km altitude, orbital horizon dip is ~20 deg -> sunlit while cosAng > -0.34
+          return cosAng > -0.34;
+        }
+
         function toSvg(pt) {
-          return {
-            x: ((pt.lon + 180) / 360) * 280,
-            y: ((90 - pt.lat) / 180) * 100,
-          };
+          return { x: pt.lon + 180, y: 90 - pt.lat };
         }
 
         function buildTrackPath(startMs, endMs, steps) {
@@ -7768,9 +8189,43 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           for (let i = 0; i <= steps; i++) {
             const ms = startMs + ((endMs - startMs) * i) / steps;
             const pt = toSvg(subpointAt(ms));
-            const cmd = prevX === null || Math.abs(pt.x - prevX) > 120 ? "M" : "L";
+            const cmd = prevX === null || Math.abs(pt.x - prevX) > 150 ? "M" : "L";
             d += `${cmd}${pt.x.toFixed(1)},${pt.y.toFixed(1)} `;
             prevX = pt.x;
+          }
+          return d.trim();
+        }
+
+        function buildNightPath(sun) {
+          const tanDec = Math.tan((Math.abs(sun.lat) < 0.2 ? 0.2 : sun.lat) * DEG);
+          const pts = [];
+          for (let lon = -180; lon <= 180; lon += 5) {
+            const lat = Math.atan(-Math.cos((lon - sun.lon) * DEG) / tanDec) / DEG;
+            pts.push(`${(lon + 180).toFixed(1)},${(90 - lat).toFixed(1)}`);
+          }
+          const nightEdgeY = sun.lat >= 0 ? "180" : "0";
+          return `M0,${nightEdgeY} L${pts.join(" L")} L360,${nightEdgeY} Z`;
+        }
+
+        function buildFootprintPath(sat, radiusDeg) {
+          const lat1 = sat.lat * DEG;
+          const lon1 = sat.lon * DEG;
+          const ang = radiusDeg * DEG;
+          const raw = [];
+          for (let b = 0; b <= 36; b++) {
+            const brng = (b * 10) * DEG;
+            const lat2 = Math.asin(Math.sin(lat1) * Math.cos(ang) + Math.cos(lat1) * Math.sin(ang) * Math.cos(brng));
+            let lon2 = lon1 + Math.atan2(Math.sin(brng) * Math.sin(ang) * Math.cos(lat1), Math.cos(ang) - Math.sin(lat1) * Math.sin(lat2));
+            let lonDeg = lon2 / DEG;
+            while (lonDeg > 180) lonDeg -= 360;
+            while (lonDeg < -180) lonDeg += 360;
+            raw.push({ x: lonDeg + 180, y: 90 - lat2 / DEG });
+          }
+          let d = "";
+          for (let i = 0; i < raw.length; i++) {
+            const prev = i > 0 ? raw[i - 1] : null;
+            const cmd = !prev || Math.abs(raw[i].x - prev.x) > 150 ? "M" : "L";
+            d += `${cmd}${raw[i].x.toFixed(1)},${raw[i].y.toFixed(1)} `;
           }
           return d.trim();
         }
@@ -7793,27 +8248,45 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
 
         let lastTrackDraw = 0;
+        let lastSolarDraw = 0;
         function updateTelemetry() {
           const nowMs = Date.now();
           if (sweepEl) sweepEl.textContent = formatNextSweep(nowMs);
 
           const cur = subpointAt(nowMs);
+          const sun = solarSubpoint(nowMs);
+          const sunlit = isSunlit(cur, sun);
           const latStr = `${Math.abs(cur.lat).toFixed(1)}°${cur.lat >= 0 ? "N" : "S"}`;
           const lonStr = `${Math.abs(cur.lon).toFixed(1)}°${cur.lon >= 0 ? "E" : "W"}`;
           if (subEl) subEl.textContent = `${latStr} ${lonStr}`;
           if (readoutEl) readoutEl.textContent = `${latStr} · ${lonStr}`;
-
-          if (dotEl && ringEl) {
-            const xy = toSvg(cur);
-            dotEl.setAttribute("cx", xy.x.toFixed(1));
-            dotEl.setAttribute("cy", xy.y.toFixed(1));
-            ringEl.setAttribute("cx", xy.x.toFixed(1));
-            ringEl.setAttribute("cy", xy.y.toFixed(1));
+          if (phaseBadge) {
+            phaseBadge.textContent = sunlit ? "SUNLIT" : "ECLIPSE";
+            phaseBadge.classList.toggle("eclipse", !sunlit);
           }
-          if (pastEl && nextEl && nowMs - lastTrackDraw > 15000) {
+
+          if (satGroup) {
+            const xy = toSvg(cur);
+            satGroup.setAttribute("transform", `translate(${xy.x.toFixed(1)},${xy.y.toFixed(1)})`);
+          }
+          if (footprintEl) {
+            footprintEl.setAttribute("d", buildFootprintPath(cur, 20));
+          }
+          if (nightEl && nowMs - lastSolarDraw > 30000) {
+            lastSolarDraw = nowMs;
+            nightEl.setAttribute("d", buildNightPath(sun));
+            if (sunDot && sunRing) {
+              const sxy = toSvg(sun);
+              sunDot.setAttribute("cx", sxy.x.toFixed(1));
+              sunDot.setAttribute("cy", sxy.y.toFixed(1));
+              sunRing.setAttribute("cx", sxy.x.toFixed(1));
+              sunRing.setAttribute("cy", sxy.y.toFixed(1));
+            }
+          }
+          if (pastEl && nextEl && nowMs - lastTrackDraw > 10000) {
             lastTrackDraw = nowMs;
-            pastEl.setAttribute("d", buildTrackPath(nowMs - 45 * 60000, nowMs, 48));
-            nextEl.setAttribute("d", buildTrackPath(nowMs, nowMs + 45 * 60000, 48));
+            pastEl.setAttribute("d", buildTrackPath(nowMs - 45 * 60000, nowMs, 54));
+            nextEl.setAttribute("d", buildTrackPath(nowMs, nowMs + 80 * 60000, 84));
           }
         }
 
