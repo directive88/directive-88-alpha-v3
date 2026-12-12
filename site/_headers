@@ -18,6 +18,9 @@
 /feed.xml
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
+/rss
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
 /rss.html
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
