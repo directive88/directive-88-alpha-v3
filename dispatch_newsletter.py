@@ -279,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
     cf_account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     cf_db_id = os.environ.get("CLOUDFLARE_D1_DATABASE_ID", "").strip()
     cf_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    from_address = os.environ.get("EMAIL_FROM", DEFAULT_FROM).strip()
+    from_address = os.environ.get("EMAIL_FROM", "").strip() or DEFAULT_FROM
 
     missing = [
         name
@@ -311,6 +311,16 @@ def main(argv: list[str] | None = None) -> int:
         try:
             send_via_resend(resend_key, from_address, sub["email"], subject, html_body, text_body, unsub_url)
             sent_count += 1
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace").strip()
+            except Exception:
+                pass
+            print(
+                f"[WARN] Failed sending weekly dispatch to {sub['email']}: HTTP {exc.code} {err_body}",
+                file=sys.stderr,
+            )
         except (urllib.error.URLError, RuntimeError, OSError) as exc:
             print(f"[WARN] Failed sending weekly dispatch to {sub['email']}: {exc}", file=sys.stderr)
 
@@ -318,7 +328,8 @@ def main(argv: list[str] | None = None) -> int:
     if sent_count > 0:
         state["last_dispatched_email_week"] = last_generated_week or latest_log.get("id")
         save_json(STATE_PATH, state)
-    return 0
+        return 0
+    return 1
 
 
 if __name__ == "__main__":
