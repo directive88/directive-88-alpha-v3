@@ -156,6 +156,11 @@
       "timestamp": "2026-12-12T05:39:04Z",
       "summary": "According to The New York Times and The Straits Times, the administration of United States President Donald Trump has escalated pressure on Cuba's leadership to relinquish power and accept exile.",
       "full_text": "Headline: United States Escalates Pressure on Cuban Leadership to Accept Exile\n\nAccording to The New York Times and The Straits Times, the administration of United States President Donald Trump has escalated pressure on Cuba's leadership to relinquish power and accept exile. The campaign follows earlier signals from Washington hinting that the administration could seek to overthrow Havana's ruling communist party. However, The New York Times reported that the plan has encountered obstacles, with Cuban leaders doubting that the United States will carry out its threat to invade the island.\n\n[Inference] Washington is attempting to induce elite defections and a negotiated exit through coercive ultimatums rather than incurring the financial, logistical, and congressional costs of a military occupation. Havana's refusal to capitulate reflects a calculated bet that domestic war-powers constraints, budgetary limits, and competing overseas commitments prevent the White House from converting invasion rhetoric into sustained Kinetic force.\n\nVerified Signals:\n- The New York Times: https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports"
+    },
+    {
+      "timestamp": "2026-12-12T06:20:16Z",
+      "summary": "Channel News Asia reports that Japan has set a US$410 billion defence plan to bolster its kinetic readiness as the United States presses allies to increase military expenditure.",
+      "full_text": "Headline: Japan Sets US$410 Billion Defence Plan Under US Spending Pressure\n\nChannel News Asia reports that Japan has set a US$410 billion defence plan to bolster its kinetic readiness as the United States presses allies to increase military expenditure. The newly established spending target represents a 54 per cent increase from Tokyo's previous defence framework. However, the expanded budget allocation still falls short of the 3.5 per cent of gross domestic product threshold that Washington has asked its security partners to commit to defence.\n\n[Inference] Tokyo is expanding military procurement to retain US security guarantees and avoid retaliatory US tariffs or diplomatic concessions over alliance burden-sharing. At the same time, capping outlays below the 3.5 per cent GDP benchmark limits new government bond issuance, protecting Japan's sovereign debt yields and domestic budget priorities from unsustainable borrowing costs.\n\nVerified Signals:\n- Channel News Asia: https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676"
     }
   ],
   "recent_urls": [
@@ -227,7 +232,8 @@
     "https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump",
     "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/",
     "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
-    "https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports"
+    "https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports",
+    "https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
