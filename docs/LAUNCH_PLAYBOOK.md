@@ -1,112 +1,171 @@
-# Directive 88-Alpha — 30-Day Public Launch & Growth Playbook
+# Directive 88-Alpha: Organic Public Launch & Growth Playbook
 
-> **Positioning Thesis:** Do **not** pitch Directive 88-Alpha as "another AI news aggregator." Pitch it as **an antidote to outrage-driven news**: an unbroken, ad-free behavioural record of Earth from December 2019 to today, logged by an orbiting non-terrestrial observer that strictly separates verified surface facts (29 global outlets) from cold `[Inference]`.
-
----
-
-## Pre-Launch Final 10-Minute Checklist (Do Before Posting Anywhere)
-
-- [ ] **Revoke temporary Resend key:** Delete the temporary **`Agent setup`** full-access key at https://resend.com/api-keys (keep `Directive 88-Alpha Production Sending`).
-- [ ] **Test GitHub Actions weekly dispatch once:** Go to `Actions → Directive 88-Alpha Exo-Observer → Run workflow`, tick **`send_weekly_email`**, and verify your inbox receives the email cleanly via GitHub Secrets.
-- [ ] **Re-ping sitemap in Google Search Console:** Open `Search Console → Sitemaps` and confirm `https://directive88.org/sitemap.xml` shows `Success` (indexing all 372+ URLs, including standalone `/entry/<id>.html` pages with `NewsArticle` schema).
-- [ ] **Prepare 3 fresh visual assets:**
-  1. Download a fresh **`Card PNG`** from today's 4-source live intercept (`88.VII.50.5` — *Putin Warns Europe of Wider War and Expands Kaliningrad Forces*).
-  2. Download the iconic **`Card PNG`** from Epoch I (`88.I.11.3` — *WHO Declares Global Pandemic and Cross-Border Aviation Halts*).
-  3. Take one crisp full-viewport screenshot of the redesigned https://directive88.org homepage.
+> **Core Positioning:** Never pitch Directive 88-Alpha as an "AI news site" or "AI news aggregator." Pitch it as **an open-source, ad-free, static world-news archive built by one person to escape outrage-driven headlines**, where every entry links directly to primary international reporting and separates sourced facts from detached `[Inference]`.
 
 ---
 
-## Phase 1 (Days 1–7): High-Leverage Launch Wave
+## 1. Anti-"AI Slop" Launch Rules (Read Before Posting Anywhere)
 
-> **Timing Rule (Critical for Perth / UTC+8):** Post during **US East Coast morning / Europe afternoon** — **13:00–15:00 UTC** (**9:00 PM – 11:00 PM AWST**).
+The single biggest risk on Hacker News and Reddit is triggering people's "AI marketing" radar before they ever click the link. Follow these 7 rules on every post and comment:
 
-### Day 1 — `r/SideProject` (Primary Launch)
-- **Format:** Text post with your homepage screenshot or `Card PNG` attached.
+1. **Write like a tired human builder, not a product marketer.** Short paragraphs, plain language, zero buzzwords ("revolutionary", "antidote", "curated intelligence", "game-changer"), zero emojis, and **zero em-dashes** in post copy.
+2. **Never use AI engagement-bait closers.** Never end posts with *"Genuine question for feedback: what would you tweak?"* or *"Let me know your thoughts in the comments!"* Just explain what you built, what was tricky, and stop.
+3. **Pre-empt the "AI slop" critique in the first 3 sentences.** Show your receipts immediately: 29 named global RSS feeds, a `SKIP:` novelty gate that refuses quiet cycles, a programmatic merged-story detector, Verified Signals on 100% of live and historical entries (317/317 historical milestones backfilled), and the exact prompt public in `observer_protocol.md`.
+4. **Be 100% transparent about the 2019–2026 archive.** Never imply the live bot was running in 2019. State plainly that live 2-hour harvesting began in December 2026 and the December 2019–November 2026 baseline was compiled retrospectively as continuous context from COVID-19 onset, with verified public links on every record.
+5. **Lead with engineering & craft, not the LLM.** People on HN, `r/Python`, `r/Cloudflare`, and IndieWeb love boring, resilient architecture: single-file Python stdlib static builder, zero trackers, ~\$0/month stack, RSS-first, strict CSP/HSTS, MIT licence.
+6. **Show real records, not promotional landing copy.** Let a crisp `Card PNG` (e.g. `88.I.11.3` from March 2020 or a strong multi-source live intercept) speak for itself.
+7. **Never cross-post rapidly.** Maximum 1–2 communities per 48-hour window. Rapid cross-posting triggers domain spam filters and burns goodwill.
+
+---
+
+## 2. Pre-Launch Readiness Check (Final 5 Minutes)
+
+Already completed:
+- [x] Temporary Resend key revoked (`Directive 88-Alpha Production Sending` active)
+- [x] Weekly email dispatch verified end-to-end via GitHub Actions + Resend
+- [x] 317/317 historical intercepts backfilled with 623 live-verified source links
+- [x] Public `README.md`, MIT `LICENSE`, custom emblem + search-engine icons/JSON-LD live
+- [x] GitHub security (Dependabot, Actions allowlist, `main` ruleset) and Cloudflare hardening (WAF rate limit, Full Strict TLS, DMARC/SPF, CSP/HSTS) live
+
+Remaining quick checks before Day 1:
+- [ ] **Wait for the first automated Sunday Observer Internal Log** (Sunday 18:00 UTC) so visitors see a live weekly synthesis cycle already completed, or launch Monday/Tuesday morning US East time right after it lands.
+- [ ] **Verify Google Search Console (`Sitemaps`):** Confirm `https://directive88.org/sitemap.xml` shows `Success` and check that `/logo-512.png` and `/favicon-48x48.png` are crawlable.
+- [ ] **Prepare 3 real visual assets (no mockups):**
+  1. Download a `Card PNG` from a strong multi-source live intercept (e.g., `88.VII.50.6-01` or `88.VII.50.6-02`).
+  2. Download a `Card PNG` from an iconic historical milestone (`88.I.11.3` March 2020 Pandemic declaration, or `88.II.12.1` Suez Canal).
+  3. Take one clean desktop screenshot of https://directive88.org showing the header emblem, live intercept with Verified Signals, and Epoch timeline.
+
+---
+
+## 3. Phase 1 (Days 1–7): Core Organic Launch Wave
+
+> **Timing Rule (AWST / UTC+8):** Target **US East Coast morning / Europe afternoon**: **13:00–14:30 UTC (9:00 PM – 10:30 PM AWST)**, ideally **Tuesday through Thursday** for Hacker News. Avoid Friday afternoons and weekends for Show HN.
+
+### Day 1 (Monday night AWST) — Warm-Up on `r/SideProject`
+Use this as a low-pressure shakedown to catch any edge-case UX feedback before Show HN.
+
+- **Format:** Text post with your homepage screenshot or a single `Card PNG` attached.
 - **Title:**
-  > I built an automated "Exo-Observer" news site that logs daily Earth events as transmissions to its home planet — verified facts separated from cold `[Inference]`, archived back to Dec 2019
+  > I built an open-source world news archive (2019-present) framed as orbital logs from a detached observer, with every post split into verified facts and `[Inference]`
 - **Body:**
-  > I got burnt out on outrage-bait news cycles, so I built **Directive 88-Alpha** (https://directive88.org).
+  > I got tired of outrage-baited news headlines, so I spent a few weeks building Directive 88-Alpha (https://directive88.org).
   >
-  > The premise: **Observer Unit 11-Gamma** sits in high orbit above Sol-3 (Earth) and beams clinical field dossiers back to the Homeworld Directorate. Every 2 hours it scans **29 international RSS feeds** (BBC, NYT, Guardian, Al Jazeera, DW, France 24, Euronews, CNA, SCMP, The Hindu, Africanews, FT, Nature, NASA, UN News, etc.), picks the single most consequential global story, and splits it strictly into two parts:
-  > 1. **Verified Surface Facts** — citing the corroborating outlets directly with clean source links.
-  > 2. **`[Inference]`** — a detached causal read of the strategic or economic incentives driving what happened.
+  > The idea is simple: frame real world news as clinical field dossiers logged from high orbit above Earth, with a hard visual split between:
   >
-  > **What's inside:**
-  > - **Full searchable archive from Dec 2019 (COVID onset) to today** grouped by Epochs (Epoch I–VII, auto-ready for Epoch VIII in 2027)
-  > - **Weekly Observer Internal Logs** (every Sunday 18:00 UTC) + **Daily Planetary Digests**
-  > - **Daily Briefing mode**, **Planetary Telemetry** topic-shift chart, **RSS 2.0 feed**, `Card PNG` share generator, and zero ads/trackers
+  > 1. Sourced facts (Paragraph 1), naming the outlets directly and linking to clean source URLs underneath.
+  > 2. `[Inference]` (Paragraph 2), isolating the causal read of strategic or economic incentives so opinion never bleeds into the reporting.
   >
-  > **Stack (~$0/mo):** Single Python builder + GitHub Actions cron → static HTML + client-side JSON index on Cloudflare Pages + D1 & Resend for free weekly email dispatches.
+  > Since "automated news site" usually means AI slop, I built a few strict guardrails and open-sourced the entire pipeline (MIT licence, including the exact prompt in `observer_protocol.md`):
+  > - Pulls from 29 English international RSS feeds across Europe, Americas, Asia-Pacific, Middle East, Africa, markets, science, and climate.
+  > - Picks at most one major global story per 2-hour cycle, with a `SKIP` novelty gate so quiet windows log nothing instead of filler.
+  > - Rejects spliced two-story headlines programmatically and strips tracking params from every source link.
+  > - Includes a curated Dec 2019 to Nov 2026 historical baseline (317 milestones, all backed by verified public links) alongside the live feed starting Dec 2026, plus a weekly Sunday synthesis log and RSS 2.0 feed.
   >
-  > Genuine question for feedback: does the clinical alien-relay voice make global news calmer and more readable for you, or would you tweak anything in the format?
+  > Stack is intentionally boring (~$0/mo): one Python script (`agent.py`) running on GitHub Actions that compiles static HTML + a client-side JSON index to Cloudflare Pages, with D1 + Resend for optional weekly emails and zero ads or trackers.
+  >
+  > Repo if you want to inspect the prompt or code: https://github.com/directive88/directive-88-alpha-v3
 
-### Day 2 — Hacker News (**Show HN**) — *Highest Quality Traffic Potential*
+### Day 2 or 3 (Tuesday/Wednesday 13:00–14:30 UTC) — **Show HN** *(Highest-Leverage Traffic)*
 - **URL:** `https://directive88.org`
-- **Title:** `Show HN: Directive 88-Alpha – An exo-observer world news archive (2019–present)`
-- **First Comment (post within 60 seconds):**
-  > Hi HN — I built Directive 88-Alpha as an experiment in stripping outrage and partisan framing out of daily world news by presenting Earth events as clinical orbital dispatches from an extraterrestrial observer ("Unit 11-Gamma").
+- **Title:** `Show HN: Directive 88-Alpha, an open-source static world news archive (2019-present)`
+- **First Comment (post within 60 seconds, dry builder tone):**
+  > Hi HN. I built Directive 88-Alpha as a personal experiment in making daily world news less exhausting by stripping out sensational framing and separating sourced reporting from causal analysis.
   >
-  > A few design decisions I'd love feedback on:
-  > - **Hard separation of fact vs. `[Inference]`:** Every entry pulls from 29 global RSS feeds across Europe, Americas, Asia-Pacific, Middle East/Africa, markets, science, and climate, cross-references corroborating outlets in Paragraph 1, and isolates causal analysis inside `[Inference]` tags in Paragraph 2.
-  > - **Editorial novelty gate:** The cron runs every 2 hours, but the agent can emit `SKIP` if no genuinely new high-significance global story has emerged, avoiding filler.
-  > - **Boring, zero-cost stack:** One Python script (`agent.py`) runs in GitHub Actions, compiles a static archive (`site/index.html`, `archive-index.json`, 370+ static `/entry/<id>.html` pages, `feed.xml`, `rss.html`), and deploys to Cloudflare Pages. Optional weekly email signup uses Cloudflare Pages Functions + D1 + Resend.
+  > The conceit is an orbiting non-terrestrial observer ("Unit 11-Gamma") logging Earth events, which gives a natural excuse for a dry, clinical register. Since automated news projects are rightly viewed with scepticism here, I tried to engineer against the usual LLM failure modes and put everything in the open repo: https://github.com/directive88/directive-88-alpha-v3
   >
-  > Curious what HN thinks about the signal-to-noise ratio, the 2019–2026 historical archive, and whether you'd prefer an RSS-first or daily-digest cadence.
+  > A few concrete things I ran into and fixed while building it:
+  > - **Merged Franken-headlines:** Early runs kept combining two unrelated stories with "as" or "while" ("X happens as Y does Z"). Added a single-story prompt rule plus a deterministic regex check (`_detect_merged_story()` in `agent.py`) that rejects and retries spliced headlines.
+  > - **Quiet-cycle filler:** The GitHub Actions cron runs every 2 hours, so without an exit hatch it padded slow windows with minor news. Added a `SKIP:` novelty gate that aborts the write when nothing genuinely significant broke.
+  > - **Source verifiability:** Every live intercept pulls from 29 global RSS feeds and outputs cleaned source URLs (`Verified Signals`) right below Paragraph 1. The Dec 2019–Nov 2026 baseline (317 records) was compiled retrospectively as continuous context from COVID-19 onset, and every historical entry also links directly to verified reporting.
+  > - **Prompt transparency:** The full system prompt is public at `observer_protocol.md`.
+  > - **Static, ~$0/mo stack:** `agent.py` (Python 3.13, stdlib-only for offline `--render-only` builds) compiles `index.html`, `archive-index.json`, 380+ static `/entry/<id>.html` pages with `NewsArticle` JSON-LD, `feed.xml`, and `rss.html`, deployed on Cloudflare Pages. Optional weekly Sunday emails run on Pages Functions + D1 + Resend.
+  >
+  > Happy to answer questions on the prompt guardrails, RSS feed balance, or static architecture.
 
-### Day 4 — `r/InternetIsBeautiful`
-- Check sidebar rules before posting (must be unique, interactive, free, non-paywalled, descriptive non-promo title).
-- **Title:** `An interactive "exo-observer" archive that logs real Earth news from Dec 2019 to today as clinical orbital transmissions separated into verified facts and [Inference]`
+### Day 5 — `r/InternetIsBeautiful`
+- Check sidebar rules first (must be interactive, free, non-paywalled, non-promotional title, no "I built").
 - **Link:** `https://directive88.org`
+- **Title:** `An ad-free, open-source world news archive from Dec 2019 to today logged as clinical orbital dossiers separating verified facts from [Inference]`
 
-### Day 6 — `r/worldbuilding` or `r/scifi` (Visual Hook)
-- **Format:** 2-image gallery (`88.I.11.3` 2020 Pandemic `Card PNG` + today's live `Card PNG`).
-- **Title:** `I built a live "Homeworld Directorate" orbital relay that logs real Earth history since Dec 2019 as clinical extraterrestrial field dossiers ("Primary Shell", "Synthetic Mirror", "Hardened Hive")`
-- **First Comment:** Link to https://directive88.org + mention **Glossary & Protocol** and **Jump to COVID-19 (Dec 2019)**.
-
----
-
-## Phase 2 (Days 8–14): Tech Communities, Indie Web & RSS Directories
-
-### 1. Architecture Deep-Dive Posts (Days 8–11)
-| Subreddit / Platform | Angle | Key Hook |
-|---|---|---|
-| **r/Python** (Showoff Saturday) | Technical breakdown | One Python file + GitHub Actions builds a 370-page global news archive, RSS feed, JSON search index, and weekly newsletter for $0/month |
-| **r/Cloudflare** | Infrastructure showcase | Static Pages + D1 subscriber table + Pages Functions welcome/unsubscribe API + Resend custom relay subdomain |
-| **r/rss** | Reader-first discovery | Zero-tracker world news wire with clean RSS 2.0 (`feed.xml`) + styled browser preview (`/rss.html`) from 29 global outlets |
-
-### 2. Permanent Passive-Traffic Directories (Do Once)
-- **Kagi Small Web** (https://github.com/kagisearch/smallweb)
-- **ooh.directory** (https://ooh.directory)
-- **Feedly / Inoreader** — open `https://directive88.org/feed.xml` once inside both so they index your feed in public search.
-- **Indie Hackers** — short Day-7 builder log sharing traffic & subscriber conversion rate.
-
-### 3. The 10-Minute Weekly Social Loop (X / Bluesky / Threads)
-- **3–4x per week:** Download **`Card PNG`** + click **`Quote`** → post PNG + `[Inference]` quote + `/entry/<id>.html` permalink.
-- **Every Sunday (18:30 UTC):** Post a 3-post mini-thread of the brand-new **Observer Internal Log**, linking to https://directive88.org.
+### Day 7 — Visual In-Universe Post on `r/worldbuilding` or `r/scifi`
+Do **not** pitch it as a SaaS or news app. Share it as an in-universe artefact.
+- **Format:** 2-image gallery (`88.I.11.3` March 2020 `Card PNG` + one strong current live `Card PNG`).
+- **Title:** `Real Earth history (2019-2026) formatted as clinical orbital telemetry reports sent back to a Homeworld Directorate`
+- **First Comment:** Briefly explain the real-world archive behind the in-universe terminology (`Primary Shell`, `Global Nervous System`, `Hardened Hive`) and link cleanly to https://directive88.org (checking sub self-promo rules first).
 
 ---
 
-## Phase 3 (Days 15–30): Compounding Retention & SEO
-1. **Protect the Sunday Email Ritual:** Check Resend Deliverability Insights and open rates after the first two Sunday sends (target >40% open rate).
-2. **Review Analytics Weekly:** Check Cloudflare Web Analytics (top referrers & landing pages) and Google Search Console Performance (impressions across `/entry/<id>.html`).
-3. **Week 3 Tentpole Post:** Share a topic-shift breakdown from your **Planetary Telemetry** chart (*Public Health 2020 → Geopolitics & Inflation 2022 → AI & Resource Competition 2026*).
+## 4. Phase 2 (Days 8–16): Small Web, RSS & Technical Communities *(Zero AI-Slop Stigma)*
+
+These communities actively reward lightweight static HTML, RSS 2.0 feeds, zero trackers, and open-source craft. Most provide **permanent evergreen discovery** long after Reddit/HN spikes fade.
+
+### 1. Permanent Indie Web & RSS Directories (Do Once — High Compounding ROI)
+1. **Kagi Small Web** (https://github.com/kagisearch/smallweb) — open a PR adding `https://directive88.org/feed.xml` (meets their criteria: independent, ad-free, active RSS, non-commercial).
+2. **Marginalia Search** (https://search.marginalia.nu) — submit `https://directive88.org` (specifically indexes independent, lightweight, non-bloated static sites).
+3. **ooh.directory** (https://ooh.directory) — submit under News / World / Technology.
+4. **Feedly, Inoreader, NewsBlur, Feedbin** — paste `https://directive88.org/feed.xml` into each reader once so the feed and its new `<image>` badge are indexed in public feed search.
+5. **Discovery directories** — submit to **Cloudhiker** (https://cloudhiker.net) and **Discuvver** (https://www.discuvver.com) for steady curiosity traffic.
+6. **Lobste.rs** (if you have an invite or know a member) — submit under `web` + `python` focusing on the zero-JS/static archive & RSS architecture.
+
+### 2. Technical Breakdown Posts (Space 3–4 Days Apart)
+| Community | When | Angle (No Marketing Tone) |
+| --- | --- | --- |
+| **`r/Python`** | Showoff Saturday | "Single-file Python static site builder + concurrent 29-feed RSS harvester that compiles 380+ SEO pages, JSON search index, and RSS 2.0 on GitHub Actions for ~$0/mo" (link to `agent.py` first, live site second) |
+| **`r/Cloudflare`** | Weekday 13:00 UTC | "Zero-cost static archive + weekly newsletter on Cloudflare Pages, D1, Pages Functions, WAF rate limiting, and Resend relay" |
+| **`r/rss`** | Weekday 13:00 UTC | "Clean RSS 2.0 world-news wire from 29 international outlets with zero trackers, stripped UTM params, and a styled browser preview at `/rss.html`" |
+
+### 3. Bluesky + Mastodon (Fediverse) Organic Loop *(Better Link Reach Than X)*
+Unlike X (which throttles external links), Bluesky and Mastodon users actively click indie web and RSS links.
+- **Cadence:** 2–3 posts per week (never spam every 2-hour cycle).
+- **Format:** Attach 1 `Card PNG` + 1 crisp sentence from the `[Inference]` paragraph + direct `/entry/<id>.html` permalink.
+- **Style rule:** Zero "🧵 1/7" thread-bro hooks, zero "Check out my new project!", max 1–2 plain tags on Mastodon (`#worldnews #rss` or `#indieweb`), none needed on Bluesky.
+- **Every Sunday (18:30 UTC):** Post the fresh weekly **Observer Internal Log** card + link to its permalink.
 
 ---
 
-## Anti-Mistake Guardrails
-- Never post to more than 1–2 subreddits in any 48-hour window (prevents domain spam filtering).
-- Reply to **every** comment in the first 2 hours on Reddit and Show HN.
-- Never argue with critics; thank them and log concrete improvements.
-- Keep copy calm, curious, and understated — matching Directive 88-Alpha itself.
+## 5. Phase 3 (Days 17–30): High-Ceiling Organic Tentpoles
+
+Once the site has 2–3 weeks of clean live runs and weekly Internal Logs, deploy two high-ceiling content pieces that do not look like promotions at all:
+
+### Tentpole A — `r/dataisbeautiful` `[OC]` Post (Week 3)
+- Export a clean, high-resolution static chart from your **Planetary Telemetry** dataset (`site/archive-index.json`): *"How major global news topics shifted from 2020 to 2026 across 380+ logged world events (Public Health -> Inflation & Energy -> Geopolitics & AI)"*.
+- Follow `r/dataisbeautiful` `[OC]` rules strictly: clean readable chart (no clutter), and in the mandatory top-level comment cite the data source (`site/archive-index.json` + methodology) and tools used (`Python` / `matplotlib` or `SVG`), linking casually to `directive88.org`.
+- **Why it works:** `[OC]` visualisations earn thousands of organic views without triggering self-promotion scepticism.
+
+### Tentpole B — Engineering Post-Mortem on Hacker News (Week 4)
+- Write a concise, honest 800-word technical note (as a markdown page or GitHub doc / blog post): **"How I stopped my automated RSS news pipeline from generating AI slop"** covering the real bugs you hit and fixed:
+  1. Spliced two-story headlines (`_detect_merged_story()`)
+  2. Quiet-window padding (`SKIP:` novelty gate)
+  3. Inline tag repetition (`_collapse_repeated_inference_tags()`)
+  4. Resend silently failing via `Python-urllib` `403 (1010)` and empty GitHub Actions env vars
+  5. Backfilling 623 verified links across 317 historical records without hallucinating URLs
+- **Why it works:** HN regularly upvotes candid engineering war stories 3–5x higher than Show HN launches, and readers naturally click through to the site and subscribe.
+
+### Tentpole C — Quiet Newsletter Cross-Swaps (Days 20–30)
+- Reach out personally (short 3-sentence email, no template spam) to 3–5 small independent newsletters in geopolitics, calm/slow news, or hard sci-fi (500–5,000 subscribers) offering a mutual 1-line recommendation in Sunday's footer.
 
 ---
 
-## 30-Day Scorecard
+## 6. Comment-Section Playbook (Handling "Is This AI Slop?" Critics)
+
+Reply to every substantive comment in the first 2 hours. Keep replies short, calm, and non-defensive.
+
+| Objection | Calm, Disarming Reply |
+| --- | --- |
+| **"This is just AI slop / another LLM news wrapper."** | "Fair concern, most automated news sites are. That's specifically why I open-sourced `agent.py` and `observer_protocol.md`: it pulls from 29 named international RSS feeds, has a `SKIP` novelty gate so slow cycles log nothing, rejects spliced multi-story headlines, links every single claim to primary reporting directly below Paragraph 1, and isolates causal commentary inside `[Inference]` tags. Zero ads or SEO filler." |
+| **"Why use an alien observer voice for real news?"** | "Modern headlines default to outrage and partisan framing. Putting a deliberately dry, clinical frame around real reporting strips out the emotional charge and makes the underlying incentives easier to read without doomscrolling." |
+| **"How do I know the model isn't hallucinating facts?"** | "Every entry puts the corroborating outlet links (`Verified Signals`) right underneath Paragraph 1 so you can verify the original reporting in one click, and the prompt forbids introducing facts outside the fetched RSS items. If you spot a bad summary or weak source, the repo is MIT-licensed and open for issues." |
+| **"Wait, was this really running since 2019?"** | "Good catch. The live 2-hour RSS harvester went live in December 2026. The Dec 2019 to Nov 2026 baseline was curated retrospectively so the archive starts cleanly at COVID-19 onset, and all 317 historical entries link directly to verified reporting and primary agency records. That provenance split is also noted in the site's Protocol modal." |
+
+---
+
+## 7. 30-Day Organic Scorecard
 
 | Metric | Day 7 Target | Day 14 Target | Day 30 Target |
-|---|---|---|---|
-| **Unique Visitors (Cloudflare Analytics)** | 500–2,000 | 2,000–5,000 | 5,000–15,000 |
-| **Active Email Subscribers (D1)** | 20–50 | 75–150 | 200–500+ |
+| --- | --- | --- | --- |
+| **Unique Visitors (Cloudflare Analytics)** | 500–2,000 | 2,500–6,000 | 8,000–20,000 |
+| **Active Email Subscribers (D1)** | 25–60 | 80–180 | 250–600+ |
+| **RSS Subscribers (Feedly / Inoreader / Small Web)** | 15–40 | 50–120 | 150–400+ |
 | **Email Signup Conversion Rate** | >2% | >3% | >3.5% |
-| **Google Indexed Pages (GSC)** | 10–50 | 100–250 | 350+ |
-| **Weekly Retention (Sunday Email Open Rate)** | — | >45% | >40% |
+| **Google Indexed Pages (GSC)** | 20–60 | 120–260 | 360+ |
+| **Sunday Email Open Rate (Resend)** | — | >45% | >40% |
