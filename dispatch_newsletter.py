@@ -152,8 +152,11 @@ def render_email_bodies(
 <html lang="en-AU">
 <body style="margin:0;padding:24px;background:#070b0a;color:#d7e7e0;font-family:Consolas,'Courier New',monospace;line-height:1.65;">
   <div style="max-width:620px;margin:0 auto;background:#0c1412;border:1px solid #2e6052;border-top:3px solid #f2c14e;padding:24px;">
-    <div style="font-size:11px;letter-spacing:0.1em;color:#f2c14e;text-transform:uppercase;margin-bottom:6px;font-weight:700;">
-      DIRECTIVE 88-ALPHA // WEEKLY OBSERVER INTERNAL LOG
+    <div style="margin-bottom:10px;">
+      <img src="{SITE_URL}/favicon-96x96.png" alt="Directive 88-Alpha" width="28" height="28" style="display:inline-block;vertical-align:middle;border-radius:5px;border:1px solid #2e6052;margin-right:8px;">
+      <span style="display:inline-block;vertical-align:middle;font-size:11px;letter-spacing:0.1em;color:#f2c14e;text-transform:uppercase;font-weight:700;">
+        DIRECTIVE 88-ALPHA // WEEKLY OBSERVER INTERNAL LOG
+      </span>
     </div>
     <div style="font-size:12px;color:#84a498;margin-bottom:14px;">
       [{html.escape(log_id)}] · Status: {html.escape(log_status)} · {html.escape(log_range)}
@@ -171,7 +174,7 @@ def render_email_bodies(
     {intercepts_section_html}
     <hr style="border:none;border-top:1px solid #1e3a32;margin:22px 0 14px;">
     <p style="margin:0;font-size:11px;color:#84a498;">
-      Observer Unit 11-Gamma // Sol-3 High Orbit ·
+      &copy; 2026 Directive 88-Alpha // Observer Unit 11-Gamma ·
       <a href="{SITE_URL}/rss.html" style="color:#5fd7e6;">RSS 2.0 Feed</a> ·
       <a href="{html.escape(unsubscribe_url, quote=True)}" style="color:#84a498;">Unsubscribe</a>
     </p>
@@ -276,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
     cf_account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     cf_db_id = os.environ.get("CLOUDFLARE_D1_DATABASE_ID", "").strip()
     cf_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    from_address = os.environ.get("EMAIL_FROM", DEFAULT_FROM).strip()
+    from_address = os.environ.get("EMAIL_FROM", "").strip() or DEFAULT_FROM
 
     missing = [
         name
@@ -308,6 +311,16 @@ def main(argv: list[str] | None = None) -> int:
         try:
             send_via_resend(resend_key, from_address, sub["email"], subject, html_body, text_body, unsub_url)
             sent_count += 1
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace").strip()
+            except Exception:
+                pass
+            print(
+                f"[WARN] Failed sending weekly dispatch to {sub['email']}: HTTP {exc.code} {err_body}",
+                file=sys.stderr,
+            )
         except (urllib.error.URLError, RuntimeError, OSError) as exc:
             print(f"[WARN] Failed sending weekly dispatch to {sub['email']}: {exc}", file=sys.stderr)
 
@@ -315,7 +328,8 @@ def main(argv: list[str] | None = None) -> int:
     if sent_count > 0:
         state["last_dispatched_email_week"] = last_generated_week or latest_log.get("id")
         save_json(STATE_PATH, state)
-    return 0
+        return 0
+    return 1
 
 
 if __name__ == "__main__":

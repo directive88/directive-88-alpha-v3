@@ -14,7 +14,12 @@
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/rss.html">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
     :root {
       --bg: #070b0a;
@@ -136,12 +141,28 @@
       border-color: var(--cyan);
     }
 
+    .station-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.38rem;
+    }
+
+    .station-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(69, 230, 168, 0.14);
+    }
+
     .station-title {
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #f0faf6;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0;
     }
 
     .station-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.15rem; }
@@ -391,7 +412,10 @@
           <a href="./index.html" class="util-btn">Return to Full Archive</a>
         </div>
       </div>
-      <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
+      <div class="station-brand-row">
+        <img src="./favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
+        <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
+      </div>
       <p class="station-subtitle">Subscribe in any RSS reader app (Feedly, Inoreader, NetNewsWire, Reeder) to receive automated world-news intercepts every two hours plus weekly Observer Internal Logs.</p>
       <div class="rss-subscribe-box">
         <div class="rss-url-row">
@@ -404,7 +428,7 @@
             <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdirective88.org%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Feedly</a>
             <a href="https://www.inoreader.com/feed/https%3A%2F%2Fdirective88.org%2Ffeed.xml" class="util-btn" target="_blank" rel="noopener noreferrer">Open in Inoreader</a>
           </div>
-          <span>Last Sync: 2026-12-12 · 06:20 UTC</span>
+          <span>Last Sync: 2026-12-12 · 06:22 UTC</span>
         </div>
       </div>
     </header>
@@ -464,7 +488,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.6-01.html">US Senate Passes Funding Bill to Avert Government Shutdown</a></h2>
         <div class="card-body">
           <p class="intercept-para">The United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shutdown, as reported by BBC World, South China Morning Post, and Japan Times. The bipartisan stopgap package funds most federal agencies through March 19, allowing legislative bodies to defer major budgetary battles into the new calendar year.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Lawmakers rely on continuing resolutions because polarized partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Lawmakers rely on continuing resolutions because polarised partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.</p>
           <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cwj0538ngd21o" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cwj0538ngd21o</a></li><li><span class="sig-outlet">South China Morning Post</span>: <a href="https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump" target="_blank" rel="noopener noreferrer">scmp.com/news/world/united-states-canada/article/3377812/us-senat...</a></li><li><span class="sig-outlet">Japan Times</span>: <a href="https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/" target="_blank" rel="noopener noreferrer">japantimes.co.jp/news/2026/12/12/world/politics/us-congress-fundi...</a></li></ul></div>
         </div>
         <div class="card-tags"><a class="topic-badge" href="./?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="./?topic=Economy%20%26%20Markets">Economy &amp; Markets</a></div>
@@ -590,7 +614,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.5-04.html">Openai Establishes First Subsidiary Within Mainland China Borders</a></h2>
         <div class="card-body">
           <p class="intercept-para">OpenAI has officially established its first corporate subsidiary within mainland China, according to reporting from Channel News Asia. The expansion into the region marks a significant strategic pivot for the artificial intelligence developer, allowing local operations to engage directly with mainland enterprise ecosystems and regulatory bodies. The move unfolds amid broader global tech realignments, as major software architects navigate complex geopolitical trade barriers and restrictive semiconductor export controls imposed by Western governments.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The deployment of a local entity allows the enterprise to bypass indirect distribution friction and cultivate direct vendor relationships within the massive domestic market. This institutional maneuver secures revenue streams and protects market share against domestic algorithmic competitors operating under strict sovereign compliance frameworks.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The deployment of a local entity allows the enterprise to bypass indirect distribution friction and cultivate direct vendor relationships within the massive domestic market. This institutional manoeuvre secures revenue streams and protects market share against domestic algorithmic competitors operating under strict sovereign compliance frameworks.</p>
           <div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/business/openai-sets-up-first-mainland-china-subsidiary-6710161" target="_blank" rel="noopener noreferrer">channelnewsasia.com/business/openai-sets-up-first-mainland-china...</a></li></ul></div>
         </div>
         <div class="card-tags"><a class="topic-badge" href="./?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a><a class="topic-badge" href="./?topic=Economy%20%26%20Markets">Economy &amp; Markets</a><a class="topic-badge" href="./?topic=AI%20%26%20Tech">AI &amp; Tech</a><a class="card-tag" href="./?tag=Agentic%20Delegate"># Agentic Delegate</a></div>
@@ -1318,8 +1342,8 @@
     </section>
 
     <footer class="station-footer">
-      <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="./index.html">Browse Full Interactive Archive (2019–Present)</a> · <a href="./feed.xml">Raw XML</a></span>
+      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span><a href="./index.html">Browse Full Interactive Archive (2019–Present)</a> · <a href="./feed.xml">Raw XML</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
     </footer>
   </main>
 

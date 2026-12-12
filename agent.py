@@ -270,6 +270,235 @@ def _collapse_repeated_inference_tags(text: str) -> str:
     return "".join(out)
 
 
+_AU_WORD_MAP: tuple[tuple[str, str, bool], ...] = (
+    # (us_pattern, au_replacement, lowercase_only)
+    ("analyze", "analyse", False),
+    ("analyzed", "analysed", False),
+    ("analyzes", "analyses", False),
+    ("analyzing", "analysing", False),
+    ("polarize", "polarise", False),
+    ("polarized", "polarised", False),
+    ("polarizes", "polarises", False),
+    ("polarizing", "polarising", False),
+    ("polarization", "polarisation", False),
+    ("stabilize", "stabilise", False),
+    ("stabilized", "stabilised", False),
+    ("stabilizes", "stabilises", False),
+    ("stabilizing", "stabilising", False),
+    ("stabilization", "stabilisation", False),
+    ("destabilize", "destabilise", False),
+    ("destabilized", "destabilised", False),
+    ("destabilizes", "destabilises", False),
+    ("destabilizing", "destabilising", False),
+    ("destabilization", "destabilisation", False),
+    ("prioritize", "prioritise", False),
+    ("prioritized", "prioritised", False),
+    ("prioritizes", "prioritises", False),
+    ("prioritizing", "prioritising", False),
+    ("prioritization", "prioritisation", False),
+    ("synthesize", "synthesise", False),
+    ("synthesized", "synthesised", False),
+    ("synthesizes", "synthesises", False),
+    ("synthesizing", "synthesising", False),
+    ("modernize", "modernise", False),
+    ("modernized", "modernised", False),
+    ("modernizes", "modernises", False),
+    ("modernizing", "modernising", False),
+    ("modernization", "modernisation", False),
+    ("militarize", "militarise", False),
+    ("militarized", "militarised", False),
+    ("militarizes", "militarises", False),
+    ("militarizing", "militarising", False),
+    ("militarization", "militarisation", False),
+    ("mobilize", "mobilise", False),
+    ("mobilized", "mobilised", False),
+    ("mobilizes", "mobilises", False),
+    ("mobilizing", "mobilising", False),
+    ("mobilization", "mobilisation", False),
+    ("weaponize", "weaponise", False),
+    ("weaponized", "weaponised", False),
+    ("weaponizes", "weaponises", False),
+    ("weaponizing", "weaponising", False),
+    ("weaponization", "weaponisation", False),
+    ("centralize", "centralise", False),
+    ("centralized", "centralised", False),
+    ("centralizing", "centralising", False),
+    ("centralization", "centralisation", False),
+    ("decentralize", "decentralise", False),
+    ("decentralized", "decentralised", False),
+    ("decentralizing", "decentralising", False),
+    ("decentralization", "decentralisation", False),
+    ("subsidize", "subsidise", False),
+    ("subsidized", "subsidised", False),
+    ("subsidizes", "subsidises", False),
+    ("subsidizing", "subsidising", False),
+    ("utilize", "utilise", False),
+    ("utilized", "utilised", False),
+    ("utilizes", "utilises", False),
+    ("utilizing", "utilising", False),
+    ("utilization", "utilisation", False),
+    ("recognize", "recognise", False),
+    ("recognized", "recognised", False),
+    ("recognizes", "recognises", False),
+    ("recognizing", "recognising", False),
+    ("criticize", "criticise", False),
+    ("criticized", "criticised", False),
+    ("criticizes", "criticises", False),
+    ("criticizing", "criticising", False),
+    ("normalize", "normalise", False),
+    ("normalized", "normalised", False),
+    ("normalizes", "normalises", False),
+    ("normalizing", "normalising", False),
+    ("normalization", "normalisation", False),
+    ("digitize", "digitise", False),
+    ("digitized", "digitised", False),
+    ("digitizes", "digitises", False),
+    ("digitizing", "digitising", False),
+    ("digitization", "digitisation", False),
+    ("digitalize", "digitalise", False),
+    ("digitalized", "digitalised", False),
+    ("digitalizing", "digitalising", False),
+    ("digitalization", "digitalisation", False),
+    ("authorize", "authorise", False),
+    ("authorized", "authorised", False),
+    ("authorizes", "authorises", False),
+    ("authorizing", "authorising", False),
+    ("authorization", "authorisation", False),
+    ("minimize", "minimise", False),
+    ("minimized", "minimised", False),
+    ("minimizes", "minimises", False),
+    ("minimizing", "minimising", False),
+    ("maximize", "maximise", False),
+    ("maximized", "maximised", False),
+    ("maximizes", "maximises", False),
+    ("maximizing", "maximising", False),
+    ("neutralize", "neutralise", False),
+    ("neutralized", "neutralised", False),
+    ("neutralizes", "neutralises", False),
+    ("neutralizing", "neutralising", False),
+    ("monetize", "monetise", False),
+    ("monetized", "monetised", False),
+    ("monetizing", "monetising", False),
+    ("monetization", "monetisation", False),
+    ("jeopardize", "jeopardise", False),
+    ("jeopardized", "jeopardised", False),
+    ("jeopardizes", "jeopardises", False),
+    ("jeopardizing", "jeopardising", False),
+    ("penalize", "penalise", False),
+    ("penalized", "penalised", False),
+    ("penalizes", "penalises", False),
+    ("penalizing", "penalising", False),
+    ("standardize", "standardise", False),
+    ("standardized", "standardised", False),
+    ("standardizing", "standardising", False),
+    ("standardization", "standardisation", False),
+    ("localize", "localise", False),
+    ("localized", "localised", False),
+    ("localizing", "localising", False),
+    ("localization", "localisation", False),
+    ("globalize", "globalise", False),
+    ("globalized", "globalised", False),
+    ("globalizing", "globalising", False),
+    ("globalization", "globalisation", False),
+    ("civilization", "civilisation", False),
+    ("civilizations", "civilisations", False),
+    ("maneuver", "manoeuvre", False),
+    ("maneuvers", "manoeuvres", False),
+    ("maneuvered", "manoeuvred", False),
+    ("maneuvering", "manoeuvring", False),
+    ("behavior", "behaviour", False),
+    ("behaviors", "behaviours", False),
+    ("behavioral", "behavioural", False),
+    ("traveled", "travelled", False),
+    ("traveling", "travelling", False),
+    ("traveler", "traveller", False),
+    ("travelers", "travellers", False),
+    ("canceled", "cancelled", False),
+    ("canceling", "cancelling", False),
+    ("fueled", "fuelled", False),
+    ("fueling", "fuelling", False),
+    ("signaled", "signalled", False),
+    ("signaling", "signalling", False),
+    ("modeled", "modelled", False),
+    ("modeling", "modelling", False),
+    ("labeled", "labelled", False),
+    ("labeling", "labelling", False),
+    # Lowercase-only entries protect official proper nouns (e.g. World Health Organization,
+    # Department of Defense, Australian Labor Party, Pearl Harbor, Kennedy Center).
+    ("organization", "organisation", True),
+    ("organizations", "organisations", True),
+    ("defense", "defence", True),
+    ("defenses", "defences", True),
+    ("offense", "offence", True),
+    ("offenses", "offences", True),
+    ("center", "centre", True),
+    ("centers", "centres", True),
+    ("centered", "centred", True),
+    ("centering", "centring", True),
+    ("labor", "labour", True),
+    ("labors", "labours", True),
+    ("color", "colour", True),
+    ("colors", "colours", True),
+    ("colored", "coloured", True),
+    ("favor", "favour", True),
+    ("favors", "favours", True),
+    ("favored", "favoured", True),
+    ("favorable", "favourable", True),
+    ("harbor", "harbour", True),
+    ("harbors", "harbours", True),
+    ("neighbor", "neighbour", True),
+    ("neighbors", "neighbours", True),
+    ("neighboring", "neighbouring", True),
+    ("rumor", "rumour", True),
+    ("rumors", "rumours", True),
+    ("skeptic", "sceptic", True),
+    ("skeptics", "sceptics", True),
+    ("skeptical", "sceptical", True),
+    ("skepticism", "scepticism", True),
+)
+
+_AU_ANYCASE_LOOKUP = {us: au for us, au, lc_only in _AU_WORD_MAP if not lc_only}
+_AU_LOWER_LOOKUP = {us: au for us, au, lc_only in _AU_WORD_MAP if lc_only}
+_AU_ANYCASE_RE = re.compile(
+    r"\b(" + "|".join(sorted(_AU_ANYCASE_LOOKUP.keys(), key=len, reverse=True)) + r")\b",
+    flags=re.IGNORECASE,
+)
+_AU_LOWER_RE = re.compile(
+    r"\b(" + "|".join(sorted(_AU_LOWER_LOOKUP.keys(), key=len, reverse=True)) + r")\b",
+)
+
+
+def _match_case(original: str, replacement: str) -> str:
+    if original.isupper():
+        return replacement.upper()
+    if original[:1].isupper():
+        return replacement[:1].upper() + replacement[1:]
+    return replacement
+
+
+def _normalise_au_english(text: str) -> str:
+    """Convert common US spellings to Australian English in prose while skipping URLs and proper nouns."""
+    parts = re.split(r"(?im)^(?=Verified Signals\s*:)", text, maxsplit=1)
+    prose = parts[0]
+    tail = parts[1] if len(parts) > 1 else ""
+
+    def _replace_segment(seg: str) -> str:
+        seg = _AU_ANYCASE_RE.sub(
+            lambda m: _match_case(m.group(0), _AU_ANYCASE_LOOKUP[m.group(0).lower()]),
+            seg,
+        )
+        seg = _AU_LOWER_RE.sub(lambda m: _AU_LOWER_LOOKUP[m.group(0)], seg)
+        return seg
+
+    # Protect any inline URLs inside prose from spelling substitution
+    tokens = re.split(r"(https?://[^\s<>)\]]+)", prose)
+    normalised_prose = "".join(
+        tok if tok.startswith(("http://", "https://")) else _replace_segment(tok)
+        for tok in tokens
+    )
+    return normalised_prose + tail
+
+
 def sanitise_output(text: str) -> str:
     """Enforce formatting hygiene, strip code fences/preambles, clean URLs, and normalise dashes."""
     cleaned = text.strip()
@@ -290,6 +519,7 @@ def sanitise_output(text: str) -> str:
         cleaned,
     )
     cleaned = _collapse_repeated_inference_tags(cleaned)
+    cleaned = _normalise_au_english(cleaned)
     cleaned = re.sub(r" {2,}", " ", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
@@ -1708,7 +1938,12 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/rss.html">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
     :root {
       --bg: #070b0a;
@@ -1830,12 +2065,28 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       border-color: var(--cyan);
     }
 
+    .station-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.38rem;
+    }
+
+    .station-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(69, 230, 168, 0.14);
+    }
+
     .station-title {
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #f0faf6;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0;
     }
 
     .station-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.15rem; }
@@ -2085,7 +2336,10 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
           <a href="./index.html" class="util-btn">Return to Full Archive</a>
         </div>
       </div>
-      <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
+      <div class="station-brand-row">
+        <img src="./favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
+        <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
+      </div>
       <p class="station-subtitle">Subscribe in any RSS reader app (Feedly, Inoreader, NetNewsWire, Reeder) to receive automated world-news intercepts every two hours plus weekly Observer Internal Logs.</p>
       <div class="rss-subscribe-box">
         <div class="rss-url-row">
@@ -2113,8 +2367,8 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <footer class="station-footer">
-      <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="./index.html">Browse Full Interactive Archive (2019–Present)</a> · <a href="./feed.xml">Raw XML</a></span>
+      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span><a href="./index.html">Browse Full Interactive Archive (2019–Present)</a> · <a href="./feed.xml">Raw XML</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
     </footer>
   </main>
 
@@ -2171,7 +2425,12 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:description" content="{{META_DESCRIPTION}}">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="../feed.xml">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <script type="application/ld+json">{{JSON_LD}}</script>
   <style>
     :root {
@@ -2242,11 +2501,21 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       font-size: 0.78rem;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       color: var(--accent);
       text-decoration: none;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+    }
+    .brand-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--border-bright);
+      flex-shrink: 0;
     }
     .top-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .btn {
@@ -2563,7 +2832,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <a class="skip-link" href="#entry-content">Skip to dossier</a>
   <main class="shell">
     <nav class="topbar" aria-label="Archive navigation">
-      <a class="brand" href="../">DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</a>
+      <a class="brand" href="../"><img src="../favicon-96x96.png" alt="" class="brand-logo" width="24" height="24" aria-hidden="true"><span>DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</span></a>
       <div class="top-actions">
         <a class="btn" href="../?entry={{ENTRY_ID_ENC}}">Open in Archive</a>
         <a class="btn" href="../rss.html">RSS Feed</a>
@@ -2617,8 +2886,8 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     </nav>
 
     <footer class="footer">
-      <span>OBSERVER UNIT 11-GAMMA // OUTBOUND SOL-3 RELAY TO HOMEWORLD DIRECTORATE</span>
-      <span><a href="../">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a></span>
+      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span><a href="../">Full Archive (2019–Present)</a> · <a href="../rss.html">RSS 2.0</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
     </footer>
   </main>
 
@@ -2979,7 +3248,17 @@ def render_entry_pages(
                 "mainEntityOfPage": canonical_url,
                 "image": [f"{SITE_URL}/og-card.jpg"],
                 "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
-                "publisher": {"@type": "Organization", "name": "Directive 88-Alpha", "url": f"{SITE_URL}/"},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Directive 88-Alpha",
+                    "url": f"{SITE_URL}/",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": f"{SITE_URL}/logo-512.png",
+                        "width": 512,
+                        "height": 512,
+                    },
+                },
             },
             ensure_ascii=False,
         ).replace("</", "<\\/")
@@ -3095,6 +3374,12 @@ def build_rss_feed(
     <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Objective planetary world news and clinical anthropological analysis by Observer Unit 11-Gamma (2019–Present).</description>
     <language>en-au</language>
+    <copyright>Copyright 2026 Directive 88-Alpha</copyright>
+    <image>
+      <url>{SITE_URL}/logo-512.png</url>
+      <title>Directive 88-Alpha</title>
+      <link>{SITE_URL}/</link>
+    </image>
     <lastBuildDate>{xml_escape(last_build)}</lastBuildDate>
 {chr(10).join(items_xml)}
   </channel>
@@ -3277,7 +3562,12 @@ def render_platform_files(
   <meta name="theme-color" content="#070b0a">
   <title>404 // SIGNAL COORDINATE NOT FOUND // DIRECTIVE 88-ALPHA</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
     :root {
       --bg: #070b0a;
@@ -3403,6 +3693,30 @@ def render_platform_files(
 
 /og-card.jpg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/logo-512.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/logo.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/favicon-48x48.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/favicon-96x96.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/icon-192.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/site.webmanifest
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 """
     headers_path.write_text(headers_content, encoding="utf-8")
 
@@ -3432,8 +3746,13 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070b0a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2345e6a8' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%235fd7e6' stroke-width='2' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2345e6a8'/%3E%3C/svg%3E">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Directive 88-Alpha","url":"https://directive88.org/","description":"Automated Exo-Observer global news archive logging Earth events from December 2019 to present into verified empirical facts and detached [Inference].","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://directive88.org/#organization","name":"Directive 88-Alpha","url":"https://directive88.org/","logo":{"@type":"ImageObject","url":"https://directive88.org/logo-512.png","width":512,"height":512},"sameAs":["https://github.com/directive88/directive-88-alpha-v3"]},{"@type":"WebSite","@id":"https://directive88.org/#website","name":"Directive 88-Alpha","url":"https://directive88.org/","publisher":{"@id":"https://directive88.org/#organization"},"description":"Automated Exo-Observer global news archive logging Earth events from December 2019 to present into verified empirical facts and detached [Inference].","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
   <style>
     :root {
       --bg: #070b0a;
@@ -3716,12 +4035,28 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: inline-block;
     }
 
+    .station-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      margin-bottom: 0.38rem;
+    }
+
+    .station-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(69, 230, 168, 0.14);
+    }
+
     .station-title {
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       color: #f0faf6;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0;
     }
 
     .station-subtitle {
@@ -5287,7 +5622,10 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
       </div>
-      <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
+      <div class="station-brand-row">
+        <img src="./favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="42" height="42">
+        <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
+      </div>
       <p class="station-subtitle">Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold <span class="inference-tag">[Inference]</span> for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.</p>
       <div class="telemetry-strip">
         <span title="{{CURRENT_EPOCH}}">Epoch: <strong>{{CURRENT_EPOCH_SHORT}}</strong></span>
@@ -5481,8 +5819,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
 
     <footer class="station-footer">
-      <span>DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="./rss.html">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · ARCHIVE (2019–PRESENT)</span>
+      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span><a href="./rss.html">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a> · ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
 
