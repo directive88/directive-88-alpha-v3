@@ -176,6 +176,11 @@
       "timestamp": "2026-12-12T13:27:19Z",
       "summary": "Belgian Prime Minister Bart De Wever is preparing to resubmit his government's resignation to King Philippe after austerity and budget negotiations collapsed without an agreement in the early hours of Saturday, accord...",
       "full_text": "Headline: Belgian Prime Minister Moves to Resign After Budget Talks Collapse\n\nBelgian Prime Minister Bart De Wever is preparing to resubmit his government's resignation to King Philippe after austerity and budget negotiations collapsed without an agreement in the early hours of Saturday, according to Politico Europe and Al Jazeera English. The latest breakdown in Belgium follows repeated failures to resolve a persistent budget deadlock, leaving the monarchy to manage a renewed political crisis at the centre of the European Union's institutional apparatus.\n\n[Inference] Fragmented Belgian coalition arithmetic pits regional and ideological parties against one another over whether to close fiscal deficits through social spending cuts or higher capital taxes, preventing any faction from securing the parliamentary votes needed to pass a budget. Prolonged caretaker governance without an approved fiscal framework risks widening Belgian sovereign bond yields and delaying compliance with European Union deficit-reduction rules, further narrowing the spending margin for whichever coalition eventually forms.\n\nVerified Signals:\n- Politico Europe: https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king"
+    },
+    {
+      "timestamp": "2026-12-12T15:13:51Z",
+      "summary": "Indian Prime Minister Narendra Modi addressed a diaspora rally in Toronto before starting talks in Ottawa on 12 December, as India and Canada pursue a trade deal and diplomatic reset, according to The Hindu and Deutsc...",
+      "full_text": "Headline: India and Canada Pursue Trade Reset During Modi Visit\n\nIndian Prime Minister Narendra Modi addressed a diaspora rally in Toronto before starting talks in Ottawa on 12 December, as India and Canada pursue a trade deal and diplomatic reset, according to The Hindu and Deutsche Welle. Canadian Prime Minister Mark Carney did not attend the Toronto event, where local media questioned the propriety of a foreign leader holding a public rally, though Modi praised Carney for generating fresh bilateral momentum. Both governments are working to mend ties strained after the 2023 killing of a Sikh separatist in Canada sparked security concerns, even as underlying tensions remain.\n\n[Inference] Both capitals are prioritising tariff cuts and mineral supply chains over unresolved intelligence disputes because rising trade barriers compel Ottawa and New Delhi to diversify export markets. Securing bilateral investment pacts and diaspora voter support delivers tangible economic and electoral gains for Carney and Modi while compartmentalising security complaints.\n\nVerified Signals:\n- The Hindu: https://www.thehindu.com/news/national/pm-modi-canada-toronto-rally-speech-indian-diaspora-carney-india-ties/article71806775.ece\n- The Hindu: https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece\n- Deutsche Welle: https://www.dw.com/en/india-canada-seek-to-rebuild-ties-after-2023-killing-diplomatic-spat/a-80208203"
     }
   ],
   "recent_urls": [
@@ -257,7 +262,10 @@
     "https://www.euronews.com/2026/12/12/puigdemont-returns-to-barcelona-a-free-man-as-catalan-independence-movement-loses-momentum",
     "https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334",
     "https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/",
-    "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king"
+    "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king",
+    "https://www.thehindu.com/news/national/pm-modi-canada-toronto-rally-speech-indian-diaspora-carney-india-ties/article71806775.ece",
+    "https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece",
+    "https://www.dw.com/en/india-canada-seek-to-rebuild-ties-after-2023-killing-diplomatic-spat/a-80208203"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
