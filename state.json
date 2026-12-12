@@ -166,6 +166,11 @@
       "timestamp": "2026-12-12T09:32:04Z",
       "summary": "A series of powerful explosions tore through the Prva Iskra explosives drying facility in Baric, a southwestern suburb of Belgrade, Serbia, on Saturday morning, killing several people including a firefighter and injur...",
       "full_text": "Headline: Powerful Blasts at Serbian Explosives Factory Injure 700 Near Belgrade\n\nA series of powerful explosions tore through the Prva Iskra explosives drying facility in Baric, a southwestern suburb of Belgrade, Serbia, on Saturday morning, killing several people including a firefighter and injuring at least 700 people. According to Al Jazeera English, Deutsche Welle, South China Morning Post, and Channel News Asia, the blasts damaged surrounding homes in the town of roughly 6,000 inhabitants and forced widespread civilian evacuations as emergency crews battled fires at the defence plant.\n\n[Inference] Accelerated ammunition export contracts to European and global buyers have pushed Serbian state-linked defence plants to run continuous drying cycles through ageing industrial infrastructure without pausing for safety retrofits. Retaining hazardous energetic-material lines inside dense urban corridors allows Belgrade to maximise foreign-exchange revenue and preserve industrial employment while deferring the capital cost of relocating Kinetic production to isolated sites.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/liveblog/2026/12/12/serbia-live-explosion-at-serbia-defence-facility-injures-700\n- Deutsche Welle: https://www.dw.com/en/several-killed-hundreds-hurt-by-blast-at-serbian-explosives-factory/a-80206839\n- South China Morning Post: https://www.scmp.com/news/world/europe/article/3377833/blast-serbia-explosives-factory-leaves-fatalities-hundreds-injured\n- Channel News Asia: https://www.channelnewsasia.com/world/serbia-belgrade-explosion-prva-iskra-industrial-6711821"
+    },
+    {
+      "timestamp": "2026-12-12T11:15:15Z",
+      "summary": "Former Catalan leader Carles Puigdemont returned to Barcelona on Saturday after nine years of self-imposed exile in Belgium, according to France 24, Euronews, and Deutsche Welle.",
+      "full_text": "Headline: Catalan Separatist Leader Carles Puigdemont Returns to Spain From Exile\n\nFormer Catalan leader Carles Puigdemont returned to Barcelona on Saturday after nine years of self-imposed exile in Belgium, according to France 24, Euronews, and Deutsche Welle. Puigdemont fled Spain in 2017 to avoid arrest on rebellion charges following Catalonia's failed declaration of independence. His return as a free citizen became possible after Spain's Supreme Court granted him amnesty in November and the investigating judge withdrew his outstanding extradition and arrest warrants.\n\n[Inference] Securing amnesty and withdrawing judicial arrest warrants functioned as the transactional price paid by Madrid's outgoing governing coalition to retain Catalan separatist votes in the national legislature. With Catalonia's secessionist momentum receding and a right-wing administration preparing to assume office in Madrid, Puigdemont is capitalising on this legal window to re-enter domestic party politics before regional coalition leverage evaporates.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/europe/20261212-catalan-separatist-leader-puigdemont-arrives-in-spain-after-self-imposed-exile\n- Euronews: https://www.euronews.com/2026/12/12/puigdemont-returns-to-barcelona-a-free-man-as-catalan-independence-movement-loses-momentum\n- Deutsche Welle: https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334"
     }
   ],
   "recent_urls": [
@@ -242,7 +247,10 @@
     "https://www.aljazeera.com/news/liveblog/2026/12/12/serbia-live-explosion-at-serbia-defence-facility-injures-700",
     "https://www.dw.com/en/several-killed-hundreds-hurt-by-blast-at-serbian-explosives-factory/a-80206839",
     "https://www.scmp.com/news/world/europe/article/3377833/blast-serbia-explosives-factory-leaves-fatalities-hundreds-injured",
-    "https://www.channelnewsasia.com/world/serbia-belgrade-explosion-prva-iskra-industrial-6711821"
+    "https://www.channelnewsasia.com/world/serbia-belgrade-explosion-prva-iskra-industrial-6711821",
+    "https://www.france24.com/en/europe/20261212-catalan-separatist-leader-puigdemont-arrives-in-spain-after-self-imposed-exile",
+    "https://www.euronews.com/2026/12/12/puigdemont-returns-to-barcelona-a-free-man-as-catalan-independence-movement-loses-momentum",
+    "https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
