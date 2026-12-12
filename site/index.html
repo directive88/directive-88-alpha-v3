@@ -40,10 +40,89 @@
       --cyan-dim: rgba(95, 215, 230, 0.12);
       --inference: #f2c14e;
       --inference-bg: rgba(242, 193, 78, 0.12);
+      --heading: #f0faf6;
       --hit-bg: rgba(242, 193, 78, 0.34);
       --hit-text: #fff7d6;
       --link: #66d9ef;
       --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    :root[data-theme="amber"] {
+      --bg: #0c0804;
+      --surface: #140e07;
+      --surface-alt: #1b130a;
+      --surface-hover: #24190d;
+      --border: #3d2a14;
+      --border-bright: #66461f;
+      --text: #ead9be;
+      --text-muted: #a68c69;
+      --heading: #fff3de;
+      --accent: #ffb84d;
+      --accent-dim: rgba(255, 184, 77, 0.14);
+      --cyan: #f59e0b;
+      --cyan-dim: rgba(245, 158, 11, 0.14);
+      --inference: #ff7b54;
+      --inference-bg: rgba(255, 123, 84, 0.13);
+      --hit-bg: rgba(255, 184, 77, 0.34);
+      --hit-text: #fff7e6;
+      --link: #ffd080;
+    }
+
+    :root[data-theme="slate"] {
+      --bg: #070a10;
+      --surface: #0d121d;
+      --surface-alt: #131b2b;
+      --surface-hover: #192338;
+      --border: #20304a;
+      --border-bright: #334c75;
+      --text: #d6e2f5;
+      --text-muted: #8499bd;
+      --heading: #f0f6ff;
+      --accent: #7dd3fc;
+      --accent-dim: rgba(125, 211, 252, 0.13);
+      --cyan: #a78bfa;
+      --cyan-dim: rgba(167, 139, 250, 0.13);
+      --inference: #fbbf24;
+      --inference-bg: rgba(251, 191, 36, 0.13);
+      --hit-bg: rgba(251, 191, 36, 0.32);
+      --hit-text: #fffbeb;
+      --link: #93c5fd;
+    }
+
+    :root[data-theme="manual"] {
+      --bg: #f3f2ec;
+      --surface: #fbfaf6;
+      --surface-alt: #efede5;
+      --surface-hover: #e5e2d7;
+      --border: #d2cfc2;
+      --border-bright: #a6a293;
+      --text: #1c2824;
+      --text-muted: #52635d;
+      --heading: #0e1a16;
+      --accent: #0f6b4a;
+      --accent-dim: rgba(15, 107, 74, 0.11);
+      --cyan: #0b6e84;
+      --cyan-dim: rgba(11, 110, 132, 0.11);
+      --inference: #9a5b00;
+      --inference-bg: rgba(180, 108, 0, 0.12);
+      --hit-bg: rgba(217, 140, 0, 0.25);
+      --hit-text: #1c2824;
+      --link: #0b5c73;
+    }
+
+    :root[data-theme="manual"] body {
+      background-image: radial-gradient(circle at top center, rgba(15, 107, 74, 0.04), transparent 60%) !important;
+      background-size: 100% 100% !important;
+    }
+
+    :root[data-theme="manual"] .station-header,
+    :root[data-theme="manual"] .glossary-modal,
+    :root[data-theme="manual"] .card {
+      box-shadow: 0 8px 24px rgba(15, 26, 22, 0.08);
+    }
+
+    :root[data-theme="manual"] .inference-para {
+      background: rgba(180, 108, 0, 0.07);
     }
 
     * {
@@ -115,7 +194,7 @@
     }
 
     .telemetry-strip strong {
-      color: #edf7f3;
+      color: var(--heading);
       font-weight: 600;
     }
 
@@ -327,7 +406,7 @@
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: #f0faf6;
+      color: var(--heading);
       margin-bottom: 0;
     }
 
@@ -362,7 +441,7 @@
 
     .telemetry-value {
       font-size: 0.86rem;
-      color: #edf7f3;
+      color: var(--heading);
       word-break: break-word;
     }
 
@@ -561,7 +640,7 @@
     .search-input {
       width: 100%;
       background: #060a09;
-      color: #f0faf6;
+      color: var(--heading);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
       font-size: 0.9rem;
@@ -597,7 +676,7 @@
     }
 
     .clear-query-btn:hover {
-      color: #f0faf6;
+      color: var(--heading);
     }
 
     .filter-section-label {
@@ -873,7 +952,7 @@
     .card-title {
       font-size: 0.96rem;
       font-weight: 700;
-      color: #f0faf6;
+      color: var(--heading);
       margin-bottom: 0.65rem;
     }
 
@@ -940,11 +1019,157 @@
     }
 
     .signals-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       color: var(--accent);
       margin-bottom: 0.4rem;
       font-weight: 700;
+    }
+    .signal-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .sig-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .sig-bars i {
+      display: block;
+      width: 3px;
+      border-radius: 1px;
+      background: var(--border-bright);
+    }
+    .sig-bars i:nth-child(1) { height: 4px; }
+    .sig-bars i:nth-child(2) { height: 7px; }
+    .sig-bars i:nth-child(3) { height: 10px; }
+    .sig-bars i:nth-child(4) { height: 12px; }
+    .sig-bars i.on {
+      background: var(--accent);
+      box-shadow: 0 0 5px var(--accent-dim);
+    }
+    .hud-frame {
+      position: relative;
+    }
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      border-color: var(--accent);
+      opacity: 0.55;
+    }
+    .hud-frame::before {
+      bottom: -1px;
+      left: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    .hud-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+    /* Minimalist Sol-3 Orbital Track Instrument */
+    .orbit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      padding: 0.9rem 1rem;
+    }
+    .orbit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .orbit-alt {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .orbit-svg-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem;
+      margin-bottom: 0.45rem;
+      overflow: hidden;
+    }
+    .orbit-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .orbit-land {
+      fill: var(--surface-alt);
+      stroke: var(--border-bright);
+      stroke-width: 0.55;
+      opacity: 0.85;
+    }
+    .orbit-grid {
+      stroke: var(--border);
+      stroke-width: 0.45;
+      fill: none;
+    }
+    .orbit-equator {
+      stroke: var(--border-bright);
+      stroke-width: 0.6;
+      stroke-dasharray: 2.5 2.5;
+    }
+    .orbit-path-past {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 1.1;
+      stroke-dasharray: 2.5 2.5;
+      opacity: 0.65;
+    }
+    .orbit-path-next {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.35;
+      opacity: 0.9;
+    }
+    .orbit-sat-ring {
+      fill: none;
+      stroke: var(--inference);
+      stroke-width: 1;
+      opacity: 0.7;
+    }
+    .orbit-sat-dot {
+      fill: var(--inference);
+    }
+    .orbit-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .orbit-footer strong {
+      color: var(--heading);
+      font-weight: 600;
     }
 
     .signals-list {
@@ -1146,7 +1371,7 @@
       flex-wrap: wrap;
       gap: 0.6rem;
       font-size: 0.82rem;
-      color: #f0faf6;
+      color: var(--heading);
     }
 
     .focus-banner.visible {
@@ -1175,7 +1400,7 @@
     .briefing-day-title {
       font-size: 0.96rem;
       font-weight: 700;
-      color: #f0faf6;
+      color: var(--heading);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1564,7 +1789,7 @@
       flex: 1;
       min-width: 220px;
       background: #060a09;
-      color: #f0faf6;
+      color: var(--heading);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
       font-size: 0.84rem;
@@ -1696,7 +1921,7 @@
     .otd-headline {
       font-size: 0.82rem;
       line-height: 1.42;
-      color: #edf7f3;
+      color: var(--heading);
       flex: 1 1 100%;
     }
 
@@ -1814,7 +2039,7 @@
     .pop-headline {
       font-size: 0.8rem;
       line-height: 1.4;
-      color: #edf7f3;
+      color: var(--heading);
       flex: 1 1 100%;
     }
 
@@ -2007,7 +2232,7 @@
 <body>
   <a class="skip-link" href="#archive-results">Skip to archive</a>
   <main class="terminal-shell">
-    <header class="station-header">
+    <header class="station-header hud-frame">
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK // SOL-3 ORBIT</span>
         <div class="header-utilities">
@@ -2028,9 +2253,18 @@
         <span>Quarter: <strong>2026.Q4</strong></span>
         <span>Records: <strong id="telemetry-record-counts">382 (3 live today · 379 archived)</strong></span>
         <span>Span: <strong>2019-12-24 → 2026-12-12</strong></span>
-        <span>Sync: <strong>2026-12-12 · 07:45 UTC</strong></span>
+        <span>Sync: <strong>2026-12-12 · 08:02 UTC</strong></span>
+        <span title="Countdown to next scheduled 2-hour RSS harvest (:15 UTC)">Next Sweep: <strong id="next-sweep-countdown">--h --m</strong></span>
+        <span title="Simulated Unit 11-Gamma LEO sub-satellite position (422 km, 51.6° inc)">Sub-Point: <strong id="orbital-subpoint">--° --°</strong></span>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
+        <span class="pref-group">
+          <span>Theme:</span>
+          <button type="button" class="pref-btn" data-pref-theme="phosphor">Phosphor</button>
+          <button type="button" class="pref-btn" data-pref-theme="amber">Amber</button>
+          <button type="button" class="pref-btn" data-pref-theme="slate">Slate</button>
+          <button type="button" class="pref-btn" data-pref-theme="manual">Light</button>
+        </span>
         <span class="pref-group">
           <span>Text Size:</span>
           <button type="button" class="pref-btn" data-pref-size="normal">Normal</button>
@@ -2153,7 +2387,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.6-03.html">Japan Sets US$410 Billion Defence Plan Under US Spending Pressure</a></h2>
         <div class="card-body">
           <p class="intercept-para">Channel News Asia reports that Japan has set a US$410 billion defence plan to bolster its kinetic readiness as the United States presses allies to increase military expenditure. The newly established spending target represents a 54 per cent increase from Tokyo&#x27;s previous defence framework. However, the expanded budget allocation still falls short of the 3.5 per cent of gross domestic product threshold that Washington has asked its security partners to commit to defence.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Tokyo is expanding military procurement to retain US security guarantees and avoid retaliatory US tariffs or diplomatic concessions over alliance burden-sharing. At the same time, capping outlays below the 3.5 per cent GDP benchmark limits new government bond issuance, protecting Japan&#x27;s sovereign debt yields and domestic budget priorities from unsustainable borrowing costs.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Channel News Asia</span>: <a href="https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676" target="_blank" rel="noopener noreferrer">channelnewsasia.com/east-asia/japan-410-billion-defence-plan-mili...</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Tokyo is expanding military procurement to retain US security guarantees and avoid retaliatory US tariffs or diplomatic concessions over alliance burden-sharing. At the same time, capping outlays below the 3.5 per cent GDP benchmark limits new government bond issuance, protecting Japan&#x27;s sovereign debt yields and domestic budget priorities from unsustainable borrowing costs.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 1 linked source"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span class="sig-label">Single Signal (1)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">Channel News Asia</span>: <a href="https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676" target="_blank" rel="noopener noreferrer">channelnewsasia.com/east-asia/japan-410-billion-defence-plan-mili...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-live">
@@ -2168,7 +2402,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.6-02.html">United States Escalates Pressure on Cuban Leadership to Accept Exile</a></h2>
         <div class="card-body">
           <p class="intercept-para">According to The New York Times and The Straits Times, the administration of United States President Donald Trump has escalated pressure on Cuba&#x27;s leadership to relinquish power and accept exile. The campaign follows earlier signals from Washington hinting that the administration could seek to overthrow Havana&#x27;s ruling communist party. However, The New York Times reported that the plan has encountered obstacles, with Cuban leaders doubting that the United States will carry out its threat to invade the island.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Washington is attempting to induce elite defections and a negotiated exit through coercive ultimatums rather than incurring the financial, logistical, and congressional costs of a military occupation. Havana&#x27;s refusal to capitulate reflects a calculated bet that domestic war-powers constraints, budgetary limits, and competing overseas commitments prevent the White House from converting invasion rhetoric into sustained Kinetic force.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">The New York Times</span>: <a href="https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html</a></li><li><span class="sig-outlet">The Straits Times</span>: <a href="https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports" target="_blank" rel="noopener noreferrer">straitstimes.com/world/united-states/us-steps-up-pressure-to-chan...</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Washington is attempting to induce elite defections and a negotiated exit through coercive ultimatums rather than incurring the financial, logistical, and congressional costs of a military occupation. Havana&#x27;s refusal to capitulate reflects a calculated bet that domestic war-powers constraints, budgetary limits, and competing overseas commitments prevent the White House from converting invasion rhetoric into sustained Kinetic force.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 2 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="sig-label">Corroborated (2)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">The New York Times</span>: <a href="https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html</a></li><li><span class="sig-outlet">The Straits Times</span>: <a href="https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports" target="_blank" rel="noopener noreferrer">straitstimes.com/world/united-states/us-steps-up-pressure-to-chan...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-live">
@@ -2183,7 +2417,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.6-01.html">US Senate Passes Funding Bill to Avert Government Shutdown</a></h2>
         <div class="card-body">
           <p class="intercept-para">The United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shutdown, as reported by BBC World, South China Morning Post, and Japan Times. The bipartisan stopgap package funds most federal agencies through March 19, allowing legislative bodies to defer major budgetary battles into the new calendar year.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Lawmakers rely on continuing resolutions because polarised partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cwj0538ngd21o" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cwj0538ngd21o</a></li><li><span class="sig-outlet">South China Morning Post</span>: <a href="https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump" target="_blank" rel="noopener noreferrer">scmp.com/news/world/united-states-canada/article/3377812/us-senat...</a></li><li><span class="sig-outlet">Japan Times</span>: <a href="https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/" target="_blank" rel="noopener noreferrer">japantimes.co.jp/news/2026/12/12/world/politics/us-congress-fundi...</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Lawmakers rely on continuing resolutions because polarised partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 3 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="sig-label">Multi-Source (3)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cwj0538ngd21o" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cwj0538ngd21o</a></li><li><span class="sig-outlet">South China Morning Post</span>: <a href="https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump" target="_blank" rel="noopener noreferrer">scmp.com/news/world/united-states-canada/article/3377812/us-senat...</a></li><li><span class="sig-outlet">Japan Times</span>: <a href="https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/" target="_blank" rel="noopener noreferrer">japantimes.co.jp/news/2026/12/12/world/politics/us-congress-fundi...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-daily_digest">
@@ -2213,7 +2447,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.5-09.html">Putin Agrees to Two Holiday Ceasefires in Ukraine Following Trump Call</a></h2>
         <div class="card-body">
           <p class="intercept-para">United States President Donald Trump announced on Friday that Russian President Vladimir Putin agreed during a telephone call to two short holiday ceasefires in the war in Ukraine, according to Deutsche Welle, PBS NewsHour, the Straits Times, and CNBC. The proposed truces are scheduled to cover the New Year period and Orthodox Christmas in early January, alongside a finalised arrangement for a 3,404-person prisoner exchange between Russian and Ukrainian forces.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Brief, time-bounded pauses in kinetic operations allow Moscow to rotate depleted front-line units and replenish artillery stocks during peak winter strain without conceding occupied territory. For Washington, brokering a bilateral truce and large-scale prisoner swap generates immediate diplomatic leverage to press Kyiv and Moscow into broader settlement talks while testing frontline compliance before committing to sanctions relief or defence-aid shifts.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-ukraine/live-80204878" target="_blank" rel="noopener noreferrer">dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-uk...</a></li><li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month" target="_blank" rel="noopener noreferrer">pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decis...</a></li><li><span class="sig-outlet">Straits Times World</span>: <a href="https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire" target="_blank" rel="noopener noreferrer">straitstimes.com/world/europe/trump-says-russias-putin-has-agreed...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Brief, time-bounded pauses in kinetic operations allow Moscow to rotate depleted front-line units and replenish artillery stocks during peak winter strain without conceding occupied territory. For Washington, brokering a bilateral truce and large-scale prisoner swap generates immediate diplomatic leverage to press Kyiv and Moscow into broader settlement talks while testing frontline compliance before committing to sanctions relief or defence-aid shifts.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 4 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sig-label">High Corroboration (4)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-ukraine/live-80204878" target="_blank" rel="noopener noreferrer">dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-uk...</a></li><li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month" target="_blank" rel="noopener noreferrer">pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decis...</a></li><li><span class="sig-outlet">Straits Times World</span>: <a href="https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire" target="_blank" rel="noopener noreferrer">straitstimes.com/world/europe/trump-says-russias-putin-has-agreed...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
@@ -2228,7 +2462,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.5-08.html">Maldives Declares National Disaster Amid Rare Landfall by Cyclone Kaani</a></h2>
         <div class="card-body">
           <p class="intercept-para">Authorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews. BBC World reported that officials issued the national disaster declaration ahead of the storm&#x27;s arrival, while Africanews documented the rare cyclone landfall across the archipelago.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Invoking a state of national disaster allows the Maldivian administration to bypass routine parliamentary budget approvals, release emergency treasury funds, and trigger international humanitarian assistance and sovereign catastrophe insurance payouts. Because the island state relies on uninterrupted aviation corridors and resort operations for foreign currency reserves and sovereign debt servicing, storm damage to inter-island shipping ports, coastal seawalls, and diesel power grids directly constrains central fiscal capacity.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cw8082m5ydx7o" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cw8082m5ydx7o</a></li><li><span class="sig-outlet">Africanews</span>: <a href="http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/" target="_blank" rel="noopener noreferrer">africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cy...</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Invoking a state of national disaster allows the Maldivian administration to bypass routine parliamentary budget approvals, release emergency treasury funds, and trigger international humanitarian assistance and sovereign catastrophe insurance payouts. Because the island state relies on uninterrupted aviation corridors and resort operations for foreign currency reserves and sovereign debt servicing, storm damage to inter-island shipping ports, coastal seawalls, and diesel power grids directly constrains central fiscal capacity.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 2 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="sig-label">Corroborated (2)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cw8082m5ydx7o" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cw8082m5ydx7o</a></li><li><span class="sig-outlet">Africanews</span>: <a href="http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/" target="_blank" rel="noopener noreferrer">africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cy...</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
@@ -2243,7 +2477,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.5-07.html">BepiColombo Successfully Deploys Two Spacecraft Into Orbit Around Mercury</a></h2>
         <div class="card-body">
           <p class="intercept-para">ScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey. The dual-spacecraft architecture aims to measure the planet&#x27;s magnetic field, surface composition, and internal structure across unprecedented close-range orbital passes.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> This mission advances space agency budgeting justifications by demonstrating sustained long-term technical competence across multi-decade engineering cycles, securing agency appropriations against competing terrestrial expenditure pressures. The resulting planetary datasets will refine magnetospheric models, directly informing spacecraft shielding requirements for commercial satellite constellations traversing high-radiation solar orbits.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">ScienceDaily Top News</span>: <a href="https://www.sciencedaily.com/releases/2026/12/261210215136.htm" target="_blank" rel="noopener noreferrer">sciencedaily.com/releases/2026/12/261210215136.htm</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> This mission advances space agency budgeting justifications by demonstrating sustained long-term technical competence across multi-decade engineering cycles, securing agency appropriations against competing terrestrial expenditure pressures. The resulting planetary datasets will refine magnetospheric models, directly informing spacecraft shielding requirements for commercial satellite constellations traversing high-radiation solar orbits.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 1 linked source"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span class="sig-label">Single Signal (1)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">ScienceDaily Top News</span>: <a href="https://www.sciencedaily.com/releases/2026/12/261210215136.htm" target="_blank" rel="noopener noreferrer">sciencedaily.com/releases/2026/12/261210215136.htm</a></li></ul></div>
         </div>
       </article>
       <article class="intercept-card kind-historical">
@@ -2258,7 +2492,7 @@
         <h2 class="card-title"><a href="./entry/88.VII.50.5-06.html">Car Bomb Kills Senior Ukrainian Military Figures in Central Kyiv</a></h2>
         <div class="card-body">
           <p class="intercept-para">BBC World, Deutsche Welle, Euronews, and The New York Times report that a car bomb exploded in central Kyiv on 11 December, killing four people, including Brigadier General Serhi Sirchenko and two other senior Ukrainian military figures. Police and Mayor Vitali Klitschko confirmed the fatal blast occurred during a Russian air attack, with the unusual sabotage strike inside the capital classed as a terrorist act.</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Deploying covert vehicle-borne explosives against senior officers in central Kyiv enables hostile operatives to bypass dense capital air-defence batteries and disrupt Ukrainian command structures at minimal material cost. Such asymmetric Kinetic strikes inside heavily guarded administrative zones compel Kyiv to divert counter-intelligence personnel, surveillance capacity, and municipal security budgets away from front-line logistics.</p><div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cm782y0v445do" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cm782y0v445do</a></li><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258" target="_blank" rel="noopener noreferrer">dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258</a></li><li><span class="sig-outlet">Euronews</span>: <a href="https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv" target="_blank" rel="noopener noreferrer">euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosio...</a></li><li><span class="sig-outlet">The New York Times</span>: <a href="https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html</a></li></ul></div>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Deploying covert vehicle-borne explosives against senior officers in central Kyiv enables hostile operatives to bypass dense capital air-defence batteries and disrupt Ukrainian command structures at minimal material cost. Such asymmetric Kinetic strikes inside heavily guarded administrative zones compel Kyiv to divert counter-intelligence personnel, surveillance capacity, and municipal security budgets away from front-line logistics.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 4 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sig-label">High Corroboration (4)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cm782y0v445do" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cm782y0v445do</a></li><li><span class="sig-outlet">Deutsche Welle</span>: <a href="https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258" target="_blank" rel="noopener noreferrer">dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258</a></li><li><span class="sig-outlet">Euronews</span>: <a href="https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv" target="_blank" rel="noopener noreferrer">euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosio...</a></li><li><span class="sig-outlet">The New York Times</span>: <a href="https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html</a></li></ul></div>
         </div>
       </article>
         </section>
@@ -2297,7 +2531,7 @@
             </div>
             <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="false">Expand</button>
           </div>
-          <div style="font-size:0.78rem;color:#f0faf6;font-weight:700;margin-bottom:0.35rem;">Observer Internal Log: Entry 2026.Q3</div>
+          <div style="font-size:0.78rem;color:var(--heading);font-weight:700;margin-bottom:0.35rem;">Observer Internal Log: Entry 2026.Q3</div>
           <div style="font-size:0.71rem;color:var(--text-muted);margin-bottom:0.55rem;">
             <span id="featured-log-status">Status: Corridor Vulnerability</span> · <time id="featured-log-date" style="white-space:nowrap;">2026-07-01 → 2026-09-30</time>
           </div>
@@ -2336,6 +2570,41 @@
           <ul id="popular-list" class="popular-list"></ul>
         </section>
 
+        <section id="orbital-track-panel" class="orbit-card" aria-label="Unit 11-Gamma Orbital Ground Track">
+          <div class="orbit-header">
+            <span>SOL-3 ORBITAL TRACK</span>
+            <span class="orbit-alt">LEO 422 KM</span>
+          </div>
+          <div class="orbit-svg-wrap">
+            <svg class="orbit-svg" viewBox="0 0 280 100" role="img" aria-label="Simulated ground track of Observer Unit 11-Gamma above Sol-3">
+              <g class="orbit-grid">
+                <line x1="70" y1="0" x2="70" y2="100"/>
+                <line x1="140" y1="0" x2="140" y2="100"/>
+                <line x1="210" y1="0" x2="210" y2="100"/>
+                <line x1="0" y1="25" x2="280" y2="25"/>
+                <line x1="0" y1="75" x2="280" y2="75"/>
+                <line class="orbit-equator" x1="0" y1="50" x2="280" y2="50"/>
+              </g>
+              <g class="orbit-land">
+                <path d="M18,16 L54,14 L76,20 L70,34 L56,42 L48,48 L42,42 L26,34 L16,24 Z"/>
+                <path d="M62,50 L82,53 L92,66 L82,84 L74,90 L68,78 L64,62 Z"/>
+                <path d="M126,18 L158,15 L170,22 L160,31 L142,33 L130,30 Z"/>
+                <path d="M132,35 L160,36 L172,50 L164,74 L152,82 L144,68 L134,54 Z"/>
+                <path d="M168,16 L236,16 L254,28 L242,44 L220,48 L200,44 L182,46 L170,34 Z"/>
+                <path d="M222,62 L248,60 L256,74 L244,82 L226,78 Z"/>
+              </g>
+              <path id="orbit-track-past" class="orbit-path-past" d=""/>
+              <path id="orbit-track-next" class="orbit-path-next" d=""/>
+              <circle id="orbit-sat-ring" class="orbit-sat-ring" cx="140" cy="50" r="5.5"/>
+              <circle id="orbit-sat-dot" class="orbit-sat-dot" cx="140" cy="50" r="2.6"/>
+            </svg>
+          </div>
+          <div class="orbit-footer">
+            <strong id="orbit-coords-readout">LAT -- · LON --</strong>
+            <span>INC 51.6&deg; · 92.8M</span>
+          </div>
+        </section>
+
         <section class="sidebar-card" aria-label="Quick Archive Jumps">
           <div class="sidebar-card-title">Quick Orbital Jumps</div>
           <div class="sidebar-actions-stack">
@@ -2355,7 +2624,7 @@
   </main>
 
   <div id="glossary-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
-    <div class="glossary-modal">
+    <div class="glossary-modal hud-frame">
       <div class="glossary-modal-header">
         <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Methodology, Protocol &amp; Glossary</h2>
         <button type="button" id="close-glossary-btn" class="internal-log-toggle">Close (Esc)</button>
@@ -2793,7 +3062,13 @@
               return `<li>${outlet}</li>`;
             })
             .join("");
-          signalsHtml = `<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list">${items}</ul></div>`;
+          const sigCount = entry.signals.length;
+          const barsOn = Math.min(4, Math.max(1, sigCount));
+          const sigLabel = sigCount >= 4 ? `High Corroboration (${sigCount})` : sigCount === 3 ? "Multi-Source (3)" : sigCount === 2 ? "Corroborated (2)" : "Single Signal (1)";
+          let barsHtml = "";
+          for (let bi = 0; bi < 4; bi++) barsHtml += bi < barsOn ? '<i class="on"></i>' : '<i></i>';
+          const headingHtml = `<div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: ${sigCount} linked ${sigCount === 1 ? "source" : "sources"}"><span class="sig-bars" aria-hidden="true">${barsHtml}</span><span class="sig-label">${escapeHtml(sigLabel)}</span></span></div>`;
+          signalsHtml = `<div class="signals-block">${headingHtml}<ul class="signals-list">${items}</ul></div>`;
         }
 
         const badgeBits = [];
@@ -3455,22 +3730,35 @@
         }
       });
 
+      const VALID_THEMES = new Set(["phosphor", "amber", "slate", "manual"]);
+
       function loadReaderPrefs() {
         try {
           const raw = window.localStorage.getItem("d88_reader_prefs");
-          return raw ? JSON.parse(raw) : { size: "normal", font: "mono", scan: "on" };
+          if (!raw) return { theme: "phosphor", size: "normal", font: "mono", scan: "on" };
+          const parsed = JSON.parse(raw);
+          return {
+            theme: VALID_THEMES.has(parsed.theme) ? parsed.theme : "phosphor",
+            size: parsed.size === "large" ? "large" : "normal",
+            font: parsed.font === "sans" ? "sans" : "mono",
+            scan: parsed.scan === "off" ? "off" : "on",
+          };
         } catch (_) {
-          return { size: "normal", font: "mono", scan: "on" };
+          return { theme: "phosphor", size: "normal", font: "mono", scan: "on" };
         }
       }
 
       const readerPrefs = loadReaderPrefs();
 
       function applyReaderPrefs() {
+        document.documentElement.dataset.theme = readerPrefs.theme;
         document.body.classList.toggle("text-large", readerPrefs.size === "large");
         document.body.classList.toggle("font-sans", readerPrefs.font === "sans");
-        document.body.classList.toggle("no-scanlines", readerPrefs.scan === "off");
+        document.body.classList.toggle("no-scanlines", readerPrefs.scan === "off" || readerPrefs.theme === "manual");
         if (els.readerPrefsBar) {
+          els.readerPrefsBar.querySelectorAll("[data-pref-theme]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.prefTheme === readerPrefs.theme);
+          });
           els.readerPrefsBar.querySelectorAll("[data-pref-size]").forEach((b) => {
             b.classList.toggle("active", b.dataset.prefSize === readerPrefs.size);
           });
@@ -3484,6 +3772,101 @@
         try {
           window.localStorage.setItem("d88_reader_prefs", JSON.stringify(readerPrefs));
         } catch (_) {}
+      }
+
+      function initOrbitalTelemetry() {
+        const sweepEl = document.getElementById("next-sweep-countdown");
+        const subEl = document.getElementById("orbital-subpoint");
+        const readoutEl = document.getElementById("orbit-coords-readout");
+        const pastEl = document.getElementById("orbit-track-past");
+        const nextEl = document.getElementById("orbit-track-next");
+        const dotEl = document.getElementById("orbit-sat-dot");
+        const ringEl = document.getElementById("orbit-sat-ring");
+        if (!sweepEl && !subEl && !dotEl) return;
+
+        const DEG = Math.PI / 180;
+        const INC = 51.6;
+        const PERIOD_SEC = 92.8 * 60;
+        const EARTH_ROT_DEG_PER_SEC = 360 / 86164;
+        const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function subpointAt(ms) {
+          const tSec = ms / 1000;
+          const phase = ((tSec % PERIOD_SEC) / PERIOD_SEC) * Math.PI * 2;
+          const lat = Math.asin(Math.sin(INC * DEG) * Math.sin(phase)) / DEG;
+          const orbitLon = Math.atan2(Math.cos(INC * DEG) * Math.sin(phase), Math.cos(phase)) / DEG;
+          let lon = (orbitLon - tSec * EARTH_ROT_DEG_PER_SEC + 115.0) % 360;
+          if (lon > 180) lon -= 360;
+          if (lon < -180) lon += 360;
+          return { lat, lon };
+        }
+
+        function toSvg(pt) {
+          return {
+            x: ((pt.lon + 180) / 360) * 280,
+            y: ((90 - pt.lat) / 180) * 100,
+          };
+        }
+
+        function buildTrackPath(startMs, endMs, steps) {
+          let d = "";
+          let prevX = null;
+          for (let i = 0; i <= steps; i++) {
+            const ms = startMs + ((endMs - startMs) * i) / steps;
+            const pt = toSvg(subpointAt(ms));
+            const cmd = prevX === null || Math.abs(pt.x - prevX) > 120 ? "M" : "L";
+            d += `${cmd}${pt.x.toFixed(1)},${pt.y.toFixed(1)} `;
+            prevX = pt.x;
+          }
+          return d.trim();
+        }
+
+        function formatNextSweep(nowMs) {
+          const now = new Date(nowMs);
+          const curUtcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+          const curSec = now.getUTCSeconds();
+          // Scheduled GitHub Actions cron: 15 */2 * * * (00:15, 02:15, ..., 22:15 UTC)
+          let nextSweepMin = Math.floor(curUtcMin / 120) * 120 + 15;
+          if (nextSweepMin < curUtcMin || (nextSweepMin === curUtcMin && curSec > 0)) {
+            nextSweepMin += 120;
+          }
+          let diffSec = (nextSweepMin - curUtcMin) * 60 - curSec;
+          if (diffSec < 0) diffSec += 7200;
+          const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+          const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+          const ss = String(diffSec % 60).padStart(2, "0");
+          return `${hh}h ${mm}m ${ss}s`;
+        }
+
+        let lastTrackDraw = 0;
+        function updateTelemetry() {
+          const nowMs = Date.now();
+          if (sweepEl) sweepEl.textContent = formatNextSweep(nowMs);
+
+          const cur = subpointAt(nowMs);
+          const latStr = `${Math.abs(cur.lat).toFixed(1)}°${cur.lat >= 0 ? "N" : "S"}`;
+          const lonStr = `${Math.abs(cur.lon).toFixed(1)}°${cur.lon >= 0 ? "E" : "W"}`;
+          if (subEl) subEl.textContent = `${latStr} ${lonStr}`;
+          if (readoutEl) readoutEl.textContent = `${latStr} · ${lonStr}`;
+
+          if (dotEl && ringEl) {
+            const xy = toSvg(cur);
+            dotEl.setAttribute("cx", xy.x.toFixed(1));
+            dotEl.setAttribute("cy", xy.y.toFixed(1));
+            ringEl.setAttribute("cx", xy.x.toFixed(1));
+            ringEl.setAttribute("cy", xy.y.toFixed(1));
+          }
+          if (pastEl && nextEl && nowMs - lastTrackDraw > 15000) {
+            lastTrackDraw = nowMs;
+            pastEl.setAttribute("d", buildTrackPath(nowMs - 45 * 60000, nowMs, 48));
+            nextEl.setAttribute("d", buildTrackPath(nowMs, nowMs + 45 * 60000, 48));
+          }
+        }
+
+        updateTelemetry();
+        if (!REDUCED_MOTION) {
+          window.setInterval(updateTelemetry, 1000);
+        }
       }
 
       function renderTelemetryChart() {
@@ -3582,6 +3965,8 @@
           els.readerPrefsBar.classList.toggle("open");
         });
         els.readerPrefsBar.addEventListener("click", (ev) => {
+          const bTheme = ev.target.closest("[data-pref-theme]");
+          if (bTheme) { readerPrefs.theme = bTheme.dataset.prefTheme; applyReaderPrefs(); return; }
           const bSize = ev.target.closest("[data-pref-size]");
           if (bSize) { readerPrefs.size = bSize.dataset.prefSize; applyReaderPrefs(); return; }
           const bFont = ev.target.closest("[data-pref-font]");
@@ -3818,6 +4203,7 @@
 
       async function boot() {
         applyReaderPrefs();
+        initOrbitalTelemetry();
         readUrlParams();
         try {
           const resp = await fetch("./archive-index.json", { cache: "no-cache" });

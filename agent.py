@@ -821,6 +821,29 @@ def clean_signal_url(raw_url: str) -> str:
         return url
 
 
+def render_signals_heading(count: int) -> str:
+    """Render the VERIFIED SIGNALS header with a 4-bar corroboration signal-strength meter."""
+    n = max(1, int(count))
+    bars_on = min(4, n)
+    if n >= 4:
+        label = f"High Corroboration ({n})"
+    elif n == 3:
+        label = "Multi-Source (3)"
+    elif n == 2:
+        label = "Corroborated (2)"
+    else:
+        label = "Single Signal (1)"
+    bars_html = "".join('<i class="on"></i>' if i < bars_on else "<i></i>" for i in range(4))
+    return (
+        '<div class="signals-heading">'
+        '<span>VERIFIED SIGNALS</span>'
+        f'<span class="signal-meter" title="Corroboration strength: {n} linked source{"s" if n != 1 else ""}">'
+        f'<span class="sig-bars" aria-hidden="true">{bars_html}</span>'
+        f'<span class="sig-label">{html.escape(label)}</span>'
+        '</span></div>'
+    )
+
+
 def display_signal_url(raw_url: str) -> str:
     """Format a signal URL concisely as 'domain.com/path...' without scheme or ugly tracking junk."""
     cleaned = clean_signal_url(raw_url)
@@ -1949,10 +1972,12 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --bg: #070b0a;
       --surface: #0c1412;
       --surface-alt: #101c19;
+      --surface-hover: #142420;
       --border: #1e3a32;
       --border-bright: #2e6052;
       --text: #d7e7e0;
       --text-muted: #84a498;
+      --heading: #f0faf6;
       --accent: #45e6a8;
       --accent-dim: rgba(69, 230, 168, 0.12);
       --cyan: #5fd7e6;
@@ -1961,6 +1986,84 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --inference-bg: rgba(242, 193, 78, 0.12);
       --link: #66d9ef;
       --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    :root[data-theme="amber"] {
+      --bg: #0c0804;
+      --surface: #140e07;
+      --surface-alt: #1b130a;
+      --surface-hover: #24190d;
+      --border: #3d2a14;
+      --border-bright: #66461f;
+      --text: #ead9be;
+      --text-muted: #a68c69;
+      --heading: #fff3de;
+      --accent: #ffb84d;
+      --accent-dim: rgba(255, 184, 77, 0.14);
+      --cyan: #f59e0b;
+      --cyan-dim: rgba(245, 158, 11, 0.14);
+      --inference: #ff7b54;
+      --inference-bg: rgba(255, 123, 84, 0.13);
+      --hit-bg: rgba(255, 184, 77, 0.34);
+      --hit-text: #fff7e6;
+      --link: #ffd080;
+    }
+
+    :root[data-theme="slate"] {
+      --bg: #070a10;
+      --surface: #0d121d;
+      --surface-alt: #131b2b;
+      --surface-hover: #192338;
+      --border: #20304a;
+      --border-bright: #334c75;
+      --text: #d6e2f5;
+      --text-muted: #8499bd;
+      --heading: #f0f6ff;
+      --accent: #7dd3fc;
+      --accent-dim: rgba(125, 211, 252, 0.13);
+      --cyan: #a78bfa;
+      --cyan-dim: rgba(167, 139, 250, 0.13);
+      --inference: #fbbf24;
+      --inference-bg: rgba(251, 191, 36, 0.13);
+      --hit-bg: rgba(251, 191, 36, 0.32);
+      --hit-text: #fffbeb;
+      --link: #93c5fd;
+    }
+
+    :root[data-theme="manual"] {
+      --bg: #f3f2ec;
+      --surface: #fbfaf6;
+      --surface-alt: #efede5;
+      --surface-hover: #e5e2d7;
+      --border: #d2cfc2;
+      --border-bright: #a6a293;
+      --text: #1c2824;
+      --text-muted: #52635d;
+      --heading: #0e1a16;
+      --accent: #0f6b4a;
+      --accent-dim: rgba(15, 107, 74, 0.11);
+      --cyan: #0b6e84;
+      --cyan-dim: rgba(11, 110, 132, 0.11);
+      --inference: #9a5b00;
+      --inference-bg: rgba(180, 108, 0, 0.12);
+      --hit-bg: rgba(217, 140, 0, 0.25);
+      --hit-text: #1c2824;
+      --link: #0b5c73;
+    }
+
+    :root[data-theme="manual"] body {
+      background-image: radial-gradient(circle at top center, rgba(15, 107, 74, 0.04), transparent 60%) !important;
+      background-size: 100% 100% !important;
+    }
+
+    :root[data-theme="manual"] .station-header,
+    :root[data-theme="manual"] .glossary-modal,
+    :root[data-theme="manual"] .card {
+      box-shadow: 0 8px 24px rgba(15, 26, 22, 0.08);
+    }
+
+    :root[data-theme="manual"] .inference-para {
+      background: rgba(180, 108, 0, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -2085,7 +2188,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: #f0faf6;
+      color: var(--heading);
       margin-bottom: 0;
     }
 
@@ -2211,7 +2314,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .log-time { color: var(--text-muted); letter-spacing: 0.03em; }
     .card-context { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.55rem; }
     .card-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 0.65rem; }
-    .card-title a { color: #f0faf6; text-decoration: none; }
+    .card-title a { color: var(--heading); text-decoration: none; }
     .card-title a:hover { color: var(--accent); text-decoration: underline; }
     .intercept-para { font-size: 0.92rem; margin-bottom: 0.85rem; color: var(--text); }
     .intercept-para:last-child { margin-bottom: 0; }
@@ -2233,7 +2336,73 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .signals-block { margin-top: 0.95rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
-    .signals-heading { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.4rem; font-weight: 700; }
+    .signals-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+    .signal-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .sig-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .sig-bars i {
+      display: block;
+      width: 3px;
+      border-radius: 1px;
+      background: var(--border-bright);
+    }
+    .sig-bars i:nth-child(1) { height: 4px; }
+    .sig-bars i:nth-child(2) { height: 7px; }
+    .sig-bars i:nth-child(3) { height: 10px; }
+    .sig-bars i:nth-child(4) { height: 12px; }
+    .sig-bars i.on {
+      background: var(--accent);
+      box-shadow: 0 0 5px var(--accent-dim);
+    }
+    .hud-frame {
+      position: relative;
+    }
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      border-color: var(--accent);
+      opacity: 0.55;
+    }
+    .hud-frame::before {
+      bottom: -1px;
+      left: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    .hud-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
     .signals-list { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; }
     .signals-list li { color: var(--text-muted); word-break: break-word; }
     .sig-outlet { color: var(--text); font-weight: 600; }
@@ -2329,7 +2498,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 </head>
 <body>
   <main class="terminal-shell">
-    <header class="station-header">
+    <header class="station-header hud-frame">
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>RSS 2.0 TELEMETRY UPLINK // SOL-3 HIGH ORBIT</span>
         <div class="util-bar">
@@ -2374,6 +2543,15 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 
   <script>
     (function () {
+      try {
+        const raw = window.localStorage.getItem("d88_reader_prefs");
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p.theme && ["phosphor", "amber", "slate", "manual"].includes(p.theme)) {
+            document.documentElement.dataset.theme = p.theme;
+          }
+        }
+      } catch (_) {}
       const btn = document.getElementById("copy-rss-btn");
       const urlEl = document.getElementById("rss-feed-url");
       if (btn && urlEl) {
@@ -2437,10 +2615,12 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --bg: #070b0a;
       --surface: #0c1412;
       --surface-alt: #101c19;
+      --surface-hover: #142420;
       --border: #1e3a32;
       --border-bright: #2e6052;
       --text: #d7e7e0;
       --text-muted: #84a498;
+      --heading: #f0faf6;
       --accent: #45e6a8;
       --accent-dim: rgba(69, 230, 168, 0.12);
       --cyan: #5fd7e6;
@@ -2449,6 +2629,84 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       --inference-bg: rgba(242, 193, 78, 0.12);
       --link: #66d9ef;
       --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    :root[data-theme="amber"] {
+      --bg: #0c0804;
+      --surface: #140e07;
+      --surface-alt: #1b130a;
+      --surface-hover: #24190d;
+      --border: #3d2a14;
+      --border-bright: #66461f;
+      --text: #ead9be;
+      --text-muted: #a68c69;
+      --heading: #fff3de;
+      --accent: #ffb84d;
+      --accent-dim: rgba(255, 184, 77, 0.14);
+      --cyan: #f59e0b;
+      --cyan-dim: rgba(245, 158, 11, 0.14);
+      --inference: #ff7b54;
+      --inference-bg: rgba(255, 123, 84, 0.13);
+      --hit-bg: rgba(255, 184, 77, 0.34);
+      --hit-text: #fff7e6;
+      --link: #ffd080;
+    }
+
+    :root[data-theme="slate"] {
+      --bg: #070a10;
+      --surface: #0d121d;
+      --surface-alt: #131b2b;
+      --surface-hover: #192338;
+      --border: #20304a;
+      --border-bright: #334c75;
+      --text: #d6e2f5;
+      --text-muted: #8499bd;
+      --heading: #f0f6ff;
+      --accent: #7dd3fc;
+      --accent-dim: rgba(125, 211, 252, 0.13);
+      --cyan: #a78bfa;
+      --cyan-dim: rgba(167, 139, 250, 0.13);
+      --inference: #fbbf24;
+      --inference-bg: rgba(251, 191, 36, 0.13);
+      --hit-bg: rgba(251, 191, 36, 0.32);
+      --hit-text: #fffbeb;
+      --link: #93c5fd;
+    }
+
+    :root[data-theme="manual"] {
+      --bg: #f3f2ec;
+      --surface: #fbfaf6;
+      --surface-alt: #efede5;
+      --surface-hover: #e5e2d7;
+      --border: #d2cfc2;
+      --border-bright: #a6a293;
+      --text: #1c2824;
+      --text-muted: #52635d;
+      --heading: #0e1a16;
+      --accent: #0f6b4a;
+      --accent-dim: rgba(15, 107, 74, 0.11);
+      --cyan: #0b6e84;
+      --cyan-dim: rgba(11, 110, 132, 0.11);
+      --inference: #9a5b00;
+      --inference-bg: rgba(180, 108, 0, 0.12);
+      --hit-bg: rgba(217, 140, 0, 0.25);
+      --hit-text: #1c2824;
+      --link: #0b5c73;
+    }
+
+    :root[data-theme="manual"] body {
+      background-image: radial-gradient(circle at top center, rgba(15, 107, 74, 0.04), transparent 60%) !important;
+      background-size: 100% 100% !important;
+    }
+
+    :root[data-theme="manual"] .station-header,
+    :root[data-theme="manual"] .glossary-modal,
+    :root[data-theme="manual"] .card {
+      box-shadow: 0 8px 24px rgba(15, 26, 22, 0.08);
+    }
+
+    :root[data-theme="manual"] .inference-para {
+      background: rgba(180, 108, 0, 0.07);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -2592,7 +2850,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     h1 {
       font-size: clamp(1.2rem, 2.8vw, 1.55rem);
       line-height: 1.35;
-      color: #f0faf6;
+      color: var(--heading);
       margin-bottom: 1.1rem;
     }
     .intercept-para { font-size: 0.96rem; margin-bottom: 1rem; color: var(--text); }
@@ -2614,11 +2872,71 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       border-top: 1px solid var(--border);
     }
     .signals-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       color: var(--accent);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
       font-weight: 700;
+    }
+    .signal-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .sig-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .sig-bars i {
+      display: block;
+      width: 3px;
+      border-radius: 1px;
+      background: var(--border-bright);
+    }
+    .sig-bars i:nth-child(1) { height: 4px; }
+    .sig-bars i:nth-child(2) { height: 7px; }
+    .sig-bars i:nth-child(3) { height: 10px; }
+    .sig-bars i:nth-child(4) { height: 12px; }
+    .sig-bars i.on {
+      background: var(--accent);
+      box-shadow: 0 0 5px var(--accent-dim);
+    }
+    .hud-frame {
+      position: relative;
+    }
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      border-color: var(--accent);
+      opacity: 0.55;
+    }
+    .hud-frame::before {
+      bottom: -1px;
+      left: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    .hud-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
     }
     .signals-list {
       list-style: none;
@@ -2769,7 +3087,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .related-list a:hover { border-color: var(--cyan); }
     .related-meta { font-size: 0.69rem; color: var(--text-muted); }
     .related-code { color: var(--accent); font-weight: 700; }
-    .related-title { color: #edf7f3; line-height: 1.38; }
+    .related-title { color: var(--heading); line-height: 1.38; }
     .pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -2840,7 +3158,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </nav>
 
-    <article id="entry-content" class="card kind-{{ENTRY_KIND}}">
+    <article id="entry-content" class="card hud-frame kind-{{ENTRY_KIND}}">
       <header class="meta">
         <div class="meta-left">
           <span class="log-id">{{ENTRY_ID}}</span>
@@ -2897,9 +3215,12 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         const raw = window.localStorage.getItem("d88_reader_prefs");
         if (raw) {
           const p = JSON.parse(raw);
+          if (p.theme && ["phosphor", "amber", "slate", "manual"].includes(p.theme)) {
+            document.documentElement.dataset.theme = p.theme;
+          }
           if (p.size === "large") document.body.classList.add("text-large");
           if (p.font === "sans") document.body.classList.add("font-sans");
-          if (p.scan === "off") document.body.classList.add("no-scanlines");
+          if (p.scan === "off" || p.theme === "manual") document.body.classList.add("no-scanlines");
         }
       } catch (_) {}
 
@@ -3198,7 +3519,7 @@ def render_entry_pages(
                 else:
                     sig_items.append(f"<li>{outlet}</li>")
             signals_html = (
-                '<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div>'
+                f'<div class="signals-block">{render_signals_heading(len(sig_items))}'
                 f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
             )
 
@@ -3456,7 +3777,7 @@ def render_rss_page(
                 else:
                     sig_items.append(f"<li>{outlet}</li>")
             signals_html = (
-                '<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div>'
+                f'<div class="signals-block">{render_signals_heading(len(sig_items))}'
                 f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
             )
 
@@ -3593,6 +3914,7 @@ def render_platform_files(
       --border-bright: #2e6052;
       --text: #d7e7e0;
       --text-muted: #84a498;
+      --heading: #f0faf6;
       --accent: #45e6a8;
       --accent-dim: rgba(69, 230, 168, 0.12);
       --inference: #f2c14e;
@@ -3627,7 +3949,7 @@ def render_platform_files(
       margin-bottom: 0.6rem;
       font-weight: 700;
     }
-    h1 { font-size: 1.35rem; color: #f0faf6; margin-bottom: 0.75rem; }
+    h1 { font-size: 1.35rem; color: var(--heading); margin-bottom: 0.75rem; }
     p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.1rem; }
     .search-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
     input {
@@ -3792,10 +4114,89 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       --cyan-dim: rgba(95, 215, 230, 0.12);
       --inference: #f2c14e;
       --inference-bg: rgba(242, 193, 78, 0.12);
+      --heading: #f0faf6;
       --hit-bg: rgba(242, 193, 78, 0.34);
       --hit-text: #fff7d6;
       --link: #66d9ef;
       --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    :root[data-theme="amber"] {
+      --bg: #0c0804;
+      --surface: #140e07;
+      --surface-alt: #1b130a;
+      --surface-hover: #24190d;
+      --border: #3d2a14;
+      --border-bright: #66461f;
+      --text: #ead9be;
+      --text-muted: #a68c69;
+      --heading: #fff3de;
+      --accent: #ffb84d;
+      --accent-dim: rgba(255, 184, 77, 0.14);
+      --cyan: #f59e0b;
+      --cyan-dim: rgba(245, 158, 11, 0.14);
+      --inference: #ff7b54;
+      --inference-bg: rgba(255, 123, 84, 0.13);
+      --hit-bg: rgba(255, 184, 77, 0.34);
+      --hit-text: #fff7e6;
+      --link: #ffd080;
+    }
+
+    :root[data-theme="slate"] {
+      --bg: #070a10;
+      --surface: #0d121d;
+      --surface-alt: #131b2b;
+      --surface-hover: #192338;
+      --border: #20304a;
+      --border-bright: #334c75;
+      --text: #d6e2f5;
+      --text-muted: #8499bd;
+      --heading: #f0f6ff;
+      --accent: #7dd3fc;
+      --accent-dim: rgba(125, 211, 252, 0.13);
+      --cyan: #a78bfa;
+      --cyan-dim: rgba(167, 139, 250, 0.13);
+      --inference: #fbbf24;
+      --inference-bg: rgba(251, 191, 36, 0.13);
+      --hit-bg: rgba(251, 191, 36, 0.32);
+      --hit-text: #fffbeb;
+      --link: #93c5fd;
+    }
+
+    :root[data-theme="manual"] {
+      --bg: #f3f2ec;
+      --surface: #fbfaf6;
+      --surface-alt: #efede5;
+      --surface-hover: #e5e2d7;
+      --border: #d2cfc2;
+      --border-bright: #a6a293;
+      --text: #1c2824;
+      --text-muted: #52635d;
+      --heading: #0e1a16;
+      --accent: #0f6b4a;
+      --accent-dim: rgba(15, 107, 74, 0.11);
+      --cyan: #0b6e84;
+      --cyan-dim: rgba(11, 110, 132, 0.11);
+      --inference: #9a5b00;
+      --inference-bg: rgba(180, 108, 0, 0.12);
+      --hit-bg: rgba(217, 140, 0, 0.25);
+      --hit-text: #1c2824;
+      --link: #0b5c73;
+    }
+
+    :root[data-theme="manual"] body {
+      background-image: radial-gradient(circle at top center, rgba(15, 107, 74, 0.04), transparent 60%) !important;
+      background-size: 100% 100% !important;
+    }
+
+    :root[data-theme="manual"] .station-header,
+    :root[data-theme="manual"] .glossary-modal,
+    :root[data-theme="manual"] .card {
+      box-shadow: 0 8px 24px rgba(15, 26, 22, 0.08);
+    }
+
+    :root[data-theme="manual"] .inference-para {
+      background: rgba(180, 108, 0, 0.07);
     }
 
     * {
@@ -3867,7 +4268,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .telemetry-strip strong {
-      color: #edf7f3;
+      color: var(--heading);
       font-weight: 600;
     }
 
@@ -4079,7 +4480,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-size: clamp(1.35rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: #f0faf6;
+      color: var(--heading);
       margin-bottom: 0;
     }
 
@@ -4114,7 +4515,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .telemetry-value {
       font-size: 0.86rem;
-      color: #edf7f3;
+      color: var(--heading);
       word-break: break-word;
     }
 
@@ -4313,7 +4714,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .search-input {
       width: 100%;
       background: #060a09;
-      color: #f0faf6;
+      color: var(--heading);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
       font-size: 0.9rem;
@@ -4349,7 +4750,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .clear-query-btn:hover {
-      color: #f0faf6;
+      color: var(--heading);
     }
 
     .filter-section-label {
@@ -4625,7 +5026,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .card-title {
       font-size: 0.96rem;
       font-weight: 700;
-      color: #f0faf6;
+      color: var(--heading);
       margin-bottom: 0.65rem;
     }
 
@@ -4692,11 +5093,157 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .signals-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       color: var(--accent);
       margin-bottom: 0.4rem;
       font-weight: 700;
+    }
+    .signal-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .sig-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .sig-bars i {
+      display: block;
+      width: 3px;
+      border-radius: 1px;
+      background: var(--border-bright);
+    }
+    .sig-bars i:nth-child(1) { height: 4px; }
+    .sig-bars i:nth-child(2) { height: 7px; }
+    .sig-bars i:nth-child(3) { height: 10px; }
+    .sig-bars i:nth-child(4) { height: 12px; }
+    .sig-bars i.on {
+      background: var(--accent);
+      box-shadow: 0 0 5px var(--accent-dim);
+    }
+    .hud-frame {
+      position: relative;
+    }
+    .hud-frame::before,
+    .hud-frame::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      border-color: var(--accent);
+      opacity: 0.55;
+    }
+    .hud-frame::before {
+      bottom: -1px;
+      left: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    .hud-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+    /* Minimalist Sol-3 Orbital Track Instrument */
+    .orbit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      padding: 0.9rem 1rem;
+    }
+    .orbit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .orbit-alt {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .orbit-svg-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem;
+      margin-bottom: 0.45rem;
+      overflow: hidden;
+    }
+    .orbit-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .orbit-land {
+      fill: var(--surface-alt);
+      stroke: var(--border-bright);
+      stroke-width: 0.55;
+      opacity: 0.85;
+    }
+    .orbit-grid {
+      stroke: var(--border);
+      stroke-width: 0.45;
+      fill: none;
+    }
+    .orbit-equator {
+      stroke: var(--border-bright);
+      stroke-width: 0.6;
+      stroke-dasharray: 2.5 2.5;
+    }
+    .orbit-path-past {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 1.1;
+      stroke-dasharray: 2.5 2.5;
+      opacity: 0.65;
+    }
+    .orbit-path-next {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.35;
+      opacity: 0.9;
+    }
+    .orbit-sat-ring {
+      fill: none;
+      stroke: var(--inference);
+      stroke-width: 1;
+      opacity: 0.7;
+    }
+    .orbit-sat-dot {
+      fill: var(--inference);
+    }
+    .orbit-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .orbit-footer strong {
+      color: var(--heading);
+      font-weight: 600;
     }
 
     .signals-list {
@@ -4898,7 +5445,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex-wrap: wrap;
       gap: 0.6rem;
       font-size: 0.82rem;
-      color: #f0faf6;
+      color: var(--heading);
     }
 
     .focus-banner.visible {
@@ -4927,7 +5474,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .briefing-day-title {
       font-size: 0.96rem;
       font-weight: 700;
-      color: #f0faf6;
+      color: var(--heading);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -5316,7 +5863,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex: 1;
       min-width: 220px;
       background: #060a09;
-      color: #f0faf6;
+      color: var(--heading);
       border: 1px solid var(--border-bright);
       font-family: var(--mono);
       font-size: 0.84rem;
@@ -5448,7 +5995,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .otd-headline {
       font-size: 0.82rem;
       line-height: 1.42;
-      color: #edf7f3;
+      color: var(--heading);
       flex: 1 1 100%;
     }
 
@@ -5566,7 +6113,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .pop-headline {
       font-size: 0.8rem;
       line-height: 1.4;
-      color: #edf7f3;
+      color: var(--heading);
       flex: 1 1 100%;
     }
 
@@ -5759,7 +6306,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 <body>
   <a class="skip-link" href="#archive-results">Skip to archive</a>
   <main class="terminal-shell">
-    <header class="station-header">
+    <header class="station-header hud-frame">
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK // SOL-3 ORBIT</span>
         <div class="header-utilities">
@@ -5781,8 +6328,17 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <span>Records: <strong id="telemetry-record-counts">{{TOTAL_RECORDS}} ({{LIVE_COUNT}} live today · {{ARCHIVED_COUNT}} archived)</strong></span>
         <span>Span: <strong>{{ARCHIVE_SPAN}}</strong></span>
         <span>Sync: <strong>{{LAST_SYNC}}</strong></span>
+        <span title="Countdown to next scheduled 2-hour RSS harvest (:15 UTC)">Next Sweep: <strong id="next-sweep-countdown">--h --m</strong></span>
+        <span title="Simulated Unit 11-Gamma LEO sub-satellite position (422 km, 51.6° inc)">Sub-Point: <strong id="orbital-subpoint">--° --°</strong></span>
       </div>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
+        <span class="pref-group">
+          <span>Theme:</span>
+          <button type="button" class="pref-btn" data-pref-theme="phosphor">Phosphor</button>
+          <button type="button" class="pref-btn" data-pref-theme="amber">Amber</button>
+          <button type="button" class="pref-btn" data-pref-theme="slate">Slate</button>
+          <button type="button" class="pref-btn" data-pref-theme="manual">Light</button>
+        </span>
         <span class="pref-group">
           <span>Text Size:</span>
           <button type="button" class="pref-btn" data-pref-size="normal">Normal</button>
@@ -5930,7 +6486,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
             </div>
             <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="false">Expand</button>
           </div>
-          <div style="font-size:0.78rem;color:#f0faf6;font-weight:700;margin-bottom:0.35rem;">{{LATEST_INTERNAL_TITLE}}</div>
+          <div style="font-size:0.78rem;color:var(--heading);font-weight:700;margin-bottom:0.35rem;">{{LATEST_INTERNAL_TITLE}}</div>
           <div style="font-size:0.71rem;color:var(--text-muted);margin-bottom:0.55rem;">
             <span id="featured-log-status">{{LATEST_INTERNAL_STATUS}}</span> · <time id="featured-log-date" style="white-space:nowrap;">{{LATEST_INTERNAL_DATE_RANGE}}</time>
           </div>
@@ -5968,6 +6524,41 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <ul id="popular-list" class="popular-list"></ul>
         </section>
 
+        <section id="orbital-track-panel" class="orbit-card" aria-label="Unit 11-Gamma Orbital Ground Track">
+          <div class="orbit-header">
+            <span>SOL-3 ORBITAL TRACK</span>
+            <span class="orbit-alt">LEO 422 KM</span>
+          </div>
+          <div class="orbit-svg-wrap">
+            <svg class="orbit-svg" viewBox="0 0 280 100" role="img" aria-label="Simulated ground track of Observer Unit 11-Gamma above Sol-3">
+              <g class="orbit-grid">
+                <line x1="70" y1="0" x2="70" y2="100"/>
+                <line x1="140" y1="0" x2="140" y2="100"/>
+                <line x1="210" y1="0" x2="210" y2="100"/>
+                <line x1="0" y1="25" x2="280" y2="25"/>
+                <line x1="0" y1="75" x2="280" y2="75"/>
+                <line class="orbit-equator" x1="0" y1="50" x2="280" y2="50"/>
+              </g>
+              <g class="orbit-land">
+                <path d="M18,16 L54,14 L76,20 L70,34 L56,42 L48,48 L42,42 L26,34 L16,24 Z"/>
+                <path d="M62,50 L82,53 L92,66 L82,84 L74,90 L68,78 L64,62 Z"/>
+                <path d="M126,18 L158,15 L170,22 L160,31 L142,33 L130,30 Z"/>
+                <path d="M132,35 L160,36 L172,50 L164,74 L152,82 L144,68 L134,54 Z"/>
+                <path d="M168,16 L236,16 L254,28 L242,44 L220,48 L200,44 L182,46 L170,34 Z"/>
+                <path d="M222,62 L248,60 L256,74 L244,82 L226,78 Z"/>
+              </g>
+              <path id="orbit-track-past" class="orbit-path-past" d=""/>
+              <path id="orbit-track-next" class="orbit-path-next" d=""/>
+              <circle id="orbit-sat-ring" class="orbit-sat-ring" cx="140" cy="50" r="5.5"/>
+              <circle id="orbit-sat-dot" class="orbit-sat-dot" cx="140" cy="50" r="2.6"/>
+            </svg>
+          </div>
+          <div class="orbit-footer">
+            <strong id="orbit-coords-readout">LAT -- · LON --</strong>
+            <span>INC 51.6&deg; · 92.8M</span>
+          </div>
+        </section>
+
         <section class="sidebar-card" aria-label="Quick Archive Jumps">
           <div class="sidebar-card-title">Quick Orbital Jumps</div>
           <div class="sidebar-actions-stack">
@@ -5987,7 +6578,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   </main>
 
   <div id="glossary-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
-    <div class="glossary-modal">
+    <div class="glossary-modal hud-frame">
       <div class="glossary-modal-header">
         <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Methodology, Protocol &amp; Glossary</h2>
         <button type="button" id="close-glossary-btn" class="internal-log-toggle">Close (Esc)</button>
@@ -6425,7 +7016,13 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               return `<li>${outlet}</li>`;
             })
             .join("");
-          signalsHtml = `<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div><ul class="signals-list">${items}</ul></div>`;
+          const sigCount = entry.signals.length;
+          const barsOn = Math.min(4, Math.max(1, sigCount));
+          const sigLabel = sigCount >= 4 ? `High Corroboration (${sigCount})` : sigCount === 3 ? "Multi-Source (3)" : sigCount === 2 ? "Corroborated (2)" : "Single Signal (1)";
+          let barsHtml = "";
+          for (let bi = 0; bi < 4; bi++) barsHtml += bi < barsOn ? '<i class="on"></i>' : '<i></i>';
+          const headingHtml = `<div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: ${sigCount} linked ${sigCount === 1 ? "source" : "sources"}"><span class="sig-bars" aria-hidden="true">${barsHtml}</span><span class="sig-label">${escapeHtml(sigLabel)}</span></span></div>`;
+          signalsHtml = `<div class="signals-block">${headingHtml}<ul class="signals-list">${items}</ul></div>`;
         }
 
         const badgeBits = [];
@@ -7087,22 +7684,35 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       });
 
+      const VALID_THEMES = new Set(["phosphor", "amber", "slate", "manual"]);
+
       function loadReaderPrefs() {
         try {
           const raw = window.localStorage.getItem("d88_reader_prefs");
-          return raw ? JSON.parse(raw) : { size: "normal", font: "mono", scan: "on" };
+          if (!raw) return { theme: "phosphor", size: "normal", font: "mono", scan: "on" };
+          const parsed = JSON.parse(raw);
+          return {
+            theme: VALID_THEMES.has(parsed.theme) ? parsed.theme : "phosphor",
+            size: parsed.size === "large" ? "large" : "normal",
+            font: parsed.font === "sans" ? "sans" : "mono",
+            scan: parsed.scan === "off" ? "off" : "on",
+          };
         } catch (_) {
-          return { size: "normal", font: "mono", scan: "on" };
+          return { theme: "phosphor", size: "normal", font: "mono", scan: "on" };
         }
       }
 
       const readerPrefs = loadReaderPrefs();
 
       function applyReaderPrefs() {
+        document.documentElement.dataset.theme = readerPrefs.theme;
         document.body.classList.toggle("text-large", readerPrefs.size === "large");
         document.body.classList.toggle("font-sans", readerPrefs.font === "sans");
-        document.body.classList.toggle("no-scanlines", readerPrefs.scan === "off");
+        document.body.classList.toggle("no-scanlines", readerPrefs.scan === "off" || readerPrefs.theme === "manual");
         if (els.readerPrefsBar) {
+          els.readerPrefsBar.querySelectorAll("[data-pref-theme]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.prefTheme === readerPrefs.theme);
+          });
           els.readerPrefsBar.querySelectorAll("[data-pref-size]").forEach((b) => {
             b.classList.toggle("active", b.dataset.prefSize === readerPrefs.size);
           });
@@ -7116,6 +7726,101 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         try {
           window.localStorage.setItem("d88_reader_prefs", JSON.stringify(readerPrefs));
         } catch (_) {}
+      }
+
+      function initOrbitalTelemetry() {
+        const sweepEl = document.getElementById("next-sweep-countdown");
+        const subEl = document.getElementById("orbital-subpoint");
+        const readoutEl = document.getElementById("orbit-coords-readout");
+        const pastEl = document.getElementById("orbit-track-past");
+        const nextEl = document.getElementById("orbit-track-next");
+        const dotEl = document.getElementById("orbit-sat-dot");
+        const ringEl = document.getElementById("orbit-sat-ring");
+        if (!sweepEl && !subEl && !dotEl) return;
+
+        const DEG = Math.PI / 180;
+        const INC = 51.6;
+        const PERIOD_SEC = 92.8 * 60;
+        const EARTH_ROT_DEG_PER_SEC = 360 / 86164;
+        const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function subpointAt(ms) {
+          const tSec = ms / 1000;
+          const phase = ((tSec % PERIOD_SEC) / PERIOD_SEC) * Math.PI * 2;
+          const lat = Math.asin(Math.sin(INC * DEG) * Math.sin(phase)) / DEG;
+          const orbitLon = Math.atan2(Math.cos(INC * DEG) * Math.sin(phase), Math.cos(phase)) / DEG;
+          let lon = (orbitLon - tSec * EARTH_ROT_DEG_PER_SEC + 115.0) % 360;
+          if (lon > 180) lon -= 360;
+          if (lon < -180) lon += 360;
+          return { lat, lon };
+        }
+
+        function toSvg(pt) {
+          return {
+            x: ((pt.lon + 180) / 360) * 280,
+            y: ((90 - pt.lat) / 180) * 100,
+          };
+        }
+
+        function buildTrackPath(startMs, endMs, steps) {
+          let d = "";
+          let prevX = null;
+          for (let i = 0; i <= steps; i++) {
+            const ms = startMs + ((endMs - startMs) * i) / steps;
+            const pt = toSvg(subpointAt(ms));
+            const cmd = prevX === null || Math.abs(pt.x - prevX) > 120 ? "M" : "L";
+            d += `${cmd}${pt.x.toFixed(1)},${pt.y.toFixed(1)} `;
+            prevX = pt.x;
+          }
+          return d.trim();
+        }
+
+        function formatNextSweep(nowMs) {
+          const now = new Date(nowMs);
+          const curUtcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+          const curSec = now.getUTCSeconds();
+          // Scheduled GitHub Actions cron: 15 */2 * * * (00:15, 02:15, ..., 22:15 UTC)
+          let nextSweepMin = Math.floor(curUtcMin / 120) * 120 + 15;
+          if (nextSweepMin < curUtcMin || (nextSweepMin === curUtcMin && curSec > 0)) {
+            nextSweepMin += 120;
+          }
+          let diffSec = (nextSweepMin - curUtcMin) * 60 - curSec;
+          if (diffSec < 0) diffSec += 7200;
+          const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+          const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+          const ss = String(diffSec % 60).padStart(2, "0");
+          return `${hh}h ${mm}m ${ss}s`;
+        }
+
+        let lastTrackDraw = 0;
+        function updateTelemetry() {
+          const nowMs = Date.now();
+          if (sweepEl) sweepEl.textContent = formatNextSweep(nowMs);
+
+          const cur = subpointAt(nowMs);
+          const latStr = `${Math.abs(cur.lat).toFixed(1)}°${cur.lat >= 0 ? "N" : "S"}`;
+          const lonStr = `${Math.abs(cur.lon).toFixed(1)}°${cur.lon >= 0 ? "E" : "W"}`;
+          if (subEl) subEl.textContent = `${latStr} ${lonStr}`;
+          if (readoutEl) readoutEl.textContent = `${latStr} · ${lonStr}`;
+
+          if (dotEl && ringEl) {
+            const xy = toSvg(cur);
+            dotEl.setAttribute("cx", xy.x.toFixed(1));
+            dotEl.setAttribute("cy", xy.y.toFixed(1));
+            ringEl.setAttribute("cx", xy.x.toFixed(1));
+            ringEl.setAttribute("cy", xy.y.toFixed(1));
+          }
+          if (pastEl && nextEl && nowMs - lastTrackDraw > 15000) {
+            lastTrackDraw = nowMs;
+            pastEl.setAttribute("d", buildTrackPath(nowMs - 45 * 60000, nowMs, 48));
+            nextEl.setAttribute("d", buildTrackPath(nowMs, nowMs + 45 * 60000, 48));
+          }
+        }
+
+        updateTelemetry();
+        if (!REDUCED_MOTION) {
+          window.setInterval(updateTelemetry, 1000);
+        }
       }
 
       function renderTelemetryChart() {
@@ -7214,6 +7919,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           els.readerPrefsBar.classList.toggle("open");
         });
         els.readerPrefsBar.addEventListener("click", (ev) => {
+          const bTheme = ev.target.closest("[data-pref-theme]");
+          if (bTheme) { readerPrefs.theme = bTheme.dataset.prefTheme; applyReaderPrefs(); return; }
           const bSize = ev.target.closest("[data-pref-size]");
           if (bSize) { readerPrefs.size = bSize.dataset.prefSize; applyReaderPrefs(); return; }
           const bFont = ev.target.closest("[data-pref-font]");
@@ -7450,6 +8157,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       async function boot() {
         applyReaderPrefs();
+        initOrbitalTelemetry();
         readUrlParams();
         try {
           const resp = await fetch("./archive-index.json", { cache: "no-cache" });
@@ -7596,7 +8304,7 @@ def render_site(
                     else:
                         sig_items.append(f"<li>{outlet}</li>")
                 signals_html = (
-                    '<div class="signals-block"><div class="signals-heading">VERIFIED SIGNALS</div>'
+                    f'<div class="signals-block">{render_signals_heading(len(sig_items))}'
                     f'<ul class="signals-list">{"".join(sig_items)}</ul></div>'
                 )
             cards_html.append(
