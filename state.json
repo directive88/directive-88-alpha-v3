@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-09T13:47:26Z",
-      "summary": "According to France 24, French President Emmanuel Macron has announced plans to construct eight additional nuclear reactors scheduled to enter operation from 2050, expanding the country's long-term baseload electricit...",
-      "full_text": "Headline: France Announces Eight New Nuclear Reactors for Long-Term Energy Security\n\nAccording to France 24, French President Emmanuel Macron has announced plans to construct eight additional nuclear reactors scheduled to enter operation from 2050, expanding the country's long-term baseload electricity programme to reinforce sovereign energy independence.\n\n[Inference] Committing capital to multi-decade reactor construction signals that Paris views domestic nuclear capacity as indispensable insurance against volatile fossil-fuel imports and external supply shocks. [Inference] Locking in a multi-generational energy pipeline also strengthens French industrial leverage across European power grids as electrification and data-centre loads climb.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/video/20261209-macron-announces-eight-more-french-nuclear-reactors"
-    },
-    {
       "timestamp": "2026-12-09T17:40:50Z",
       "summary": "According to Deutsche Welle, the European Union has announced a suite of economic protection measures designed to diversify trade dependencies and shield its internal market, targeting Chinese industrial dominance wit...",
       "full_text": "Headline: European Union Unveils Economic Protection Measures for Internal Market\n\nAccording to Deutsche Welle, the European Union has announced a suite of economic protection measures designed to diversify trade dependencies and shield its internal market, targeting Chinese industrial dominance without formally labelling the package retaliatory.\n\n[Inference] Framing protective tariffs and screening tools as market diversification lets Brussels fortify vulnerable manufacturing supply chains while avoiding an immediate, unmanaged tariff spiral with Beijing. [Inference] The move reflects a broader pivot within European capitals from open-market efficiency toward strategic resilience across critical industrial inputs.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/eu-announces-economic-protection-measures/a-80183068"
@@ -181,6 +176,11 @@
       "timestamp": "2026-12-13T01:52:35Z",
       "summary": "Canadian Prime Minister Mark Carney and Indian Prime Minister Narendra Modi announced in Ottawa the conclusion of negotiations on a Comprehensive Economic Partnership Agreement to reduce or eliminate tariffs on 95 per...",
       "full_text": "Headline: Canada and India Conclude Free Trade Deal Eliminating Most Tariffs\n\nCanadian Prime Minister Mark Carney and Indian Prime Minister Narendra Modi announced in Ottawa the conclusion of negotiations on a Comprehensive Economic Partnership Agreement to reduce or eliminate tariffs on 95 per cent of mutual trade, according to the Financial Times, The New York Times, Deutsche Welle, and The Hindu. Finalised at the close of Modi's visit, the agreement establishes a broad commercial framework between the two Group of 20 economies prior to the upcoming leaders' summit in Florida.\n\n[Inference] Both administrations are deploying sweeping tariff eliminations to diversify export destinations and hedge domestic industries against United States import levies ahead of the Florida summit. Locking in preferential market access across 95 per cent of traded goods creates immediate commercial revenue for domestic exporters, outweighing the political cost of earlier diplomatic disputes.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1\n- The New York Times: https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html\n- Deutsche Welle: https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533\n- The Hindu: https://www.thehindu.com/news/national/it-is-a-done-deal-goyal-on-conclusion-of-india-canada-trade-pact/article71809864.ece"
+    },
+    {
+      "timestamp": "2026-12-13T03:52:59Z",
+      "summary": "According to The Hindu, Africanews, and Euronews, a far-right party has formed a state government in Germany for the first time since the Second World War, elevating Ulrich Siegmund to state premier.",
+      "full_text": "Headline: Germany Elects First Far-Right State Premier Since Second World War\n\nAccording to The Hindu, Africanews, and Euronews, a far-right party has formed a state government in Germany for the first time since the Second World War, elevating Ulrich Siegmund to state premier. Thousands of demonstrators subsequently mobilised on the streets of Berlin to protest against the historic electoral breakthrough and the collapse of the postwar political firewall. Reporting from Politico Europe confirms that the AfD now exercises regional governing power as mainstream party rivals confront internal leadership contests.\n\n[Inference] Mainstream German parties long relied on an informal parliamentary blockade to deny far-right factions coalition votes, but elevated energy costs, industrial contraction, and migration disputes eroded centrist electoral majorities. Controlling a state premiership now grants the party direct leverage over upper-chamber federal votes, regional fiscal allocations, and provincial administrative appointments, sharpening institutional contestation inside Europe's largest economy.\n\nVerified Signals:\n- The Hindu International: https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece\n- Politico Europe: https://www.politico.eu/podcast/berlin-playbook-podcast/die-afd-regiert-und-die-ara-schwesig-beginnt-mit-rasmus-buchsteiner/\n- Africanews: http://www.africanews.com/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right/\n- Euronews: https://www.euronews.com/video/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right"
     }
   ],
   "recent_urls": [
@@ -274,7 +274,11 @@
     "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
     "https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html",
     "https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533",
-    "https://www.thehindu.com/news/national/it-is-a-done-deal-goyal-on-conclusion-of-india-canada-trade-pact/article71809864.ece"
+    "https://www.thehindu.com/news/national/it-is-a-done-deal-goyal-on-conclusion-of-india-canada-trade-pact/article71809864.ece",
+    "https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece",
+    "https://www.politico.eu/podcast/berlin-playbook-podcast/die-afd-regiert-und-die-ara-schwesig-beginnt-mit-rasmus-buchsteiner/",
+    "http://www.africanews.com/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right/",
+    "https://www.euronews.com/video/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
