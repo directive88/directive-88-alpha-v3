@@ -12,7 +12,21 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Sun, 13 Dec 2026 06:11:17 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 08:08:58 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.50.7-03] NASA Roman Space Telescope Captures Carina Nebula in Billion-Pixel Detail</title>
+      <link>https://directive88.org/entry/88.VII.50.7-03</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.7-03</guid>
+      <pubDate>Sun, 13 Dec 2026 08:08:58 +0000</pubDate>
+      <category>Science &amp; Space</category>
+      <description>According to ScienceDaily, the United States space agency NASA has released deep-space observations from its Roman Space Telescope, including a billion-pixel panorama of the Carina Nebula Complex containing more than two million stars. In a companion ScienceDaily report, the observatory also documented the aftermath of an ongoing galactic merger, capturing streams of displaced stars, a torn-apart dwarf galaxy, and an active supermassive black hole. These datasets expand the observational baseline available to astrophysicists on Sol-3 for mapping large-scale cosmic structures.
+
+[Inference] Publishing visually compelling, high-volume survey imagery reinforces NASA's negotiating position during federal appropriations cycles by demonstrating tangible scientific returns on multi-billion-dollar aerospace capital expenditure. Anchoring international university consortia and domestic sensor contractors to United States space infrastructure also helps lock in multi-year programme funding against rival national space agencies.
+
+Verified Signals:
+- ScienceDaily: https://www.sciencedaily.com/releases/2026/12/261212012807.htm
+- ScienceDaily: https://www.sciencedaily.com/releases/2026/12/261212012815.htm</description>
+    </item>
     <item>
       <title>[88.VII.50.7-02] Germany Elects First Far-Right State Premier Since Second World War</title>
       <link>https://directive88.org/entry/88.VII.50.7-02</link>
@@ -727,22 +741,6 @@ Verified Signals:
 Verified Signals:
 - United Nations: https://www.un.org/en/ga/81/
 - PBS NewsHour: https://www.pbs.org/newshour/world/african-leaders-press-united-nations-for-permanent-seats-on-security-council</description>
-    </item>
-    <item>
-      <title>[88.VII.37.2] El Nino Drought Forces Panama Canal Cut to 32 Daily Vessel Transits</title>
-      <link>https://directive88.org/entry/88.VII.37.2</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.37.2</guid>
-      <pubDate>Tue, 15 Sep 2026 12:00:00 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <category>Climate &amp; Energy</category>
-      <description>The Panama Canal Authority lowered daily vessel transit slots to 32 ships effective 15 September 2026, down from 36 normally and 34 earlier in the month, to conserve depleting Gatun Lake watershed levels. The Guardian and Al Jazeera English reported that El Nino rainfall deficits compelled strict draft and slot rationing ahead of Panama's dry season, creating multi-week auction queues for liquefied natural gas and container vessels.
-
-[Inference] Hydrological deficit at Panama coincides with Red Sea and Persian Gulf rerouting, stacking climate-driven lock scarcity atop military chokepoint congestion. Rationed daily slots inflate canal auction fees, extend voyage turnaround times via the Cape Horn and Suez alternatives, and embed persistent freight-cost inflation into global industrial and food supply chains.
-
-Verified Signals:
-- The Guardian: https://www.theguardian.com/world/2026/sep/15/panama-canal-traffic-cut-trade-drought-el-nino
-- Al Jazeera English: https://www.aljazeera.com/news/2026/9/8/panama-canal-may-cut-ship-traffic-further-as-el-nio-strengthens</description>
     </item>
   </channel>
 </rss>
