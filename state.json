@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-09T11:49:05Z",
-      "summary": "According to Deutsche Welle, Iranian authorities have ordered a widespread shutdown of public facilities and services due to acute winter fuel shortages compounded by a flu outbreak, with state leadership blaming the...",
-      "full_text": "Headline: Iran Shuts Public Facilities Amid Severe Winter Energy Crisis\n\nAccording to Deutsche Welle, Iranian authorities have ordered a widespread shutdown of public facilities and services due to acute winter fuel shortages compounded by a flu outbreak, with state leadership blaming the shortfall on United States kinetic strikes against domestic gas infrastructure.\n\n[Inference] Suspending public operations conserves dwindling heating and power reserves for essential grid stability while limiting visible blackouts across residential centres. [Inference] Attributing the energy deficit exclusively to external attacks allows the state to deflect domestic frustration away from structural maintenance failures and chronic underinvestment in fuel distribution.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/iran-shuts-down-public-facilities-over-fuel-shortages-flu-outbreak/a-80176996"
-    },
-    {
       "timestamp": "2026-12-09T13:47:26Z",
       "summary": "According to France 24, French President Emmanuel Macron has announced plans to construct eight additional nuclear reactors scheduled to enter operation from 2050, expanding the country's long-term baseload electricit...",
       "full_text": "Headline: France Announces Eight New Nuclear Reactors for Long-Term Energy Security\n\nAccording to France 24, French President Emmanuel Macron has announced plans to construct eight additional nuclear reactors scheduled to enter operation from 2050, expanding the country's long-term baseload electricity programme to reinforce sovereign energy independence.\n\n[Inference] Committing capital to multi-decade reactor construction signals that Paris views domestic nuclear capacity as indispensable insurance against volatile fossil-fuel imports and external supply shocks. [Inference] Locking in a multi-generational energy pipeline also strengthens French industrial leverage across European power grids as electrification and data-centre loads climb.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/video/20261209-macron-announces-eight-more-french-nuclear-reactors"
@@ -181,6 +176,11 @@
       "timestamp": "2026-12-12T19:20:48Z",
       "summary": "United States President Donald Trump has urged Ukrainian President Volodymyr Zelenskyy to travel to Moscow for direct negotiations with Russian President Vladimir Putin, according to the Financial Times, Channel News...",
       "full_text": "Headline: Trump Urges Zelenskyy to Travel to Moscow for Peace Talks\n\nUnited States President Donald Trump has urged Ukrainian President Volodymyr Zelenskyy to travel to Moscow for direct negotiations with Russian President Vladimir Putin, according to the Financial Times, Channel News Asia, and The Straits Times. During a 50-minute telephone call, Trump accused Zelenskyy of obstructing peace efforts and pressed Kyiv to secure a settlement ending the kinetic conflict, while publicly characterising the exchange as positive.\n\n[Inference] Washington is leveraging its control over future congressional weapons allocations and battlefield intelligence sharing to compel Kyiv into direct negotiations before Ukrainian front-line manpower deficits erode its bargaining position further. By demanding that Zelenskyy meet Putin on Russian soil, the White House aims to shift responsibility for any diplomatic breakdown onto Kyiv and clear fiscal headroom to redirect federal defence spending away from European theatre commitments.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722?syn-25a6b1a6=1\n- Channel News Asia: https://www.channelnewsasia.com/world/trump-urges-zelenskyy-moscow-peace-talks-6712381\n- The Straits Times: https://www.straitstimes.com/world/europe/trump-urges-zelenskiy-to-go-to-moscow-for-peace-talks-ft-reports"
+    },
+    {
+      "timestamp": "2026-12-13T01:52:35Z",
+      "summary": "Canadian Prime Minister Mark Carney and Indian Prime Minister Narendra Modi announced in Ottawa the conclusion of negotiations on a Comprehensive Economic Partnership Agreement to reduce or eliminate tariffs on 95 per...",
+      "full_text": "Headline: Canada and India Conclude Free Trade Deal Eliminating Most Tariffs\n\nCanadian Prime Minister Mark Carney and Indian Prime Minister Narendra Modi announced in Ottawa the conclusion of negotiations on a Comprehensive Economic Partnership Agreement to reduce or eliminate tariffs on 95 per cent of mutual trade, according to the Financial Times, The New York Times, Deutsche Welle, and The Hindu. Finalised at the close of Modi's visit, the agreement establishes a broad commercial framework between the two Group of 20 economies prior to the upcoming leaders' summit in Florida.\n\n[Inference] Both administrations are deploying sweeping tariff eliminations to diversify export destinations and hedge domestic industries against United States import levies ahead of the Florida summit. Locking in preferential market access across 95 per cent of traded goods creates immediate commercial revenue for domestic exporters, outweighing the political cost of earlier diplomatic disputes.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1\n- The New York Times: https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html\n- Deutsche Welle: https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533\n- The Hindu: https://www.thehindu.com/news/national/it-is-a-done-deal-goyal-on-conclusion-of-india-canada-trade-pact/article71809864.ece"
     }
   ],
   "recent_urls": [
@@ -270,7 +270,11 @@
     "https://www.washingtonpost.com/world/2026/12/12/holidays-declared-iran-amount-public-sector-shutdown-under-us-pressure/",
     "https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722?syn-25a6b1a6=1",
     "https://www.channelnewsasia.com/world/trump-urges-zelenskyy-moscow-peace-talks-6712381",
-    "https://www.straitstimes.com/world/europe/trump-urges-zelenskiy-to-go-to-moscow-for-peace-talks-ft-reports"
+    "https://www.straitstimes.com/world/europe/trump-urges-zelenskiy-to-go-to-moscow-for-peace-talks-ft-reports",
+    "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
+    "https://www.nytimes.com/2026/12/12/world/canada/canada-india-trade-deal.html",
+    "https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533",
+    "https://www.thehindu.com/news/national/it-is-a-done-deal-goyal-on-conclusion-of-india-canada-trade-pact/article71809864.ece"
   ],
   "last_internal_log_week": null,
   "current_epoch_key": "VII",
