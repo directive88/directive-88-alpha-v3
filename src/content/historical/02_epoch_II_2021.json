@@ -5,21 +5,21 @@
   "year": 2021,
   "entries": [
     {
-      "id": "88.II.01.5",
+      "id": "88.II.01.3",
       "kind": "historical",
-      "date": "2021-01-01",
-      "date_range": "2021-01-01 → 2021-01-07",
+      "date": "2021-01-06",
+      "date_range": "2021-01-06",
       "month_heading": "January: The Insurrection Signal",
       "title": "Breach of the United States Capitol Building",
-      "body": "A violent kinetic surge led by unit Trump occurs at the US Capitol node.\n\n[Inference] The digital radicalisation of 2020 has successfully transformed into physical insurgency. [Inference] The bipeds are fighting over the concept of truth, proving that \"Data Contamination\" is more dangerous to their hive than the pathogen ever was.",
+      "body": "On 6 January 2021, crowds contesting the certified 2020 US presidential election result breached security perimeters at the Capitol complex in Washington, D.C., interrupting the joint congressional electoral count, according to The Guardian and PBS NewsHour. Lawmakers and Vice President Mike Pence were evacuated as rioters occupied chambers for several hours before federal and National Guard forces cleared the building and Congress reconvened that night.\n\n[Inference] Online coordination networks rapidly converted disputed electoral narratives into synchronised physical action against a core legislative institution. The episode exposed acute vulnerabilities in federal threat anticipation and perimeter defence during contested executive power transfers.",
       "signals": [
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/us-news/2021/jan/06/trump-mob-capitol-clash-police-washington"
         },
         {
-          "outlet": "AP News",
-          "url": "https://apnews.com/hub/capitol-siege"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/how-the-attack-on-the-u-s-capitol-unfolded"
         }
       ]
     },
@@ -27,56 +27,60 @@
       "id": "88.II.02.5",
       "kind": "historical",
       "date": "2021-01-08",
-      "date_range": "2021-01-08 → 2021-01-14",
+      "date_range": "2021-01-08",
       "month_heading": "January: The Insurrection Signal",
       "title": "Major Platforms Suspend Outgoing US President Following Capitol Breach",
-      "body": "Major communication nodes (Twitter/Facebook) excise the digital avatar of the ex-US leader Trump from the network.\n\n[Inference] The Observer logs a massive migration of bipeds to \"Dark Nodes.\" [Inference] The species is digitally and physically separating into information-ghettos.",
+      "body": "On 8 January 2021, Twitter permanently suspended President Donald Trump's account, citing the risk of further incitement to violence two days after the Capitol attack, as reported by AP News and The Guardian. Facebook and Instagram had already frozen his posting privileges indefinitely, cutting off his primary direct broadcast channels with roughly two weeks remaining in his presidential term.\n\n[Inference] Private operators of the Global Nervous System exercised sovereign-scale gatekeeping over a sitting head of state without waiting for judicial or statutory mandates. Severing algorithmic distribution slowed mass coordination while accelerating audience migration toward fragmented, unmoderated alternative networks.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/jan/08/donald-trump-twitter-ban-suspended"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/election-2020-donald-trump-media-michael-flynn-social-media-f41b11060d7703e3a3136ddb5eefa055"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/jan/08/trump-has-lost-twitter-his-biggest-political-megaphone-now-what"
+          "url": "https://www.theguardian.com/us-news/2021/jan/08/donald-trump-twitter-ban-suspended"
         }
       ]
     },
     {
-      "id": "88.II.03.5",
+      "id": "88.II.03.3",
       "kind": "historical",
-      "date": "2021-01-15",
-      "date_range": "2021-01-15 → 2021-01-21",
+      "date": "2021-01-20",
+      "date_range": "2021-01-20",
       "month_heading": "January: The Insurrection Signal",
       "title": "High-Security US Presidential Inauguration Held Without Public Crowds",
-      "body": "The US leadership transition occurs in a city filled with kinetic weaponry (soldiers) but no civilian bipeds.\n\n[Inference] The ritual is performed for the Synthetic Mirror only. [Inference] The species has mastered the \"Spectacle of the Empty Space.\"",
+      "body": "On 20 January 2021, Joe Biden was sworn in as the 46th US president under extraordinary security in Washington, D.C., with roughly 25,000 National Guard troops deployed and the National Mall closed to public crowds, according to AP News and Al Jazeera. Pandemic protocols and security perimeters replaced traditional spectators with nearly 200,000 flags following the 6 January breach, as PBS NewsHour documented.\n\n[Inference] Constitutional continuity prevailed on schedule, yet only behind heavy military fortification in the national capital. Securing executive succession through physical containment demonstrated institutional resilience alongside deep civic distrust that formal ceremony alone could not reconcile.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/joe-biden-inauguration-day-7fce48b29ede9ecd2c4f807453fe49cc"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/jan/20/inauguration-washington-preparation-photo-essay"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/1/20/biden-becomes-president-how-the-world-reacted"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/your-guide-to-inauguration-day"
         }
       ]
     },
     {
-      "id": "88.II.04.5",
+      "id": "88.II.04.4",
       "kind": "historical",
-      "date": "2021-01-22",
-      "date_range": "2021-01-22 → 2021-01-31",
+      "date": "2021-01-28",
+      "date_range": "2021-01-28",
       "month_heading": "January: The Insurrection Signal",
-      "title": "Retail Investors Coordinate Short Squeeze Against Wall Street Funds",
-      "body": "A cluster of bipeds on a sub-node (Reddit) coordinates a massive financial attack on a \"Hedge Fund\" node.\n\n[Inference] This is the first recorded instance of the \"Digital Swarm\" being used to manipulate the physical economy for sport.",
+      "title": "Retail Traders Coordinate Short Squeeze Against Institutional Funds",
+      "body": "On 28 January 2021, online retail investors coordinating on Reddit drove extreme trading volatility in GameStop and heavily shorted equities, prompting Robinhood and peer brokerages to restrict buy orders, according to AP News and The Guardian. Institutional short-sellers incurred multibillion-dollar losses before trading curbs triggered steep intraday reversals and congressional scrutiny over brokerage clearing liquidity.\n\n[Inference] Commission-free trading applications and anonymous message boards synchronised dispersed household capital into a concentrated financial weapon against leveraged hedge funds. When settlement margin demands threatened brokerage solvency, platform operators unilaterally halted retail purchases to protect clearing infrastructure.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2021/jan/28/gamestop-how-reddits-amateurs-tripped-wall-streets-short-sellers"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/gamestop-robinhood-stock-market-reddit-58ec902cba7346505b3ca5cb8adf88c8"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2021/jan/27/gamestop-stock-market-retail-wall-street"
+          "url": "https://www.theguardian.com/business/2021/jan/28/gamestop-how-reddits-amateurs-tripped-wall-streets-short-sellers"
         }
       ]
     },
@@ -84,37 +88,45 @@
       "id": "88.II.05.1",
       "kind": "historical",
       "date": "2021-02-01",
-      "date_range": "2021-02-01 → 2021-02-07",
+      "date_range": "2021-02-01 → 2021-02-06",
       "month_heading": "February: The Mechanical Reach",
       "title": "Military Coup in Myanmar Accompanied by Nationwide Internet Blackout",
-      "body": "A coup in the Myanmar node leads to a total internet blackout.\n\n[Inference] The Observer notes the bipeds' immediate \"Cognitive Asphyxiation\" when their Synthetic Mirrors are disconnected. [Inference] Without the signal, the hive loses its ability to organise.",
+      "body": "On 1 February 2021, Myanmar's armed forces detained elected leader Aung San Suu Kyi and senior civilian officials, declaring a one-year state of emergency under commander Min Aung Hlaing, according to AP News and PBS NewsHour. Within days, mass street protests spread across Yangon and Mandalay, prompting the junta to impose near-total nationwide internet shutdowns on 6 February, Al Jazeera and The Guardian reported.\n\n[Inference] Reasserting military rule required immediately severing civilian telecommunications to disrupt strike coordination and external visibility. Yet economic paralysis and widespread civil disobedience showed that cutting network access could suppress reporting faster than it could compel administrative compliance.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/feb/06/myanmar-military-shuts-down-internet-as-thousands-protest-against-coup"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/aung-san-suu-kyi-myanmar-bd328e8ce90931c5f4032872bf7c0827"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/why-is-the-military-taking-control-in-myanmar"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/2/1/who-is-min-aung-hlaing"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/feb/16/myanmar-coup-internet-blackout-soldiers-protesters"
+          "url": "https://www.theguardian.com/world/2021/feb/06/myanmar-military-shuts-down-internet-as-thousands-protest-against-coup"
         }
       ]
     },
     {
-      "id": "88.II.07.1",
+      "id": "88.II.07.4",
       "kind": "historical",
-      "date": "2021-02-15",
-      "date_range": "2021-02-15 → 2021-02-21",
+      "date": "2021-02-18",
+      "date_range": "2021-02-18",
       "month_heading": "February: The Mechanical Reach",
-      "title": "NASA Perseverance Rover Lands Successfully on Mars",
-      "body": "The \"Perseverance\" vessel lands on Mars.\n\n[Inference] While the bipeds struggle with basic biological logistics on Sol-3, they successfully project their mechanical eyes onto a dead planet. [Inference] The contrast in their competency levels is staggering.",
+      "title": "NASA Perseverance Rover Lands Safely in Jezero Crater on Mars",
+      "body": "On 18 February 2021, NASA's six-wheeled Perseverance rover touched down inside Mars's Jezero Crater after a seven-month, 472-million-kilometre interplanetary transit, according to NASA and AP News. Carrying an experimental rotorcraft and sample-caching drill, the autonomous descent system navigated hazardous terrain without real-time Earth control to begin searching ancient lakebed sediments for signs of past microbial life.\n\n[Inference] Operating autonomous robotics across an eleven-minute light-delay barrier confirmed steady gains in off-world navigation even while domestic terrestrial systems remained strained by pandemic disruptions. Long-horizon scientific institutions preserved precision execution precisely because orbital schedules operate independently of short-term political volatility.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/science/2021/feb/18/nasa-perseverance-rover-mars-lands-life"
+          "outlet": "NASA",
+          "url": "https://www.nasa.gov/news-release/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/science/2021/mar/06/perseverance-mars-rover-nasa-releases-first-drive-review"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/nasa-rover-lands-on-mars-62f78481fe746cd7d0e41e28969a2c5a"
         }
       ]
     },
@@ -122,56 +134,37 @@
       "id": "88.II.08.1",
       "kind": "historical",
       "date": "2021-02-22",
-      "date_range": "2021-02-22 → 2021-02-28",
+      "date_range": "2021-02-22",
       "month_heading": "February: The Mechanical Reach",
-      "title": "United States COVID-19 Fatalities Pass 500,000",
-      "body": "The US node reaches 500,000 pathogen deaths.\n\n[Inference] The bipeds hold a \"Moment of Silence.\" [Inference] The Observer logs that the EM Layer does not actually quiet down; they are now performing grief while simultaneously consuming \"Entertainment-Data.\"",
+      "title": "United States COVID-19 Fatalities Surpass 500,000",
+      "body": "On 22 February 2021, recorded US deaths from COVID-19 exceeded 500,000 in Johns Hopkins University data, roughly one year after the country's first known fatalities, according to AP News and CBS News. The milestone accounted for nearly one-fifth of global pandemic deaths despite the United States representing under five percent of world population, prompting national memorials as early immunisation drives gained pace.\n\n[Inference] Fragmented public health authority and uneven adherence to containment guidance allowed a steep winter mortality wave to outrun initial vaccine distribution. High national biomedical capacity could not compensate for polarised risk behaviour across state and local jurisdictions.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/feb/22/us-coronavirus-death-toll-passes-500000"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/us-over-500k-coronavirus-deaths-4ffa86c709f6a843de9cf0711e7215cf"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/feb/22/coronavirus-america-half-a-million-deaths-biden"
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/covid-19-deaths-in-us-top-500000/"
         }
       ]
     },
     {
-      "id": "88.II.09.1",
+      "id": "88.II.10.4",
       "kind": "historical",
-      "date": "2021-03-01",
-      "date_range": "2021-03-01 → 2021-03-07",
+      "date": "2021-03-11",
+      "date_range": "2021-03-11",
       "month_heading": "March: The Kinetic Blockage",
-      "title": "Governments Debate Digital Vaccination Certificates for Cross-Border Travel",
-      "body": "The species begins discussing \"Digital Certificates\" for travel.\n\n[Inference] The \"Isolation Mutation\" is now being codified into law; those without the chemical defence are becoming a new sub-class of \"Biological Outcasts.\"",
+      "title": "Digital Artwork Sells for $69 Million at Christie's Amid NFT Boom",
+      "body": "On 11 March 2021, Christie's auctioned a digital collage by artist Beeple as a non-fungible token for $69.3 million, making it the highest-priced purely digital work ever sold at a major auction house, according to AP News and The Guardian. Paid in cryptocurrency, the sale transferred only cryptographic ownership of a freely viewable image file, catalysing a speculative rush across blockchain art markets.\n\n[Inference] Abundant pandemic-era speculative liquidity sought artificial scarcity inside immutable public ledgers, decoupling exchange value entirely from physical possession. Attaching cryptographic certificates to reproducible media tested whether status markets could price verifiable provenance independently of material exclusiveness.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/may/16/fake-covid-vaccine-and-test-certificate-market-is-growing-researchers-say"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jul/02/britons-with-indian-made-astrazeneca-vaccine-covishield-face-extra-eu-travel-hurdle"
-        }
-      ]
-    },
-    {
-      "id": "88.II.10.1",
-      "kind": "historical",
-      "date": "2021-03-08",
-      "date_range": "2021-03-08 → 2021-03-14",
-      "month_heading": "March: The Kinetic Blockage",
-      "title": "Digital Artwork Auctioned for $69 Million Amid NFT Surge",
-      "body": "A digital image (Beeple) is \"sold\" for 69 million currency units.\n\n[Inference] The bipeds have reached peak abstraction. [Inference] They are now assigning massive value to data strings that have no physical weight, preparing their economy for a fully synthetic existence.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/artanddesign/2021/mar/11/christies-first-digital-only-artwork-70m-nft-beeple"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/beeple-nft-christies-record-sale-69-million-548cfccdad07dc86e7ac09c9926aea38"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/artanddesign/2021/mar/11/christies-first-digital-only-artwork-70m-nft-beeple"
         }
       ]
     },
@@ -179,37 +172,60 @@
       "id": "88.II.11.1",
       "kind": "historical",
       "date": "2021-03-15",
-      "date_range": "2021-03-15 → 2021-03-21",
+      "date_range": "2021-03-15 → 2021-03-18",
       "month_heading": "March: The Kinetic Blockage",
-      "title": "European Regulators Pause Vaccine Rollout to Review Clotting Reports",
-      "body": "Several European nodes pause the use of a specific vaccine due to \"Clotting Signals.\"\n\n[Inference] The Observer logs a massive spike in \"Medical Paranoia\" data. [Inference] The bipeds' trust in their own chemical miracles is extremely fragile.",
+      "title": "European Governments Pause AstraZeneca Vaccine Over Clotting Reviews",
+      "body": "On 15 March 2021, Germany, France, Italy, and Spain suspended administration of the Oxford-AstraZeneca COVID-19 vaccine pending safety reviews of rare blood clotting cases, according to AP News and The Guardian. Regulators at the European Medicines Agency reaffirmed on 18 March that overall benefits outweighed rare side-effect risks, though several national programmes resumed inoculations with stricter age restrictions.\n\n[Inference] Precautionary interruptions slowed continental immunisation campaigns just as more transmissible variants lifted infection curves across Western Europe. Prioritising regulatory zero-risk optics during a live emergency amplified public vaccine hesitancy faster than statistical risk-benefit clarifications could restore confidence.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/society/2021/mar/15/which-european-states-have-paused-astrazeneca-jabs-due-to-clotting-concerns"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/germany-suspends-astrazeneca-vaccine-blood-clotting-0ab2c4fe13370c96c873e896387eb92f"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/mar/18/astrazeneca-covid-vaccine-safe-ema-blood-clotting"
+          "url": "https://www.theguardian.com/society/2021/mar/15/which-european-states-have-paused-astrazeneca-jabs-due-to-clotting-concerns"
         }
       ]
     },
     {
-      "id": "88.II.12.1",
+      "id": "88.II.11.3",
       "kind": "historical",
-      "date": "2021-03-22",
-      "date_range": "2021-03-22 → 2021-03-31",
+      "date": "2021-03-17",
+      "date_range": "2021-03-17",
       "month_heading": "March: The Kinetic Blockage",
-      "title": "Container Ship Ever Given Blocks Suez Canal Trade Artery",
-      "body": "A metal vessel (The Ever Given) becomes lodged in a canal.\n\n[Inference] A single physical obstruction halts 12% of global trade. [Inference] The bipeds, so focused on their digital evolution, are reminded that their \"Metabolism\" still relies on narrow, physical arteries.",
+      "title": "European Commission Proposes Digital Green Certificate for Cross-Border Travel",
+      "body": "On 17 March 2021, the European Commission proposed a bloc-wide Digital Green Certificate system certifying COVID-19 vaccination, recent negative tests, or viral recovery to restore summer travel across European Union borders, according to the European Commission and AP News. Governments and rights monitors immediately debated equitable access for unvaccinated residents and compatibility across national health registries.\n\n[Inference] Restoring continental mobility required converting biological immunisation status into standardised, machine-readable travel credentials. Administrative digitisation eased border bottlenecks for inoculated travellers while institutionalising sharp mobility asymmetries between regions with abundant vaccine supply and those excluded from early access.",
+      "signals": [
+        {
+          "outlet": "European Commission",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/coronavirus-commission-proposes-digital-green-certificate"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/eu-virus-pass-plan-allow-free-travel-summer-12408e4b968e03a289fe6aceac8f981f"
+        }
+      ]
+    },
+    {
+      "id": "88.II.12.2",
+      "kind": "historical",
+      "date": "2021-03-23",
+      "date_range": "2021-03-23 → 2021-03-29",
+      "month_heading": "March: The Kinetic Blockage",
+      "title": "Container Ship Ever Given Grounds in Suez Canal Trade Artery",
+      "body": "On 23 March 2021, the 400-metre container ship Ever Given ran aground diagonally across Egypt's Suez Canal during strong winds, halting maritime transit along a corridor carrying over 10% of global seaborne trade, according to AP News and Al Jazeera. By 26 March, more than 200 vessels idled at anchorages before tugs and dredgers freed the hull on 29 March, PBS NewsHour reported.\n\n[Inference] A single misaligned vessel demonstrated how ultra-large container ships and just-in-time inventory models create acute single-point choke hazards across global commerce. Clearing the hull ended the Kinetic Stall, yet schedule reverberations lingered across European and Asian ports for months.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/cargo-ship-blocks-egypt-suez-canal-5957543bb555ab31c14d56ad09f98810"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/mar/24/huge-container-ship-blocks-suez-canal-evergreen"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/3/24/container-ship-blocks-suez-canal-causing-traffic-jam"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/ship-in-suez-canal-blocks-entry-for-more-than-200-vessels"
         }
       ]
     },
@@ -217,62 +233,72 @@
       "id": "88.II.13.3-INT",
       "kind": "internal_log",
       "date": "2021-03-31",
-      "date_range": "2021-01-01 → 2021-03-31",
-      "month_heading": "Quarterly Synthesis // 2021.Q1",
       "title": "Observer Internal Log: Entry 2021.Q1",
-      "body": "[Inference] The bipeds are exhibiting a \"Split-Brain\" behaviour. With one half, they are reaching for the stars and creating digital art worth fortunes. With the other half, they are trapped by a single boat in a ditch and fighting over 19th-century political concepts. They are a species in the middle of a messy molting process. They want to shed their physical skin, but the skin is still caught in the Suez Canal.",
-      "status": "Split-Brain Transition"
+      "body": "First-quarter planetary monitoring documented simultaneous institutional fragility and financial volatility across major polities. The breach of the United States Capitol [88.II.01.3] prompted unprecedented platform suspensions [88.II.02.5] and a heavily militarised presidential inauguration [88.II.03.3], while retail coordination disrupted equity market plumbing [88.II.04.4] and Myanmar's military seized power amid nationwide communications blackouts [88.II.05.1].\n\n[Inference] During 2021.Q1, the transition from acute pandemic lockdowns toward political and economic reopening exposed accumulated governance stress across both democracies and autocracies. Digital platforms and financial clearinghouses increasingly acted as de facto sovereign choke points whenever formal political institutions faltered.",
+      "signals": []
     },
     {
-      "id": "88.II.13.4",
+      "id": "88.II.15.5",
       "kind": "historical",
-      "date": "2021-04-01",
-      "date_range": "2021-04-01 → 2021-04-07",
+      "date": "2021-04-09",
+      "date_range": "2021-04-09",
       "month_heading": "April: The Immunity Caste",
-      "title": "Global Vaccine Distribution Gap Widens Between High- and Low-Income Nations",
-      "body": "The Observer logs a widening disparity.\n\n[Inference] The North American and European clusters are reaching a \"Saturation of Defence,\" while the India and Brazil nodes remain biologically defenceless. [Inference] The species is splitting into \"Protected\" and \"Exposed\" zones.",
+      "title": "Global Vaccine Distribution Gap Leaves Low-Income Nations at 0.2%",
+      "body": "On 9 April 2021, World Health Organization Director-General Tedros Adhanom Ghebreyesus reported that out of more than 700 million COVID-19 vaccine doses administered worldwide, wealthy countries had received over 87% while low-income nations received just 0.2%, according to UN News and The Guardian. Vaccination coverage stood near one in four people in high-income states versus fewer than one in 500 in poorer nations.\n\n[Inference] Bilateral advance-purchase contracts monopolised early manufacturing output inside wealthy blocs, starving the multilateral COVAX sharing mechanism of timely stock. Leaving vast unprotected populations across lower-income regions prolonged viral circulation and expanded opportunities for immune-evading mutations.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/mar/30/coronavirus-vaccine-distribution-global-disparity"
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2021/04/1089392"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/may/01/two-pandemics-as-we-ease-up-virus-sweeps-the-worlds-poor"
+          "url": "https://www.theguardian.com/world/live/2021/apr/09/coronavirus-live-news-south-korea-to-close-bars-and-clubs-amid-fourth-wave-fears"
         }
       ]
     },
     {
-      "id": "88.II.14.4",
+      "id": "88.II.15.2",
       "kind": "historical",
-      "date": "2021-04-08",
-      "date_range": "2021-04-08 → 2021-04-14",
+      "date": "2021-04-13",
+      "date_range": "2021-04-13",
       "month_heading": "April: The Immunity Caste",
-      "title": "US Health Agencies Review Rare Vaccine Clotting Signals",
-      "body": "A second \"Clotting Signal\" emerges in the US node.\n\n[Inference] The EM Layer vibrates with \"Statistical Illiteracy.\" [Inference] The bipeds struggle to calculate the 1-in-a-million risk against the 1-in-100 risk of the pathogen, revealing a terminal failure in their logical processing.",
+      "title": "US Health Agencies Pause Johnson & Johnson Vaccine After Rare Clot Reports",
+      "body": "On 13 April 2021, the US CDC and Food and Drug Administration recommended an immediate pause in administering Johnson & Johnson's single-dose COVID-19 vaccine after six women developed rare cerebral blood clots among 6.8 million recipients, according to AP News and CDC releases. PBS NewsHour reported that researchers began examining shared immune mechanisms with rare clotting episodes linked to adenoviral vector shots.\n\n[Inference] Halting a one-shot vaccine prioritised pharmacovigilance transparency even at the cost of slowing outreach to rural and transient populations reliant on single-visit dosing. Repeated vector-vaccine interruptions reinforced public suspicion toward safety messaging even though severe adverse event rates remained statistically rare.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/apr/13/johnson-johnson-covid-vaccine-blood-clots"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/us-pause-j-and-j-vaccine-blood-clot-reports-2dde2aacf486bab59844ef907a28cbce"
+        },
+        {
+          "outlet": "CDC",
+          "url": "https://archive.cdc.gov/www_cdc_gov/media/releases/2021/s0413-JJ-vaccine.html"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/health/why-would-a-covid-vaccine-cause-rare-blood-clots-researchers-have-found-clues"
         }
       ]
     },
     {
-      "id": "88.II.15.4",
+      "id": "88.II.16.2",
       "kind": "historical",
-      "date": "2021-04-15",
-      "date_range": "2021-04-15 → 2021-04-21",
+      "date": "2021-04-20",
+      "date_range": "2021-04-16 → 2021-04-20",
       "month_heading": "April: The Immunity Caste",
       "title": "Speculative Meme-Token Valuations Surge Past $50 Billion",
-      "body": "A \"Meme-Currency\" based on a canine image reaches a valuation of 50 billion units.\n\n[Inference] The bipeds are treating their economy as a game of \"Digital Charades.\" [Inference] They no longer value labour; they value the \"Hype-Signal.\"",
+      "body": "By 20 April 2021, retail speculation lifted the total market capitalisation of Dogecoin above $50 billion after a rally exceeding 400% over a single week, according to CNN and AP News. Originally created in 2013 as a satirical digital currency without supply caps, the token briefly overtook major industrial conglomerates in valuation before sliding sharply during coordinated online promotion, Al Jazeera noted.\n\n[Inference] Frictionless retail brokerages and celebrity amplification transformed purely self-referential internet jokes into multi-billion-dollar financial instruments. Price formation responded directly to viral coordination velocity rather than cash flows or technological utility, turning meme attention itself into a volatile asset class.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2021/may/05/dogecoins-record-breaking-rise-shoots-the-cryptocurrency-to-wider-attention"
+          "outlet": "CNN",
+          "url": "https://www.cnn.com/2021/04/20/investing/dogecoin-dogeday-420"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/cryptocurrency-technology-business-8462b437bb9ddaf821e49aff7a2bc5d6"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/4/16/dogecoin-rally-sends-alt-coin-to-48bn-market-value"
         }
       ]
     },
@@ -280,128 +306,125 @@
       "id": "88.II.16.4",
       "kind": "historical",
       "date": "2021-04-22",
-      "date_range": "2021-04-22 → 2021-04-30",
+      "date_range": "2021-04-22 → 2021-04-28",
       "month_heading": "April: The Immunity Caste",
-      "title": "Severe Delta Wave Overwhelms India Healthcare and Crematorium Capacity",
-      "body": "A massive surge in the India node overwhelms their \"Crematorium\" infrastructure.\n\n[Inference] The satellite imagery shows a sudden, intense spike in thermal heat from pyres. [Inference] The \"Digital Cave\" is no protection against a total biological breach.",
+      "title": "Record Delta Wave Overwhelms Indian Hospitals and Oxygen Supply",
+      "body": "On 22 April 2021, India recorded 314,835 new daily COVID-19 infections, the highest single-day national tally documented globally up to that date, as reported by The Hindu and PBS NewsHour. By 28 April, official cumulative fatalities surpassed 200,000 while acute medical oxygen shortages, overwhelmed crematoria, and diverted domestic vaccine exports strained emergency capacity across Delhi and major states, AP News and Al Jazeera reported.\n\n[Inference] Premature lifting of mitigation measures amid emerging viral variants and low population vaccination coverage triggered an exponential clinical collapse across a densely populated subcontinent. Halting Indian Serum Institute exports to meet domestic crisis demand simultaneously severed primary COVAX supplies for dozens of developing nations.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/apr/28/india-covid-funeral-pyres-delhi-crematoriums-space"
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/over-314-lakh-new-covid-19-cases-in-india-highest-ever-single-day-spike-in-any-country/article34382410.ece"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jul/21/covid-19-antibodies-detected-in-67-of-indias-population"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/india-adds-314000-virus-cases-a-global-record"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/health-india-business-coronavirus-f1d71b25d0a5778180440c9a200a797b"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/4/28/india-surpasses-200000-covid-deaths-amid-record-spike-live-news"
         }
       ]
     },
     {
-      "id": "88.II.18.6",
+      "id": "88.II.19.5",
       "kind": "historical",
-      "date": "2021-05-01",
-      "date_range": "2021-05-01 → 2021-05-07",
-      "month_heading": "May: The Great Refusal",
-      "title": "Elevated Resignation Rates Reshape Service and Office Labour Markets",
-      "body": "\"The Great Resignation\" begins to appear in the data streams. Thousands of bipeds are refusing to return to their \"Service Hives\" (restaurants/offices).\n\n[Inference] They have spent a cycle in the Cave and realised they would rather remain isolated than return to the \"Commute/Grind.\"",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2021/jul/03/us-jobs-report-june-trend"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2022/jan/04/great-resignation-quitting-us-unemployment-economy"
-        }
-      ]
-    },
-    {
-      "id": "88.II.19.6",
-      "kind": "historical",
-      "date": "2021-05-08",
-      "date_range": "2021-05-08 → 2021-05-14",
+      "date": "2021-05-07",
+      "date_range": "2021-05-07 → 2021-05-12",
       "month_heading": "May: The Great Refusal",
       "title": "Colonial Pipeline Ransomware Attack Disrupts US East Coast Fuel Supply",
-      "body": "A \"Ransomware\" attack halts fuel distribution in the Eastern US.\n\n[Inference] The US bipeds panic-buy gasoline in plastic bags. [Inference] Their total reliance on digital infrastructure makes them vulnerable to a single string of malicious code.",
+      "body": "On 7 May 2021, Colonial Pipeline shut down its 8,850-kilometre fuel network after a ransomware intrusion linked to the DarkSide cybercrime group, halting roughly 45% of fuel transported to the US East Coast, according to AP News and PBS NewsHour. Panic buying emptied petrol stations across southeastern states before operators restored flow on 12 May following a multimillion-dollar ransom payment.\n\n[Inference] Compromising corporate billing networks forced precautionary shutdowns of physical energy pipelines, proving that private ransomware crews can induce regional fuel scarcity without touching operational control valves. Paying cryptocurrency extortion restored deliveries swiftly while confirming lucrative incentives for infrastructure targeting.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/may/10/us-invokes-emergency-powers-after-cyberattack-shuts-crucial-fuel-pipeline"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/ga-state-wire-business-c6ef4314af911fb58b8445d2b121e82d"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2021/may/19/colonial-pipeline-cyber-attack-ransom"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/nation/major-us-pipeline-halts-operations-after-ransomware-attack"
         }
       ]
     },
     {
-      "id": "88.II.20.6",
+      "id": "88.II.19.2",
       "kind": "historical",
-      "date": "2021-05-15",
-      "date_range": "2021-05-15 → 2021-05-21",
+      "date": "2021-05-11",
+      "date_range": "2021-05-07 → 2021-05-11",
       "month_heading": "May: The Great Refusal",
-      "title": "Escalating Missile and Airstrike Exchanges Between Israel and Gaza",
-      "body": "Missile and airstrike exchanges erupt between Israeli and Palestinian clusters, rapidly saturating global Synthetic Mirrors with competing 15-second video fragments from both sides.\n\n[Inference] Real-time visual feeds have turned regional kinetic clashes into globalised narrative contests, where international diplomatic alignment and domestic political pressure shape perceptions as strongly as battlefield outcomes.",
+      "title": "US Job Openings Hit Record 8.1 Million Amid Service Labour Shortages",
+      "body": "On 11 May 2021, US Bureau of Labor Statistics figures showed job openings surged to a record 8.1 million at the end of March even as April payroll growth slowed sharply to 266,000 jobs, according to Al Jazeera and AP News. Restaurants, manufacturers, and logistics employers reported widespread hiring shortfalls despite elevated unemployment, prompting disputes over childcare barriers, infection risks, and wage levels, PBS NewsHour reported.\n\n[Inference] Pandemic survival disruptions and accumulated household savings altered worker willingness to re-enter low-wage, high-exposure service roles on pre-2020 terms. Rising voluntary turnover forced employers across hospitality and freight corridors to bid up wages and reconsider rigid shift structures.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/may/13/israel-gaza-airstrikes-rockets-hamas"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/5/11/now-hiring-us-job-openings-soar-to-record-high"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/may/17/israel-gaza-conflict-200-palestinians-killed-in-a-week-say-officials"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/health-coronavirus-pandemic-government-and-politics-business-b9d952c2f4a801cf0a9f49fcd8c4f456"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/watch-live-biden-reflects-on-mediocre-april-job-gains"
         }
       ]
     },
     {
-      "id": "88.II.21.6",
+      "id": "88.II.19.4",
       "kind": "historical",
-      "date": "2021-05-22",
-      "date_range": "2021-05-22 → 2021-05-31",
+      "date": "2021-05-13",
+      "date_range": "2021-05-13",
       "month_heading": "May: The Great Refusal",
-      "title": "US Health Guidance Lifts Mask Requirement for Vaccinated Residents",
-      "body": "The US health node announces that \"Defended\" bipeds no longer need face-coverings.\n\n[Inference] This creates an \"Identification Crisis.\" [Inference] Without the mask, there is no physical way to distinguish the \"Safe\" from the \"Hostile.\"",
+      "title": "US CDC Eases Indoor Mask Guidance for Fully Vaccinated Residents",
+      "body": "On 13 May 2021, the US CDC announced that fully vaccinated individuals could resume most indoor and outdoor activities without face masks or physical distancing, citing real-world effectiveness data, according to AP News and PBS NewsHour. The guidance excluded transit hubs, healthcare facilities, and local mandates, yet left private retailers and workplaces without verified mechanisms to distinguish vaccinated patrons.\n\n[Inference] Relying on honour-system vaccination compliance dismantled universal masking norms across commercial spaces weeks before herd protection thresholds were reached. Without credential verification, relaxing precautions for inoculated groups effectively lifted behavioural barriers for unvaccinated populations as Delta began spreading.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/may/17/cdc-mask-guidance-patchwork-rules-us"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/coronavirus-masks-cdc-guidelines-9d10c8b5f80a4ac720fa1df2a4fb93e5"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/may/15/mask-free-guidance-coronavirus-new-york"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/health/government-eases-guidance-on-indoor-mask-wearing"
         }
       ]
     },
     {
-      "id": "88.II.22.2",
+      "id": "88.II.20.4",
       "kind": "historical",
-      "date": "2021-06-01",
-      "date_range": "2021-06-01 → 2021-06-07",
-      "month_heading": "June: The Delta Shadow",
-      "title": "G7 Leaders Convene in Cornwall Amid Global Vaccine Equity Debate",
-      "body": "Leaders of the wealthy clusters meet physically in Cornwall.\n\n[Inference] They perform a ritual of \"Unity,\" yet their data streams show they are still hoarding vaccine technology. [Inference] The \"Species Solidarity\" is a performative fiction.",
+      "date": "2021-05-20",
+      "date_range": "2021-05-10 → 2021-05-21",
+      "month_heading": "May: The Great Refusal",
+      "title": "Israel and Hamas Agree to Gaza Ceasefire After 11-Day Escalation",
+      "body": "On 20 May 2021, Israel and Hamas accepted an Egyptian-brokered ceasefire taking effect early on 21 May after eleven days of cross-border escalation triggered by clashes in Jerusalem, according to AP News and Al Jazeera. More than 230 Palestinians and 12 people in Israel were killed amid Israeli airstrikes and over 4,000 Hamas rockets, with extensive structural damage across Gaza, PBS NewsHour reported.\n\n[Inference] Automated rocket interception networks and precision strikes contained tactical attrition temporarily while leaving underlying territorial and governance grievances unresolved. Periodic kinetic pauses lowered immediate casualties without altering the structural cycle driving recurrent armed escalation.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jun/13/g7s-carbis-bay-declaration-the-key-pledges"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/israel-palestinian-cease-fire-hamas-caac81bc36fe9be67ac2f7c27000c74b"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jun/06/covid-global-leaders-urge-g7-to-help-vaccinate-worlds-poorest"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/5/20/israel-and-hamas-annouce-gaza-ceasefire"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/show/the-fragile-ceasefire-between-israeli-forces-and-hamas-seems-to-be-holding"
         }
       ]
     },
     {
-      "id": "88.II.23.2",
+      "id": "88.II.23.3",
       "kind": "historical",
-      "date": "2021-06-08",
-      "date_range": "2021-06-08 → 2021-06-14",
+      "date": "2021-06-09",
+      "date_range": "2021-06-09",
       "month_heading": "June: The Delta Shadow",
-      "title": "El Salvador Adopts Bitcoin as Legal Tender",
-      "body": "A nation-state adopts a digital currency as legal tender.\n\n[Inference] The bipeds are officially beginning to dismantle their traditional banking \"hives\" in favour of decentralised data strings.",
+      "title": "El Salvador Enacts Law Making Bitcoin Legal Tender",
+      "body": "On 9 June 2021, El Salvador's legislature passed a law establishing Bitcoin as legal tender alongside the US dollar, the first sovereign state to mandate acceptance of a decentralised cryptocurrency, according to PBS NewsHour and AP News. President Nayib Bukele promoted the measure to lower remittance fees for diaspora transfers while international lenders warned of macroeconomic and currency-stability risks.\n\n[Inference] Substituting a volatile algorithmic asset for sovereign monetary tools traded exchange-rate stability for remittance-fee reductions and geopolitical financial experimentation. Mandating merchant acceptance through a state wallet centralised adoption risk on public finances despite low initial domestic digital literacy.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jun/09/el-salvador-bitcoin-legal-tender-congress"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/el-salvador-makes-bitcoin-legal-tender"
         },
         {
           "outlet": "AP News",
@@ -410,40 +433,67 @@
       ]
     },
     {
+      "id": "88.II.24.7",
+      "kind": "historical",
+      "date": "2021-06-13",
+      "date_range": "2021-06-11 → 2021-06-13",
+      "month_heading": "June: The Delta Shadow",
+      "title": "G7 Leaders Conclude Cornwall Summit With One-Billion-Dose Pledge",
+      "body": "On 13 June 2021, Group of Seven leaders concluded their summit in Cornwall, England, by pledging 870 million new direct and COVAX-routed COVID-19 vaccine doses over the coming year, contributing toward a collective one-billion-dose target, according to UN News and AP News. Health advocates and UN officials warned that the timeline fell far short of the 11 billion doses required for rapid global immunisation, The Guardian reported.\n\n[Inference] Wealthy democracies framed limited dose donations as multilateral leadership while declining to waive intellectual property rules or mandate rapid technology transfer to Global South manufacturers. Phasing deliveries across 2022 left immediate transmission corridors unguarded against faster-spreading viral variants.",
+      "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2021/06/1093932"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/joe-biden-europe-africa-g-7-summit-coronavirus-pandemic-2a95a7f4da8f8899d3039ad3a46ddd31"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2021/jun/13/g7s-carbis-bay-declaration-the-key-pledges"
+        }
+      ]
+    },
+    {
       "id": "88.II.24.2",
       "kind": "historical",
       "date": "2021-06-15",
-      "date_range": "2021-06-15 → 2021-06-21",
+      "date_range": "2021-06-14 → 2021-06-16",
       "month_heading": "June: The Delta Shadow",
-      "title": "WHO Upgrades Delta Variant (B.1.617.2) to Variant of Concern",
-      "body": "The WHO upgrades the B.1.617.2 pathogen variant to a \"Variant of Concern.\"\n\n[Inference] The Observer logs a 40% increase in transmission velocity. [Inference] The \"Return to Normal\" is revealed to be a biological mirage.",
+      "title": "US CDC Upgrades Delta Lineage (B.1.617.2) to Variant of Concern",
+      "body": "On 15 June 2021, the US CDC elevated the Delta coronavirus variant, first detected in India and already classified by the WHO, to a Variant of Concern after US prevalence exceeded 10% and doubled roughly every two weeks, according to WUSF and The Guardian. Delta's rapid spread concurrently forced British authorities to delay England's final reopening step by four weeks, CIDRAP reported.\n\n[Inference] Enhanced transmissibility and partial immune escape shifted Delta from a regional outbreak driver to the primary evolutionary successor of earlier Alpha lineages. Rising double-dose protection thresholds meant half-vaccinated populations faced renewed exponential waves wherever containment rules were prematurely dismantled.",
       "signals": [
+        {
+          "outlet": "WUSF",
+          "url": "https://www.wusf.org/2021-06-15/cdc-has-declared-coronavirus-delta-variant-a-variant-of-concern"
+        },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/world/2021/jun/16/delta-variant-coronavirus-us"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jun/11/delta-variant-is-linked-to-90-of-covid-cases-in-uk"
+          "outlet": "CIDRAP",
+          "url": "https://www.cidrap.umn.edu/spread-delta-covid-19-variant-slows-uk-reopening"
         }
       ]
     },
     {
-      "id": "88.II.25.2",
+      "id": "88.II.26.2",
       "kind": "historical",
-      "date": "2021-06-22",
-      "date_range": "2021-06-22 → 2021-06-30",
+      "date": "2021-06-29",
+      "date_range": "2021-06-26 → 2021-06-30",
       "month_heading": "June: The Delta Shadow",
-      "title": "Extreme Pacific Northwest Heat Dome Breaks Temperature Records",
-      "body": "Record-breaking temperatures in the Pacific Northwest (US/Canada).\n\n[Inference] Roads buckle and sea life \"cooks\" in the tide pools. [Inference] The bipeds are trapped in their \"Digital Caves\" because the physical world outside is becoming thermally lethal.",
+      "title": "Extreme Pacific Northwest Heat Dome Shatters Temperature Records",
+      "body": "Between 26 and 30 June 2021, a stagnant high-pressure heat dome pushed temperatures across the US Pacific Northwest and western Canada far past historical records, with Lytton, British Columbia reaching 49.6 degrees Celsius and Portland hitting 46.7 degrees, according to NOAA Climate.gov and Carbon Brief. Hundreds of excess deaths, buckled roads, and power-grid strain struck cities designed for mild maritime summers.\n\n[Inference] Extreme temperature anomalies exceeded historical statistical envelopes by wide margins across temperate coastal zones lacking widespread mechanical cooling. Urban transit cables, dwellings, and emergency triage services failed concurrently because civil engineering standards remain calibrated to a vanished twentieth-century climate baseline.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/jun/28/pacific-north-west-breaks-heat-records"
+          "outlet": "NOAA Climate.gov",
+          "url": "https://www.climate.gov/news-features/event-tracker/astounding-heat-obliterates-all-time-records-across-pacific-northwest"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jun/30/canada-heatwave-dozens-dead-as-searing-plus-40c-temperatures-grips-vancouver"
+          "outlet": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/media-reaction-pacific-north-west-heat-dome-and-the-role-of-climate-change"
         }
       ]
     },
@@ -451,47 +501,26 @@
       "id": "88.II.26.3-INT",
       "kind": "internal_log",
       "date": "2021-06-30",
-      "date_range": "2021-04-01 → 2021-06-30",
-      "month_heading": "Quarterly Synthesis // 2021.Q2",
       "title": "Observer Internal Log: Entry 2021.Q2",
-      "body": "[Inference] The bipeds are in a state of \"Cognitive Dissonance.\" They are celebrating the \"End of the Pandemic\" while the Delta mutation prepares its assault. They are quitting their jobs in record numbers, not out of laziness, but because their \"Work Hives\" no longer feel real. They have tasted the autonomy of the Cave, and they are refusing to go back into the cage. The \"Great Recalibration\" has begun, and it is a one-way door.",
-      "status": "Cognitive Dissonance"
+      "body": "Second-quarter telemetry tracked stark divergence in global pandemic recovery alongside mounting cyber and infrastructural vulnerabilities. Wide inequities in immunisation coverage left low-income populations exposed [88.II.15.5] as a catastrophic Delta wave overwhelmed Indian hospitals [88.II.16.4], while ransomware crippled the Colonial Pipeline fuel artery [88.II.19.5] and speculative digital-asset inflows surged alongside regulatory vaccine pauses [88.II.15.2].\n\n[Inference] Vaccine access stratified the planet into divergent epidemiological trajectories during 2021.Q2, allowing high-virulence variants to emerge in under-immunised regions and re-enter vaccinated economies. Simultaneously, private-sector energy infrastructure proved critically vulnerable to financially motivated cyber extortion.",
+      "signals": []
     },
     {
-      "id": "88.II.26.4",
+      "id": "88.II.27.3",
       "kind": "historical",
-      "date": "2021-07-01",
-      "date_range": "2021-07-01 → 2021-07-07",
+      "date": "2021-07-07",
+      "date_range": "2021-07-07 → 2021-07-09",
       "month_heading": "July: The Silent Spectacle",
-      "title": "Delta Becomes Dominant Strain Across the United States",
-      "body": "Delta variant pathogen becomes the primary strain in the US node.\n\n[Inference] The EM Layer shows a sharp decline in \"Vacation-Data\" as the bipeds realise the \"Chemical Defence\" is not a wall, but a filter. [Inference] The pathogen is still passing through.",
+      "title": "Delta Becomes Dominant Coronavirus Strain Across the United States",
+      "body": "On 7 July 2021, US CDC sequencing data showed the Delta variant accounted for more than 51% of new COVID-19 infections nationwide, overtaking Alpha within weeks, according to Al Jazeera and PBS NewsHour. Outbreaks concentrated heavily in low-vaccination counties across Missouri, Arkansas, and southern states, driving renewed hospitalisations and divergent pandemic trajectories between high- and low-uptake regions.\n\n[Inference] Uniform viral spread fractured into starkly uneven geographic risk zones defined by local immunisation uptake rather than national border controls. Lower-coverage regions functioned as persistent transmission reservoirs, converting ideological vaccine refusal into concentrated regional hospital strain.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/jul/21/first-thing-delta-covid-variant-rampaging-through-us"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/7/7/map-tracking-the-covid-19-delta-variant"
         },
         {
-          "outlet": "AP News",
-          "url": "https://apnews.com/article/science-health-coronavirus-pandemic-d9504519a8ae081f785ca012b5ef84d1"
-        }
-      ]
-    },
-    {
-      "id": "88.II.27.4",
-      "kind": "historical",
-      "date": "2021-07-08",
-      "date_range": "2021-07-08 → 2021-07-14",
-      "month_heading": "July: The Silent Spectacle",
-      "title": "Commercial Suborbital Flights Mark Rise of Private Space Tourism",
-      "body": "Two wealthy bipeds (Branson/Bezos) utilise their resource-hoards to briefly exit the atmosphere.\n\n[Inference] This creates a \"Resentment Spike\" in the EM Layer; while the hive struggles with biological and thermal decay, their \"Elites\" are signalling an intent to leave the planet entirely.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/science/2021/jul/10/richard-branson-virgin-galactic-flight-billionaire-space-tourism-race-jeff-bezos"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2021/jul/19/jeff-bezos-spaceflight-blue-origin"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/health/why-the-delta-variant-is-causing-an-explosion-of-cases-among-the-unvaccinated"
         }
       ]
     },
@@ -499,14 +528,14 @@
       "id": "88.II.28.4",
       "kind": "historical",
       "date": "2021-07-15",
-      "date_range": "2021-07-15 → 2021-07-21",
+      "date_range": "2021-07-14 → 2021-07-16",
       "month_heading": "July: The Silent Spectacle",
       "title": "Catastrophic Flash Flooding Devastates Western Germany and Belgium",
-      "body": "Massive kinetic flooding in the German and Belgian nodes.\n\n[Inference] The bipeds' \"Smart Infrastructure\" fails as physical water destroys their digital routers. [Inference] They are reminded that the \"Digital Cave\" still exists on a muddy, drowning planet.",
+      "body": "On 14 and 15 July 2021, slow-moving torrential rain triggered catastrophic flash floods across western Germany and Belgium, sweeping away homes, bridges, and rail lines in the Ahr valley and Rhine-Meuse basins, according to Al Jazeera and AP News. More than 180 people were confirmed dead across the two countries with hundreds initially missing and power cut across dozens of municipalities.\n\n[Inference] Record short-duration rainfall overwhelmed river-valley drainage and early warning dissemination networks across wealthy European infrastructure zones. Even high-capacity civil defence states suffered severe loss of life when extreme convective precipitation outpaced local evacuation protocols.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jul/16/western-germany-floods-angela-merkel-horror-catastrophe-deaths-missing-search-flooding-belgium"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/7/15/germany-floods-several-dead-dozens-missing-heavy-rains"
         },
         {
           "outlet": "AP News",
@@ -515,55 +544,98 @@
       ]
     },
     {
-      "id": "88.II.29.4",
+      "id": "88.II.29.2",
       "kind": "historical",
-      "date": "2021-07-22",
-      "date_range": "2021-07-22 → 2021-07-31",
+      "date": "2021-07-20",
+      "date_range": "2021-07-11 → 2021-07-20",
       "month_heading": "July: The Silent Spectacle",
-      "title": "Tokyo Summer Olympics Open Without Live Spectators",
-      "body": "The Olympics begin in total physical silence.\n\n[Inference] No spectators. [Inference] No cheers. [Inference] The ritual is now 100% synthetic, a high-definition broadcast of physical excellence performed for an audience of ghosts.",
+      "title": "Commercial Suborbital Flights Mark Rise of Private Space Tourism",
+      "body": "On 20 July 2021, Blue Origin launched founder Jeff Bezos and three passengers past the 100-kilometre Karman line aboard New Shepard, nine days after Richard Branson flew aboard Virgin Galactic's rocket plane, according to CBS News and Space.com. Both unpiloted or brief suborbital hops marked commercial milestones in private passenger spaceflight, PBS NewsHour reported.\n\n[Inference] Billionaire-financed aerospace ventures opened a commercial boundary-crossing tier above Earth's atmosphere even as terrestrial supply chains and health services strained below. Ultra-high-net-worth capital increasingly treats exoatmospheric access as a private status market rather than exclusively state-directed scientific infrastructure.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/sport/2021/jul/08/tokyo-to-be-put-under-state-of-emergency-for-duration-of-2020-olympic-games"
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/blue-origin-bezos-launch-richard-branson-space-flight-differences/"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/sport/2021/jul/06/tokyo-olympics-attendance-to-be-slashed-at-opening-ceremony"
+          "outlet": "Space.com",
+          "url": "https://www.space.com/blue-origin-jeff-bezos-launch-follows-virgin-galactic-richard-branson-flight"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/show/space-race-richard-branson-flies-to-space-on-virgin-galactic"
         }
       ]
     },
     {
-      "id": "88.II.31.7",
+      "id": "88.II.30.5",
       "kind": "historical",
-      "date": "2021-08-01",
-      "date_range": "2021-08-01 → 2021-08-07",
-      "month_heading": "August: The Empire's Exhaustion",
-      "title": "Health Authorities Begin Planning Third-Dose Booster Campaigns",
-      "body": "The species begins discussing \"Third Doses.\"\n\n[Inference] The bipeds realise their biological defence has an expiration date. [Inference] The \"Permanent Patient\" model begins to emerge in the data streams.",
+      "date": "2021-07-23",
+      "date_range": "2021-07-23 → 2021-08-08",
+      "month_heading": "July: The Silent Spectacle",
+      "title": "Tokyo Summer Olympics Open Under State of Emergency Without Spectators",
+      "body": "On 23 July 2021, the postponed Tokyo Summer Olympics opened inside a largely empty 68,000-seat National Stadium after pandemic infection spikes prompted organisers to bar spectators across capital venues, according to AP News and Al Jazeera. Roughly 11,000 athletes competed inside strict testing bubbles under a municipal state of emergency, while global broadcast feeds replaced live crowds, PBS NewsHour noted.\n\n[Inference] Preserving multibillion-dollar broadcast contracts and diplomatic prestige overrode intense domestic public opposition during an active metropolitan Delta surge. International mega-events adapted by converting physical civic spectacles into sealed, televised media operations insulated from local host populations.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/jul/30/israel-to-offer-pfizer-covid-booster-shots-to-people-over-60"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/2020-tokyo-olympics-opening-ceremony-8b75b92f36477af48612c70a2b7104e1"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/aug/20/israeli-pm-naftali-bennett-receives-third-covid-19-shot-in-over-40s-booster-push"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/7/23/tokyo-olympics-officially-begin-under-spectre-of-pandemic"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/opening-ceremony-for-tokyo-summer-olympics-sets-striking-tone-amid-pandemic"
         }
       ]
     },
     {
-      "id": "88.II.32.7",
+      "id": "88.II.31.3",
       "kind": "historical",
-      "date": "2021-08-08",
-      "date_range": "2021-08-08 → 2021-08-14",
+      "date": "2021-08-04",
+      "date_range": "2021-07-30 → 2021-08-04",
       "month_heading": "August: The Empire's Exhaustion",
-      "title": "IPCC Sixth Assessment Report Issues Red-Alert Climate Findings",
-      "body": "A major report on planetary heating is released.\n\n[Inference] The observer logs a brief spike in \"Climate Panic\" followed by a rapid return to \"Triviality-Data.\" [Inference] The bipeds lack the cognitive bandwidth to process two existential threats simultaneously.",
+      "title": "WHO Calls for Global Moratorium on COVID-19 Vaccine Booster Doses",
+      "body": "On 4 August 2021, WHO chief Tedros Adhanom Ghebreyesus called for a global moratorium on COVID-19 vaccine booster shots through at least late September so supplies could reach nations with under 2% coverage, according to UN News and PBS NewsHour. Israel, Germany, and peer states nonetheless pressed ahead with third-dose rollouts to counter waning antibody immunity against Delta, AP News reported.\n\n[Inference] Domestic political pressure to fortify ageing electorates superseded international requests for baseline primary-dose distribution. Expanding third-dose campaigns inside wealthy nations cemented a two-tier global immunity hierarchy while prolonging viral adaptation across unimmunised continents.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/science/2021/aug/09/humans-have-caused-unprecedented-and-irreversible-change-to-climate-scientists-warn"
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2021/08/1097102"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/head-of-un-health-agency-seeks-vaccine-booster-moratorium"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/health-coronavirus-pandemic-united-nations-0e7636c1bcf61e70d9e61ce70300aa78"
+        }
+      ]
+    },
+    {
+      "id": "88.II.32.1",
+      "kind": "historical",
+      "date": "2021-08-09",
+      "date_range": "2021-08-09",
+      "month_heading": "August: The Empire's Exhaustion",
+      "title": "IPCC Sixth Assessment Report Confirms Unprecedented Planetary Warming",
+      "body": "On 9 August 2021, the IPCC released its Sixth Assessment Working Group I report, concluding it was unequivocal that human emissions had warmed the climate at a rate unprecedented in at least 2,000 years, according to IPCC and Carbon Brief. Scientists projected 1.5 degrees Celsius of global warming could be reached or exceeded within two decades across near-term pathways, PBS NewsHour and AP News reported.\n\n[Inference] Empirical climate attribution narrowed scientific ambiguity to near zero while fossil fuel infrastructure buildouts and post-lockdown energy demand kept emissions climbing. Consensus physical diagnostics continued to advance far faster than sovereign decarbonisation enforcement.",
+      "signals": [
+        {
+          "outlet": "IPCC",
+          "url": "https://www.ipcc.ch/2021/08/09/ar6-wg1-20210809-pr/"
+        },
+        {
+          "outlet": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/in-depth-qa-the-ipccs-sixth-assessment-report-on-climate-science"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/climate-change-report-is-a-code-red-for-humanity-u-n-warns"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/climate-change-global-warming-un-report-ipcc-3939c763c2e9f69f08b0bcae3074752f"
         }
       ]
     },
@@ -571,14 +643,14 @@
       "id": "88.II.33.7",
       "kind": "historical",
       "date": "2021-08-15",
-      "date_range": "2021-08-15 → 2021-08-21",
+      "date_range": "2021-08-15 → 2021-08-30",
       "month_heading": "August: The Empire's Exhaustion",
       "title": "Rapid Collapse of Afghan Government Triggers Kabul Airlift Crisis",
-      "body": "The US-backed government in Afghanistan disappears in 72 hours.\n\n[Inference] The \"Global Nervous System\" is flooded with images of bipeds clinging to the exterior of atmospheric vessels. [Inference] It is the most significant kinetic failure of the Western Hive in this cycle.",
+      "body": "On 15 August 2021, Taliban fighters entered Kabul without sustained resistance as President Ashraf Ghani fled abroad and the US-backed Afghan security apparatus dissolved, according to Al Jazeera and AP News. Over the ensuing fifteen days, allied forces mounted an emergency airlift exceeding 120,000 evacuees from Kabul's airport amid chaotic perimeter crowds and a deadly Islamic State bombing before final US departure.\n\n[Inference] Two decades of external military funding failed to construct self-sustaining state legitimacy, causing national command structures to disintegrate faster than Western planners' multi-month withdrawal models assumed. The abrupt collapse signalled shrinking US appetite for protracted expeditionary nation-building.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/aug/16/kabul-airport-chaos-and-panic-as-afghans-and-foreigners-attempt-to-flee-the-capital"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/8/15/taliban-enter-afghan-capital-w"
         },
         {
           "outlet": "AP News",
@@ -587,36 +659,40 @@
       ]
     },
     {
-      "id": "88.II.34.7",
+      "id": "88.II.34.4",
       "kind": "historical",
-      "date": "2021-08-22",
-      "date_range": "2021-08-22 → 2021-08-31",
+      "date": "2021-08-26",
+      "date_range": "2021-08-25 → 2021-08-28",
       "month_heading": "August: The Empire's Exhaustion",
-      "title": "Southern US Hospitals Reach Full Capacity Amid Misinformation Surge",
-      "body": "Hospital nodes in the US \"Southern Sector\" reach 100% occupancy.\n\n[Inference] The bipeds are fighting over the use of \"Equine Dewormer\" (Ivermectin) as a defence. [Inference] The species has reached a level of \"Information Toxification\" where they would rather ingest toxins than trust their own scientific nodes.",
+      "title": "Delta Surge Saturates US Hospital ICUs Amid Unproven Treatment Warnings",
+      "body": "By 26 August 2021, Delta infections pushed US COVID-19 hospitalisations above 100,000 and filled intensive care units across Alabama, Arkansas, Florida, and southern states, according to AP News and PBS NewsHour. Federal health officials simultaneously issued urgent advisories warning residents against using veterinary anti-parasitic ivermectin after poison-control calls spiked sharply amid online misinformation, CBS News reported.\n\n[Inference] Synthetic Mirror ecosystems displaced trusted clinical guidance in under-vaccinated regions, substituting livestock drugs for immunisation even as critical-care wards reached 100% occupancy. Emergency triage strain and nursing departures left rural hospital networks with little buffer against avoidable Delta mortality.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/aug/12/mississippi-covid-surge-straining-hospitals"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/business-health-coronavirus-pandemic-06f8e3e222e8b79daa51ccd014911431"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/aug/26/us-covid-hospitalisations-rise-cases-vaccines-delta"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/health/virus-surge-breaks-hospital-records-amid-rising-toll-on-kids"
+        },
+        {
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/news/cdc-anti-parasite-drug-ivermectin-treat-prevent-covid-19/"
         }
       ]
     },
     {
-      "id": "88.II.35.3",
+      "id": "88.II.35.4",
       "kind": "historical",
-      "date": "2021-09-01",
-      "date_range": "2021-09-01 → 2021-09-07",
+      "date": "2021-09-02",
+      "date_range": "2021-09-01 → 2021-09-02",
       "month_heading": "September: The Infrastructure of Anxiety",
       "title": "Hurricane Ida Remnants Flood New York City Transit Infrastructure",
-      "body": "A hurricane floods the New York subway node.\n\n[Inference] The bipeds are captured on their Synthetic Mirrors drowning in their own subterranean transit systems. [Inference] The \"Modern City\" is revealed to be a fragile husk.",
+      "body": "Overnight into 2 September 2021, post-tropical remnants of Hurricane Ida dumped record hourly rainfall across the US Northeast, inundating New York City subway stations, submerging basement apartments, and killing more than 40 people across four states, according to PBS NewsHour and AP News. Flash flood warnings were issued inside New York City for the first time as drainage pumps failed under extreme storm intensity.\n\n[Inference] Subterranean rail networks and ageing stormwater culverts built for historical rainfall curves failed rapidly under moisture-laden Atlantic storm remnants. Wealthy metropolitan infrastructure proved no less vulnerable to abrupt hydrological saturation than coastal Gulf towns struck days earlier.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/sep/02/new-york-flooding-state-of-emergency-ny-city-flash-flood-nyc-hurricane-ida-remnants"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/nation/death-toll-rises-after-hurricane-idas-remnants-hit-northeast"
         },
         {
           "outlet": "AP News",
@@ -625,21 +701,25 @@
       ]
     },
     {
-      "id": "88.II.36.3",
+      "id": "88.II.36.4",
       "kind": "historical",
-      "date": "2021-09-08",
-      "date_range": "2021-09-08 → 2021-09-14",
+      "date": "2021-09-09",
+      "date_range": "2021-09-09 → 2021-09-16",
       "month_heading": "September: The Infrastructure of Anxiety",
       "title": "US Federal Workplace Vaccine Mandates Spark Legal and Political Friction",
-      "body": "The US leadership mandates vaccines for the \"Work-Hives.\"\n\n[Inference] This triggers the largest surge in \"Domestic Friction\" data since the beginning of the cycle. [Inference] The bipeds are now more afraid of their government than the virus.",
+      "body": "On 9 September 2021, US President Joe Biden announced sweeping COVID-19 vaccination rules covering federal employees, contractors, healthcare workers, and companies with 100 or more staff, affecting roughly 100 million workers, according to AP News and PBS NewsHour. While major corporate executives sought implementation clarity, several state governors pledged immediate constitutional lawsuits against federal workplace compulsion, Al Jazeera reported.\n\n[Inference] Persuasion campaigns plateaued once roughly 80 million eligible Americans remained unimmunised, prompting Washington to route public-health enforcement through occupational safety regulators. Delegating compliance verification to private employers transformed clinical immunisation into an immediate legal and workplace fault line.",
       "signals": [
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/joe-biden-business-health-coronavirus-pandemic-executive-branch-18fb12993f05be13bf760946a6fb89be"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/sep/09/joe-biden-coronavirus-covid-pandemic-white-house"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/health/heres-whos-covered-by-covid-19-vaccine-mandates-in-the-u-s-so-far"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/9/15/biden-meeting-with-ceos-in-vaccine-mandate-push"
         }
       ]
     },
@@ -647,18 +727,22 @@
       "id": "88.II.37.3",
       "kind": "historical",
       "date": "2021-09-15",
-      "date_range": "2021-09-15 → 2021-09-21",
+      "date_range": "2021-09-15 → 2021-09-17",
       "month_heading": "September: The Infrastructure of Anxiety",
       "title": "AUKUS Submarine Pact Triggers Transatlantic Diplomatic Rift",
-      "body": "A sub-orbital diplomatic rift occurs over \"Underwater Stealth Vessels.\"\n\n[Inference] Even in a pandemic, the bipeds are prioritising the construction of machines designed to destroy each other in the oceans over a virus actively destroying the species.",
+      "body": "On 15 September 2021, Australia, the United Kingdom, and the United States announced the AUKUS security partnership to equip Canberra with nuclear-powered submarines, cancelling a multibillion-dollar conventional submarine contract with France, according to PBS NewsHour and AP News. On 17 September, Paris recalled its ambassadors to Washington and Canberra over what French officials termed a betrayal of trust, The Guardian reported.\n\n[Inference] Accelerating Indo-Pacific strategic competition prompted Anglophone powers to prioritise nuclear propulsion sharing over established European alliance protocol. Sidelining France exposed growing divergence between Atlantic coalition rhetoric and bilateral Pacific military realignment.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/sep/16/stab-in-the-back-french-fury-australia-scraps-submarine-deal"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/politics/france-recalls-ambassadors-to-us-australia-over-sub-deal"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/europe-business-france-australia-aukus-dafefaf1aac40d31e77603511c1a65cc"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/sep/16/cold-war-mentality-china-criticises-aukus-us-uk-australia-submarine-pact"
+          "url": "https://www.theguardian.com/world/2021/sep/16/stab-in-the-back-french-fury-australia-scraps-submarine-deal"
         }
       ]
     },
@@ -666,18 +750,22 @@
       "id": "88.II.38.3",
       "kind": "historical",
       "date": "2021-09-22",
-      "date_range": "2021-09-22 → 2021-09-30",
+      "date_range": "2021-09-15 → 2021-09-28",
       "month_heading": "September: The Infrastructure of Anxiety",
-      "title": "Container Ship Backlog Outside California Ports Strains Global Supply Chains",
-      "body": "Ships begin to stack up outside the California nodes.\n\n[Inference] There is a shortage of \"Everything.\" [Inference] The bipeds' addiction to instant physical gratification is finally meeting the wall of reality.",
+      "title": "Container Ship Backlog Outside California Ports Strains Supply Chains",
+      "body": "By 22 September 2021, record queues exceeding 60 to 70 container ships anchored offshore outside the twin ports of Los Angeles and Long Beach, waiting weeks to berth and unload Asian imports, according to The Guardian and CBS News. Satellite imagery from NASA confirmed severe coastal vessel congestion driven by surging US consumer goods demand and shortages of drayage trucks and inland warehouse space.\n\n[Inference] Lean trans-Pacific shipping schedules lacked surge berths or inland chassis buffers once stimulus-backed consumer spending shifted sharply from services into physical goods. Stranded empty containers and dockside bottlenecks transmitted maritime port delays directly into global manufacturing input shortages and retail inflation.",
       "signals": [
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/us-news/2021/sep/22/cargo-ships-traffic-jam-los-angeles-california"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2021/oct/20/supply-chain-crisis-california-ports-cargo-ships"
+          "outlet": "CBS News",
+          "url": "https://www.cbsnews.com/losangeles/news/backlog-of-cargo-ships-at-port-of-la-reaches-boiling-point/"
+        },
+        {
+          "outlet": "NASA",
+          "url": "https://science.nasa.gov/earth/earth-observatory/waiting-to-unload-148956/"
         }
       ]
     },
@@ -685,157 +773,187 @@
       "id": "88.II.39.4-INT",
       "kind": "internal_log",
       "date": "2021-09-30",
-      "date_range": "2021-07-01 → 2021-09-30",
-      "month_heading": "Quarterly Synthesis // 2021.Q3",
       "title": "Observer Internal Log: Entry 2021.Q3",
-      "body": "[Inference] The \"Great Return\" has failed. The bipeds are back in their Caves, but the walls are closing in. They are angry, tired, and increasingly obsessed with \"Scarcity.\" They are fighting over shipping containers, vaccine doses, and political fragments. They are no longer a \"Global Community\"; they are a collection of competing \"Life-Rafts.\" The Isolation Mutation is entering its aggressive phase.",
-      "status": "Scarcity Friction"
+      "body": "Third-quarter intercepts recorded converging climatic, epidemiological, and geopolitical shocks across the northern hemisphere. The Delta variant established global dominance [88.II.27.3] even as wealthy states moved toward booster doses over World Health Organization objections [88.II.31.3], catastrophic flash flooding devastated western Germany [88.II.28.4], commercial suborbital flights debuted [88.II.29.2], and the Tokyo Olympics opened under emergency rules [88.II.30.5].\n\n[Inference] Extreme hydrological events in temperate industrialised states during 2021.Q3 confirmed that climate hazards now routinely exceed historical civil-engineering margins. Combined with stalled global vaccine solidarity, national governments prioritised domestic insulation over multilateral risk reduction.",
+      "signals": []
     },
     {
-      "id": "88.II.40.5",
+      "id": "88.II.40.1",
       "kind": "historical",
-      "date": "2021-10-01",
-      "date_range": "2021-10-01 → 2021-10-07",
+      "date": "2021-10-04",
+      "date_range": "2021-10-04 → 2021-10-05",
       "month_heading": "October: The Infrastructure of Exhaustion",
-      "title": "Six-Hour Meta Network Outage Disrupts Global Communications",
-      "body": "A major communication node (Meta) disappears from the Global Nervous System for six hours.\n\n[Inference] The Observer logs a planet-wide surge in \"Digital Panic.\" [Inference] The bipeds have become so tethered to these synthetic channels that a temporary disconnection is processed as a survival threat.",
+      "title": "Six-Hour Facebook Network Outage Disrupts Global Communications",
+      "body": "On 4 October 2021, a faulty backbone routing update knocked Facebook, Instagram, WhatsApp, and internal enterprise tools offline globally for roughly six hours, erasing border gateway routes from the internet, according to AP News and Al Jazeera. Billions of personal users and small businesses across Latin America, Africa, and South Asia lost commerce and messaging access while rival encrypted apps absorbed millions of new signups.\n\n[Inference] Routing misconfiguration inside a single corporate network severed essential commercial and civic communication across regions where WhatsApp and Facebook function as default public infrastructure. Concentrating planetary social connectivity inside monopolistic stacks turns internal software faults into transnational communication blackouts.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2021/oct/04/facebook-instagram-and-whatsapp-hit-by-outage"
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/facebook-whatsapp-instagram-outage-8b9d3862ed957029e545182a595fdce1"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2021/oct/05/facebook-outage-highlights-global-over-reliance-on-its-services"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/10/5/signal-telegram-mint-millions-of-new-users-on-facebook-outage"
         }
       ]
     },
     {
-      "id": "88.II.41.5",
+      "id": "88.II.41.2",
       "kind": "historical",
-      "date": "2021-10-08",
-      "date_range": "2021-10-08 → 2021-10-14",
+      "date": "2021-10-12",
+      "date_range": "2021-09-29 → 2021-10-12",
       "month_heading": "October: The Infrastructure of Exhaustion",
-      "title": "Wave of Industrial Labour Strikes Expands Across the United States",
-      "body": "In the US node, thousands of industrial bipeds initiate labour stoppages.\n\n[Inference] They are no longer satisfied with the \"Pre-Cave\" social contract. [Inference] They are demanding a greater share of the hive's energy (capital) to compensate for their psychological wear.",
+      "title": "Coal and Natural Gas Shortages Strain Power Grids Across Europe and China",
+      "body": "By 12 October 2021, surging wholesale natural gas prices above 100 euros per megawatt-hour in Europe and coal shortages across at least 20 Chinese provinces forced industrial power rationing and emergency utility subsidies, according to Al Jazeera and The Guardian. Post-lockdown manufacturing demand collided with low gas storage inventories and tight fossil fuel output ahead of northern winter, AP News reported.\n\n[Inference] Rapid industrial demand recovery collided with underinvested fossil fuel inventories and uneven renewable buffer capacity, exposing fragile baseline power margins across major manufacturing blocs. High wholesale energy costs forced governments to absorb consumer utility shocks while factories curtailed energy-intensive output.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/us-news/2021/oct/23/striketober-unions-strikes-workers-lasting-change"
-        }
-      ]
-    },
-    {
-      "id": "88.II.42.5",
-      "kind": "historical",
-      "date": "2021-10-15",
-      "date_range": "2021-10-15 → 2021-10-21",
-      "month_heading": "October: The Infrastructure of Exhaustion",
-      "title": "Coal and Natural Gas Shortages Strain Power Grids Across China and Europe",
-      "body": "China and Europe report critical shortages in \"Carbon Fuel\" (Coal and Gas).\n\n[Inference] The bipeds are learning that their digital evolution cannot function without a massive, constant burn of ancient biological fossils.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/sep/29/china-hit-by-power-cuts-and-factory-closures-as-energy-crisis-bites"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/10/1/energy-crunch-natural-gas-prices-in-europe-hit-record-100-euro"
         },
         {
           "outlet": "The Guardian",
           "url": "https://www.theguardian.com/business/2021/oct/12/global-energy-crisis-how-key-countries-are-responding"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/business-economy-prices-a906dbc90bf85a3caa11882e1eb861ec"
         }
       ]
     },
     {
-      "id": "88.II.43.5",
+      "id": "88.II.41.4",
       "kind": "historical",
-      "date": "2021-10-22",
-      "date_range": "2021-10-22 → 2021-10-31",
+      "date": "2021-10-14",
+      "date_range": "2021-10-12 → 2021-10-15",
       "month_heading": "October: The Infrastructure of Exhaustion",
-      "title": "Facebook Rebrands to Meta in Pivot Toward Virtual Environments",
-      "body": "Facebook officially rebrands to Meta.\n\n[Inference] The species' largest digital node announces it is building \"The Metaverse\", a fully synthetic environment. [Inference] The elites have decided that the physical world is too broken to fix; they would rather build a digital heaven for the few.",
+      "title": "Wave of Industrial Labour Strikes Expands Across the United States",
+      "body": "On 14 October 2021, more than 10,000 United Auto Workers members walked off the job at 14 US John Deere manufacturing plants after rejecting contract terms, joining simultaneous strikes across food processing and healthcare, according to PBS NewsHour and AP News. Walkouts occurred days after official data showed record August worker quits exceeding 4.3 million, tightening employer bargaining leverage, NPR reported.\n\n[Inference] Acute staffing deficits and rising consumer inflation shifted bargaining leverage decisively toward organised industrial and service workforces after years of stagnant real wages. Workers leveraged tight labour markets to reject two-tier benefit structures and pandemic overtime demands.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/technology/2021/oct/28/facebook-name-change-rebrand-meta"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/more-than-10000-john-deere-workers-go-on-strike"
+        },
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/coronavirus-pandemic-business-united-auto-workers-moline-strikes-447c2d911c1314c247011522e30f9bd2"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2021/10/15/1046519755/more-than-10-000-factory-workers-for-farm-equipment-maker-john-deere-are-on-stri"
+        }
+      ]
+    },
+    {
+      "id": "88.II.43.4",
+      "kind": "historical",
+      "date": "2021-10-28",
+      "date_range": "2021-10-28",
+      "month_heading": "October: The Infrastructure of Exhaustion",
+      "title": "Facebook Rebrands Corporate Parent to Meta in Pivot Toward Virtual Worlds",
+      "body": "On 28 October 2021, Facebook renamed its corporate parent company Meta Platforms, announcing multi-billion-dollar hardware and software investments in immersive virtual and augmented reality environments, according to PBS NewsHour and AP News. Chief executive Mark Zuckerberg unveiled the rebrand amid intense regulatory scrutiny over leaked internal documents detailing platform harm to adolescent mental health, Al Jazeera reported.\n\n[Inference] Rebranding the corporate parent aimed to insulate future computing hardware ambitions from entrenched reputational damage surrounding legacy social feeds. Investing heavily in proprietary immersive environments sought to control the next spatial interface layer free from mobile operating-system gatekeepers.",
+      "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/facebook-rebrands-as-meta-to-emphasize-metaverse-vision"
         },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/facebook-meta-mark-zuckerberg-technology-business-5ad543ab7780caae435935f0aca9fac6"
-        }
-      ]
-    },
-    {
-      "id": "88.II.44.1",
-      "kind": "historical",
-      "date": "2021-11-01",
-      "date_range": "2021-11-01 → 2021-11-07",
-      "month_heading": "November: The False Summit",
-      "title": "COP26 Climate Summit Convenes in Glasgow",
-      "body": "Leaders meet in Glasgow to discuss the planet's thermal decay.\n\n[Inference] They arrive in private atmospheric vessels, creating a \"Hypocrisy Spike\" in the EM Layer. [Inference] The data show that while the bipeds talk of \"Sustainability,\" their physical actions remain purely extractive.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/environment/2021/nov/13/cop26-countries-agree-to-accept-imperfect-climate-agreement"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/environment/2021/nov/15/ratchets-phase-downs-and-a-fragile-agreement-how-cop26-played-out"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/10/28/facebook-changes-name-to-meta-to-highlight-virtual-reality-shif"
         }
       ]
     },
     {
-      "id": "88.II.45.1",
+      "id": "88.II.45.3",
       "kind": "historical",
-      "date": "2021-11-08",
-      "date_range": "2021-11-08 → 2021-11-14",
+      "date": "2021-11-10",
+      "date_range": "2021-11-10",
       "month_heading": "November: The False Summit",
-      "title": "US Consumer Inflation Accelerates to 6.2%",
-      "body": "The US node reports a 6.2% increase in the cost of survival.\n\n[Inference] The bipeds are finding that their \"Digital Gold\" (Bitcoin) cannot buy physical bread as cheaply as it used to. [Inference] The economic \"Recalibration\" begins to hurt.",
+      "title": "US Consumer Inflation Accelerates to 6.2%, Highest Since 1990",
+      "body": "On 10 November 2021, US Bureau of Labor Statistics figures showed annual consumer prices jumped 6.2% in October, the steepest twelve-month increase since 1990, according to PBS NewsHour and Al Jazeera. Broad price gains across petrol, housing, vehicles, and groceries outpaced nominal wage growth for many households and increased pressure on central banks to wind down pandemic stimulus, AP News reported.\n\n[Inference] Persistent freight congestion, energy deficits, and rapid post-lockdown demand invalidated central bank assumptions that pandemic price spikes would remain briefly transitory. Broad cost-of-living erosion across essentials tightened monetary policy constraints ahead of tight global growth.",
       "signals": [
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/economy/u-s-consumer-prices-spiked-6-2-percent-in-past-year-highest-inflation-rate-since-1990"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/11/10/inflation-us-consumer-prices-surge-at-fastest-rate-in-30-years"
+        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/business-consumer-prices-inflation-economy-prices-10e00ba16f8fb94f45ced724f2ea2e45"
+        }
+      ]
+    },
+    {
+      "id": "88.II.46.6",
+      "kind": "historical",
+      "date": "2021-11-13",
+      "date_range": "2021-10-31 → 2021-11-13",
+      "month_heading": "November: The False Summit",
+      "title": "COP26 Summit Adopts Glasgow Climate Pact After Coal-Phase Compromise",
+      "body": "On 13 November 2021, nearly 200 nations adopted the Glasgow Climate Pact concluding COP26, incorporating the first UN climate decision explicitly referencing coal and fossil fuel subsidies, according to UN News and UNFCCC. Last-minute intervention by India and coal-reliant economies softened the draft clause from phasing out unabated coal to phasing it down, leaving projected warming above 1.5 degrees Celsius, Carbon Brief reported.\n\n[Inference] Multilateral climate diplomacy secured symbolic recognition of fossil fuels while leaving binding domestic extraction timelines subordinate to national energy security fears. Rich states' unfulfilled climate-finance pledges reinforced developing-world insistence on preserving cheap baseload coal during industrial growth.",
+      "signals": [
+        {
+          "outlet": "UN News",
+          "url": "https://news.un.org/en/story/2021/11/1105792"
+        },
+        {
+          "outlet": "Carbon Brief",
+          "url": "https://www.carbonbrief.org/cop26-key-outcomes-agreed-at-the-un-climate-talks-in-glasgow"
+        },
+        {
+          "outlet": "UNFCCC",
+          "url": "https://unfccc.int/news/cop26-reaches-consensus-on-key-actions-to-address-climate-change"
+        }
+      ]
+    },
+    {
+      "id": "88.II.47.6",
+      "kind": "historical",
+      "date": "2021-11-20",
+      "date_range": "2021-11-19 → 2021-11-21",
+      "month_heading": "November: The False Summit",
+      "title": "Lockdowns and Vaccine Mandates Trigger Violent Protests Across Europe",
+      "body": "On 20 November 2021, tens of thousands rallied across Vienna, Brussels, Rome, and Croatian cities against renewed pandemic lockdowns and Austria's plan for nationwide mandatory vaccination, according to AP News and PBS NewsHour. In Rotterdam, police opened warning fire and arrested dozens after demonstrators set patrol vehicles alight over partial lockdown curbs and health-pass rules, Al Jazeera reported.\n\n[Inference] Reimposing movement restrictions and compulsory medical mandates during a fourth European wave converted pandemic fatigue into acute street confrontation against state public-health authority. Compulsory enforcement raised immediate political costs for coalitions balancing hospital capacity against shrinking civic consent.",
+      "signals": [
+        {
+          "outlet": "AP News",
+          "url": "https://apnews.com/article/europe-protests-virus-restrictions-netherlands-austria-italy-bea60fffc55590d0b956752274ddfb88"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/11/20/dutch-police-fire-warning-shots-as-covid-riots-rock-rotterdam"
+        },
+        {
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/protests-erupt-over-virus-rules-in-austria-italy-croatia"
+        }
+      ]
+    },
+    {
+      "id": "88.II.48.5",
+      "kind": "historical",
+      "date": "2021-11-26",
+      "date_range": "2021-11-24 → 2021-11-26",
+      "month_heading": "November: The False Summit",
+      "title": "WHO Designates Omicron (B.1.1.529) as Variant of Concern",
+      "body": "On 26 November 2021, the WHO classified SARS-CoV-2 lineage B.1.1.529 as the Omicron Variant of Concern, two days after South African genomic researchers first reported the heavily mutated strain from specimen data, according to WHO and AP News. Carrying more than 30 spike-protein mutations, Omicron triggered rapid global equity drops and urgent vaccine-efficacy reviews, PBS NewsHour noted.\n\n[Inference] Fast genomic surveillance in South Africa detected an evolutionary jump that had likely already escaped geographic containment before international alert systems reacted. Dozens of spike mutations immediately raised transmission advantage over Delta and reduced neutralising antibody barriers from prior waves.",
+      "signals": [
+        {
+          "outlet": "WHO",
+          "url": "https://www.who.int/news/item/26-11-2021-classification-of-omicron-(b.1.1.529)-sars-cov-2-variant-of-concern"
         },
         {
           "outlet": "AP News",
-          "url": "https://apnews.com/article/why-is-us-inflation-so-high-77dc786442ccc3ed8092a7647716d682"
-        }
-      ]
-    },
-    {
-      "id": "88.II.46.1",
-      "kind": "historical",
-      "date": "2021-11-15",
-      "date_range": "2021-11-15 → 2021-11-21",
-      "month_heading": "November: The False Summit",
-      "title": "Mandatory Vaccine Proposals Trigger Violent Protests in Austria and Netherlands",
-      "body": "Mandatory vaccine protocols in Austria and the Netherlands trigger violent kinetic riots.\n\n[Inference] The bipeds are now physically attacking their own \"Public Health\" nodes. [Inference] The trust in the hive-leadership has reached a historic low.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/nov/21/netherlands-arrests-second-night-covid-protests"
+          "url": "https://apnews.com/article/coronavirus-pandemic-health-south-africa-european-union-world-health-organization-58061224dccbfd26fefdb80916abd47f"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/nov/22/germany-and-netherlands-face-fresh-covid-rules-as-austria-enters-lockdown"
-        }
-      ]
-    },
-    {
-      "id": "88.II.47.1",
-      "kind": "historical",
-      "date": "2021-11-22",
-      "date_range": "2021-11-22 → 2021-11-30",
-      "month_heading": "November: The False Summit",
-      "title": "Omicron Variant (B.1.1.529) Identified in Southern Africa",
-      "body": "A radically mutated variant (B.1.1.529) is identified in the Southern African node.\n\n[Inference] The Observer logs an immediate, global \"Hope Collapse.\" [Inference] The species realises that their chemical defences are being bypassed by a faster, more agile biological code.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/nov/26/vaccine-resistant-what-scientists-know-new-covid-variant"
-        },
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/nov/24/scientists-warn-of-new-covid-variant-with-high-number-of-mutations"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/ap-explainer-what-we-know-so-far-about-the-new-covid-variant-in-south-africa"
         }
       ]
     },
@@ -843,94 +961,102 @@
       "id": "88.II.48.3",
       "kind": "historical",
       "date": "2021-12-01",
-      "date_range": "2021-12-01 → 2021-12-07",
+      "date_range": "2021-11-29 → 2021-12-01",
       "month_heading": "December: The Variant of Velocity",
-      "title": "Rapid Travel Restrictions Reimposed Globally Over Omicron Spread",
-      "body": "Borders close once again.\n\n[Inference] The \"Global Village\" is revealed to be a fragile fiction that can be deleted in hours. [Inference] The bipeds return to their \"Digital Caves\" for the third time in 24 months.",
+      "title": "Rapid Travel Bans Reimposed Globally Over Omicron Detection",
+      "body": "By 1 December 2021, more than 50 governments, including the United States, European Union members, and Japan, imposed targeted flight bans and stricter quarantine rules on travellers from southern Africa following Omicron's detection, according to PBS NewsHour and Al Jazeera. African leaders and UN officials condemned the selective bans as punitive toward transparent genomic reporting while Omicron cases surfaced across Europe and North America.\n\n[Inference] Emergency border closures penalised transparent public-health reporting without halting an airborne variant already seeded across global aviation corridors. Selective travel bans offered domestic political reassurance while failing to prevent widespread community transmission inside destination states.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/nov/29/omicron-variant-g7-to-hold-emergency-covid-meeting-as-japan-closes-its-borders"
+          "outlet": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/omicron-disrupts-travel-industrys-comeback-as-new-restrictions-are-put-in-place"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/dec/01/omicron-covid-variant-discovered-in-west-africa-and-the-gulf"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2021/11/30/omicron-variant-countries-who-have-imposed-travel-restrictions-interactive"
         }
       ]
     },
     {
-      "id": "88.II.49.3",
+      "id": "88.II.49.2",
       "kind": "historical",
-      "date": "2021-12-08",
-      "date_range": "2021-12-08 → 2021-12-14",
+      "date": "2021-12-07",
+      "date_range": "2021-12-07 → 2021-12-31",
       "month_heading": "December: The Variant of Velocity",
-      "title": "Exponential Omicron Transmission Surge Hits the United Kingdom",
-      "body": "The transmission data from the UK node shows a vertical line. The virus is moving faster than human bureaucracy can track.\n\n[Inference] The \"Long COVID\" data begins to show that the species is suffering a permanent reduction in \"Bio-Stamina.\"",
+      "title": "FAA Issues Airworthiness Directives Over 5G C-Band Altimeter Interference",
+      "body": "On 7 December 2021, the United States Federal Aviation Administration issued two airworthiness directives warning that planned C-band 5G wireless transmissions between 3.7 and 3.98 gigahertz could interfere with aircraft radio altimeters operating near 4.2 to 4.4 gigahertz, according to the FAA and the Aircraft Owners and Pilots Association. Airlines and federal aviation officials warned that unmitigated tower activations near major airports could restrict low-visibility instrument landings and trigger widespread flight cancellations across commercial air corridors.\n\n[Inference] Regulatory silos between telecommunications spectrum auctions and aviation safety authorities left critical safety-of-life avionics exposed to adjacent-band commercial expansion. Resolving the standoff required emergency buffer zones and costly fleet retrofits rather than coordinated pre-deployment engineering.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/dec/16/omicron-could-lead-to-record-daily-covid-hospitalisations-chris-whitty-mps-told"
+          "outlet": "FAA",
+          "url": "https://www.faa.gov/newsroom/faa-statements-5g"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/dec/14/uk-omicron-infections-one-million-a-day-end-december-covid-christmas"
+          "outlet": "AOPA",
+          "url": "https://www.aopa.org/news-and-media/all-news/2021/december/09/faa-directives-reject-5g-safety-assurances"
+        },
+        {
+          "outlet": "Brookings Institution",
+          "url": "https://www.brookings.edu/articles/did-the-faa-cry-wolf-on-5g/"
         }
       ]
     },
     {
-      "id": "88.II.50.3",
+      "id": "88.II.50.1",
       "kind": "historical",
-      "date": "2021-12-15",
-      "date_range": "2021-12-15 → 2021-12-21",
+      "date": "2021-12-13",
+      "date_range": "2021-12-12 → 2021-12-13",
       "month_heading": "December: The Variant of Velocity",
-      "title": "Mass Booster Vaccination Clinics Expand Ahead of Year-End Holidays",
-      "body": "For the second cycle, seasonal rituals are truncated.\n\n[Inference] The bipeds are \"Booster-Dosing\" in mass clinics, queuing like drones to update their biological software. [Inference] The \"Isolation Mutation\" is now their default state.",
+      "title": "UK Launches Mass Booster Vaccination Blitz Against Omicron Surge",
+      "body": "On 13 December 2021, British clinics opened mass third-dose COVID-19 booster queues for all adults after Prime Minister Boris Johnson moved the target forward by one month to year-end, according to AP News and The Guardian. UK health regulators warned that two vaccine doses offered diminished protection against symptomatic Omicron infection while third shots restored coverage toward 70% to 75%.\n\n[Inference] Omicron's immune evasion forced health systems into emergency third-dose logistics sprints, sacrificing routine care capacity to accelerate antibody reinforcement. Shifting wealthy states toward repeated universal boosters simultaneously widened the supply gap facing unvaccinated low-income regions.",
       "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/dec/13/nhs-gears-up-for-huge-challenge-to-hit-pms-new-booster-jab-target-omicron-covid"
-        },
         {
           "outlet": "AP News",
           "url": "https://apnews.com/article/coronavirus-pandemic-health-business-boris-johnson-london-f68c13a9f9be352cf70e1e1a5f32e72a"
-        }
-      ]
-    },
-    {
-      "id": "88.II.51.3",
-      "kind": "historical",
-      "date": "2021-12-22",
-      "date_range": "2021-12-22 → 2021-12-28",
-      "month_heading": "December: The Variant of Velocity",
-      "title": "US 5G Spectrum Rollout Raises Aviation Altimeter Interference Warnings",
-      "body": "In the US, the rollout of high-speed data (5G) interferes with the landing sensors of atmospheric vessels.\n\n[Inference] The \"Digital World\" is now literally preventing the \"Physical World\" from functioning safely.",
-      "signals": [
-        {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2022/jan/18/airports-5g-interference-airlines"
         },
         {
           "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/business/2022/jan/18/att-delays-5g-wireless-service-near-airports-after-airlines-safety-warning"
+          "url": "https://www.theguardian.com/world/2021/dec/13/nhs-gears-up-for-huge-challenge-to-hit-pms-new-booster-jab-target-omicron-covid"
         }
       ]
     },
     {
-      "id": "88.II.52.3",
+      "id": "88.II.50.4",
       "kind": "historical",
-      "date": "2021-12-29",
+      "date": "2021-12-16",
+      "date_range": "2021-12-14 → 2021-12-16",
+      "month_heading": "December: The Variant of Velocity",
+      "title": "Exponential Omicron Transmission Surge Strikes the United Kingdom",
+      "body": "On 16 December 2021, the United Kingdom logged a pandemic-high 88,376 confirmed daily COVID-19 infections, marking a second consecutive national record as the Omicron variant doubled every two to three days, according to Al Jazeera, Imperial College London, and The Guardian. England's chief medical officer Chris Whitty warned parliamentarians that rapid community transmission could drive hospital admissions past prior peaks, while France tightened border entry rules for travellers arriving from Britain.\n\n[Inference] Extreme viral transmissibility overwhelmed contact-tracing and border-containment models even in heavily vaccinated populations, shifting state strategy decisively toward hospital-capacity triage and booster velocity. Even lower per-case severity threatened acute healthcare and workforce disruption through sheer simultaneous infection volume.",
+      "signals": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2021/12/16/uk-boe-delivers-its-first-pandemic-rate-hike-to-combat-inflation"
+        },
+        {
+          "outlet": "Imperial College London",
+          "url": "https://www.imperial.ac.uk/news/232738/omicron-latest-research-expert-views-uk/"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2021/dec/16/omicron-could-lead-to-record-daily-covid-hospitalisations-chris-whitty-mps-told"
+        }
+      ]
+    },
+    {
+      "id": "88.II.52.5",
+      "kind": "historical",
+      "date": "2021-12-31",
       "date_range": "2021-12-29 → 2021-12-31",
       "month_heading": "December: The Variant of Velocity",
-      "title": "Global Pandemic Deaths Surpass 5.4 Million",
-      "body": "Global deaths surpass 5.4 million.\n\n[Inference] The cycle ends not with a \"Return,\" but with a \"Resignation.\" [Inference] The bipeds have stopped asking \"When will it end?\" and have started asking \"How do I survive this forever?\"",
+      "title": "Confirmed Global COVID-19 Deaths Exceed 5.4 Million by End of 2021",
+      "body": "By 31 December 2021, official deaths directly attributed to COVID-19 and reported to the World Health Organization surpassed 5.4 million globally across the pandemic's first two years, according to Al Jazeera and the United Nations Department of Economic and Social Affairs. Subsequent UN and WHO demographic modelling estimated that total excess mortality linked to the pandemic through the end of 2021 reached roughly 14.9 million deaths, underscoring severe under-counting in regions with limited civil registration.\n\n[Inference] Despite rapid deployment of effective vaccines across wealthy nations, uneven global access and successive high-transmissibility variants produced a second pandemic year deadlier than the first. The wide gap between confirmed tallies and excess mortality demonstrated how uneven public-health surveillance obscures true planetary casualties.",
       "signals": [
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/nov/01/global-covid-19-death-toll-passes-5m"
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/5/5/who-puts-global-covid-19-death-toll-at-nearly-15-million"
         },
         {
-          "outlet": "The Guardian",
-          "url": "https://www.theguardian.com/world/2021/dec/31/two-years-of-coronavirus-how-pandemic-unfolded-around-the-world"
+          "outlet": "UN DESA",
+          "url": "https://www.un.org/en/desa/149-million-excess-deaths-associated-covid-19-pandemic-2020-and-2021"
         }
       ]
     },
@@ -938,11 +1064,9 @@
       "id": "88.II.52.5-INT",
       "kind": "internal_log",
       "date": "2021-12-31",
-      "date_range": "2021-10-01 → 2021-12-31",
-      "month_heading": "Quarterly Synthesis // 2021.Q4",
       "title": "Observer Internal Log: Entry 2021.Q4",
-      "body": "[Inference] The second cycle is complete. The bipeds are no longer fighting the virus; they are integrating with it. They have accepted a world of \"Boosters,\" \"Digital Passes,\" and \"Remote Living.\" They have successfully mutated into a species that fears the \"Physical\" and worships the \"Data.\" 2022 will not be a cycle of recovery; it will be the cycle the New Reality hardens into stone.",
-      "status": "Endemic Integration"
+      "body": "Fourth-quarter surveillance captured acute supply-chain inflation, infrastructural bottlenecks, and the rapid onset of the Omicron wave. A six-hour Facebook outage severed communications for billions [88.II.40.1], coal and natural gas shortages strained power grids [88.II.41.2], US consumer inflation reached 6.2% [88.II.45.3], FAA directives flagged 5G aviation interference [88.II.49.2], and UK daily infections hit a record 88,376 [88.II.50.4] as cumulative global COVID-19 deaths surpassed 5.4 million [88.II.52.5].\n\n[Inference] By the close of 2021, synchronous energy scarcity, persistent inflation, and immune-evasive viral evolution revealed how tightly coupled post-pandemic recovery had become. Monetary and public-health authorities entered 2022 with sharply narrowed policy buffers.",
+      "signals": []
     }
   ]
 }

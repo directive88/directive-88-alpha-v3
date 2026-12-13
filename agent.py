@@ -39,6 +39,7 @@ ROBOTS_PATH = SITE_DIR / "robots.txt"
 NOT_FOUND_PATH = SITE_DIR / "404.html"
 HEADERS_PATH = SITE_DIR / "_headers"
 REDIRECTS_PATH = SITE_DIR / "_redirects"
+LEGACY_REDIRECTS_PATH = BASE_DIR / "src" / "content" / "legacy_redirects.json"
 ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive88.org"
@@ -4107,6 +4108,7 @@ def render_platform_files(
     not_found_path: Path,
     headers_path: Path,
     redirects_path: Path,
+    active_ids: set[str] | None = None,
 ) -> None:
     """Generate Cloudflare Pages 404.html, _headers, and _redirects."""
     not_found_path.parent.mkdir(parents=True, exist_ok=True)
@@ -4290,11 +4292,31 @@ https://:version.:project.pages.dev/*
 
     # Note: Cloudflare Pages automatically serves rss.html at /rss and redirects /rss.html -> /rss (308).
     # Never add `/rss /rss.html 301` here or it creates an infinite redirect loop.
-    redirects_content = """/entry/88.VII.50.5 /entry/88.VII.50.5-01 301
-/entry/88.VII.50.5.html /entry/88.VII.50.5-01 301
-/feed /feed.xml 301
-"""
-    redirects_path.write_text(redirects_content, encoding="utf-8")
+    redirect_lines = [
+        "/entry/88.VII.50.5 /entry/88.VII.50.5-01 301",
+        "/entry/88.VII.50.5.html /entry/88.VII.50.5-01 301",
+        "/feed /feed.xml 301",
+    ]
+    seen_sources = {"/entry/88.VII.50.5", "/entry/88.VII.50.5.html", "/feed"}
+    active_set = active_ids or set()
+    if LEGACY_REDIRECTS_PATH.is_file():
+        try:
+            legacy_map = json.loads(LEGACY_REDIRECTS_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            legacy_map = {}
+        if isinstance(legacy_map, dict):
+            for old_id, new_id in sorted(legacy_map.items()):
+                old_clean = str(old_id).strip()
+                new_clean = str(new_id).strip()
+                if not old_clean or not new_clean or old_clean == new_clean or old_clean in active_set:
+                    continue
+                src_path = f"/entry/{entry_slug(old_clean)}"
+                dst_path = f"/entry/{entry_slug(new_clean)}"
+                if src_path in seen_sources or src_path == dst_path:
+                    continue
+                seen_sources.add(src_path)
+                redirect_lines.append(f"{src_path} {dst_path} 301")
+    redirects_path.write_text("\n".join(redirect_lines) + "\n", encoding="utf-8")
 
 
 SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
@@ -9353,7 +9375,8 @@ def main(argv: list[str] | None = None) -> int:
     build_seo_files(archive_index, SITEMAP_PATH, ROBOTS_PATH)
     print(f"[INFO] Generated SEO files: {SITEMAP_PATH.relative_to(BASE_DIR)}, {ROBOTS_PATH.relative_to(BASE_DIR)}")
 
-    render_platform_files(NOT_FOUND_PATH, HEADERS_PATH, REDIRECTS_PATH)
+    active_entry_ids = {str(e["id"]) for e in archive_index.get("entries", [])}
+    render_platform_files(NOT_FOUND_PATH, HEADERS_PATH, REDIRECTS_PATH, active_ids=active_entry_ids)
     print(
         f"[INFO] Generated platform files: {NOT_FOUND_PATH.relative_to(BASE_DIR)}, "
         f"{HEADERS_PATH.relative_to(BASE_DIR)}, {REDIRECTS_PATH.relative_to(BASE_DIR)}"

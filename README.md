@@ -35,7 +35,7 @@ Because automated news sites are rightly scrutinised for hallucination and fille
 - **Single-Story Selection + `SKIP` Novelty Gate:** Scheduled runs execute every 2 hours via [`.github/workflows/observer.yml`](.github/workflows/observer.yml), selecting **strictly one** highest-significance global story per cycle. If no genuinely new high-significance global development has occurred, the model emits `SKIP:` and logs nothing rather than padding the archive with filler.
 - **Anti-Merge & Hygiene Guardrails:** [`agent.py`](agent.py) programmatically rejects spliced two-story headlines, collapses repeated inline `[Inference]` tags, enforces Australian English hygiene, and strips tracking parameters from source URLs.
 - **Inspect the Exact Prompt:** The full editorial protocol governing Observer Unit 11-Gamma is public in [`observer_protocol.md`](observer_protocol.md).
-- **Historical Archive Verification:** All 317 historical baseline intercepts across Epochs I–VII (`src/content/historical/01_epoch_I_2020.json` through `07_epoch_VII_2026.json`) carry verified public reporting and primary agency links.
+- **Historical Archive Verification:** All 341 historical baseline intercepts and 27 quarterly Internal Logs across Epochs I–VII (`src/content/historical/01_epoch_I_2020.json` through `07_epoch_VII_2026.json`) carry 763 verified multi-source public reporting and primary agency links, enforced on pull requests by `scripts/audit_archive.py`.
 
 ---
 

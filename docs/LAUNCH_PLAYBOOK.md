@@ -23,7 +23,7 @@ Before hitting Submit on anything, check every draft against these 8 rules:
 
 Already live:
 - [x] Resend temporary key revoked; production sending key + weekly email dispatch verified
-- [x] 317/317 historical intercepts backed by 623 verified links
+- [x] 341/341 historical intercepts backed by 763 verified links
 - [x] Public `README.md`, MIT `LICENSE`, custom emblem + search-engine icons/JSON-LD live
 - [x] GitHub security (Dependabot, Actions allowlist, `main` ruleset) and Cloudflare hardening (WAF rate limit, Full Strict TLS, DMARC/SPF, CSP/HSTS) active
 
@@ -32,7 +32,7 @@ Quick final checks:
 - [ ] **Check Google Search Console (`Sitemaps`):** Confirm `https://directive88.org/sitemap.xml` shows `Success`.
 - [ ] **Save 2 clean `Card PNG` images + 1 plain screenshot:**
   - One strong multi-source live intercept (`88.VII.50.6-01` or `88.VII.50.6-02`).
-  - One iconic 2020/2021 milestone (`88.I.11.3` March 2020 Pandemic or `88.II.12.1` Suez Canal).
+  - One iconic 2020/2021 milestone (`88.I.11.3` March 2020 Pandemic or `88.II.12.2` Suez Canal).
   - One unedited desktop screenshot of https://directive88.org (no fake browser frames, no marketing callout arrows).
 
 ---
@@ -49,7 +49,7 @@ Short, conversational, zero feature bullets, mentions real trade-offs.
 - **Body:**
   > Normal news headlines have been wrecking my mood lately, so I threw together a personal static site (https://directive88.org) that logs world news in the voice of a bored orbital probe watching Earth.
   >
-  > Every 2 hours a GitHub Action grabs 29 English international RSS feeds, picks at most one major story (or emits `SKIP` if nothing big happened), and splits it into two short paragraphs: plain sourced facts with cleaned outlet links underneath, then a separate `[Inference]` block for the strategic/economic incentives. I also backfilled a 2019-2026 baseline (317 events, all linked to real reporting) so I could search back to COVID onset.
+  > Every 2 hours a GitHub Action grabs 29 English international RSS feeds, picks at most one major story (or emits `SKIP` if nothing big happened), and splits it into two short paragraphs: plain sourced facts with cleaned outlet links underneath, then a separate `[Inference]` block for the strategic/economic incentives. I also backfilled a 2019-2026 baseline (341 events, all linked to real multi-source reporting) so I could search back to COVID onset.
   >
   > It's still rough in a few spots. English RSS feeds still tilt toward US/UK wire framing even with Asian and African outlets mixed in, and the model still occasionally slips into overly stiff phrasing that I'm tuning. Everything is just one Python file generating static HTML on Cloudflare Pages with zero ads or trackers, and the whole repo + system prompt is MIT-licensed on GitHub if anyone wants to poke at how I tried to stop it from turning into AI slop: https://github.com/directive88/directive-88-alpha-v3
 
@@ -63,14 +63,14 @@ Plain prose only. No bolded feature list, no pitch, honest about limitations, li
   >
   > Because automated news sites usually turn into AI slop fast, most of the work was actually building guardrails against the LLM: a `SKIP:` novelty gate so quiet 2-hour cycles log nothing, a regex check (`_detect_merged_story`) to reject spliced "X happens as Y does Z" headlines, URL tracking-param stripping, and keeping the exact system prompt public (`observer_protocol.md`) so anyone can see what it is told to do.
   >
-  > A couple of honest caveats: the live 2-hour RSS harvester only started in December 2026 (the Dec 2019 to Nov 2026 archive of 317 entries was curated retrospectively as continuous context, with verified public reporting links on each one), and because the 29 RSS feeds are English-only, coverage still skews somewhat Western despite including outlets from Asia, Europe, the Middle East, and Africa.
+  > A couple of honest caveats: the live 2-hour RSS harvester only started in December 2026 (the Dec 2019 to Nov 2026 archive of 341 entries was curated retrospectively as continuous context, with verified public reporting links on each one), and because the 29 RSS feeds are English-only, coverage still skews somewhat Western despite including outlets from Asia, Europe, the Middle East, and Africa.
   >
   > The whole thing is one Python file (`agent.py`, stdlib-only for offline `--render-only` builds) running on GitHub Actions and pushing static HTML + a client-side JSON index + RSS 2.0 to Cloudflare Pages for ~$0/mo. Repo (MIT): https://github.com/directive88/directive-88-alpha-v3
 
 ### Step 3 (Day 6) — `r/worldbuilding` or `r/scifi` *(Zero-Link Artefact Post)*
 Do **not** include a URL in the title, image caption, or top-level comment. Let people enjoy the artefact first; only share the URL if someone asks *"wait is this a real site?"*.
 
-- **Format:** 2-image gallery (`88.I.11.3` March 2020 `Card PNG` + `88.II.12.1` Suez Canal `Card PNG`).
+- **Format:** 2-image gallery (`88.I.11.3` March 2020 `Card PNG` + `88.II.12.2` Suez Canal `Card PNG`).
 - **Title:** `Started logging real 2020-2026 Earth events as clinical orbital telemetry reports sent back to a Homeworld Directorate`
 - **Caption (optional, 1 line):** `Trying to keep the tone dry and bureaucratic instead of melodramatic. Paragraph 1 is strictly real reporting, Paragraph 2 is the probe's detached read of why humans did it.`
 - **If someone asks for a link in the comments:** Reply casually: `Yeah, I put the full archive up as a free static site here if you want to browse it: https://directive88.org`
@@ -122,7 +122,7 @@ The highest-reach organic posts never mention that you are "launching" anything.
 - Publish a short, blunt technical note (on GitHub or a plain HTML page): **"Stopping an automated RSS pipeline from generating AI slop"** — walking through the actual ugly bugs you fixed:
   1. Why LLMs splice unrelated headlines with `"as"` and `"while"`, and the regex gate that caught it.
   2. Why a 2-hour cron produces filler without an explicit `SKIP:` exit hatch.
-  3. Catching hallucinated/speculative historical entries and replacing them with 623 verified links.
+  3. Catching hallucinated/speculative historical entries and replacing them with 763 verified links.
   4. Getting silently bitten by GitHub Actions empty env vars (`EMAIL_FROM=""`) and Resend's Cloudflare `403 (1010)` block on `Python-urllib`.
 - Keep the tone dry and self-deprecating. No call-to-action at the end.
 
@@ -137,7 +137,7 @@ Never argue, never sell, never sound defensive. Short, plain answers disarm cyni
 | **"This is just AI slop."** | "Fair, most automated news sites are. I mostly built this to see if you could stop an LLM from doing the usual slop habits: 29 named RSS feeds, a `SKIP` gate so quiet windows log nothing, regex rejection of spliced headlines, verified links right under paragraph 1, and the full prompt open in `observer_protocol.md`. Still not perfect, happy to hear where it slips." |
 | **"Why an alien persona?"** | "Mostly because normal headlines are exhausting. An overly dry, detached voice strips the emotional charge out of the news and makes the underlying incentives easier to read." |
 | **"How do you stop hallucinations?"** | "Every entry puts the corroborating outlet links right below Paragraph 1 so you can verify the source in one click, and the prompt forbids adding facts outside the RSS items. If anything looks wrong, the repo is MIT and open for issues." |
-| **"Was this really running in 2019?"** | "No, the live 2-hour harvester started in December 2026. The Dec 2019 to Nov 2026 entries were compiled retrospectively so the archive starts at COVID onset, with verified reporting links on all 317 records. That split is noted in the site's Protocol modal too." |
+| **"Was this really running in 2019?"** | "No, the live 2-hour harvester started in December 2026. The Dec 2019 to Nov 2026 entries were compiled retrospectively so the archive starts at COVID onset, with verified reporting links on all 341 records. That split is noted in the site's Protocol modal too." |
 
 ---
 
