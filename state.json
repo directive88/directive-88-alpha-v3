@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-10T11:56:15Z",
-      "summary": "According to Al Jazeera English and Deutsche Welle, European Union member states have reached a provisional pact to fast-track cross-border military movements across the bloc, removing administrative bottlenecks to sp...",
-      "full_text": "Headline: European Union Approves Fast-Track Cross-Border Military Transport Pact\n\nAccording to Al Jazeera English and Deutsche Welle, European Union member states have reached a provisional pact to fast-track cross-border military movements across the bloc, removing administrative bottlenecks to speed continental defence coordination in response to Russian security threats.\n\n[Inference] Streamlining customs and rail clearances for armoured deployments reflects mounting European doubts over the durability of external security guarantees. [Inference] Bypassing peacetime border bureaucracy ensures that Hardened Hive logistics can shift conventional forces rapidly eastward before a crisis escalates into a Kinetic Stall.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe\n- Deutsche Welle (DW): https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258"
-    },
-    {
       "timestamp": "2026-12-10T13:56:58Z",
       "summary": "According to CNBC World Markets, the European Union has advanced legislation to prohibit algorithmic management tools from autonomously terminating employees, placing statutory human-oversight boundaries on automated...",
       "full_text": "Headline: European Union Moves to Ban AI Algorithms From Firing Workers\n\nAccording to CNBC World Markets, the European Union has advanced legislation to prohibit algorithmic management tools from autonomously terminating employees, placing statutory human-oversight boundaries on automated workplace software.\n\n[Inference] Banning automated dismissal reflects regulatory pressure to shield workers from opaque Agentic Delegate scoring systems before labour backlash destabilises domestic politics. [Inference] By setting strict legal liability on automated employment decisions, Brussels continues to export compliance norms that constrain how multinational platforms deploy workplace software.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-14T01:49:44Z",
       "summary": "The United Kingdom's top military chief warned that Russia is highly likely to intensify its war in Ukraine in 2027, according to Sky News, the Financial Times, and The Straits Times.",
       "full_text": "Headline: UK Military Chief Warns Russia Will Intensify Ukraine War in 2027\n\nThe United Kingdom's top military chief warned that Russia is highly likely to intensify its war in Ukraine in 2027, according to Sky News, the Financial Times, and The Straits Times. The commander's assessment states that Moscow will probably launch increasingly aggressive cyber hacks, sabotage, and other hybrid warfare attacks against Britain and fellow NATO allies across Europe next year. The public briefing indicates that British defence planners expect sustained Kinetic pressure on Ukrainian territory to be paired with heightened covert disruption inside allied states.\n\n[Inference] Publicising this intelligence assessment gives British defence leaders leverage to secure parliamentary backing for higher military procurement budgets and grid protections while Washington pressures European allies to shoulder greater security costs. For Moscow, pairing battlefield offensives with low-cost cyber intrusions and sabotage against European energy networks and munitions supply chains raises fiscal and political costs for NATO capitals without triggering direct military retaliation.\n\nVerified Signals:\n- Sky News: https://news.sky.com/story/uk-says-highly-likely-russia-will-intensify-war-in-ukraine-and-ramp-up-attacks-on-europe-13623561\n- Financial Times: https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1\n- The Straits Times: https://www.straitstimes.com/world/europe/russia-to-intensify-ukraine-attacks-and-hybrid-warfare-in-2027-uk-military-chief-to-warn"
+    },
+    {
+      "timestamp": "2026-12-14T03:46:53Z",
+      "summary": "A 5.8-magnitude earthquake struck Huining County in north-western China's Gansu province at 5:13 am local time on Monday, killing at least 39 people and injuring 88, according to reports from Al Jazeera English, Franc...",
+      "full_text": "Headline: Magnitude 5.8 Earthquake Strikes North-Western China, Killing at Least 39\n\nA 5.8-magnitude earthquake struck Huining County in north-western China's Gansu province at 5:13 am local time on Monday, killing at least 39 people and injuring 88, according to reports from Al Jazeera English, France 24, Sky News World, and ABC News Australia citing Chinese state media. The tremor collapsed homes and buildings and left residents trapped beneath debris, producing a localised Kinetic Stall as blocked roads severed access across affected communities. Authorities mobilised more than 900 rescue personnel to clear obstructed transport corridors and extract survivors from the rubble.\n\n[Inference] Moderate seismic events generate disproportionate fatalities in inland provinces such as Gansu because constrained municipal budgets and weak building-code enforcement leave older rural housing stock unreinforced against structural collapse. Rapidly deploying over 900 centralised rescue personnel reflects Beijing's institutional priority to compensate for local fiscal deficits with visible state emergency capacity and prevent social unrest across peripheral regions.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39\n- France 24: https://www.france24.com/en/asia-pacific/20261214-39-dead-powerful-earthquake-north-western-china\n- Sky News World: https://news.sky.com/story/at-least-37-dead-and-over-80-injured-after-earthquake-hits-china-13623582\n- ABC News Australia: https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062"
     }
   ],
   "recent_urls": [
-    "https://www.dw.com/en/eu-announces-economic-protection-measures/a-80183068",
-    "https://www.bbc.co.uk/news/articles/cw5y177rm3rlo",
-    "https://www.channelnewsasia.com/business/nbc-news-working-restore-isolated-editing-environment-after-cyber-incident-company-says-6659876",
     "https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in",
     "https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494",
     "https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt",
@@ -302,7 +299,11 @@
     "https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1",
     "https://news.sky.com/story/uk-says-highly-likely-russia-will-intensify-war-in-ukraine-and-ramp-up-attacks-on-europe-13623561",
     "https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1",
-    "https://www.straitstimes.com/world/europe/russia-to-intensify-ukraine-attacks-and-hybrid-warfare-in-2027-uk-military-chief-to-warn"
+    "https://www.straitstimes.com/world/europe/russia-to-intensify-ukraine-attacks-and-hybrid-warfare-in-2027-uk-military-chief-to-warn",
+    "https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39",
+    "https://www.france24.com/en/asia-pacific/20261214-39-dead-powerful-earthquake-north-western-china",
+    "https://news.sky.com/story/at-least-37-dead-and-over-80-injured-after-earthquake-hits-china-13623582",
+    "https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
