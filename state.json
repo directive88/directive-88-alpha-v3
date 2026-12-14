@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-11T08:13:00Z",
-      "summary": "According to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks.",
-      "full_text": "Headline: Major Cyberattacks Strike Australian Banking, Retail, Government Networks\n\nAccording to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks. Prime Minister Anthony Albanese sought to reassure the Australian public following the incidents, announcing that he will raise the issue directly with artificial intelligence and technology executives during next week's Group of 20 summit in Miami.\n\n[Inference] Rapid integration of automated software across commercial and state infrastructure within the Global Nervous System has outpaced defensive institutional coordination, creating systemic exposure across interdependent Australian sectors. [Inference] Escalating the issue to major artificial intelligence executives at an international diplomatic forum reflects Canberra's recognition that sovereign authorities lack unilateral technical capacity to contain cross-border algorithmic intrusion vectors. [Inference] Publicly signalling executive engagement with foreign platform architects also serves a domestic institutional imperative: preserving confidence in digitalised banking and state services before cascading disruption undermines public trust.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o\n- The New York Times: https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html"
-    },
-    {
       "timestamp": "2026-12-11T09:57:20Z",
       "summary": "OpenAI has officially established its first corporate subsidiary within mainland China, according to reporting from Channel News Asia.",
       "full_text": "Headline: Openai Establishes First Subsidiary Within Mainland China Borders\n\nOpenAI has officially established its first corporate subsidiary within mainland China, according to reporting from Channel News Asia. The expansion into the region marks a significant strategic pivot for the artificial intelligence developer, allowing local operations to engage directly with mainland enterprise ecosystems and regulatory bodies. The move unfolds amid broader global tech realignments, as major software architects navigate complex geopolitical trade barriers and restrictive semiconductor export controls imposed by Western governments.\n\n[Inference] The deployment of a local entity allows the enterprise to bypass indirect distribution friction and cultivate direct vendor relationships within the massive domestic market. This institutional maneuver secures revenue streams and protects market share against domestic algorithmic competitors operating under strict sovereign compliance frameworks.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/business/openai-sets-up-first-mainland-china-subsidiary-6710161"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-14T21:20:33Z",
       "summary": "German Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.",
       "full_text": "Headline: Finnish President Warns Of Impending AI Catastrophe At G20\n\nGerman Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.\n\n[Inference] Rapid capital allocation into advanced neural architectures has outpaced institutional capacity to establish binding legislative guardrails. State leaders are therefore attempting to leverage multilateral forums to force compliance before autonomous software agents render traditional financial and security protocols obsolete.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20\n- Politico Europe: https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/\n- Euronews: https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20"
+    },
+    {
+      "timestamp": "2026-12-14T23:32:56Z",
+      "summary": "United States and Indian officials signed a bilateral trade agreement in Miami on Monday on the sidelines of the G20 summit, according to The Hindu, Channel News Asia, and PBS NewsHour.",
+      "full_text": "Headline: United States and India Sign Bilateral Trade Agreement at G20 Summit\n\nUnited States and Indian officials signed a bilateral trade agreement in Miami on Monday on the sidelines of the G20 summit, according to The Hindu, Channel News Asia, and PBS NewsHour. The accord was formalised in the presence of US President Donald Trump and Indian Prime Minister Narendra Modi, with both governments issuing a joint statement following weeks of negotiations. Modi described the pact as an important milestone in bilateral ties, though PBS NewsHour reported that specific commercial terms and implementation schedules have not yet been released.\n\n[Inference] Washington is deploying bilateral tariff reductions and market-access concessions to anchor supply chains outside Chinese manufacturing hubs while securing preferential export channels for domestic industrial and energy producers. New Delhi is locking in lower US import duties to sustain export-led manufacturing growth and attract semiconductor and defence capital investment without joining broader multilateral trade blocs that constrain domestic subsidies.\n\nVerified Signals:\n- The Hindu: https://www.thehindu.com/news/national/india-us-ink-historic-trade-deal-in-presence-of-pm-modi-president-trump/article71815682.ece\n- Channel News Asia: https://www.channelnewsasia.com/world/us-india-trade-deal-g20-summit-6716176\n- PBS NewsHour: https://www.pbs.org/newshour/politics/watch-u-s-and-india-sign-trade-deal-at-g20-summit-but-details-are-scarce"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles",
-    "https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe",
-    "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
     "https://www.aljazeera.com/news/2026/12/10/whats-behind-growing-us-ukraine-tensions",
     "https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html",
     "https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html",
@@ -303,10 +300,13 @@
     "https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece",
     "https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20",
     "https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/",
-    "https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20"
+    "https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20",
+    "https://www.thehindu.com/news/national/india-us-ink-historic-trade-deal-in-presence-of-pm-modi-president-trump/article71815682.ece",
+    "https://www.channelnewsasia.com/world/us-india-trade-deal-g20-summit-6716176",
+    "https://www.pbs.org/newshour/politics/watch-u-s-and-india-sign-trade-deal-at-g20-summit-but-details-are-scarce"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-13",
+  "last_daily_digest_date": "2026-12-14",
   "last_dispatched_email_week": "2026-W50"
 }
