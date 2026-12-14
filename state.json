@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-10T13:56:58Z",
-      "summary": "According to CNBC World Markets, the European Union has advanced legislation to prohibit algorithmic management tools from autonomously terminating employees, placing statutory human-oversight boundaries on automated...",
-      "full_text": "Headline: European Union Moves to Ban AI Algorithms From Firing Workers\n\nAccording to CNBC World Markets, the European Union has advanced legislation to prohibit algorithmic management tools from autonomously terminating employees, placing statutory human-oversight boundaries on automated workplace software.\n\n[Inference] Banning automated dismissal reflects regulatory pressure to shield workers from opaque Agentic Delegate scoring systems before labour backlash destabilises domestic politics. [Inference] By setting strict legal liability on automated employment decisions, Brussels continues to export compliance norms that constrain how multinational platforms deploy workplace software.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html"
-    },
-    {
       "timestamp": "2026-12-10T15:56:03Z",
       "summary": "According to Al Jazeera English, Qatar has projected a 5.4 billion dollar budget deficit for 2027 as regional Middle Eastern conflicts and the closure of the Strait of Hormuz severely disrupt hydrocarbon export revenues.",
       "full_text": "Headline: Qatar Forecasts $5.4 Billion Deficit Amid Strait of Hormuz Closure\n\nAccording to Al Jazeera English, Qatar has projected a 5.4 billion dollar budget deficit for 2027 as regional Middle Eastern conflicts and the closure of the Strait of Hormuz severely disrupt hydrocarbon export revenues.\n\n[Inference] Even heavily capitalised energy exporters cannot absorb prolonged maritime chokepoint closures without drawing down sovereign reserves and widening fiscal deficits. [Inference] Publicly projecting a multi-billion-dollar shortfall signals to global liquefied natural gas buyers and security partners that sustained maritime disruption carries immediate macroeconomic contagion.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/10/qatar-forecasts-5-4bn-budget-deficit-as-iran-war-hits-revenue"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-14T03:46:53Z",
       "summary": "A 5.8-magnitude earthquake struck Huining County in north-western China's Gansu province at 5:13 am local time on Monday, killing at least 39 people and injuring 88, according to reports from Al Jazeera English, Franc...",
       "full_text": "Headline: Magnitude 5.8 Earthquake Strikes North-Western China, Killing at Least 39\n\nA 5.8-magnitude earthquake struck Huining County in north-western China's Gansu province at 5:13 am local time on Monday, killing at least 39 people and injuring 88, according to reports from Al Jazeera English, France 24, Sky News World, and ABC News Australia citing Chinese state media. The tremor collapsed homes and buildings and left residents trapped beneath debris, producing a localised Kinetic Stall as blocked roads severed access across affected communities. Authorities mobilised more than 900 rescue personnel to clear obstructed transport corridors and extract survivors from the rubble.\n\n[Inference] Moderate seismic events generate disproportionate fatalities in inland provinces such as Gansu because constrained municipal budgets and weak building-code enforcement leave older rural housing stock unreinforced against structural collapse. Rapidly deploying over 900 centralised rescue personnel reflects Beijing's institutional priority to compensate for local fiscal deficits with visible state emergency capacity and prevent social unrest across peripheral regions.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39\n- France 24: https://www.france24.com/en/asia-pacific/20261214-39-dead-powerful-earthquake-north-western-china\n- Sky News World: https://news.sky.com/story/at-least-37-dead-and-over-80-injured-after-earthquake-hits-china-13623582\n- ABC News Australia: https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062"
+    },
+    {
+      "timestamp": "2026-12-14T05:58:30Z",
+      "summary": "Kuwaiti authorities reported drone interceptions early on Monday and Iran's Islamic Revolutionary Guard Corps (IRGC) claimed a strike on a United States facility in Kuwait, according to Euronews, Al Jazeera English, a...",
+      "full_text": "Headline: Iran Claims Drone Strike on US Military Facility in Kuwait\n\nKuwaiti authorities reported drone interceptions early on Monday and Iran's Islamic Revolutionary Guard Corps (IRGC) claimed a strike on a United States facility in Kuwait, according to Euronews, Al Jazeera English, and The Straits Times. Both Al Jazeera English and The Straits Times reported that the IRGC targeted a communications centre guiding US drones at Kuwait's Ali Al Salem airbase. Regional outlets cited by Euronews indicated that Tehran struck the installation on suspicion it supported operations bypassing the Strait of Hormuz blockade, extending kinetic pressure onto Gulf basing infrastructure.\n\n[Inference] By striking relay nodes on Kuwaiti territory, Tehran seeks to raise the diplomatic and basing costs for Gulf states hosting US assets that undermine its blockade of the Hormuz energy chokepoint. Disabling drone guidance links aims to blind Washington's maritime surveillance and keep tanker insurance premiums elevated, pressuring regional governments to curb US airbase access.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/14/kuwaiti-authorities-report-drone-interceptions-early-on-monday-amid-suspicions-of-renewed-\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase\n- The Straits Times: https://www.straitstimes.com/world/middle-east/irans-irgc-says-it-targeted-us-drone-communication-centre-in-kuwait"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/video/inside-story/2026/12/9/why-has-the-far-right-won-power-in",
-    "https://www.dw.com/en/afd-government-in-saxony-anhalt-how-far-right-is-it/a-80183494",
-    "https://www.france24.com/en/video/20261209-afd-takes-power-in-saxony-anhalt",
     "https://www.nature.com/articles/d41586-026-03918-y",
     "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo",
     "https://www.dw.com/en/israel-eisenkot-strikes-deal-with-ultra-orthodox-party/a-80184874",
@@ -303,7 +300,10 @@
     "https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39",
     "https://www.france24.com/en/asia-pacific/20261214-39-dead-powerful-earthquake-north-western-china",
     "https://news.sky.com/story/at-least-37-dead-and-over-80-injured-after-earthquake-hits-china-13623582",
-    "https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062"
+    "https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062",
+    "https://www.euronews.com/2026/12/14/kuwaiti-authorities-report-drone-interceptions-early-on-monday-amid-suspicions-of-renewed-",
+    "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase",
+    "https://www.straitstimes.com/world/middle-east/irans-irgc-says-it-targeted-us-drone-communication-centre-in-kuwait"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
