@@ -12,7 +12,23 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Mon, 14 Dec 2026 17:45:07 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 19:33:42 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.50.1-09] Russia Declares Three Temporary Holiday Ceasefires in Ukraine</title>
+      <link>https://directive88.org/entry/88.VII.50.1-09</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.1-09</guid>
+      <pubDate>Mon, 14 Dec 2026 19:33:42 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <description>Russia's Defence Ministry announced on Monday that its military will pause kinetic hostilities in Ukraine for three 48-hour holiday ceasefires covering Christmas and New Year, according to PBS NewsHour, South China Morning Post, Euronews, and The Hindu. Moscow confirmed the temporary pauses after United States President Donald Trump said Vladimir Putin agreed during a call to a holiday truce and prisoner swap. Russian officials warned they would respond if Kyiv continued fighting, and Ukrainian authorities signalled support for the proposal despite condemning recent strikes on buses in Zaporizhzhia that killed at least 25 people.
+
+[Inference] Offering bounded 48-hour truces lets Moscow signal tactical compliance with Washington's diplomatic push and pursue sanctions relief without ceding occupied Ukrainian territory. Short operational pauses also allow Russian commanders to rotate frontline troops and replenish ammunition depots while shifting blame onto Kyiv if hostilities resume.
+
+Verified Signals:
+- PBS NewsHour: https://www.pbs.org/newshour/world/russia-announces-3-holiday-ceasefires-in-ukraine-urges-kyiv-to-reciprocate
+- South China Morning Post: https://www.scmp.com/news/world/russia-central-asia/article/3378061/russia-announces-3-holiday-ceasefires-ukraine-warns-it-will-respond-if-kyiv-fights
+- Euronews: https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires
+- The Hindu: https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece</description>
+    </item>
     <item>
       <title>[88.VII.50.1-08] Dozens of Miners Trapped Following Deadly Explosion in India</title>
       <link>https://directive88.org/entry/88.VII.50.1-08</link>
@@ -743,19 +759,6 @@ Verified Signals:
 - Deutsche Welle (DW): https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297
 - CNBC World Markets: https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html
 - Al Jazeera English: https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk</description>
-    </item>
-    <item>
-      <title>[88.VII.50.4-03] India's Modi Pursues Europe and Canada Trade Deals Under Tariff Pressure</title>
-      <link>https://directive88.org/entry/88.VII.50.4-03</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.4-03</guid>
-      <pubDate>Thu, 10 Dec 2026 05:54:02 +0000</pubDate>
-      <category>Economy &amp; Markets</category>
-      <description>According to Al Jazeera English, Indian Prime Minister Narendra Modi is travelling to Europe and Canada to pursue major trade agreements under the shadow of United States tariffs, as traditional American trading partners seek commercial avenues less exposed to Washington.
-
-[Inference] Multi-continent trade outreach reflects defensive supply-chain diversification by middle and major powers insulating capital flows against American protectionism. Rather than waiting for bilateral tariff relief, India, European capitals, and Ottawa are locking in durable alternative export corridors that reduce single-market vulnerability.
-
-Verified Signals:
-- Al Jazeera English: https://www.aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-mega-trade-deals-under-trump-tariff-shadow</description>
     </item>
   </channel>
 </rss>
