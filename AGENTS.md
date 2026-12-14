@@ -33,16 +33,8 @@ description: Directive 88-Alpha project context, architecture, infrastructure ID
 - **[scripts/audit_archive.py](scripts/audit_archive.py) & [.github/workflows/ci.yml](.github/workflows/ci.yml):** Stdlib quality gate (`--strict`, `--report`, `--check-links`) enforcing date/ID accuracy, Australian English, voice hygiene, source diversity (`<=35%` per domain/epoch), and Internal Log grounding on every PR to `main`; renamed historical IDs are preserved via 301 rules from [src/content/legacy_redirects.json](src/content/legacy_redirects.json).
 - **[.github/workflows/observer.yml](.github/workflows/observer.yml):** Runs every 2 hours (`15 */2 * * *`), runs `agent.py` + `dispatch_newsletter.py`, and commits/pushes updated logs and `site/`. Supports manual `workflow_dispatch` triggers (`generate_internal_log`, `internal_log_only`, `daily_digest_only`, `send_weekly_email`).
 
-## 3. Cloud Infrastructure (Non-Secret Reference IDs)
-- **Cloudflare Account ID:** `4db87ed48a72c83b0b0ad8a4b82e6c87`
-- **Cloudflare Zone (`directive88.org`):** `a21b9687ba9322c9f69764ea5cf571e0` (Google Search Console TXT verified, Cloudflare Web Analytics enabled, always HTTPS on, HSTS + `nosniff`, Early Hints on, Email Routing active forwarding `hello@directive88.org` -> `leemo.od14@gmail.com`)
-- **Cloudflare Pages Project:** `directive-88-alpha` (ID `77c1c367-531c-4bfd-9248-b27521116489`, GitHub `main`, publish dir `site`, Pages Functions enabled)
-- **Cloudflare D1 Database:** `directive-88-subscribers` (ID `f62f8c58-fecc-4df3-b0dd-5eb1b1fdec24`, bound as `SUBSCRIBERS_DB`; columns: `id`, `email`, `subscribed_at`, `source`, `country`, `status`, `unsubscribe_token`, `unsubscribed_at`)
-- **Resend Email Relay:** Verified domain `relay.directive88.org` (region `ap-northeast-1`, ID `22ebca73-ae0e-4e0a-baed-97f78ddab6a2`, sender `Directive 88-Alpha <dispatch@relay.directive88.org>`, `Reply-To: hello@directive88.org`, DKIM/SPF/DMARC configured in Cloudflare DNS). Scoped production key name: `Directive 88-Alpha Production Sending`.
-- **Secrets & Variables Configured Outside Git:**
-  - Cloudflare Pages Production env vars: `RESEND_API_KEY` (stored as encrypted `secret_text`), `REPLY_TO=hello@directive88.org` (`plain_text`)
-  - GitHub Actions Secrets: `GEMINI_API_KEY`, `RESEND_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1_DATABASE_ID`, `CLOUDFLARE_API_TOKEN` (Account → D1 → Read)
-  - GitHub Actions Variables: `REPLY_TO=hello@directive88.org`
+## 3. Cloud Infrastructure
+Non-secret Cloudflare, D1, Resend and secret-name references live in [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md). Read it only when a task touches infrastructure.
 
 ## 4. Strict Editorial & Engineering Rules
 1. **Language & Hygiene:** Strictly **Australian English** (`analyse`, `behaviour`, `civilisation`, `prioritise`, `synthesise`, `centre`). Never use em-dashes (`—`) or en-dashes (`–`) in Observer prose, and never use emojis.
@@ -50,3 +42,10 @@ description: Directive 88-Alpha project context, architecture, infrastructure ID
 3. **World-News Scope & Voice:** Exclude hyper-local trivia (e.g., Perth/Booragoon), sports, and celebrity gossip. Keep Paragraph 1 strictly empirical with named corroborating outlets and clean URLs (tracking params stripped). Keep Paragraph 2 deadpan clinical `[Inference]` without repetitive LLM boilerplate (*"the highest-likelihood explanation is..."*), using at most 1 taxonomy term per intercept only when it genuinely fits.
 4. **Git Discipline:** Because GitHub Actions commits to `main` every 2 hours, **always run `git fetch origin main` and fast-forward/merge before pushing**.
 5. **Growth & Launch Reference:** See [docs/LAUNCH_PLAYBOOK.md](docs/LAUNCH_PLAYBOOK.md) for the 30-day public launch plan, Reddit / Show HN templates, RSS directory list, and KPI targets.
+
+## 5. Agent Working Style (Low-Token Mode)
+- No subagents or parallel agents unless the user explicitly asks.
+- Use scripts for bulk edits and `python3 scripts/audit_archive.py --strict` for validation instead of reading large JSON files.
+- Keep command output small (`head`, `rg`, short summaries); never dump whole files or the archive.
+- Avoid browser and web search unless live data is required; never fabricate URLs.
+- Batch related commands, work in small checkpoints, keep replies brief.

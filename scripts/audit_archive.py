@@ -394,8 +394,16 @@ def audit_files(paths: list[Path]) -> tuple[list[dict[str, Any]], dict[str, Any]
                 if CARICATURE_RE.search(body):
                     add_err(fn, eid, "caricature_voice", "Caricature phrasing found in internal log")
                 if paras:
-                    cited_ids = re.findall(r"\[(88\.[0-9A-Z]+\.\d{2}\.\d(?:-\d{2})?)\]", paras[0])
+                    cited_ids = re.findall(r"\[(88\.[0-9A-Z]+\.\d{2}\.\d(?:-\d{2})?)\]", body)
                     valid_cited = [cid for cid in cited_ids if cid in epoch_ids]
+                    dangling = sorted(set(cited_ids) - set(valid_cited))
+                    if dangling:
+                        add_err(
+                            fn,
+                            eid,
+                            "internal_log_dangling_id",
+                            f"Internal log cites coordinates that do not exist in this epoch: {dangling}",
+                        )
                     if len(set(valid_cited)) < 2:
                         add_err(
                             fn,
