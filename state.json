@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-10T17:45:33Z",
-      "summary": "According to The Guardian World and Deutsche Welle, the United Kingdom Home Office has banned all Eritrean nationals from visiting Britain in an unprecedented restriction triggered by Eritrea's refusal to accept depor...",
-      "full_text": "Headline: United Kingdom Bans Visas for All Eritrean Nationals Over Migrant Returns\n\nAccording to The Guardian World and Deutsche Welle, the United Kingdom Home Office has banned all Eritrean nationals from visiting Britain in an unprecedented restriction triggered by Eritrea's refusal to accept deported citizens and rejected asylum seekers.\n\n[Inference] Imposing a blanket visa ban converts border access into a coercive diplomatic instrument designed to compel reluctant foreign governments into accepting repatriation quotas. [Inference] London's move also establishes a visible deterrence precedent aimed at domestic voters demanding tighter sovereign enforcement over cross-border migration.\n\nVerified Signals:\n- The Guardian World: https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits\n- Deutsche Welle (DW): https://www.dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migrant-returns/a-80190653"
-    },
-    {
       "timestamp": "2026-12-10T19:36:00Z",
       "summary": "According to Deutsche Welle, a record El Nino event is triggering severe floods, drought, and extreme heat across multiple continents, causing heavy flooding in California and shrinking river levels in the Amazon, wit...",
       "full_text": "Headline: Record El Nino Unleashes Global Floods, Drought, and Heat Into 2027\n\nAccording to Deutsche Welle, a record El Nino event is triggering severe floods, drought, and extreme heat across multiple continents, causing heavy flooding in California and shrinking river levels in the Amazon, with impacts projected to persist well into 2027.\n\n[Inference] While natural Pacific oscillation cycles initiate El Nino, elevated baseline planetary warming is amplifying hydrological and thermal extremes across vulnerable agricultural and water infrastructure. [Inference] Multi-season persistence into 2027 raises sustained pressure on regional power grids, river freight corridors, and staple food supply chains.\n\nVerified Signals:\n- Deutsche Welle: https://www.dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-80191976"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-14T08:29:57Z",
       "summary": "State media and international wire services including BBC World, Deutsche Welle, and The New York Times report that a strong earthquake has struck northwestern China's Gansu Province, killing at least 61 people while...",
       "full_text": "Headline: China Declares Emergency Rescue After Earthquake Hits Gansu Province\n\nState media and international wire services including BBC World, Deutsche Welle, and The New York Times report that a strong earthquake has struck northwestern China's Gansu Province, killing at least 61 people while hundreds of emergency workers struggle to reach survivors trapped in freezing weather. Local authorities confirmed that thousands of residential structures collapsed across the remote terrain, prompting central leadership to mobilise immediate deployment of heavy equipment and heating supplies to combat sub-zero temperatures.\n\n[Inference] Beijing directs immediate financial and material reserves toward the disaster zone to maintain social stability and mitigate public discontent over rural infrastructure vulnerability. This rapid allocation leverages centralised administrative control to bypass regional bureaucratic delays, ensuring vital recovery funds and relief logistics are deployed before winter conditions escalate unrest.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/c6p9d30727jro\n- Deutsche Welle (DW): https://www.dw.com/en/deadly-earthquake-jolts-northwest-china/a-80214901\n- New York Times World: https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html"
+    },
+    {
+      "timestamp": "2026-12-14T12:00:20Z",
+      "summary": "Reporting by BBC World, Deutsche Welle, and ABC News Australia confirms that the British government has publicly blamed Russia for a cyber attack on the national energy sector that occurred during the summer months.",
+      "full_text": "Headline: British Government Accuses Russia of Cyber Attacks on Energy Sector\n\nReporting by BBC World, Deutsche Welle, and ABC News Australia confirms that the British government has publicly blamed Russia for a cyber attack on the national energy sector that occurred during the summer months. London announced targeted sanctions against the responsible FSB spy unit, linking the digital sabotage to an escalating pattern of hybrid warfare across Europe.\n\n[Inference] Moscow relies on persistent hybrid operations to test Western critical infrastructure resilience without triggering conventional military retaliation under NATO deterrence thresholds. By intentionally targeting grid management nodes, Russian intelligence seeks to impose long-term maintenance costs on European economies while maintaining plausible deniability through asymmetric digital warfare.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cmwy0zje01glo\n- Deutsche Welle: https://www.dw.com/en/uk-blames-russia-for-energy-sector-cyberattack-sanctions-spy-unit/a-80215510\n- ABC News Australia: https://www.abc.net.au/news/2026-12-14/uk-accuses-russia-of-energy-cyber-attack/107499214"
     }
   ],
   "recent_urls": [
-    "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
-    "https://www.aljazeera.com/news/2026/12/10/fifth-round-of-us-backed-talks-begin-in-venezuela-but-no-elections-in-sight",
-    "https://www.cnbc.com/2026/12/09/venezuela-oil-machado-rubio-trump-nabep.html",
     "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
     "https://www.france24.com/en/federal-reserves-defies-trump-with-second-rate-hike",
     "https://www.dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-80185881",
@@ -303,7 +300,10 @@
     "https://www.straitstimes.com/world/middle-east/irans-irgc-says-it-targeted-us-drone-communication-centre-in-kuwait",
     "https://www.bbc.co.uk/news/articles/c6p9d30727jro",
     "https://www.dw.com/en/deadly-earthquake-jolts-northwest-china/a-80214901",
-    "https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html"
+    "https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html",
+    "https://www.bbc.co.uk/news/articles/cmwy0zje01glo",
+    "https://www.dw.com/en/uk-blames-russia-for-energy-sector-cyberattack-sanctions-spy-unit/a-80215510",
+    "https://www.abc.net.au/news/2026-12-14/uk-accuses-russia-of-energy-cyber-attack/107499214"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
