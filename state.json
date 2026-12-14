@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-10T23:33:08Z",
-      "summary": "According to Al Jazeera English, Brazil has become the first Latin American nation to issue renminbi-denominated panda bonds in China, deepening bilateral financial ties amid debate over whether alternative sovereign...",
-      "full_text": "Headline: Brazil Issues First Latin American Panda Bonds in China\n\nAccording to Al Jazeera English, Brazil has become the first Latin American nation to issue renminbi-denominated panda bonds in China, deepening bilateral financial ties amid debate over whether alternative sovereign debt channels can erode reliance on the United States dollar.\n\n[Inference] Tapping Chinese bond markets reflects pragmatic liquidity diversification and closer commodity-trade alignment with Beijing rather than an immediate bid to displace the dollar as global reserve currency. [Inference] Establishing a renminbi sovereign benchmark gives large emerging economies additional capital leverage during periods of elevated US interest rates and trade friction.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar"
-    },
-    {
       "timestamp": "2026-12-11T01:47:59Z",
       "summary": "According to Euronews and New York Times World, Russian President Vladimir Putin used his marathon annual news conference to warn Ukraine's European allies of wider war while offering no timeline to end the kinetic co...",
       "full_text": "Headline: Putin Warns Europe of Wider War and Expands Kaliningrad Forces\n\nAccording to Euronews and New York Times World, Russian President Vladimir Putin used his marathon annual news conference to warn Ukraine's European allies of wider war while offering no timeline to end the kinetic conflict. NPR World reports that Putin claimed forces are making gains in Ukraine despite increasing economic strain, and boasted that Russia holds far more battlefield nuclear weapons than NATO. Euronews and PBS NewsHour World corroborate that Moscow is expanding its military presence in the Kaliningrad exclave between Poland and Lithuania, with Ukrainian President Volodymyr Zelenskyy warning of further Russian destabilisation operations across Europe.\n\n[Inference] Moscow's nuclear boasting and Kaliningrad reinforcement could reflect defensive posturing against NATO or domestic signalling to mask the growing economic toll of the conflict. [Inference] Weighing these incentives, the highest-likelihood explanation is that the Russian Hardened Hive is using coercive deterrence to intimidate European governments into curbing support for Kyiv. [Inference] By leveraging proximity to Poland and Lithuania alongside tactical nuclear superiority, leadership aims to offset economic attrition by raising alliance escalation fears.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference\n- New York Times World: https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html\n- NPR World: https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference\n- PBS NewsHour World: https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-14T15:59:32Z",
       "summary": "Somali Airlines has officially resumed passenger flights with an inaugural route from Mogadishu to Nairobi, marking its return to commercial skies thirty-five years after operations were suspended due to civil war, ac...",
       "full_text": "Headline: Somalia Resumes National Airline Operations After Three Decades\n\nSomali Airlines has officially resumed passenger flights with an inaugural route from Mogadishu to Nairobi, marking its return to commercial skies thirty-five years after operations were suspended due to civil war, according to reports by The Guardian. The relaunch ceremony at Mogadishu international airport underscores an incremental return of civil aviation infrastructure and administrative normality within the Horn of Africa region.\n\n[Inference] The revival of state carrier operations serves as a vital economic lever for local integration, driven by the imperative to capture regional passenger revenue and reduce reliance on foreign carriers. Re-establishing sovereign air connectivity allows federal authorities to project administrative legitimacy while securing valuable landing rights and transit fees in East African transport corridors.\n\nVerified Signals:\n- The Guardian World: https://www.theguardian.com/world/2026/dec/14/somalia-national-airline-takes-off-again-ceremony-mogadishu"
+    },
+    {
+      "timestamp": "2026-12-14T17:45:07Z",
+      "summary": "As reported by Euronews, The New York Times, and Reuters, more than fifty coal miners remain trapped underground following a major industrial explosion in an Indian mine, with lethal carbon monoxide concentrations sev...",
+      "full_text": "Headline: Dozens of Miners Trapped Following Deadly Explosion in India\n\nAs reported by Euronews, The New York Times, and Reuters, more than fifty coal miners remain trapped underground following a major industrial explosion in an Indian mine, with lethal carbon monoxide concentrations severely impeding rescue operations. Local state officials and emergency responders are currently racing against time to reach the missing workers in freezing conditions, though toxic gas build-ups inside the shaft continue to delay extraction efforts.\n\n[Inference] Industrial safety regulators and state mine operators face intense scrutiny over compliance enforcement as rising domestic energy demands pressure facilities to accelerate extraction rates without adequate ventilation upgrades. This accident threatens to disrupt local coal supply chains and trigger stricter federal oversight inspections across energy-intensive industrial sectors throughout the region.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/14/rescuers-race-to-reach-more-than-50-workers-feared-trapped-after-india-mine-blast\n- The New York Times: https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html"
     }
   ],
   "recent_urls": [
-    "https://www.dw.com/en/trump-lashes-out-at-fed-after-us-interest-rate-hike/a-80185881",
-    "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
     "https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk",
     "https://www.aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-mega-trade-deals-under-trump-tariff-shadow",
     "https://www.nature.com/articles/d41586-026-03786-6",
@@ -303,7 +301,9 @@
     "https://www.dw.com/en/uk-blames-russia-for-energy-sector-cyberattack-sanctions-spy-unit/a-80215510",
     "https://www.abc.net.au/news/2026-12-14/uk-accuses-russia-of-energy-cyber-attack/107499214",
     "https://www.cnbc.com/2026/12/14/rio-tinto-copper-investment-ai-data-centers-simon-trott.html",
-    "https://www.theguardian.com/world/2026/dec/14/somalia-national-airline-takes-off-again-ceremony-mogadishu"
+    "https://www.theguardian.com/world/2026/dec/14/somalia-national-airline-takes-off-again-ceremony-mogadishu",
+    "https://www.euronews.com/2026/12/14/rescuers-race-to-reach-more-than-50-workers-feared-trapped-after-india-mine-blast",
+    "https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
