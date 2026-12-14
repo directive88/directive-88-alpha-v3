@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-11T07:25:37Z",
-      "summary": "Headline: Israel Swears In Gadi Eisenkot as Prime Minister, Ending Netanyahu Rule",
-      "full_text": "Headline: Israel Swears In Gadi Eisenkot as Prime Minister, Ending Netanyahu Rule\n\nAccording to BBC World, New York Times World, and PBS NewsHour World, former military chief Gadi Eisenkot has been sworn in as Israel's new prime minister, ending Benjamin Netanyahu's long tenure in office. Street celebrations erupted in Tel Aviv following the handover as regional neighbours and Western capitals assess how the incoming coalition will reshape Israeli domestic governance and Middle East security policy.\n\n[Inference] Elevating a veteran former military chief signals that the incoming coalition is banking on security-establishment credibility to hold fragile parliamentary allies together while restoring working ties with foreign partners. Holding power now depends less on ideological realignment than on passing a budget and managing defence commitments without triggering an early defection.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cw1mdyp0z55po\n- New York Times World: https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government\n- PBS NewsHour World: https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister"
-    },
-    {
       "timestamp": "2026-12-11T08:13:00Z",
       "summary": "According to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks.",
       "full_text": "Headline: Major Cyberattacks Strike Australian Banking, Retail, Government Networks\n\nAccording to BBC World and The New York Times, a wave of high-profile cyberattacks across Australia has spread into banking, retail, and government networks. Prime Minister Anthony Albanese sought to reassure the Australian public following the incidents, announcing that he will raise the issue directly with artificial intelligence and technology executives during next week's Group of 20 summit in Miami.\n\n[Inference] Rapid integration of automated software across commercial and state infrastructure within the Global Nervous System has outpaced defensive institutional coordination, creating systemic exposure across interdependent Australian sectors. [Inference] Escalating the issue to major artificial intelligence executives at an international diplomatic forum reflects Canberra's recognition that sovereign authorities lack unilateral technical capacity to contain cross-border algorithmic intrusion vectors. [Inference] Publicly signalling executive engagement with foreign platform architects also serves a domestic institutional imperative: preserving confidence in digitalised banking and state services before cascading disruption undermines public trust.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o\n- The New York Times: https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-14T19:33:42Z",
       "summary": "Russia's Defence Ministry announced on Monday that its military will pause kinetic hostilities in Ukraine for three 48-hour holiday ceasefires covering Christmas and New Year, according to PBS NewsHour, South China Mo...",
       "full_text": "Headline: Russia Declares Three Temporary Holiday Ceasefires in Ukraine\n\nRussia's Defence Ministry announced on Monday that its military will pause kinetic hostilities in Ukraine for three 48-hour holiday ceasefires covering Christmas and New Year, according to PBS NewsHour, South China Morning Post, Euronews, and The Hindu. Moscow confirmed the temporary pauses after United States President Donald Trump said Vladimir Putin agreed during a call to a holiday truce and prisoner swap. Russian officials warned they would respond if Kyiv continued fighting, and Ukrainian authorities signalled support for the proposal despite condemning recent strikes on buses in Zaporizhzhia that killed at least 25 people.\n\n[Inference] Offering bounded 48-hour truces lets Moscow signal tactical compliance with Washington's diplomatic push and pursue sanctions relief without ceding occupied Ukrainian territory. Short operational pauses also allow Russian commanders to rotate frontline troops and replenish ammunition depots while shifting blame onto Kyiv if hostilities resume.\n\nVerified Signals:\n- PBS NewsHour: https://www.pbs.org/newshour/world/russia-announces-3-holiday-ceasefires-in-ukraine-urges-kyiv-to-reciprocate\n- South China Morning Post: https://www.scmp.com/news/world/russia-central-asia/article/3378061/russia-announces-3-holiday-ceasefires-ukraine-warns-it-will-respond-if-kyiv-fights\n- Euronews: https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires\n- The Hindu: https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece"
+    },
+    {
+      "timestamp": "2026-12-14T21:20:33Z",
+      "summary": "German Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.",
+      "full_text": "Headline: Finnish President Warns Of Impending AI Catastrophe At G20\n\nGerman Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.\n\n[Inference] Rapid capital allocation into advanced neural architectures has outpaced institutional capacity to establish binding legislative guardrails. State leaders are therefore attempting to leverage multilateral forums to force compliance before autonomous software agents render traditional financial and security protocols obsolete.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20\n- Politico Europe: https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/\n- Euronews: https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20"
     }
   ],
   "recent_urls": [
-    "https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297",
-    "https://www.dw.com/en/what-part-did-chatgpt-play-in-canadian-mass-shooting/a-80184856",
-    "https://www.dw.com/en/eu-agrees-deal-to-speed-up-military-movements-across-the-bloc/a-80188258",
     "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles",
     "https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe",
     "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
@@ -303,7 +300,10 @@
     "https://www.pbs.org/newshour/world/russia-announces-3-holiday-ceasefires-in-ukraine-urges-kyiv-to-reciprocate",
     "https://www.scmp.com/news/world/russia-central-asia/article/3378061/russia-announces-3-holiday-ceasefires-ukraine-warns-it-will-respond-if-kyiv-fights",
     "https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires",
-    "https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece"
+    "https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece",
+    "https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20",
+    "https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/",
+    "https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
