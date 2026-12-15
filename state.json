@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-12T06:20:16Z",
-      "summary": "Channel News Asia reports that Japan has set a US$410 billion defence plan to bolster its kinetic readiness as the United States presses allies to increase military expenditure.",
-      "full_text": "Headline: Japan Sets US$410 Billion Defence Plan Under US Spending Pressure\n\nChannel News Asia reports that Japan has set a US$410 billion defence plan to bolster its kinetic readiness as the United States presses allies to increase military expenditure. The newly established spending target represents a 54 per cent increase from Tokyo's previous defence framework. However, the expanded budget allocation still falls short of the 3.5 per cent of gross domestic product threshold that Washington has asked its security partners to commit to defence.\n\n[Inference] Tokyo is expanding military procurement to retain US security guarantees and avoid retaliatory US tariffs or diplomatic concessions over alliance burden-sharing. At the same time, capping outlays below the 3.5 per cent GDP benchmark limits new government bond issuance, protecting Japan's sovereign debt yields and domestic budget priorities from unsustainable borrowing costs.\n\nVerified Signals:\n- Channel News Asia: https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676"
-    },
-    {
       "timestamp": "2026-12-12T09:32:04Z",
       "summary": "A series of powerful explosions tore through the Prva Iskra explosives drying facility in Baric, a southwestern suburb of Belgrade, Serbia, on Saturday morning, killing several people including a firefighter and injur...",
       "full_text": "Headline: Powerful Blasts at Serbian Explosives Factory Injure 700 Near Belgrade\n\nA series of powerful explosions tore through the Prva Iskra explosives drying facility in Baric, a southwestern suburb of Belgrade, Serbia, on Saturday morning, killing several people including a firefighter and injuring at least 700 people. According to Al Jazeera English, Deutsche Welle, South China Morning Post, and Channel News Asia, the blasts damaged surrounding homes in the town of roughly 6,000 inhabitants and forced widespread civilian evacuations as emergency crews battled fires at the defence plant.\n\n[Inference] Accelerated ammunition export contracts to European and global buyers have pushed Serbian state-linked defence plants to run continuous drying cycles through ageing industrial infrastructure without pausing for safety retrofits. Retaining hazardous energetic-material lines inside dense urban corridors allows Belgrade to maximise foreign-exchange revenue and preserve industrial employment while deferring the capital cost of relocating Kinetic production to isolated sites.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/liveblog/2026/12/12/serbia-live-explosion-at-serbia-defence-facility-injures-700\n- Deutsche Welle: https://www.dw.com/en/several-killed-hundreds-hurt-by-blast-at-serbian-explosives-factory/a-80206839\n- South China Morning Post: https://www.scmp.com/news/world/europe/article/3377833/blast-serbia-explosives-factory-leaves-fatalities-hundreds-injured\n- Channel News Asia: https://www.channelnewsasia.com/world/serbia-belgrade-explosion-prva-iskra-industrial-6711821"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-15T17:37:45Z",
       "summary": "According to reporting from France 24, Deutsche Welle, and Reuters, European Union member states have approved Tesla's assisted driving software for use on regional roads.",
       "full_text": "Headline: European Union Approves Tesla Assisted Driving Software\n\nAccording to reporting from France 24, Deutsche Welle, and Reuters, European Union member states have approved Tesla's assisted driving software for use on regional roads. The regulatory clearance permits the automated system to control vehicle steering and speed under the supervision of a human operator, overcoming previous bureaucratic resistance within the transport sector.\n\n[Inference] The regulatory approval provides the manufacturer with a vital pathway to monetise advanced driver-assistance software within a lucrative consumer market despite stringent regional safety standards. This bureaucratic concession reflects growing pressure on European transport regulators to accommodate autonomy-enabling algorithms or risk falling behind international competitors in artificial intelligence deployment.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/europe/20261215-tesla-surges-forward-in-ev-battle-as-its-assisted-driving-software-wins-eu-approval\n- Deutsche Welle (DW): https://www.dw.com/en/eu-greenlights-assisted-driving-software-for-musk-s-tesla/a-80229749"
+    },
+    {
+      "timestamp": "2026-12-15T19:34:14Z",
+      "summary": "Russia and Ukraine initiated the largest prisoner-of-war exchange of their conflict on 15 December in Belarus, transferring 1,000 detainees on the opening day, according to BBC World, The New York Times, and The Strai...",
+      "full_text": "Headline: Russia and Ukraine Begin Record Prisoner Exchange in Belarus\n\nRussia and Ukraine initiated the largest prisoner-of-war exchange of their conflict on 15 December in Belarus, transferring 1,000 detainees on the opening day, according to BBC World, The New York Times, and The Straits Times. Brokered by the United States and the United Arab Emirates during talks in Abu Dhabi in November, the agreement is expected to return more than 3,000 captive personnel. The handover marks the first stage of a broader repatriation of combatants captured during Kinetic operations.\n\n[Inference] Both Moscow and Kyiv face acute infantry depletion and domestic mobilisation pressures, turning the recovery of veteran personnel into an immediate operational lever to replenish front-line units without expanding conscription. For Washington and Abu Dhabi, brokering a high-volume prisoner release serves as a verifiable confidence-building mechanism to keep diplomatic channels open for broader ceasefire and sanctions-relief bargaining.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cm4gn138dl9wo\n- The New York Times: https://www.nytimes.com/2026/12/15/world/europe/ukraine-russia-pow-prisoner-exchange.html\n- The Straits Times: https://www.straitstimes.com/world/europe/ukraine-and-russia-swop-500-pows-each-in-first-day-of-major-exchange"
     }
   ],
   "recent_urls": [
-    "https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html",
-    "https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference",
-    "https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania",
     "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po",
     "https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government",
     "https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister",
@@ -303,7 +300,10 @@
     "https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/",
     "https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121",
     "https://www.france24.com/en/europe/20261215-tesla-surges-forward-in-ev-battle-as-its-assisted-driving-software-wins-eu-approval",
-    "https://www.dw.com/en/eu-greenlights-assisted-driving-software-for-musk-s-tesla/a-80229749"
+    "https://www.dw.com/en/eu-greenlights-assisted-driving-software-for-musk-s-tesla/a-80229749",
+    "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo",
+    "https://www.nytimes.com/2026/12/15/world/europe/ukraine-russia-pow-prisoner-exchange.html",
+    "https://www.straitstimes.com/world/europe/ukraine-and-russia-swop-500-pows-each-in-first-day-of-major-exchange"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
