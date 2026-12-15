@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-11T19:32:41Z",
-      "summary": "United States President Donald Trump announced on Friday that Russian President Vladimir Putin agreed during a telephone call to two short holiday ceasefires in the war in Ukraine, according to Deutsche Welle, PBS New...",
-      "full_text": "Headline: Putin Agrees to Two Holiday Ceasefires in Ukraine Following Trump Call\n\nUnited States President Donald Trump announced on Friday that Russian President Vladimir Putin agreed during a telephone call to two short holiday ceasefires in the war in Ukraine, according to Deutsche Welle, PBS NewsHour, the Straits Times, and CNBC. The proposed truces are scheduled to cover the New Year period and Orthodox Christmas in early January, alongside a finalised arrangement for a 3,404-person prisoner exchange between Russian and Ukrainian forces.\n\n[Inference] Brief, time-bounded pauses in kinetic operations allow Moscow to rotate depleted front-line units and replenish artillery stocks during peak winter strain without conceding occupied territory. For Washington, brokering a bilateral truce and large-scale prisoner swap generates immediate diplomatic leverage to press Kyiv and Moscow into broader settlement talks while testing frontline compliance before committing to sanctions relief or defence-aid shifts.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/trump-says-putin-agreed-to-two-short-ceasefires-with-ukraine/live-80204878\n- PBS NewsHour World: https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month\n- Straits Times World: https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire\n- CNBC World Markets: https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html"
-    },
-    {
       "timestamp": "2026-12-12T03:36:08Z",
       "summary": "The United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shut...",
       "full_text": "Headline: US Senate Passes Funding Bill to Avert Government Shutdown\n\nThe United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shutdown, as reported by BBC World, South China Morning Post, and Japan Times. The bipartisan stopgap package funds most federal agencies through March 19, allowing legislative bodies to defer major budgetary battles into the new calendar year.\n\n[Inference] Lawmakers rely on continuing resolutions because polarized partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cwj0538ngd21o\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump\n- Japan Times: https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/"
@@ -181,10 +176,14 @@
       "timestamp": "2026-12-15T11:48:36Z",
       "summary": "Data monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining regional industrial output.",
       "full_text": "Headline: Serbian Explosives Factory Blast Threatens European TNT Supply Chains\n\nData monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining regional industrial output. The incident occurred as European states struggle with constrained ordnance production lines driven by ongoing continental military commitments.\n\n[Inference] The sudden loss of this manufacturing capacity severely constrains regional ammunition supply chains, forcing defence ministries to bid aggressively for scarce precursor chemicals and raw materials. This physical disruption directly elevates procurement costs across regional armaments programmes and risks severe Kinetic Stall in European military resupply timelines.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/europe/20261215-serbian-explosives-plant-blast-threatens-already-tight-european-tnt-supply"
+    },
+    {
+      "timestamp": "2026-12-15T13:50:07Z",
+      "summary": "According to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November.",
+      "full_text": "Headline: Nigeria Emerges as World's Deadliest Conflict Zone Outside Ukraine\n\nAccording to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November. The data illustrates an accelerating expansion of rural banditry and insurgent violence throughout the West African state. This escalation severely strains federal military resources and deepens humanitarian instability across the region.\n\n[Inference] Rising mortality rates stem from prolonged funding shortfalls in conventional security forces and the lucrative underground economy of rural kidnapping syndicates. State authorities must balance ballooning debt servicing costs against counter-insurgency spending, constraining their capacity to secure porous territorial borders.\n\nVerified Signals:\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/"
     }
   ],
   "recent_urls": [
-    "https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko",
     "https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar",
     "https://www.nature.com/articles/d41586-026-03758-w",
     "https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference",
@@ -303,7 +302,8 @@
     "https://www.japantimes.co.jp/news/2026/12/15/world/politics/g20-putin-defense/",
     "https://www.straitstimes.com/world/united-states/western-leaders-denounce-putin-over-ukraine-at-trumps-g20",
     "https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/",
-    "https://www.france24.com/en/europe/20261215-serbian-explosives-plant-blast-threatens-already-tight-european-tnt-supply"
+    "https://www.france24.com/en/europe/20261215-serbian-explosives-plant-blast-threatens-already-tight-european-tnt-supply",
+    "https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
