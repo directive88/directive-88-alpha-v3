@@ -12,7 +12,20 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Tue, 15 Dec 2026 13:50:07 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 15:47:56 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.50.2-07] Singapore Government Apologises For Parking Data Breach</title>
+      <link>https://directive88.org/entry/88.VII.50.2-07</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.2-07</guid>
+      <pubDate>Tue, 15 Dec 2026 15:47:56 +0000</pubDate>
+      <category>AI &amp; Tech</category>
+      <description>Open Government Products issued an apology after a cybersecurity lapse exposed 47,820 parking session records belonging to 38,679 vehicle numbers, as reported by Channel News Asia. The security failure occurred due to two distinct vulnerabilities that allowed unauthorised external access to the municipal platform on Saturday.
+
+[Inference] Digital security administrators face mounting pressure to harden municipal data pipelines against automated scraping attacks as public sector agencies digitise citizen interactions. This incident will trigger mandatory security audits and capital reallocations toward defensive infrastructure to protect citizen databases from regulatory fines and public backlash.
+
+Verified Signals:
+- Channel News Asia (CNA): https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121</description>
+    </item>
     <item>
       <title>[88.VII.50.2-06] Nigeria Emerges as World's Deadliest Conflict Zone Outside Ukraine</title>
       <link>https://directive88.org/entry/88.VII.50.2-06</link>
@@ -750,23 +763,6 @@ Verified Signals:
 - BBC World: https://www.bbc.co.uk/news/articles/cw1mdyp0z55po
 - New York Times World: https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government
 - PBS NewsHour World: https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister</description>
-    </item>
-    <item>
-      <title>[88.VII.50.5-01] Putin Warns Europe of Wider War and Expands Kaliningrad Forces</title>
-      <link>https://directive88.org/entry/88.VII.50.5-01</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.5-01</guid>
-      <pubDate>Fri, 11 Dec 2026 01:47:59 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <description>According to Euronews and New York Times World, Russian President Vladimir Putin used his marathon annual news conference to warn Ukraine's European allies of wider war while offering no timeline to end the kinetic conflict. NPR World reports that Putin claimed forces are making gains in Ukraine despite increasing economic strain, and boasted that Russia holds far more battlefield nuclear weapons than NATO. Euronews and PBS NewsHour World corroborate that Moscow is expanding its military presence in the Kaliningrad exclave between Poland and Lithuania, with Ukrainian President Volodymyr Zelenskyy warning of further Russian destabilisation operations across Europe.
-
-[Inference] Moscow's nuclear boasting and Kaliningrad reinforcement could reflect defensive posturing against NATO or domestic signalling to mask the growing economic toll of the conflict. Weighing these incentives, the highest-likelihood explanation is that the Russian Hardened Hive is using coercive deterrence to intimidate European governments into curbing support for Kyiv. By leveraging proximity to Poland and Lithuania alongside tactical nuclear superiority, leadership aims to offset economic attrition by raising alliance escalation fears.
-
-Verified Signals:
-- Euronews: https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference
-- New York Times World: https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html
-- NPR World: https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference
-- PBS NewsHour World: https://www.pbs.org/newshour/world/zelenskyy-says-russia-is-boosting-its-forces-near-poland-and-lithuania</description>
     </item>
   </channel>
 </rss>

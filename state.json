@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-12T03:36:08Z",
-      "summary": "The United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shut...",
-      "full_text": "Headline: US Senate Passes Funding Bill to Avert Government Shutdown\n\nThe United States Senate has approved stopgap spending legislation already passed by the House of Representatives, sending the measure to the executive office just before a midnight deadline to avert a government shutdown, as reported by BBC World, South China Morning Post, and Japan Times. The bipartisan stopgap package funds most federal agencies through March 19, allowing legislative bodies to defer major budgetary battles into the new calendar year.\n\n[Inference] Lawmakers rely on continuing resolutions because polarized partisan majorities cannot agree on annual appropriations bills without risking catastrophic administrative halts. This recurring legislative paralysis forces congressional leadership to kick funding deadlines forward to protect their electoral standing and avoid economic fallout from unpaid public employees.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cwj0538ngd21o\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump\n- Japan Times: https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/"
-    },
-    {
       "timestamp": "2026-12-12T05:39:04Z",
       "summary": "According to The New York Times and The Straits Times, the administration of United States President Donald Trump has escalated pressure on Cuba's leadership to relinquish power and accept exile.",
       "full_text": "Headline: United States Escalates Pressure on Cuban Leadership to Accept Exile\n\nAccording to The New York Times and The Straits Times, the administration of United States President Donald Trump has escalated pressure on Cuba's leadership to relinquish power and accept exile. The campaign follows earlier signals from Washington hinting that the administration could seek to overthrow Havana's ruling communist party. However, The New York Times reported that the plan has encountered obstacles, with Cuban leaders doubting that the United States will carry out its threat to invade the island.\n\n[Inference] Washington is attempting to induce elite defections and a negotiated exit through coercive ultimatums rather than incurring the financial, logistical, and congressional costs of a military occupation. Havana's refusal to capitulate reflects a calculated bet that domestic war-powers constraints, budgetary limits, and competing overseas commitments prevent the White House from converting invasion rhetoric into sustained Kinetic force.\n\nVerified Signals:\n- The New York Times: https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports"
@@ -181,10 +176,14 @@
       "timestamp": "2026-12-15T13:50:07Z",
       "summary": "According to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November.",
       "full_text": "Headline: Nigeria Emerges as World's Deadliest Conflict Zone Outside Ukraine\n\nAccording to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November. The data illustrates an accelerating expansion of rural banditry and insurgent violence throughout the West African state. This escalation severely strains federal military resources and deepens humanitarian instability across the region.\n\n[Inference] Rising mortality rates stem from prolonged funding shortfalls in conventional security forces and the lucrative underground economy of rural kidnapping syndicates. State authorities must balance ballooning debt servicing costs against counter-insurgency spending, constraining their capacity to secure porous territorial borders.\n\nVerified Signals:\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/"
+    },
+    {
+      "timestamp": "2026-12-15T15:47:56Z",
+      "summary": "Open Government Products issued an apology after a cybersecurity lapse exposed 47,820 parking session records belonging to 38,679 vehicle numbers, as reported by Channel News Asia.",
+      "full_text": "Headline: Singapore Government Apologises For Parking Data Breach\n\nOpen Government Products issued an apology after a cybersecurity lapse exposed 47,820 parking session records belonging to 38,679 vehicle numbers, as reported by Channel News Asia. The security failure occurred due to two distinct vulnerabilities that allowed unauthorised external access to the municipal platform on Saturday.\n\n[Inference] Digital security administrators face mounting pressure to harden municipal data pipelines against automated scraping attacks as public sector agencies digitise citizen interactions. This incident will trigger mandatory security audits and capital reallocations toward defensive infrastructure to protect citizen databases from regulatory fines and public backlash.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar",
     "https://www.nature.com/articles/d41586-026-03758-w",
     "https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference",
     "https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html",
@@ -303,7 +302,8 @@
     "https://www.straitstimes.com/world/united-states/western-leaders-denounce-putin-over-ukraine-at-trumps-g20",
     "https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/",
     "https://www.france24.com/en/europe/20261215-serbian-explosives-plant-blast-threatens-already-tight-european-tnt-supply",
-    "https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/"
+    "https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/",
+    "https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
