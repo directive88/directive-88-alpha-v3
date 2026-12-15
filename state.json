@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-11T13:48:54Z",
-      "summary": "BBC World, Deutsche Welle, Euronews, and The New York Times report that a car bomb exploded in central Kyiv on 11 December, killing four people, including Brigadier General Serhi Sirchenko and two other senior Ukraini...",
-      "full_text": "Headline: Car Bomb Kills Senior Ukrainian Military Figures in Central Kyiv\n\nBBC World, Deutsche Welle, Euronews, and The New York Times report that a car bomb exploded in central Kyiv on 11 December, killing four people, including Brigadier General Serhi Sirchenko and two other senior Ukrainian military figures. Police and Mayor Vitali Klitschko confirmed the fatal blast occurred during a Russian air attack, with the unusual sabotage strike inside the capital classed as a terrorist act.\n\n[Inference] Deploying covert vehicle-borne explosives against senior officers in central Kyiv enables hostile operatives to bypass dense capital air-defence batteries and disrupt Ukrainian command structures at minimal material cost. Such asymmetric Kinetic strikes inside heavily guarded administrative zones compel Kyiv to divert counter-intelligence personnel, surveillance capacity, and municipal security budgets away from front-line logistics.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cm782y0v445do\n- Deutsche Welle: https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258\n- Euronews: https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv\n- The New York Times: https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html"
-    },
-    {
       "timestamp": "2026-12-11T15:44:51Z",
       "summary": "ScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey.",
       "full_text": "Headline: BepiColombo Successfully Deploys Two Spacecraft Into Orbit Around Mercury\n\nScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey. The dual-spacecraft architecture aims to measure the planet's magnetic field, surface composition, and internal structure across unprecedented close-range orbital passes.\n\n[Inference] This mission advances space agency budgeting justifications by demonstrating sustained long-term technical competence across multi-decade engineering cycles, securing agency appropriations against competing terrestrial expenditure pressures. The resulting planetary datasets will refine magnetospheric models, directly informing spacecraft shielding requirements for commercial satellite constellations traversing high-radiation solar orbits.\n\nVerified Signals:\n- ScienceDaily Top News: https://www.sciencedaily.com/releases/2026/12/261210215136.htm"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-15T03:48:33Z",
       "summary": "Venezuela's acting President Delcy Rodriguez pardoned approximately 1,200 people in a sweeping amnesty announced on Monday, according to France 24 and The Washington Post.",
       "full_text": "Headline: Venezuelan Interim President Pardons 1,200 People in Historic Amnesty\n\nVenezuela's acting President Delcy Rodriguez pardoned approximately 1,200 people in a sweeping amnesty announced on Monday, according to France 24 and The Washington Post. Rodriguez characterised the decree as the largest pardon in the South American country's history, noting that the measure encompasses more than 300 detainees currently held in custody as well as hundreds of additional recipients.\n\n[Inference] An interim executive presiding over a fractured state apparatus must convert imprisoned political leverage into concrete concessions on energy export sanctions, foreign oilfield licensing, and sovereign debt restructuring. By freeing more than 300 prisoners ahead of any settled electoral transition, Rodriguez seeks to disarm domestic opposition coalitions and satisfy external diplomatic conditions needed to restore commercial credit and hard currency inflows.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/americas/20261215-venezuela-rodriguez-pardons-1200-people-in-major-amnesty-push\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/14/venezuelas-acting-president-announces-sweeping-pardon-more-than-1000-people/"
+    },
+    {
+      "timestamp": "2026-12-15T05:53:28Z",
+      "summary": "European leaders directly confronted Russian President Vladimir Putin during his video address to the G20 summit in Miami on Monday, according to France 24, Deutsche Welle, The Japan Times, and The Straits Times.",
+      "full_text": "Headline: European Leaders Confront Putin Over Ukraine During G20 Address\n\nEuropean leaders directly confronted Russian President Vladimir Putin during his video address to the G20 summit in Miami on Monday, according to France 24, Deutsche Welle, The Japan Times, and The Straits Times. Putin denied invading Ukraine, questioned the legitimacy of Kyiv's leadership, and framed Russia's kinetic campaign as a defence of self-determination. German Chancellor Friedrich Merz and British Prime Minister Andy Burnham led the European rebuke at United States President Donald Trump's Florida resort, urging Moscow to end the war.\n\n[Inference] European capitals staged this public confrontation to block Washington and Moscow from negotiating bilateral ceasefire terms over Kyiv's head, protecting European Union sanctions leverage and future security guarantees. By rejecting Putin's legal framing before G20 members, Berlin and London also aim to sustain domestic parliamentary backing for expanded defence budgets and continued weapons transfers to Ukraine.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit\n- Deutsche Welle: https://www.dw.com/en/g20-summit-germany-s-merz-calls-out-russia-over-ukraine-war/live-80214236\n- The Japan Times: https://www.japantimes.co.jp/news/2026/12/15/world/politics/g20-putin-defense/\n- The Straits Times: https://www.straitstimes.com/world/united-states/western-leaders-denounce-putin-over-ukraine-at-trumps-g20"
     }
   ],
   "recent_urls": [
-    "https://www.france24.com/en/europe/20261210-putin-declines-to-give-timeline-to-end-ukraine-war-at-annual-end-of-year-news-conference",
-    "https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits",
-    "https://www.dw.com/en/uk-bans-visas-for-eritian-nationals-over-refused-migrant-returns/a-80190653",
-    "https://www.dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-80191976",
     "https://www.aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney-to-launch-foreign-spy-service",
     "https://www.dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water-sharing-pact/a-80191115",
     "https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko",
@@ -303,7 +299,11 @@
     "https://www.aljazeera.com/news/2026/12/15/north-korea-sets-nuclear-programme-goals-defying-calls-to-denuclearise",
     "https://www.channelnewsasia.com/east-asia/north-korea-japan-us-seoul-threat-nuclear-posture-reset-6716361",
     "https://www.france24.com/en/americas/20261215-venezuela-rodriguez-pardons-1200-people-in-major-amnesty-push",
-    "https://www.washingtonpost.com/world/2026/12/14/venezuelas-acting-president-announces-sweeping-pardon-more-than-1000-people/"
+    "https://www.washingtonpost.com/world/2026/12/14/venezuelas-acting-president-announces-sweeping-pardon-more-than-1000-people/",
+    "https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit",
+    "https://www.dw.com/en/g20-summit-germany-s-merz-calls-out-russia-over-ukraine-war/live-80214236",
+    "https://www.japantimes.co.jp/news/2026/12/15/world/politics/g20-putin-defense/",
+    "https://www.straitstimes.com/world/united-states/western-leaders-denounce-putin-over-ukraine-at-trumps-g20"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
