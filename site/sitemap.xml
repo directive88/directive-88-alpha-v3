@@ -2,21 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://directive88.org/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://directive88.org/rss</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://directive88.org/feed.xml</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://directive88.org/entry/88.VII.50.2-01</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-DIG</loc>
@@ -26,57 +31,57 @@
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-11</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-10</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-09</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-08</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-07</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-06</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-05</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-04</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-03</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-02</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.1-01</loc>
     <lastmod>2026-12-14</lastmod>
-    <priority>0.85</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://directive88.org/entry/88.VII.50.7-DIG</loc>
