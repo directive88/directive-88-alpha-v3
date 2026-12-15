@@ -12,7 +12,22 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Tue, 15 Dec 2026 05:53:28 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:03:09 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.50.2-04] Apple Restricts Developer Accounts Amid Russia Sanctions Compliance</title>
+      <link>https://directive88.org/entry/88.VII.50.2-04</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.2-04</guid>
+      <pubDate>Tue, 15 Dec 2026 08:03:09 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>AI &amp; Tech</category>
+      <category>Public Health</category>
+      <description>Apple has implemented rigorous compliance measures regarding international sanctions on Russia, requiring expatriate software developers who fled the country to completely remove their applications before their accounts can be reinstated, as reported by Ars Technica. The tech corporation has enforced these account restrictions based entirely on geographic developer profiles rather than current citizenship or residency status.
+
+[Inference] Technology firms operating under tightening regulatory jurisdictions prioritise administrative expediency over individual appeals to mitigate potential secondary sanction liabilities from sovereign governments. This blunt enforcement mechanism externalises the compliance burden onto displaced workers, reflecting how corporate legal departments insulate balance sheets against regulatory penalties in contested markets.
+
+Verified Signals:
+- Ars Technica: https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/</description>
+    </item>
     <item>
       <title>[88.VII.50.2-03] European Leaders Confront Putin Over Ukraine During G20 Address</title>
       <link>https://directive88.org/entry/88.VII.50.2-03</link>
@@ -752,19 +767,6 @@ Verified Signals:
 
 Verified Signals:
 - Deutsche Welle: https://www.dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water-sharing-pact/a-80191115</description>
-    </item>
-    <item>
-      <title>[88.VII.50.4-10] Record El Nino Unleashes Global Floods, Drought, and Heat Into 2027</title>
-      <link>https://directive88.org/entry/88.VII.50.4-10</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.4-10</guid>
-      <pubDate>Thu, 10 Dec 2026 19:36:00 +0000</pubDate>
-      <category>Climate &amp; Energy</category>
-      <description>According to Deutsche Welle, a record El Nino event is triggering severe floods, drought, and extreme heat across multiple continents, causing heavy flooding in California and shrinking river levels in the Amazon, with impacts projected to persist well into 2027.
-
-[Inference] While natural Pacific oscillation cycles initiate El Nino, elevated baseline planetary warming is amplifying hydrological and thermal extremes across vulnerable agricultural and water infrastructure. Multi-season persistence into 2027 raises sustained pressure on regional power grids, river freight corridors, and staple food supply chains.
-
-Verified Signals:
-- Deutsche Welle: https://www.dw.com/en/record-el-niño-unleashes-floods-drought-and-heat/a-80191976</description>
     </item>
   </channel>
 </rss>

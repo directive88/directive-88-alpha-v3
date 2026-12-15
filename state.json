@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-11T15:44:51Z",
-      "summary": "ScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey.",
-      "full_text": "Headline: BepiColombo Successfully Deploys Two Spacecraft Into Orbit Around Mercury\n\nScienceDaily and Nature report that the European Space Agency and Japan Aerospace Exploration Agency mission successfully deployed two independent orbiters around Mercury following an eight-year interplanetary journey. The dual-spacecraft architecture aims to measure the planet's magnetic field, surface composition, and internal structure across unprecedented close-range orbital passes.\n\n[Inference] This mission advances space agency budgeting justifications by demonstrating sustained long-term technical competence across multi-decade engineering cycles, securing agency appropriations against competing terrestrial expenditure pressures. The resulting planetary datasets will refine magnetospheric models, directly informing spacecraft shielding requirements for commercial satellite constellations traversing high-radiation solar orbits.\n\nVerified Signals:\n- ScienceDaily Top News: https://www.sciencedaily.com/releases/2026/12/261210215136.htm"
-    },
-    {
       "timestamp": "2026-12-11T17:42:16Z",
       "summary": "Authorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews.",
       "full_text": "Headline: Maldives Declares National Disaster Amid Rare Landfall by Cyclone Kaani\n\nAuthorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews. BBC World reported that officials issued the national disaster declaration ahead of the storm's arrival, while Africanews documented the rare cyclone landfall across the archipelago.\n\n[Inference] Invoking a state of national disaster allows the Maldivian administration to bypass routine parliamentary budget approvals, release emergency treasury funds, and trigger international humanitarian assistance and sovereign catastrophe insurance payouts. Because the island state relies on uninterrupted aviation corridors and resort operations for foreign currency reserves and sovereign debt servicing, storm damage to inter-island shipping ports, coastal seawalls, and diesel power grids directly constrains central fiscal capacity.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cw8082m5ydx7o\n- Africanews: http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/"
@@ -181,10 +176,14 @@
       "timestamp": "2026-12-15T05:53:28Z",
       "summary": "European leaders directly confronted Russian President Vladimir Putin during his video address to the G20 summit in Miami on Monday, according to France 24, Deutsche Welle, The Japan Times, and The Straits Times.",
       "full_text": "Headline: European Leaders Confront Putin Over Ukraine During G20 Address\n\nEuropean leaders directly confronted Russian President Vladimir Putin during his video address to the G20 summit in Miami on Monday, according to France 24, Deutsche Welle, The Japan Times, and The Straits Times. Putin denied invading Ukraine, questioned the legitimacy of Kyiv's leadership, and framed Russia's kinetic campaign as a defence of self-determination. German Chancellor Friedrich Merz and British Prime Minister Andy Burnham led the European rebuke at United States President Donald Trump's Florida resort, urging Moscow to end the war.\n\n[Inference] European capitals staged this public confrontation to block Washington and Moscow from negotiating bilateral ceasefire terms over Kyiv's head, protecting European Union sanctions leverage and future security guarantees. By rejecting Putin's legal framing before G20 members, Berlin and London also aim to sustain domestic parliamentary backing for expanded defence budgets and continued weapons transfers to Ukraine.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit\n- Deutsche Welle: https://www.dw.com/en/g20-summit-germany-s-merz-calls-out-russia-over-ukraine-war/live-80214236\n- The Japan Times: https://www.japantimes.co.jp/news/2026/12/15/world/politics/g20-putin-defense/\n- The Straits Times: https://www.straitstimes.com/world/united-states/western-leaders-denounce-putin-over-ukraine-at-trumps-g20"
+    },
+    {
+      "timestamp": "2026-12-15T08:03:09Z",
+      "summary": "Apple has implemented rigorous compliance measures regarding international sanctions on Russia, requiring expatriate software developers who fled the country to completely remove their applications before their accoun...",
+      "full_text": "Headline: Apple Restricts Developer Accounts Amid Russia Sanctions Compliance\n\nApple has implemented rigorous compliance measures regarding international sanctions on Russia, requiring expatriate software developers who fled the country to completely remove their applications before their accounts can be reinstated, as reported by Ars Technica. The tech corporation has enforced these account restrictions based entirely on geographic developer profiles rather than current citizenship or residency status.\n\n[Inference] Technology firms operating under tightening regulatory jurisdictions prioritise administrative expediency over individual appeals to mitigate potential secondary sanction liabilities from sovereign governments. This blunt enforcement mechanism externalises the compliance burden onto displaced workers, reflecting how corporate legal departments insulate balance sheets against regulatory penalties in contested markets.\n\nVerified Signals:\n- Ars Technica: https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/news/2026/12/10/gap-is-being-filled-canadas-carney-to-launch-foreign-spy-service",
     "https://www.dw.com/en/why-india-and-bangladesh-walked-away-from-ganges-water-sharing-pact/a-80191115",
     "https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko",
     "https://www.aljazeera.com/news/2026/12/10/can-brazils-panda-bonds-in-china-undercut-the-us-dollar",
@@ -303,7 +302,8 @@
     "https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit",
     "https://www.dw.com/en/g20-summit-germany-s-merz-calls-out-russia-over-ukraine-war/live-80214236",
     "https://www.japantimes.co.jp/news/2026/12/15/world/politics/g20-putin-defense/",
-    "https://www.straitstimes.com/world/united-states/western-leaders-denounce-putin-over-ukraine-at-trumps-g20"
+    "https://www.straitstimes.com/world/united-states/western-leaders-denounce-putin-over-ukraine-at-trumps-g20",
+    "https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
