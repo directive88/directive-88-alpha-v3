@@ -12,7 +12,22 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Tue, 15 Dec 2026 15:47:56 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 17:37:45 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.50.2-08] European Union Approves Tesla Assisted Driving Software</title>
+      <link>https://directive88.org/entry/88.VII.50.2-08</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.2-08</guid>
+      <pubDate>Tue, 15 Dec 2026 17:37:45 +0000</pubDate>
+      <category>Economy &amp; Markets</category>
+      <category>AI &amp; Tech</category>
+      <description>According to reporting from France 24, Deutsche Welle, and Reuters, European Union member states have approved Tesla's assisted driving software for use on regional roads. The regulatory clearance permits the automated system to control vehicle steering and speed under the supervision of a human operator, overcoming previous bureaucratic resistance within the transport sector.
+
+[Inference] The regulatory approval provides the manufacturer with a vital pathway to monetise advanced driver-assistance software within a lucrative consumer market despite stringent regional safety standards. This bureaucratic concession reflects growing pressure on European transport regulators to accommodate autonomy-enabling algorithms or risk falling behind international competitors in artificial intelligence deployment.
+
+Verified Signals:
+- France 24: https://www.france24.com/en/europe/20261215-tesla-surges-forward-in-ev-battle-as-its-assisted-driving-software-wins-eu-approval
+- Deutsche Welle (DW): https://www.dw.com/en/eu-greenlights-assisted-driving-software-for-musk-s-tesla/a-80229749</description>
+    </item>
     <item>
       <title>[88.VII.50.2-07] Singapore Government Apologises For Parking Data Breach</title>
       <link>https://directive88.org/entry/88.VII.50.2-07</link>
@@ -748,21 +763,6 @@ Verified Signals:
 Verified Signals:
 - BBC World: https://www.bbc.co.uk/news/articles/cmx27xwnvyq1o
 - The New York Times: https://www.nytimes.com/2026/12/11/world/asia/australia-ai-cyberattacks.html</description>
-    </item>
-    <item>
-      <title>[88.VII.50.5-02] Israel Swears In Gadi Eisenkot as Prime Minister, Ending Netanyahu Rule</title>
-      <link>https://directive88.org/entry/88.VII.50.5-02</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.5-02</guid>
-      <pubDate>Fri, 11 Dec 2026 07:25:37 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <description>According to BBC World, New York Times World, and PBS NewsHour World, former military chief Gadi Eisenkot has been sworn in as Israel's new prime minister, ending Benjamin Netanyahu's long tenure in office. Street celebrations erupted in Tel Aviv following the handover as regional neighbours and Western capitals assess how the incoming coalition will reshape Israeli domestic governance and Middle East security policy.
-
-[Inference] Elevating a veteran former military chief signals that the incoming coalition is banking on security-establishment credibility to hold fragile parliamentary allies together while restoring working ties with foreign partners. Holding power now depends less on ideological realignment than on passing a budget and managing defence commitments without triggering an early defection.
-
-Verified Signals:
-- BBC World: https://www.bbc.co.uk/news/articles/cw1mdyp0z55po
-- New York Times World: https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government
-- PBS NewsHour World: https://www.pbs.org/newshour/show/eisenkot-takes-power-in-israel-ending-netanyahus-long-rule-as-prime-minister</description>
     </item>
   </channel>
 </rss>
