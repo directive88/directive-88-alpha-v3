@@ -6,10 +6,15 @@ on:
   workflow_dispatch:
     inputs:
       cycle:
-        description: "Optional target calendar month (YYYY-MM). Leave blank for previous UTC month."
+        description: "Optional target cycle (YYYY-MM or YYYY). Leave blank for previous UTC month."
         required: false
         default: ""
         type: string
+      backfill_historical:
+        description: "Synthesise retrospective Epoch dossiers for historical archive years 2020-2025"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -21,7 +26,7 @@ concurrency:
 jobs:
   directorate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -42,8 +47,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CYCLE_INPUT: ${{ inputs.cycle }}
+          BACKFILL_HISTORICAL: ${{ inputs.backfill_historical }}
         run: |
-          if [ -n "${CYCLE_INPUT}" ]; then
+          if [ "${BACKFILL_HISTORICAL}" = "true" ]; then
+            python synthesise_directorate.py --backfill-historical
+          elif [ -n "${CYCLE_INPUT}" ]; then
             python synthesise_directorate.py --cycle "${CYCLE_INPUT}"
           else
             python synthesise_directorate.py

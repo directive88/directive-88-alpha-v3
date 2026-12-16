@@ -31,7 +31,8 @@ import agent
 MIN_LOGS_FOR_BRIEFING = 4
 MIN_CITED_LOGS = 4
 MAX_CITED_LOGS = 6
-CYCLE_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+CYCLE_PATTERN = re.compile(r"^\d{4}(?:-(0[1-9]|1[0-2]))?$")
+HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = ("2020", "2021", "2022", "2023", "2024", "2025")
 
 # Ordered Gemini model failover chain: (model_id, max_attempts, base_backoff_seconds)
 DIRECTORATE_MODEL_CHAIN: tuple[tuple[str, int, int], ...] = (
@@ -268,14 +269,17 @@ def compute_monthly_metrics(cycle: str, logs: list[dict[str, Any]]) -> tuple[flo
     return drift_index, metrics
 
 
-def next_briefing_id(existing_briefings: list[dict[str, Any]]) -> str:
-    """Compute the next sequential DIR-NNN identifier."""
+def next_briefing_id(existing_briefings: list[dict[str, Any]], *, retrospective: bool = False) -> str:
+    """Compute the next sequential DIR-NNN (monthly) or DIR-HNN (historical retrospective) ID."""
+    pattern = r"^DIR-H(\d+)$" if retrospective else r"^DIR-(\d+)$"
     max_seq = 0
     for briefing in existing_briefings:
         bid = str(briefing.get("briefingId", ""))
-        m = re.match(r"^DIR-(\d+)$", bid.strip(), flags=re.IGNORECASE)
+        m = re.match(pattern, bid.strip(), flags=re.IGNORECASE)
         if m:
             max_seq = max(max_seq, int(m.group(1)))
+    if retrospective:
+        return f"DIR-H{max_seq + 1:02d}"
     return f"DIR-{max_seq + 1:03d}"
 
 
@@ -612,76 +616,55 @@ def validate_pass2_result(
     )
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Synthesise a monthly Directive 88-Alpha Directorate Briefing."
-    )
-    parser.add_argument(
-        "--cycle",
-        type=str,
-        default="",
-        help="Target calendar month in YYYY-MM format (default: previous UTC calendar month).",
-    )
-    parser.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="Run ingestion, deterministic metrics, and Pass 1/Pass 2 to stdout without modifying any site files.",
-    )
-    parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Generate and write a briefing even if a dossier already exists for the target cycle.",
-    )
-    args = parser.parse_args(argv)
-
-    agent.load_local_env(agent.ENV_PATH)
-    utc_now = datetime.now(timezone.utc)
-
-    target_cycle = args.cycle.strip() if args.cycle else previous_utc_month(utc_now)
-    if not CYCLE_PATTERN.match(target_cycle):
-        print(
-            f"[ERROR] Invalid --cycle value '{target_cycle}'. Expected YYYY-MM (e.g. 2026-11).",
-            file=sys.stderr,
-        )
-        return 2
-
+def synthesise_cycle(
+    target_cycle: str,
+    utc_now: datetime,
+    existing_briefings: list[dict[str, Any]],
+    *,
+    dry_run: bool,
+    force: bool,
+) -> dict[str, Any] | None:
+    """Synthesise one monthly (YYYY-MM) or annual historical retrospective (YYYY) briefing."""
+    is_annual = len(target_cycle) == 4
     cycle_label = f"Cycle {target_cycle}"
-    print(f"[INFO] Target Directorate cycle: {cycle_label} (dry_run={args.dry_run})")
+    print(f"[INFO] Target Directorate cycle: {cycle_label} (dry_run={dry_run})", flush=True)
 
-    existing_briefings = agent.load_all_directorate_briefings(agent.DIRECTORATE_DIR)
-    if not args.dry_run and not args.force:
+    if not dry_run and not force:
         already = next((b for b in existing_briefings if str(b.get("cycle", "")) == cycle_label), None)
         if already:
             print(
                 f"[INFO] Directorate briefing already exists for {cycle_label} "
-                f"({already.get('briefingId')}); skipping (use --force to generate another)."
+                f"({already.get('briefingId')}); skipping (use --force to generate another).",
+                flush=True,
             )
-            return 0
+            return None
 
     logs = load_field_logs_for_cycle(target_cycle, utc_now)
-    print(f"[INFO] Loaded {len(logs)} field log(s) for {cycle_label}.")
+    print(f"[INFO] Loaded {len(logs)} field log(s) for {cycle_label}.", flush=True)
     if len(logs) < MIN_LOGS_FOR_BRIEFING:
         print(
             f"[INFO] Fewer than {MIN_LOGS_FOR_BRIEFING} field logs exist for {cycle_label} "
-            f"(found {len(logs)}). Exiting cleanly without generating a briefing."
+            f"(found {len(logs)}). Exiting cleanly without generating a briefing.",
+            flush=True,
         )
-        return 0
+        return None
 
     drift_index, metrics = compute_monthly_metrics(target_cycle, logs)
     print(
-        f"[INFO] Computed monthly metrics: logsAnalysed={metrics['totalLogs']}, "
+        f"[INFO] Computed cycle metrics: logsAnalysed={metrics['totalLogs']}, "
         f"totalWords={metrics['totalWords']}, emotiveHits={metrics['emotiveHits']}, "
-        f"driftIndex={drift_index:.2f}/1k words, span={metrics['dateSpan']}"
+        f"driftIndex={drift_index:.2f}/1k words, span={metrics['dateSpan']}",
+        flush=True,
     )
     if metrics["topTopics"]:
         top_topics_str = ", ".join(f"{t['topic']} ({t['count']})" for t in metrics["topTopics"][:4])
-        print(f"[INFO] Top recurring categories: {top_topics_str}")
+        print(f"[INFO] Top recurring categories: {top_topics_str}", flush=True)
 
-    briefing_id = next_briefing_id(existing_briefings)
+    briefing_id = next_briefing_id(existing_briefings, retrospective=is_annual)
     log_by_id = {str(log["id"]): log for log in logs}
     valid_ids = [str(log["id"]) for log in logs]
 
-    print(f"[INFO] Starting Pass 1 (Monthly Triage) for {briefing_id} ({cycle_label})...", flush=True)
+    print(f"[INFO] Starting Pass 1 (Cycle Triage) for {briefing_id} ({cycle_label})...", flush=True)
     pass1_prompt = build_pass1_prompt(target_cycle, logs, existing_briefings)
     pass1_raw, pass1_model = _call_gemini_json(pass1_prompt, temperature=0.3)
     pass1_title, pass1_thesis, cited_ids = validate_pass1_result(pass1_raw, valid_ids)
@@ -713,10 +696,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(f"[INFO] Pass 2 succeeded using model: {pass2_model}", flush=True)
 
+    filed_date = f"{target_cycle}-12-31" if is_annual else utc_now.strftime("%Y-%m-%d")
     briefing_record: dict[str, Any] = {
         "briefingId": briefing_id,
         "title": final_title,
-        "date": utc_now.strftime("%Y-%m-%d"),
+        "date": filed_date,
         "cycle": cycle_label,
         "recipient": "Homeworld Directorate",
         "thesis": final_thesis,
@@ -727,12 +711,11 @@ def main(argv: list[str] | None = None) -> int:
         "content": content_sections,
     }
 
-    if args.dry_run:
+    if dry_run:
         print("\n========== DRY-RUN DIRECTORATE BRIEFING OUTPUT ==========")
         print(json.dumps(briefing_record, ensure_ascii=False, indent=2))
         print("=========================================================")
-        print("[INFO] Dry-run complete. No files were created or modified.")
-        return 0
+        return briefing_record
 
     agent.DIRECTORATE_DIR.mkdir(parents=True, exist_ok=True)
     out_path = agent.DIRECTORATE_DIR / f"{briefing_id}.json"
@@ -740,15 +723,83 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps(briefing_record, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[INFO] Wrote Directorate briefing: {out_path.relative_to(agent.BASE_DIR)}")
+    print(f"[INFO] Wrote Directorate briefing: {out_path.relative_to(agent.BASE_DIR)}", flush=True)
+    return briefing_record
 
-    print("[INFO] Rebuilding static site via agent.py --render-only...")
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Synthesise Directive 88-Alpha Directorate Briefings (monthly or historical Epoch retrospectives)."
+    )
+    parser.add_argument(
+        "--cycle",
+        type=str,
+        default="",
+        help="Target cycle in YYYY-MM (monthly) or YYYY (annual historical retrospective) format.",
+    )
+    parser.add_argument(
+        "--backfill-historical",
+        action="store_true",
+        help="Synthesise retrospective Epoch dossiers for historical archive years 2020 through 2025.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run ingestion, deterministic metrics, and Pass 1/Pass 2 to stdout without modifying any site files.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Generate and write a briefing even if a dossier already exists for the target cycle.",
+    )
+    args = parser.parse_args(argv)
+
+    agent.load_local_env(agent.ENV_PATH)
+    utc_now = datetime.now(timezone.utc)
+
+    if args.backfill_historical:
+        target_cycles = list(HISTORICAL_BACKFILL_CYCLES)
+    else:
+        target_cycle = args.cycle.strip() if args.cycle else previous_utc_month(utc_now)
+        if not CYCLE_PATTERN.match(target_cycle):
+            print(
+                f"[ERROR] Invalid --cycle value '{target_cycle}'. Expected YYYY-MM or YYYY (e.g. 2026-11 or 2020).",
+                file=sys.stderr,
+            )
+            return 2
+        target_cycles = [target_cycle]
+
+    existing_briefings = agent.load_all_directorate_briefings(agent.DIRECTORATE_DIR)
+    written: list[dict[str, Any]] = []
+
+    for cycle in target_cycles:
+        record = synthesise_cycle(
+            cycle,
+            utc_now,
+            existing_briefings,
+            dry_run=args.dry_run,
+            force=args.force,
+        )
+        if record is not None:
+            existing_briefings.append(record)
+            if not args.dry_run:
+                written.append(record)
+
+    if args.dry_run:
+        print("[INFO] Dry-run complete. No files were created or modified.", flush=True)
+        return 0
+
+    if not written:
+        return 0
+
+    print("[INFO] Rebuilding static site via agent.py --render-only...", flush=True)
     rc = agent.main(["--render-only"])
     if rc != 0:
         print(f"[ERROR] Static site render exited with code {rc}.", file=sys.stderr)
         return rc
 
-    print(f"[INFO] Directorate briefing {briefing_id} ({cycle_label}) published into site/.")
+    ids_summary = ", ".join(f"{r['briefingId']} ({r['cycle']})" for r in written)
+    print(f"[INFO] Published Directorate briefing(s) into site/: {ids_summary}", flush=True)
     return 0
 
 
