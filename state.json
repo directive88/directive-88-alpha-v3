@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-13T09:53:14Z",
-      "summary": "United States President Donald Trump announced that Russian President Vladimir Putin will join the upcoming G20 leaders' summit in Miami via video link after declining to attend in person, according to Al Jazeera Engl...",
-      "full_text": "Headline: Trump Invites Putin to Join Miami G20 Summit via Video Link\n\nUnited States President Donald Trump announced that Russian President Vladimir Putin will join the upcoming G20 leaders' summit in Miami via video link after declining to attend in person, according to Al Jazeera English, Euronews, and The Hindu. Ukrainian President Volodymyr Zelenskyy condemned Ukraine's exclusion from the Florida gathering, and Africanews reported that Washington also barred South Africa following a diplomatic rift. Deutsche Welle noted that German Chancellor Friedrich Merz voiced low expectations for the summit over its guest list and agenda.\n\n[Inference] Washington is converting the multilateral forum into a selective bargaining venue where summit access operates as direct leverage over ceasefire terms and bilateral tariff negotiations. Bringing Moscow into the room through the Global Nervous System while barring Kyiv and Pretoria signals to European allies that G20 participation now hinges on alignment with White House terms rather than standing institutional rules.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi-amid-global-tensions\n- Euronews: https://www.euronews.com/2026/12/13/trump-confident-putin-will-stop-escalating-ukraine-war\n- The Hindu International: https://www.thehindu.com/news/international/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi/article71810040.ece\n- Africanews: http://www.africanews.com/2026/12/12/g20-summit-trump-excludes-south-africa-from-florida-gathering/\n- Deutsche Welle (DW): https://www.dw.com/en/friedrich-merz-has-low-expectations-for-trump-s-g20-summit-in-miami/a-80204695"
-    },
-    {
       "timestamp": "2026-12-13T11:30:25Z",
       "summary": "Members of France's Green Party voted by a large majority on Sunday to endorse hard-left candidate Jean-Luc Melenchon and his France Unbowed party for the 2027 presidential election, according to France 24 and The Str...",
       "full_text": "Headline: French Green Party Approves Alliance Backing Melenchon for 2027 Presidency\n\nMembers of France's Green Party voted by a large majority on Sunday to endorse hard-left candidate Jean-Luc Melenchon and his France Unbowed party for the 2027 presidential election, according to France 24 and The Straits Times. Following the internal ballot, Green Party leader Marine Tondelier withdrew from the presidential contest, while France Unbowed officials described the unified endorsement as a historic realignment on the French political left.\n\n[Inference] Under France's two-round presidential voting system, fragmented left-wing candidacies risk splitting first-round votes and allowing nationalist and conservative contenders to monopolise the decisive runoff. Consolidating Green and hard-left voter bases behind a single ticket pools campaign funding and legislative coalition votes, positioning the bloc to contest sovereign fiscal policy, welfare expenditure, and European Union budget rules without an immediate rival on its flank.\n\nVerified Signals:\n- The Straits Times: https://www.straitstimes.com/world/europe/french-green-party-backs-hard-left-melenchons-presidential-candidacy\n- France 24: https://www.france24.com/en/france/20261213-french-green-party-members-approve-alliance-with-far-left-m%C3%A9lenchon"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-16T20:49:52Z",
       "summary": "European governments have voted to reallocate 260 million euros to kickstart an independent human and robotic space exploration programme, moving away from total reliance on the United States and NASA, as reported by...",
       "full_text": "Headline: European Governments Commit Funding to Launch Independent Human Spaceflight Programme\n\nEuropean governments have voted to reallocate 260 million euros to kickstart an independent human and robotic space exploration programme, moving away from total reliance on the United States and NASA, as reported by Nature, Sky News World, and European outlets. The decision addresses long-standing strategic vulnerabilities in orbital access and guarantees that European astronauts can reach low Earth orbit independently.\n\n[Inference] Facing persistent delays in transatlantic partnership frameworks and soaring commercial launch costs, European ministries reallocated capital to secure sovereign access to strategic orbits. This institutional pivot reflects a broader regional push to protect critical space infrastructure capabilities from external political shifts and budgetary constraints.\n\nVerified Signals:\n- Nature: https://www.nature.com/articles/d41586-026-04137-1\n- Sky News World: https://news.sky.com/story/europe-agrees-funds-to-kickstart-human-spaceflight-programme-13624052"
+    },
+    {
+      "timestamp": "2026-12-16T22:42:39Z",
+      "summary": "Alphabet subsidiary Google has agreed to pay a one billion US dollar settlement to the United States Federal Trade Commission and grant schools and parents the ability to opt out of artificial intelligence search feat...",
+      "full_text": "Headline: Google Agrees to One Billion Dollar US Privacy Settlement Over AI Search\n\nAlphabet subsidiary Google has agreed to pay a one billion US dollar settlement to the United States Federal Trade Commission and grant schools and parents the ability to opt out of artificial intelligence search features, as reported by Agence France-Presse, Al Jazeera, and the South China Morning Post. The regulatory action addresses allegations of children privacy violations resulting from automated search integrations deployed across educational institutions.\n\n[Inference] Facing mounting antitrust scrutiny and severe financial penalties, the technology corporation prioritised regulatory compliance to prevent statutory injunctions from restricting its core product distribution models. The enforcement action establishes a binding legal precedent empowering institutional buyers to block automated features through contractual exclusions.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/technology/20261216-google-agrees-to-1-billion-children-s-privacy-settlement-over-ai-search\n- Al Jazeera English: https://www.aljazeera.com/economy/20261216/google-agrees-to-1bn-settlement-over-ai-use-in-schools\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378384/google-pay-us1-billion-let-schools-opt-out-ai-mode-us-settlement"
     }
   ],
   "recent_urls": [
-    "https://www.bbc.co.uk/news/articles/cwj0538ngd21o",
-    "https://www.scmp.com/news/world/united-states-canada/article/3377812/us-senate-passes-bill-keep-government-open-sends-it-trump",
-    "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/",
     "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
     "https://www.straitstimes.com/world/united-states/us-steps-up-pressure-to-change-cuban-leadership-reports",
     "https://www.channelnewsasia.com/east-asia/japan-410-billion-defence-plan-military-6710676",
@@ -303,10 +300,13 @@
     "https://www.aljazeera.com/video/newsfeed/2026/12/16/un-chief-guterres-mourns-two-peacekeepers-killed-by-israeli-fire",
     "https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/",
     "https://www.nature.com/articles/d41586-026-04137-1",
-    "https://news.sky.com/story/europe-agrees-funds-to-kickstart-human-spaceflight-programme-13624052"
+    "https://news.sky.com/story/europe-agrees-funds-to-kickstart-human-spaceflight-programme-13624052",
+    "https://www.france24.com/en/technology/20261216-google-agrees-to-1-billion-children-s-privacy-settlement-over-ai-search",
+    "https://www.aljazeera.com/economy/20261216/google-agrees-to-1bn-settlement-over-ai-use-in-schools",
+    "https://www.scmp.com/news/world/united-states-canada/article/3378384/google-pay-us1-billion-let-schools-opt-out-ai-mode-us-settlement"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-15",
+  "last_daily_digest_date": "2026-12-16",
   "last_dispatched_email_week": "2026-W50"
 }
