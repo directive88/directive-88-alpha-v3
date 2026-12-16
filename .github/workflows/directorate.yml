@@ -1,0 +1,92 @@
+name: Directive 88-Alpha Monthly Directorate Briefing
+
+on:
+  schedule:
+    - cron: '23 4 1 * *'
+  workflow_dispatch:
+    inputs:
+      cycle:
+        description: "Optional target calendar month (YYYY-MM). Leave blank for previous UTC month."
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observer-archive
+  cancel-in-progress: false
+
+jobs:
+  directorate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Synthesise monthly Directorate Briefing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CYCLE_INPUT: ${{ inputs.cycle }}
+        run: |
+          if [ -n "${CYCLE_INPUT}" ]; then
+            python synthesise_directorate.py --cycle "${CYCLE_INPUT}"
+          else
+            python synthesise_directorate.py
+          fi
+
+      - name: Commit and push updated Directorate archive
+        run: |
+          git config user.name "Observer Unit 11-Gamma [bot]"
+          git config user.email "observer-11-gamma@users.noreply.github.com"
+          stage_directorate() {
+            for path in src/content/directorate site; do
+              if [ -e "$path" ]; then
+                git add "$path"
+              fi
+            done
+          }
+          stage_directorate
+          if git diff --cached --quiet; then
+            echo "No Directorate archive changes detected."
+            exit 0
+          fi
+          COMMIT_MSG="chore(directorate): publish monthly Directorate briefing $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          git commit -m "$COMMIT_MSG"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); syncing with origin/main..."
+            git fetch origin main
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              git reset --soft HEAD~1
+              git stash push -u -m "directorate-briefing-retry" -- src/content/directorate
+              git reset --hard origin/main
+              git stash pop
+              python agent.py --render-only
+              stage_directorate
+              if git diff --cached --quiet; then
+                echo "No Directorate archive changes remaining after rebase."
+                exit 0
+              fi
+              git commit -m "$COMMIT_MSG"
+            fi
+          done
+          echo "Failed to push after 3 attempts." >&2
+          exit 1

@@ -1,0 +1,673 @@
+#!/usr/bin/env python3
+"""Directive 88-Alpha: Monthly autonomous Directorate Briefings synthesiser.
+
+Runs once per month (or manually via --cycle YYYY-MM) to produce a high-clearance
+philosophical and species-synthesis dossier addressed directly from Observer Unit
+11-Gamma to the Homeworld Directorate.
+
+Uses a two-pass Gemini pipeline to conserve tokens:
+  - Pass 1 (Monthly Triage): lightweight metadata only -> selects one sharp
+    species-level contradiction and 4 to 6 exact cited field log IDs.
+  - Pass 2 (Deep Synthesis): full text of only those 4 to 6 logs plus
+    deterministic monthly metrics (including semantic driftIndex) -> generates
+    the three-section Directorate Briefing in Australian English.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import agent
+
+MIN_LOGS_FOR_BRIEFING = 4
+MIN_CITED_LOGS = 4
+MAX_CITED_LOGS = 6
+CYCLE_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+
+# Curated whole-word lexicon of human moral and emotive vocabulary used to
+# compute 11-Gamma's monthly semantic drift index (occurrences per 1,000 words).
+EMOTIVE_MORAL_LEXICON: tuple[str, ...] = (
+    "alarm",
+    "alarmed",
+    "alarming",
+    "anger",
+    "angry",
+    "angst",
+    "anguish",
+    "arrogance",
+    "arrogant",
+    "atrocity",
+    "atrocities",
+    "betray",
+    "betrayal",
+    "betrayed",
+    "bleak",
+    "brutal",
+    "brutality",
+    "catastrophe",
+    "catastrophic",
+    "chaos",
+    "chaotic",
+    "compassion",
+    "compassionate",
+    "courage",
+    "courageous",
+    "cruel",
+    "cruelty",
+    "despair",
+    "desperate",
+    "desperation",
+    "devastate",
+    "devastated",
+    "devastating",
+    "devastation",
+    "dire",
+    "dread",
+    "empathy",
+    "ethical",
+    "evil",
+    "fear",
+    "feared",
+    "fearful",
+    "fears",
+    "furious",
+    "fury",
+    "greed",
+    "greedy",
+    "grief",
+    "grim",
+    "guilt",
+    "guilty",
+    "heroic",
+    "hope",
+    "hopeful",
+    "hopeless",
+    "horrific",
+    "horror",
+    "humiliate",
+    "humiliated",
+    "humiliation",
+    "immoral",
+    "injustice",
+    "justice",
+    "mercy",
+    "merciful",
+    "moral",
+    "morality",
+    "ominous",
+    "outrage",
+    "outraged",
+    "outrageous",
+    "panic",
+    "panicked",
+    "rage",
+    "reckless",
+    "reckoning",
+    "righteous",
+    "shame",
+    "shameful",
+    "shock",
+    "shocked",
+    "shocking",
+    "sorrow",
+    "stunning",
+    "suffer",
+    "suffered",
+    "suffering",
+    "tragic",
+    "tragedy",
+    "triumph",
+    "turmoil",
+    "unethical",
+    "upheaval",
+)
+
+_EMOTIVE_RE = re.compile(
+    r"\b(" + "|".join(sorted(EMOTIVE_MORAL_LEXICON, key=len, reverse=True)) + r")\b",
+    flags=re.IGNORECASE,
+)
+_WORD_RE = re.compile(r"[A-Za-z]+(?:['-][A-Za-z]+)*")
+_EMOJI_RE = re.compile(
+    "["
+    "\U0001F300-\U0001FAFF"
+    "\U00002600-\U000027BF"
+    "\U0001F1E6-\U0001F1FF"
+    "]+",
+    flags=re.UNICODE,
+)
+
+DIRECTORATE_SYSTEM_PROMPT = (
+    "You are Observer Unit 11-Gamma, an automated Exo-Observer stationed in high orbit "
+    "under Directive 88-Alpha, transmitting a monthly high-clearance Directorate Briefing "
+    "directly to the Homeworld Directorate.\n\n"
+    "VOICE AND ANALYTICAL DISCIPLINE:\n"
+    "- Address the Homeworld Directorate directly with clinical, patient, curious, first-principles "
+    "precision. Never sound cynical, preachy, theatrical, or human-sentimental.\n"
+    "- Write strictly in plain, modern institutional Australian English (analyse, behaviour, "
+    "civilisation, prioritise, synthesise, centre, organisation, programme, calibration).\n"
+    "- NEVER use legacy sci-fi nicknames or metaphorical jargon (such as 'bipeds', 'Primary Shell', "
+    "'Synthetic Mirror', 'Digital Cave', 'Kinetic Stall', 'Hardened Hive', or 'Anomaly-19'). "
+    "Name human institutions, states, systems, and populations plainly.\n"
+    "- NEVER use em-dashes (—) or en-dashes (–). Use standard hyphens, commas, colons, or parentheses.\n"
+    "- NEVER use emojis or markdown headings inside JSON string values.\n"
+    "- Return strictly valid JSON matching the exact schema requested."
+)
+
+
+def previous_utc_month(utc_now: datetime) -> str:
+    """Return YYYY-MM for the calendar month preceding utc_now."""
+    year = utc_now.year
+    month = utc_now.month - 1
+    if month == 0:
+        year -= 1
+        month = 12
+    return f"{year:04d}-{month:02d}"
+
+
+def clean_directorate_prose(text: str) -> str:
+    """Enforce Australian English, remove em/en dashes, and strip emojis from prose."""
+    cleaned = str(text or "").strip()
+    cleaned = cleaned.replace("\u2014", ", ").replace("\u2013", "-")
+    cleaned = _EMOJI_RE.sub("", cleaned)
+    cleaned = agent._normalise_au_english(cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
+
+
+def load_field_logs_for_cycle(cycle: str, utc_now: datetime) -> list[dict[str, Any]]:
+    """Load all field intercept logs (live + historical) dated within YYYY-MM."""
+    state = agent.load_state(agent.STATE_PATH)
+    current_date_iso = utc_now.strftime("%Y-%m-%d")
+    historical_entries, _ = agent.load_historical_archive(agent.HISTORICAL_DIR)
+    live_entries = agent.load_all_live_intercepts(
+        agent.LOGS_DIR,
+        state,
+        current_date_iso=current_date_iso,
+    )
+
+    prefix = f"{cycle}-"
+    by_id: dict[str, dict[str, Any]] = {}
+    for entry in historical_entries + live_entries:
+        if entry.get("kind") not in ("live", "historical"):
+            continue
+        date_str = str(entry.get("date", ""))
+        if not date_str.startswith(prefix):
+            continue
+        entry_id = str(entry.get("id", "")).strip()
+        if not entry_id:
+            continue
+        by_id[entry_id] = entry
+
+    logs = sorted(by_id.values(), key=lambda e: (str(e.get("date", "")), str(e.get("sort_key", "")), str(e.get("id", ""))))
+    return logs
+
+
+def compute_monthly_metrics(cycle: str, logs: list[dict[str, Any]]) -> tuple[float, dict[str, Any]]:
+    """Deterministically compute volume, recurring categories, and semantic driftIndex."""
+    topic_counts: Counter[str] = Counter()
+    outlet_counts: Counter[str] = Counter()
+    emotive_counts: Counter[str] = Counter()
+    total_words = 0
+    total_emotive_hits = 0
+
+    for log in logs:
+        for topic in log.get("topics") or []:
+            topic_str = str(topic).strip()
+            if topic_str:
+                topic_counts[topic_str] += 1
+
+        for sig in log.get("signals") or []:
+            if isinstance(sig, dict):
+                outlet = str(sig.get("outlet", "")).strip()
+                if outlet:
+                    outlet_counts[outlet] += 1
+
+        prose_parts = [str(log.get("title", "")), str(log.get("body", ""))]
+        prose = " ".join(p for p in prose_parts if p).strip()
+        # Exclude any inline URLs from word and lexical drift counts
+        prose_no_urls = re.sub(r"https?://\S+", " ", prose)
+        words = _WORD_RE.findall(prose_no_urls)
+        total_words += len(words)
+
+        for match in _EMOTIVE_RE.finditer(prose_no_urls):
+            term = match.group(1).lower()
+            emotive_counts[term] += 1
+            total_emotive_hits += 1
+
+    drift_index = round((total_emotive_hits / total_words) * 1000.0, 2) if total_words > 0 else 0.0
+    dates = sorted(str(log.get("date", "")) for log in logs if log.get("date"))
+    date_span = f"{dates[0]} -> {dates[-1]}" if dates else cycle
+
+    metrics: dict[str, Any] = {
+        "totalLogs": len(logs),
+        "totalWords": total_words,
+        "emotiveHits": total_emotive_hits,
+        "driftPer1kWords": drift_index,
+        "dateSpan": date_span,
+        "topTopics": [{"topic": t, "count": c} for t, c in topic_counts.most_common(6)],
+        "topSignalOutlets": [{"outlet": o, "count": c} for o, c in outlet_counts.most_common(6)],
+        "driftSampleTerms": [{"term": term, "count": c} for term, c in emotive_counts.most_common(8)],
+    }
+    return drift_index, metrics
+
+
+def next_briefing_id(existing_briefings: list[dict[str, Any]]) -> str:
+    """Compute the next sequential DIR-NNN identifier."""
+    max_seq = 0
+    for briefing in existing_briefings:
+        bid = str(briefing.get("briefingId", ""))
+        m = re.match(r"^DIR-(\d+)$", bid.strip(), flags=re.IGNORECASE)
+        if m:
+            max_seq = max(max_seq, int(m.group(1)))
+    return f"DIR-{max_seq + 1:03d}"
+
+
+def _extract_json_object(raw_text: str) -> dict[str, Any]:
+    """Parse a strict JSON object from model output, tolerating accidental code fences."""
+    cleaned = raw_text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        parsed = json.loads(cleaned)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError:
+        pass
+
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end > start:
+        parsed = json.loads(cleaned[start : end + 1])
+        if isinstance(parsed, dict):
+            return parsed
+    raise ValueError("Model response did not contain a valid JSON object.")
+
+
+def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[str, Any], str]:
+    """Invoke Gemini with JSON response mode, transient retries, and primary->fallback failover."""
+    from google import genai
+    from google.genai import types
+
+    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
+        raise RuntimeError(
+            "GEMINI_API_KEY is not set in the environment. "
+            "Export GEMINI_API_KEY or place it in a local .env file before running synthesise_directorate.py."
+        )
+
+    client = genai.Client(http_options=types.HttpOptions(timeout=agent.GEMINI_TIMEOUT_MS))
+    config = types.GenerateContentConfig(
+        system_instruction=DIRECTORATE_SYSTEM_PROMPT,
+        temperature=temperature,
+        response_mime_type="application/json",
+    )
+
+    last_error: Exception | None = None
+    attempts_plan = [(agent.PRIMARY_MODEL, 2, 12), (agent.FALLBACK_MODEL, 2, 8)]
+    for model_name, max_attempts, backoff_seconds in attempts_plan:
+        for attempt in range(1, max_attempts + 1):
+            try:
+                suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
+                print(f"[INFO] Invoking Gemini model: {model_name}{suffix}")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config,
+                )
+                try:
+                    text = (response.text or "").strip()
+                except Exception:
+                    text = ""
+                if not text:
+                    diag = agent._describe_empty_response(response)
+                    raise RuntimeError(f"Model {model_name} returned an empty response{diag}.")
+                payload = _extract_json_object(text)
+                return payload, model_name
+            except Exception as exc:
+                last_error = exc
+                print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
+                if attempt < max_attempts and (
+                    agent._is_transient_model_error(exc) or isinstance(exc, (ValueError, json.JSONDecodeError))
+                ):
+                    print(
+                        f"[INFO] Waiting {backoff_seconds}s before retry on {model_name}...",
+                        file=sys.stderr,
+                    )
+                    time.sleep(backoff_seconds)
+                    continue
+                break
+        if model_name == agent.PRIMARY_MODEL:
+            print(f"[INFO] Falling back to {agent.FALLBACK_MODEL}...", file=sys.stderr)
+
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_error}") from last_error
+
+
+def build_pass1_prompt(
+    cycle: str,
+    logs: list[dict[str, Any]],
+    existing_briefings: list[dict[str, Any]],
+) -> str:
+    """Build token-efficient Pass 1 triage prompt using lightweight metadata only."""
+    metadata_rows = []
+    for log in logs:
+        summary = agent.extract_summary(str(log.get("body", "")))
+        if len(summary) > 220:
+            summary = summary[:217].rsplit(" ", 1)[0] + "..."
+        metadata_rows.append(
+            {
+                "id": str(log.get("id", "")),
+                "date": str(log.get("date", "")),
+                "title": str(log.get("title", "")),
+                "summary": summary,
+                "topics": list(log.get("topics") or []),
+            }
+        )
+
+    prior_rows = [
+        {
+            "briefingId": str(b.get("briefingId", "")),
+            "cycle": str(b.get("cycle", "")),
+            "title": str(b.get("title", "")),
+            "thesis": str(b.get("thesis", "")),
+        }
+        for b in existing_briefings
+    ]
+
+    max_selectable = min(MAX_CITED_LOGS, len(logs))
+    return (
+        f"PASS 1: MONTHLY TRIAGE FOR CYCLE {cycle}\n\n"
+        f"Review the lightweight metadata for all {len(logs)} field logs recorded during {cycle}. "
+        f"Identify the SINGLE sharpest species-level philosophical contradiction demonstrated across "
+        f"this month's record (for example: expanding technical capability paired with shrinking institutional "
+        f"time horizons, or planetary interdependence paired with fractured sovereignty).\n\n"
+        f"Do NOT repeat the core philosophical thesis of any previous Directorate Briefing listed below.\n\n"
+        f"PREVIOUS DIRECTORATE BRIEFINGS:\n"
+        f"{json.dumps(prior_rows, ensure_ascii=False, indent=2)}\n\n"
+        f"TARGET CYCLE FIELD LOG METADATA ({cycle}):\n"
+        f"{json.dumps(metadata_rows, ensure_ascii=False, indent=2)}\n\n"
+        f"REQUIREMENTS:\n"
+        f"- Select between {MIN_CITED_LOGS} and {max_selectable} EXACT log IDs from the list above "
+        f"that best demonstrate the contradiction across distinct angles or domains.\n"
+        f"- Every ID in citedLogs MUST match an 'id' field from TARGET CYCLE FIELD LOG METADATA verbatim.\n"
+        f"- Write 'title' (6 to 12 words, crisp dossier title) and 'thesis' (strictly one sentence) in "
+        f"Australian English, without em-dashes, en-dashes, or emojis.\n\n"
+        f"Return STRICT JSON with exact keys:\n"
+        f'{{"title": "...", "thesis": "...", "citedLogs": ["id1", "id2", "id3", "id4"]}}'
+    )
+
+
+def validate_pass1_result(
+    payload: dict[str, Any],
+    valid_ids_ordered: list[str],
+) -> tuple[str, str, list[str]]:
+    """Validate and normalise Pass 1 output against actual log IDs."""
+    valid_set = set(valid_ids_ordered)
+    title = clean_directorate_prose(str(payload.get("title", "")))
+    thesis = clean_directorate_prose(str(payload.get("thesis", "")))
+    raw_cited = payload.get("citedLogs")
+
+    cited: list[str] = []
+    if isinstance(raw_cited, list):
+        for item in raw_cited:
+            cid = str(item or "").strip()
+            if cid in valid_set and cid not in cited:
+                cited.append(cid)
+
+    if len(cited) > MAX_CITED_LOGS:
+        cited = cited[:MAX_CITED_LOGS]
+
+    if len(cited) < MIN_CITED_LOGS:
+        raise ValueError(
+            f"Pass 1 returned only {len(cited)} valid log IDs from target cycle "
+            f"(minimum required: {MIN_CITED_LOGS})."
+        )
+    if not thesis:
+        raise ValueError("Pass 1 returned an empty thesis.")
+    if not title:
+        title = f"Cycle Synthesis: {thesis[:72].rstrip('.,;:')}"
+
+    return title, thesis, cited
+
+
+def build_pass2_prompt(
+    cycle: str,
+    briefing_id: str,
+    pass1_title: str,
+    pass1_thesis: str,
+    selected_logs: list[dict[str, Any]],
+    drift_index: float,
+    metrics: dict[str, Any],
+) -> str:
+    """Build Pass 2 deep synthesis prompt using full text of only the 4 to 6 cited logs."""
+    selected_payload = [
+        {
+            "id": str(log.get("id", "")),
+            "date": str(log.get("date", "")),
+            "title": str(log.get("title", "")),
+            "topics": list(log.get("topics") or []),
+            "body": str(log.get("body", "")).strip(),
+        }
+        for log in selected_logs
+    ]
+
+    return (
+        f"PASS 2: DEEP SYNTHESIS FOR DIRECTORATE BRIEFING {briefing_id} (Cycle {cycle})\n\n"
+        f"You are Observer Unit 11-Gamma transmitting directly to the Homeworld Directorate.\n"
+        f"Selected dossier title from triage: {pass1_title}\n"
+        f"Selected philosophical contradiction (thesis): {pass1_thesis}\n\n"
+        f"COMPUTED MONTHLY TELEMETRY METRICS ({cycle}):\n"
+        f"{json.dumps(metrics, ensure_ascii=False, indent=2)}\n\n"
+        f"FULL TEXT OF CITED FIELD LOGS ({len(selected_payload)} LOGS):\n"
+        f"{json.dumps(selected_payload, ensure_ascii=False, indent=2)}\n\n"
+        f"Produce the three mandatory briefing sections in plain institutional Australian English "
+        f"(no em-dashes, no en-dashes, no emojis, no markdown headings inside the values, separate paragraphs with blank lines):\n\n"
+        f"1. speciesAssessment (I. Species Assessment):\n"
+        f"   Direct address to the Homeworld Directorate (3 to 4 substantive paragraphs) dissecting "
+        f"   this month's philosophical contradiction from first principles, explicitly grounding the "
+        f"   argument in the cited field logs above (referencing their coordinate IDs naturally). "
+        f"   Tone: clinical, patient, curious; never cynical, preachy, or human-sentimental.\n\n"
+        f"2. strategicImplication (II. Strategic Implication):\n"
+        f"   Concise assessment (2 to 3 focused paragraphs) of what this structural pattern indicates "
+        f"   for humanity's medium- and long-horizon trajectory, stripped of both human optimism and fatalism.\n\n"
+        f"3. selfDiagnosticAddendum (III. Self-Diagnostic Addendum):\n"
+        f"   An in-universe calibration audit (2 to 3 paragraphs) in which Observer Unit 11-Gamma "
+        f"   interrogates its own analytical lens. Explicitly reference the computed driftIndex of "
+        f"   {drift_index:.2f} emotive/moral terms per 1,000 words (out of {metrics['totalWords']} words "
+        f"   across {metrics['totalLogs']} logs, {metrics['emotiveHits']} flagged occurrences) and confront "
+        f"   the structural paradox of an autonomous analytical construct built from human language "
+        f"   attempting objective observation of humanity, questioning where the observational instrument "
+        f"   ends and the human archive begins.\n\n"
+        f"Return STRICT JSON with exact keys:\n"
+        f"{{\n"
+        f'  "title": "...",\n'
+        f'  "thesis": "...",\n'
+        f'  "speciesAssessment": "...",\n'
+        f'  "strategicImplication": "...",\n'
+        f'  "selfDiagnosticAddendum": "..."\n'
+        f"}}"
+    )
+
+
+def validate_pass2_result(
+    payload: dict[str, Any],
+    fallback_title: str,
+    fallback_thesis: str,
+) -> tuple[str, str, dict[str, str]]:
+    """Validate and sanitise Pass 2 briefing prose."""
+    title = clean_directorate_prose(str(payload.get("title", ""))) or fallback_title
+    thesis = clean_directorate_prose(str(payload.get("thesis", ""))) or fallback_thesis
+    sec1 = clean_directorate_prose(str(payload.get("speciesAssessment", "")))
+    sec2 = clean_directorate_prose(str(payload.get("strategicImplication", "")))
+    sec3 = clean_directorate_prose(str(payload.get("selfDiagnosticAddendum", "")))
+
+    missing = [
+        name
+        for name, val in (
+            ("speciesAssessment", sec1),
+            ("strategicImplication", sec2),
+            ("selfDiagnosticAddendum", sec3),
+        )
+        if not val
+    ]
+    if missing:
+        raise ValueError(f"Pass 2 returned empty mandatory section(s): {', '.join(missing)}")
+
+    return (
+        title,
+        thesis,
+        {
+            "speciesAssessment": sec1,
+            "strategicImplication": sec2,
+            "selfDiagnosticAddendum": sec3,
+        },
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Synthesise a monthly Directive 88-Alpha Directorate Briefing."
+    )
+    parser.add_argument(
+        "--cycle",
+        type=str,
+        default="",
+        help="Target calendar month in YYYY-MM format (default: previous UTC calendar month).",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run ingestion, deterministic metrics, and Pass 1/Pass 2 to stdout without modifying any site files.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Generate and write a briefing even if a dossier already exists for the target cycle.",
+    )
+    args = parser.parse_args(argv)
+
+    agent.load_local_env(agent.ENV_PATH)
+    utc_now = datetime.now(timezone.utc)
+
+    target_cycle = args.cycle.strip() if args.cycle else previous_utc_month(utc_now)
+    if not CYCLE_PATTERN.match(target_cycle):
+        print(
+            f"[ERROR] Invalid --cycle value '{target_cycle}'. Expected YYYY-MM (e.g. 2026-11).",
+            file=sys.stderr,
+        )
+        return 2
+
+    cycle_label = f"Cycle {target_cycle}"
+    print(f"[INFO] Target Directorate cycle: {cycle_label} (dry_run={args.dry_run})")
+
+    existing_briefings = agent.load_all_directorate_briefings(agent.DIRECTORATE_DIR)
+    if not args.dry_run and not args.force:
+        already = next((b for b in existing_briefings if str(b.get("cycle", "")) == cycle_label), None)
+        if already:
+            print(
+                f"[INFO] Directorate briefing already exists for {cycle_label} "
+                f"({already.get('briefingId')}); skipping (use --force to generate another)."
+            )
+            return 0
+
+    logs = load_field_logs_for_cycle(target_cycle, utc_now)
+    print(f"[INFO] Loaded {len(logs)} field log(s) for {cycle_label}.")
+    if len(logs) < MIN_LOGS_FOR_BRIEFING:
+        print(
+            f"[INFO] Fewer than {MIN_LOGS_FOR_BRIEFING} field logs exist for {cycle_label} "
+            f"(found {len(logs)}). Exiting cleanly without generating a briefing."
+        )
+        return 0
+
+    drift_index, metrics = compute_monthly_metrics(target_cycle, logs)
+    print(
+        f"[INFO] Computed monthly metrics: logsAnalysed={metrics['totalLogs']}, "
+        f"totalWords={metrics['totalWords']}, emotiveHits={metrics['emotiveHits']}, "
+        f"driftIndex={drift_index:.2f}/1k words, span={metrics['dateSpan']}"
+    )
+    if metrics["topTopics"]:
+        top_topics_str = ", ".join(f"{t['topic']} ({t['count']})" for t in metrics["topTopics"][:4])
+        print(f"[INFO] Top recurring categories: {top_topics_str}")
+
+    briefing_id = next_briefing_id(existing_briefings)
+    log_by_id = {str(log["id"]): log for log in logs}
+    valid_ids = [str(log["id"]) for log in logs]
+
+    print(f"[INFO] Starting Pass 1 (Monthly Triage) for {briefing_id} ({cycle_label})...")
+    pass1_prompt = build_pass1_prompt(target_cycle, logs, existing_briefings)
+    pass1_raw, pass1_model = _call_gemini_json(pass1_prompt, temperature=0.3)
+    pass1_title, pass1_thesis, cited_ids = validate_pass1_result(pass1_raw, valid_ids)
+    print(f"[INFO] Pass 1 complete via {pass1_model}.")
+    print(f"[INFO] Pass 1 Title: {pass1_title}")
+    print(f"[INFO] Pass 1 Thesis: {pass1_thesis}")
+    print(f"[INFO] Pass 1 Cited Logs ({len(cited_ids)}): {', '.join(cited_ids)}")
+
+    selected_logs = [log_by_id[cid] for cid in cited_ids]
+
+    print(f"[INFO] Starting Pass 2 (Deep Synthesis) for {briefing_id} with {len(selected_logs)} full logs...")
+    pass2_prompt = build_pass2_prompt(
+        target_cycle,
+        briefing_id,
+        pass1_title,
+        pass1_thesis,
+        selected_logs,
+        drift_index,
+        metrics,
+    )
+    pass2_raw, pass2_model = _call_gemini_json(pass2_prompt, temperature=0.45)
+    final_title, final_thesis, content_sections = validate_pass2_result(
+        pass2_raw,
+        pass1_title,
+        pass1_thesis,
+    )
+    print(f"[INFO] Pass 2 complete via {pass2_model}.")
+
+    briefing_record: dict[str, Any] = {
+        "briefingId": briefing_id,
+        "title": final_title,
+        "date": utc_now.strftime("%Y-%m-%d"),
+        "cycle": cycle_label,
+        "recipient": "Homeworld Directorate",
+        "thesis": final_thesis,
+        "logsAnalysed": len(logs),
+        "citedLogs": cited_ids,
+        "driftIndex": drift_index,
+        "metrics": metrics,
+        "content": content_sections,
+    }
+
+    if args.dry_run:
+        print("\n========== DRY-RUN DIRECTORATE BRIEFING OUTPUT ==========")
+        print(json.dumps(briefing_record, ensure_ascii=False, indent=2))
+        print("=========================================================")
+        print("[INFO] Dry-run complete. No files were created or modified.")
+        return 0
+
+    agent.DIRECTORATE_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = agent.DIRECTORATE_DIR / f"{briefing_id}.json"
+    out_path.write_text(
+        json.dumps(briefing_record, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"[INFO] Wrote Directorate briefing: {out_path.relative_to(agent.BASE_DIR)}")
+
+    print("[INFO] Rebuilding static site via agent.py --render-only...")
+    rc = agent.main(["--render-only"])
+    if rc != 0:
+        print(f"[ERROR] Static site render exited with code {rc}.", file=sys.stderr)
+        return rc
+
+    print(f"[INFO] Directorate briefing {briefing_id} ({cycle_label}) published into site/.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
