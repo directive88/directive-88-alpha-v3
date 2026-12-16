@@ -40,7 +40,7 @@ GLOSSARY_ENTRY_IDS = {"88.0.52.2-04"}
 # Mirror agent.py Gemini configuration
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
-GEMINI_TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "90000"))
+GEMINI_TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "45000"))
 
 SYSTEM_INSTRUCTION = """You are an editorial standardisation engine for Directive 88-Alpha.
 Your task is to rewrite historical world-news archive entries from 2019-2025 so their prose matches the exact clinical, detached, two-paragraph institutional style of the December 2026+ archive.
@@ -348,8 +348,10 @@ def rewrite_with_gemini(
     )
 
     last_error: Exception | None = None
-    for model_name in models:
-        for attempt in range(1, max_retries + 1):
+    for idx_m, model_name in enumerate(models):
+        has_fallback = idx_m < len(models) - 1
+        model_attempts = 1 if has_fallback else max_retries
+        for attempt in range(1, model_attempts + 1):
             try:
                 response = client.models.generate_content(
                     model=model_name,
@@ -387,22 +389,22 @@ def rewrite_with_gemini(
                 return candidate, model_name
             except Exception as exc:
                 last_error = exc
-                if attempt < max_retries and is_transient_api_error(exc):
+                if attempt < model_attempts and is_transient_api_error(exc):
                     sleep_s = base_backoff * (2 ** (attempt - 1)) + random.uniform(0.5, 2.0)
                     print(
                         f"[WARN] {entry.get('id')} transient error on {model_name} "
-                        f"(attempt {attempt}/{max_retries}): {exc}. Backing off {sleep_s:.1f}s...",
+                        f"(attempt {attempt}/{model_attempts}): {exc}. Backing off {sleep_s:.1f}s...",
                         file=sys.stderr,
                     )
                     time.sleep(sleep_s)
                     continue
                 print(
-                    f"[WARN] {entry.get('id')} failed on {model_name} (attempt {attempt}/{max_retries}): {exc}",
+                    f"[WARN] {entry.get('id')} failed on {model_name} (attempt {attempt}/{model_attempts}): {exc}",
                     file=sys.stderr,
                 )
                 break
-        if model_name != models[-1]:
-            print(f"[INFO] Falling back to {models[-1]} for {entry.get('id')}...", file=sys.stderr)
+        if has_fallback:
+            print(f"[INFO] Falling back to {models[idx_m + 1]} for {entry.get('id')}...", file=sys.stderr)
 
     raise RuntimeError(f"All Gemini models failed for {entry.get('id')}: {last_error}") from last_error
 
@@ -590,6 +592,7 @@ def main(argv: list[str] | None = None) -> int:
 
     processed = 0
     failed = 0
+    consecutive_fallbacks = 0
     modified_files: set[Path] = set()
 
     for idx, (path, file_data, entry) in enumerate(work_items, start=1):
@@ -598,7 +601,7 @@ def main(argv: list[str] | None = None) -> int:
         epoch_title = str(file_data.get("epoch_title", ""))
         before_body = str(entry.get("body", "")).strip()
 
-        print(f"\n[{idx}/{len(work_items)}] {path.name} :: {eid} ({entry.get('date', '')}) - {title}")
+        print(f"\n[{idx}/{len(work_items)}] {path.name} :: {eid} ({entry.get('date', '')}) - {title}", flush=True)
         try:
             after_body, used_model = rewrite_with_gemini(
                 client=client,
@@ -609,8 +612,22 @@ def main(argv: list[str] | None = None) -> int:
             )
         except Exception as exc:
             failed += 1
-            print(f"[ERROR] Skipping {eid}: {exc}", file=sys.stderr)
+            print(f"[ERROR] Skipping {eid}: {exc}", file=sys.stderr, flush=True)
             continue
+
+        if len(models) > 1:
+            if used_model != models[0]:
+                consecutive_fallbacks += 1
+                if consecutive_fallbacks >= 2:
+                    print(
+                        f"[INFO] Primary model {models[0]} failed over twice consecutively; "
+                        f"using {models[-1]} directly for remaining entries.",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    models = [models[-1]]
+            else:
+                consecutive_fallbacks = 0
 
         processed += 1
         if args.dry_run:

@@ -31,6 +31,11 @@ on:
         required: false
         default: "0.4"
         type: string
+      model:
+        description: "Optional Gemini model override (e.g. gemini-3.5-flash-lite)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -67,6 +72,7 @@ jobs:
           YEAR: ${{ inputs.year }}
           SKIP_PROTOCOL: ${{ inputs.skip_protocol }}
           DELAY: ${{ inputs.delay }}
+          MODEL: ${{ inputs.model }}
         run: |
           ARGS=()
           if [ "$MODE" = "dry_run" ]; then
@@ -86,8 +92,11 @@ jobs:
           if [ -n "$DELAY" ]; then
             ARGS+=(--delay "$DELAY")
           fi
-          echo "Running: python3 scripts/standardise_archive.py ${ARGS[*]}"
-          python3 scripts/standardise_archive.py "${ARGS[@]}"
+          if [ -n "$MODEL" ]; then
+            ARGS+=(--model "$MODEL")
+          fi
+          echo "Running: python3 -u scripts/standardise_archive.py ${ARGS[*]}"
+          python3 -u scripts/standardise_archive.py "${ARGS[@]}"
 
       - name: Audit historical archives and rebuild site (apply mode only)
         if: inputs.mode == 'apply'
