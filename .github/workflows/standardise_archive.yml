@@ -1,0 +1,138 @@
+name: Standardise Historical Archive (2019-2025)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: dry_run (preview only, no writes) or apply (rewrite, audit, rebuild, commit)"
+        required: true
+        default: "dry_run"
+        type: choice
+        options:
+          - dry_run
+          - apply
+      limit:
+        description: "Max number of entries to process (leave empty or 0 for all eligible entries)"
+        required: false
+        default: "5"
+        type: string
+      year:
+        description: "Optional single year within 2019-2025 (leave empty for all 2019-2025)"
+        required: false
+        default: ""
+        type: string
+      skip_protocol:
+        description: "Skip 2019 kind='protocol' founding entries"
+        required: false
+        default: false
+        type: boolean
+      delay:
+        description: "Delay in seconds between Gemini API calls"
+        required: false
+        default: "0.4"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standardise-historical-archive
+  cancel-in-progress: false
+
+jobs:
+  standardise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run historical standardisation script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          LIMIT: ${{ inputs.limit }}
+          YEAR: ${{ inputs.year }}
+          SKIP_PROTOCOL: ${{ inputs.skip_protocol }}
+          DELAY: ${{ inputs.delay }}
+        run: |
+          ARGS=()
+          if [ "$MODE" = "dry_run" ]; then
+            ARGS+=(--dry-run)
+          else
+            ARGS+=(--resume)
+          fi
+          if [ -n "$LIMIT" ] && [ "$LIMIT" != "0" ]; then
+            ARGS+=(--limit "$LIMIT")
+          fi
+          if [ -n "$YEAR" ]; then
+            ARGS+=(--year "$YEAR")
+          fi
+          if [ "$SKIP_PROTOCOL" = "true" ]; then
+            ARGS+=(--skip-protocol)
+          fi
+          if [ -n "$DELAY" ]; then
+            ARGS+=(--delay "$DELAY")
+          fi
+          echo "Running: python3 scripts/standardise_archive.py ${ARGS[*]}"
+          python3 scripts/standardise_archive.py "${ARGS[@]}"
+
+      - name: Audit historical archives and rebuild site (apply mode only)
+        if: inputs.mode == 'apply'
+        run: |
+          python3 scripts/audit_archive.py --strict --report
+          python3 agent.py --render-only
+
+      - name: Commit and push standardised archive (apply mode only)
+        if: inputs.mode == 'apply'
+        run: |
+          git config user.name "Observer Unit 11-Gamma [bot]"
+          git config user.email "observer-11-gamma@users.noreply.github.com"
+          git add src/content/historical site
+          if git diff --cached --quiet; then
+            echo "No archive changes detected."
+            exit 0
+          fi
+          LABEL="${{ inputs.year }}"
+          if [ -n "$LABEL" ]; then
+            COMMIT_MSG="chore(archive): standardise ${LABEL} historical entries to clinical format"
+          else
+            COMMIT_MSG="chore(archive): standardise 2019-2025 historical entries to clinical format"
+          fi
+          git commit -m "$COMMIT_MSG"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); syncing with origin/main..."
+            git fetch origin main
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              git reset --soft HEAD~1
+              git stash push -u -m "standardise-retry" -- src/content/historical
+              git reset --hard origin/main
+              git stash pop
+              python3 scripts/audit_archive.py --strict
+              python3 agent.py --render-only
+              git add src/content/historical site
+              if git diff --cached --quiet; then
+                echo "No archive changes remaining after rebase."
+                exit 0
+              fi
+              git commit -m "$COMMIT_MSG"
+            fi
+          done
+          echo "Failed to push after 3 attempts." >&2
+          exit 1
