@@ -861,36 +861,14 @@
       border-color: var(--accent);
     }
 
-    .taxonomy-row {
+    .filter-actions-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 0.4rem;
       padding-top: 0.75rem;
       border-top: 1px dashed var(--border);
-    }
-
-    .tag-chip {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.71rem;
-      padding: 0.22rem 0.52rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tag-chip:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .tag-chip.active {
-      background: var(--cyan-dim);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      font-weight: 700;
     }
 
     .reset-btn {
@@ -1093,20 +1071,6 @@
       flex-wrap: wrap;
       gap: 0.35rem;
       margin-top: 0.85rem;
-    }
-
-    .card-tag {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.1rem 0.42rem;
-      cursor: pointer;
-    }
-
-    .card-tag:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
     }
 
     .signals-block {
@@ -2497,7 +2461,7 @@
         <span>Quarter: <strong>2026.Q4</strong></span>
         <span>Records: <strong id="telemetry-record-counts">453 (5 live today · 448 archived)</strong></span>
         <span>Span: <strong>2019-12-24 → 2026-12-16</strong></span>
-        <span>Sync: <strong>2026-12-16 · 09:02 UTC</strong></span>
+        <span>Sync: <strong>2026-12-16 · 09:46 UTC</strong></span>
         <span title="Countdown to next scheduled 2-hour RSS harvest (:15 UTC)">Next Sweep: <strong id="next-sweep-countdown">--h --m</strong></span>
         <span title="Simulated Unit 11-Gamma LEO sub-satellite position (422 km, 51.6° inc)">Sub-Point: <strong id="orbital-subpoint">--° --°</strong></span>
       </div>
@@ -2595,8 +2559,7 @@
               </div>
             </div>
 
-            <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
-              <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
+            <div class="filter-actions-row">
               <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
             </div>
           </div>
@@ -3025,7 +2988,6 @@
         epoch: "ALL",
         topic: "ALL",
         kind: "ALL",
-        tag: "",
         dateFrom: "",
         dateTo: "",
         sort: "desc",
@@ -3079,7 +3041,6 @@
         dateFrom: document.getElementById("date-from"),
         dateTo: document.getElementById("date-to"),
         sortOrder: document.getElementById("sort-order"),
-        taxonomyRow: document.getElementById("taxonomy-row"),
         resetBtn: document.getElementById("reset-filters-btn"),
         focusBanner: document.getElementById("focus-banner"),
         focusBannerText: document.getElementById("focus-banner-text"),
@@ -3194,7 +3155,6 @@
           entry.date,
           entry.date_range,
           entry.body,
-          (entry.tags || []).join(" "),
           (entry.topics || []).join(" "),
           signalText,
         ]
@@ -3209,7 +3169,6 @@
         if (params.has("epoch")) state.epoch = params.get("epoch") || "ALL";
         if (params.has("topic")) state.topic = params.get("topic") || "ALL";
         if (params.has("kind")) state.kind = params.get("kind") || "ALL";
-        if (params.has("tag")) state.tag = params.get("tag") || "";
         if (params.has("from")) state.dateFrom = params.get("from") || "";
         if (params.has("to")) state.dateTo = params.get("to") || "";
         if (params.get("sort") === "asc" || params.get("sort") === "desc") {
@@ -3229,7 +3188,6 @@
           if (state.epoch !== "ALL") params.set("epoch", state.epoch);
           if (state.topic !== "ALL") params.set("topic", state.topic);
           if (state.kind !== "ALL") params.set("kind", state.kind);
-          if (state.tag) params.set("tag", state.tag);
           if (state.dateFrom) params.set("from", state.dateFrom);
           if (state.dateTo) params.set("to", state.dateTo);
           if (state.sort !== "desc") params.set("sort", state.sort);
@@ -3255,7 +3213,6 @@
           const activeFilterCount =
             (state.topic !== "ALL" ? 1 : 0) +
             (state.kind !== "ALL" ? 1 : 0) +
-            (state.tag ? 1 : 0) +
             (state.dateFrom ? 1 : 0) +
             (state.dateTo ? 1 : 0) +
             (state.sort !== "desc" ? 1 : 0);
@@ -3298,21 +3255,6 @@
           );
         }
         els.epochPills.innerHTML = buttons.join("");
-      }
-
-      function renderTaxonomyChips() {
-        if (!state.index) return;
-        const existingChips = els.taxonomyRow.querySelectorAll(".tag-chip");
-        existingChips.forEach((node) => node.remove());
-
-        for (const tag of state.index.taxonomy) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `tag-chip ${state.tag === tag ? "active" : ""}`;
-          btn.dataset.tag = tag;
-          btn.textContent = tag;
-          els.taxonomyRow.insertBefore(btn, els.resetBtn);
-        }
       }
 
       function renderEpochBanner() {
@@ -3378,9 +3320,6 @@
         for (const tp of entry.topics || []) {
           badgeBits.push(`<button type="button" class="topic-badge" data-topic="${escapeHtml(tp)}">${escapeHtml(tp)}</button>`);
         }
-        for (const t of entry.tags || []) {
-          badgeBits.push(`<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`);
-        }
         const tagsHtml = badgeBits.length > 0 ? `<div class="card-tags">${badgeBits.join("")}</div>` : "";
 
         const contextParts = [escapeHtml(entry.epoch_title)];
@@ -3422,7 +3361,6 @@
           if (state.epoch !== "ALL" && entry.epoch_key !== state.epoch) return false;
           if (state.topic !== "ALL" && !(entry.topics || []).includes(state.topic)) return false;
           if (state.kind !== "ALL" && entry.kind !== state.kind) return false;
-          if (state.tag && !(entry.tags || []).includes(state.tag)) return false;
           if (state.dateFrom && entry.date < state.dateFrom) return false;
           if (state.dateTo && entry.date > state.dateTo) return false;
           if (tokens.length > 0) {
@@ -3495,7 +3433,6 @@
         if (!state.index) return;
         syncControlValues();
         renderEpochPills();
-        renderTaxonomyChips();
         renderEpochBanner();
         syncUrlParams();
 
@@ -3601,15 +3538,6 @@
 
       els.sortOrder.addEventListener("change", () => {
         state.sort = els.sortOrder.value;
-        state.visibleCount = PAGE_SIZE;
-        render();
-      });
-
-      els.taxonomyRow.addEventListener("click", (ev) => {
-        const btn = ev.target.closest("[data-tag]");
-        if (!btn) return;
-        const chosen = btn.dataset.tag;
-        state.tag = state.tag === chosen ? "" : chosen;
         state.visibleCount = PAGE_SIZE;
         render();
       });
@@ -3869,15 +3797,6 @@
           window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
           return;
         }
-
-        const btn = ev.target.closest(".card-tag[data-tag]");
-        if (!btn) return;
-        const chosen = btn.dataset.tag;
-        state.focusEntry = "";
-        state.tag = state.tag === chosen ? "" : chosen;
-        state.visibleCount = PAGE_SIZE;
-        render();
-        window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
       });
 
       els.pagination.addEventListener("click", (ev) => {
@@ -3896,7 +3815,6 @@
         state.epoch = "ALL";
         state.topic = "ALL";
         state.kind = "ALL";
-        state.tag = "";
         state.dateFrom = "";
         state.dateTo = "";
         state.sort = "desc";
@@ -3937,7 +3855,6 @@
           state.epoch = "ALL";
           state.topic = "ALL";
           state.kind = "ALL";
-          state.tag = "";
           state.dateFrom = "";
           state.dateTo = "";
           state.sort = "desc";
@@ -3954,7 +3871,6 @@
         state.epoch = "ALL";
         state.topic = "ALL";
         state.kind = "ALL";
-        state.tag = "";
         state.dateFrom = "2019-12-24";
         state.dateTo = "2020-12-31";
         state.sort = "asc";
@@ -3985,7 +3901,6 @@
         } else {
           state.kind = "internal_log";
           state.epoch = "ALL";
-          state.tag = "";
         }
         state.visibleCount = PAGE_SIZE;
         render();

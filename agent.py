@@ -984,33 +984,6 @@ def format_intercept_body_html(full_text: str, enable_tooltips: bool = False) ->
     return "\n".join(parts)
 
 
-TAXONOMY_RULES: list[tuple[str, re.Pattern[str]]] = [
-    (
-        "COVID-19 / Pathogen",
-        re.compile(
-            r"\b(covid|covid-19|anomaly-19|pathogen|pandemic|virus|vaccine|mrna|lockdown|quarantine|omicron|delta|booster|wuhan|hubei)\b",
-            re.IGNORECASE,
-        ),
-    ),
-    ("Primary Shell", re.compile(r"\bprimary shells?\b", re.IGNORECASE)),
-    ("Synthetic Mirror", re.compile(r"\bsynthetic mirrors?\b", re.IGNORECASE)),
-    ("Digital Cave", re.compile(r"\bdigital caves?\b|\bthe cave\b", re.IGNORECASE)),
-    ("Kinetic Stalling", re.compile(r"\bkinetic stall(?:ing|s)?\b|\blockdowns?\b|\bquarantines?\b", re.IGNORECASE)),
-    ("Global Nervous System", re.compile(r"\bglobal nervous system\b", re.IGNORECASE)),
-    ("Isolation Mutation", re.compile(r"\bisolation mutation\b", re.IGNORECASE)),
-    (
-        "Agentic Delegate",
-        re.compile(
-            r"\bagentic\b|\bai agents?\b|\bchatgpt\b|\bgpt-\d|\bopenai\b|\bcognitive outsourcing\b|\bsynthetic intelligence\b",
-            re.IGNORECASE,
-        ),
-    ),
-    (
-        "Hardened Hive",
-        re.compile(r"\bhardened hives?\b|\bhardened border\b|\bfortress nodes?\b|\bsovereign fortresses?\b", re.IGNORECASE),
-    ),
-]
-
 TOPIC_RULES: list[tuple[str, re.Pattern[str]]] = [
     (
         "Geopolitics & Conflict",
@@ -1132,11 +1105,6 @@ EPOCH_REGISTRY: dict[int, dict[str, str]] = {
 EPOCH_SHORT_LABELS: dict[str, str] = {
     meta["key"]: meta["label"] for meta in EPOCH_REGISTRY.values()
 }
-
-
-def detect_taxonomy_tags(text: str) -> list[str]:
-    """Return matching Observer taxonomy tags for an archive entry."""
-    return [label for label, pattern in TAXONOMY_RULES if pattern.search(text)]
 
 
 def detect_topics(text: str) -> list[str]:
@@ -1421,7 +1389,6 @@ def load_all_live_intercepts(
                 "title": headline,
                 "body": _collapse_repeated_inference_tags(body_clean),
                 "signals": signals,
-                "tags": detect_taxonomy_tags(content_corpus),
                 "topics": detect_topics(content_corpus),
             }
         )
@@ -1656,7 +1623,6 @@ def load_all_live_internal_logs(internal_logs_dir: Path, state: dict[str, Any]) 
                 "title": title,
                 "body": body,
                 "signals": [],
-                "tags": detect_taxonomy_tags(content_corpus),
                 "topics": detect_topics(content_corpus),
             }
         )
@@ -1800,7 +1766,6 @@ def load_all_daily_digests(digests_dir: Path, state: dict[str, Any]) -> list[dic
                 "title": title,
                 "body": body,
                 "signals": [],
-                "tags": detect_taxonomy_tags(content_corpus),
                 "topics": detect_topics(content_corpus),
             }
         )
@@ -1873,7 +1838,6 @@ def load_historical_archive(historical_dir: Path) -> tuple[list[dict[str, Any]],
                     "title": title,
                     "body": _collapse_repeated_inference_tags(body),
                     "signals": cleaned_signals,
-                    "tags": detect_taxonomy_tags(content_corpus),
                     "topics": detect_topics(content_corpus),
                 }
             )
@@ -1956,7 +1920,6 @@ def build_archive_index(
         "next_internal_log_schedule": next_weekly_synthesis_label(utc_now, state.get("last_internal_log_week")),
         "latest_internal_log": latest_internal_log,
         "epochs": epochs_ordered,
-        "taxonomy": [label for label, _ in TAXONOMY_RULES],
         "topics": [label for label, _ in TOPIC_RULES],
         "entries": all_entries,
     }
@@ -2564,15 +2527,6 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
-    .card-tag {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.12rem 0.45rem;
-      text-decoration: none;
-    }
-    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
 
     .station-footer {
       margin-top: 2.5rem;
@@ -3197,15 +3151,6 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       padding: 0.12rem 0.45rem;
       text-decoration: none;
     }
-    .card-tag {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.12rem 0.45rem;
-      text-decoration: none;
-    }
-    .card-tag:hover { border-color: var(--cyan); color: var(--cyan); }
     .share-row {
       display: flex;
       flex-wrap: wrap;
@@ -3647,15 +3592,13 @@ def _select_related_entries(
 ) -> list[dict[str, Any]]:
     """Select up to `limit` thematically related entries for cross-linking."""
     topics = set(entry.get("topics") or [])
-    tags = set(entry.get("tags") or [])
     scored: list[tuple[int, str, dict[str, Any]]] = []
     for cand in all_entries:
         cid = str(cand.get("id", ""))
         if cid in exclude_ids or cand.get("kind") == "protocol":
             continue
-        shared_tags = len(tags.intersection(cand.get("tags") or []))
         shared_topics = len(topics.intersection(cand.get("topics") or []))
-        score = shared_tags * 3 + shared_topics * 2
+        score = shared_topics * 2
         if score <= 0:
             continue
         if cand.get("epoch_key") != entry.get("epoch_key"):
@@ -3747,10 +3690,6 @@ def render_entry_pages(
         for tp in entry.get("topics") or []:
             badge_bits.append(
                 f'<a class="topic-badge" href="../?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
-            )
-        for tg in entry.get("tags") or []:
-            badge_bits.append(
-                f'<a class="card-tag" href="../?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
             )
         topics_html = f'<div class="tags">{"".join(badge_bits)}</div>' if badge_bits else ""
 
@@ -4005,10 +3944,6 @@ def render_rss_page(
         for tp in entry.get("topics") or []:
             rss_badges.append(
                 f'<a class="topic-badge" href="./?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
-            )
-        for tg in entry.get("tags") or []:
-            rss_badges.append(
-                f'<a class="card-tag" href="./?tag={html.escape(urllib.parse.quote(str(tg)), quote=True)}"># {html.escape(str(tg))}</a>'
             )
         topics_html = f'<div class="card-tags">{"".join(rss_badges)}</div>' if rss_badges else ""
 
@@ -5182,36 +5117,14 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-color: var(--accent);
     }
 
-    .taxonomy-row {
+    .filter-actions-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 0.4rem;
       padding-top: 0.75rem;
       border-top: 1px dashed var(--border);
-    }
-
-    .tag-chip {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 0.71rem;
-      padding: 0.22rem 0.52rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tag-chip:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .tag-chip.active {
-      background: var(--cyan-dim);
-      border-color: var(--cyan);
-      color: var(--cyan);
-      font-weight: 700;
     }
 
     .reset-btn {
@@ -5414,20 +5327,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex-wrap: wrap;
       gap: 0.35rem;
       margin-top: 0.85rem;
-    }
-
-    .card-tag {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.1rem 0.42rem;
-      cursor: pointer;
-    }
-
-    .card-tag:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
     }
 
     .signals-block {
@@ -6916,8 +6815,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               </div>
             </div>
 
-            <div id="taxonomy-row" class="taxonomy-row" aria-label="Filter by Archive Taxonomy">
-              <span class="filter-section-label" style="margin:0 0.35rem 0 0;">Taxonomy:</span>
+            <div class="filter-actions-row">
               <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
             </div>
           </div>
@@ -7226,7 +7124,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         epoch: "ALL",
         topic: "ALL",
         kind: "ALL",
-        tag: "",
         dateFrom: "",
         dateTo: "",
         sort: "desc",
@@ -7280,7 +7177,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         dateFrom: document.getElementById("date-from"),
         dateTo: document.getElementById("date-to"),
         sortOrder: document.getElementById("sort-order"),
-        taxonomyRow: document.getElementById("taxonomy-row"),
         resetBtn: document.getElementById("reset-filters-btn"),
         focusBanner: document.getElementById("focus-banner"),
         focusBannerText: document.getElementById("focus-banner-text"),
@@ -7395,7 +7291,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           entry.date,
           entry.date_range,
           entry.body,
-          (entry.tags || []).join(" "),
           (entry.topics || []).join(" "),
           signalText,
         ]
@@ -7410,7 +7305,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (params.has("epoch")) state.epoch = params.get("epoch") || "ALL";
         if (params.has("topic")) state.topic = params.get("topic") || "ALL";
         if (params.has("kind")) state.kind = params.get("kind") || "ALL";
-        if (params.has("tag")) state.tag = params.get("tag") || "";
         if (params.has("from")) state.dateFrom = params.get("from") || "";
         if (params.has("to")) state.dateTo = params.get("to") || "";
         if (params.get("sort") === "asc" || params.get("sort") === "desc") {
@@ -7430,7 +7324,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (state.epoch !== "ALL") params.set("epoch", state.epoch);
           if (state.topic !== "ALL") params.set("topic", state.topic);
           if (state.kind !== "ALL") params.set("kind", state.kind);
-          if (state.tag) params.set("tag", state.tag);
           if (state.dateFrom) params.set("from", state.dateFrom);
           if (state.dateTo) params.set("to", state.dateTo);
           if (state.sort !== "desc") params.set("sort", state.sort);
@@ -7456,7 +7349,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const activeFilterCount =
             (state.topic !== "ALL" ? 1 : 0) +
             (state.kind !== "ALL" ? 1 : 0) +
-            (state.tag ? 1 : 0) +
             (state.dateFrom ? 1 : 0) +
             (state.dateTo ? 1 : 0) +
             (state.sort !== "desc" ? 1 : 0);
@@ -7499,21 +7391,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           );
         }
         els.epochPills.innerHTML = buttons.join("");
-      }
-
-      function renderTaxonomyChips() {
-        if (!state.index) return;
-        const existingChips = els.taxonomyRow.querySelectorAll(".tag-chip");
-        existingChips.forEach((node) => node.remove());
-
-        for (const tag of state.index.taxonomy) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `tag-chip ${state.tag === tag ? "active" : ""}`;
-          btn.dataset.tag = tag;
-          btn.textContent = tag;
-          els.taxonomyRow.insertBefore(btn, els.resetBtn);
-        }
       }
 
       function renderEpochBanner() {
@@ -7579,9 +7456,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         for (const tp of entry.topics || []) {
           badgeBits.push(`<button type="button" class="topic-badge" data-topic="${escapeHtml(tp)}">${escapeHtml(tp)}</button>`);
         }
-        for (const t of entry.tags || []) {
-          badgeBits.push(`<button type="button" class="card-tag" data-tag="${escapeHtml(t)}"># ${escapeHtml(t)}</button>`);
-        }
         const tagsHtml = badgeBits.length > 0 ? `<div class="card-tags">${badgeBits.join("")}</div>` : "";
 
         const contextParts = [escapeHtml(entry.epoch_title)];
@@ -7623,7 +7497,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (state.epoch !== "ALL" && entry.epoch_key !== state.epoch) return false;
           if (state.topic !== "ALL" && !(entry.topics || []).includes(state.topic)) return false;
           if (state.kind !== "ALL" && entry.kind !== state.kind) return false;
-          if (state.tag && !(entry.tags || []).includes(state.tag)) return false;
           if (state.dateFrom && entry.date < state.dateFrom) return false;
           if (state.dateTo && entry.date > state.dateTo) return false;
           if (tokens.length > 0) {
@@ -7696,7 +7569,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (!state.index) return;
         syncControlValues();
         renderEpochPills();
-        renderTaxonomyChips();
         renderEpochBanner();
         syncUrlParams();
 
@@ -7802,15 +7674,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       els.sortOrder.addEventListener("change", () => {
         state.sort = els.sortOrder.value;
-        state.visibleCount = PAGE_SIZE;
-        render();
-      });
-
-      els.taxonomyRow.addEventListener("click", (ev) => {
-        const btn = ev.target.closest("[data-tag]");
-        if (!btn) return;
-        const chosen = btn.dataset.tag;
-        state.tag = state.tag === chosen ? "" : chosen;
         state.visibleCount = PAGE_SIZE;
         render();
       });
@@ -8070,15 +7933,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
           return;
         }
-
-        const btn = ev.target.closest(".card-tag[data-tag]");
-        if (!btn) return;
-        const chosen = btn.dataset.tag;
-        state.focusEntry = "";
-        state.tag = state.tag === chosen ? "" : chosen;
-        state.visibleCount = PAGE_SIZE;
-        render();
-        window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
       });
 
       els.pagination.addEventListener("click", (ev) => {
@@ -8097,7 +7951,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.epoch = "ALL";
         state.topic = "ALL";
         state.kind = "ALL";
-        state.tag = "";
         state.dateFrom = "";
         state.dateTo = "";
         state.sort = "desc";
@@ -8138,7 +7991,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           state.epoch = "ALL";
           state.topic = "ALL";
           state.kind = "ALL";
-          state.tag = "";
           state.dateFrom = "";
           state.dateTo = "";
           state.sort = "desc";
@@ -8155,7 +8007,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.epoch = "ALL";
         state.topic = "ALL";
         state.kind = "ALL";
-        state.tag = "";
         state.dateFrom = "2019-12-24";
         state.dateTo = "2020-12-31";
         state.sort = "asc";
@@ -8186,7 +8037,6 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         } else {
           state.kind = "internal_log";
           state.epoch = "ALL";
-          state.tag = "";
         }
         state.visibleCount = PAGE_SIZE;
         render();
