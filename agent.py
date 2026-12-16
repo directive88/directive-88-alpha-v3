@@ -271,8 +271,8 @@ Task Instructions:
 2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. NEVER merge two unrelated stories, regions, or domains into one intercept. Vary regions and domains naturally across successive runs.
 3. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused exclusively on this single event>`, followed by a blank line. NEVER splice two separate events with "as", "while", or "and" (for example, never write "<Event A> as <Unrelated Event B>").
 4. Write a Field Intercept strictly between 110 and 160 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
-   - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Stay strictly on this ONE event: NEVER use pivot words such as "Separately,", "Simultaneously,", "Concurrently,", "Meanwhile,", "Elsewhere,", or "In separate developments,". Use at most ONE archive taxonomy term across the entire intercept, and ONLY when it genuinely sharpens the observation (never force "Hardened Hive" as a clumsy replacement for a country name).
-   - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Write 2 crisp, concrete sentences diagnosing the specific strategic, economic, or institutional mechanism behind this event (name real levers like tariffs, debt yields, coalition votes, energy chokepoints, or grid capacity). NEVER use vague abstract filler or boilerplate such as "protracted institutional friction", "systemic exposure", "cascading disruption", "the highest-likelihood explanation is", "weighs competing strategic incentives", or "highlights ongoing friction".
+   - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Stay strictly on this ONE event: NEVER use pivot words such as "Separately,", "Simultaneously,", "Concurrently,", "Meanwhile,", "Elsewhere,", or "In separate developments,". Write strictly in plain institutional English: NEVER use sci-fi lore terms (such as "bipeds", "Primary Shell", "Synthetic Mirror", "Digital Cave", "Kinetic Stall", "Global Nervous System", "Agentic Delegate", or "Hardened Hive") or first-person narrator commentary.
+   - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Write 2 crisp, concrete sentences in plain institutional English (no sci-fi lore terms, no first-person pronouns) diagnosing the specific strategic, economic, or institutional mechanism behind this event (name real levers like tariffs, debt yields, coalition votes, energy chokepoints, or grid capacity). NEVER use vague abstract filler or boilerplate such as "protracted institutional friction", "systemic exposure", "cascading disruption", "the highest-likelihood explanation is", "weighs competing strategic incentives", or "highlights ongoing friction".
 5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`. Every URL in Verified Signals MUST report on this SAME single event.
 6. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
@@ -1505,13 +1505,12 @@ Verified Field Intercepts Logged During This Week ({len(week_intercepts)} total)
 {intercepts_block}
 
 Task Instructions:
-Write an Observer Internal Log (Entry {entry_code}) in the clinical, first-person reflective voice of Observer Unit 11-Gamma, matching the tone and cadence of the historical quarterly Observer Internal Logs (Entries 2020.13 through 2026.Q1).
+Write an Observer Internal Log (Entry {entry_code}) in a clinical, detached, third-person institutional voice (no first-person pronouns or narrator commentary), matching the tone and cadence of the standardised archive.
 
 1. Line 1 MUST be strictly: `Status: <2 to 4 word clinical phase descriptor>` (for example `Status: Active Resource Siege` or `Status: Algorithmic Compression`).
 2. Leave one blank line, then write strictly between 110 and 170 words total across exactly two short synthesis paragraphs:
-   - Do NOT recap headlines one by one. Step back to high-orbit anthropological synthesis and identify the overarching structural pattern, civilisational shift, or recurring tension across this week's logged intercepts.
-   - Integrate the established Archive Taxonomy naturally where accurate (Primary Shell, Synthetic Mirror, Digital Cave, Kinetic, Kinetic Stall, Global Nervous System, Agentic Delegate, Hardened Hive).
-   - Per the Grounding and Inference Rule, begin every analytical deduction, causal estimation, or civilisational conclusion not directly stated as a raw fact with `[Inference] `.
+   - Paragraph 1: Do NOT recap headlines one by one. Step back to high-level structural synthesis and identify the overarching geopolitical, economic, or institutional pattern across this week's logged intercepts in plain institutional English (citing relevant archive coordinates where natural). NEVER use sci-fi lore jargon (such as "bipeds", "Primary Shell", "Synthetic Mirror", "Digital Cave", "Kinetic Stall", "Global Nervous System", "Agentic Delegate", or "Hardened Hive").
+   - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph) and diagnose the underlying structural driver or strategic consequence in 2 to 3 crisp sentences in plain institutional English.
 3. Output plain text only (no title header, no markdown bolding, no bullet lists, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
 
@@ -1681,11 +1680,11 @@ Verified Field Intercepts Logged on {target_date} ({len(day_intercepts)} total):
 {block}
 
 Task Instructions:
-Write a concise end-of-day Daily Planetary Digest for {target_date} in the crisp, deadpan voice of Observer Unit 11-Gamma.
+Write a concise end-of-day Daily Planetary Digest for {target_date} in a crisp, clinical, institutional voice (third-person only, no first-person commentary).
 1. Line 1 MUST be: `Headline: <concise 7-12 word synthesis headline capturing the day's defining global shift>`, followed by a blank line.
 2. Write strictly between 110 and 160 words across exactly two short paragraphs:
-   - Paragraph 1: Distil the 3 to 5 most consequential empirical developments logged on {target_date} into one tight, scannable factual briefing (no bullet points, no filler).
-   - Paragraph 2: Identify the common structural current linking the day's events in 2 to 3 crisp sentences, with EVERY sentence starting with `[Inference] `. Avoid repetitive boilerplate like "the highest-likelihood explanation is" or "highlights ongoing friction". Use at most one archive taxonomy term if it genuinely fits.
+   - Paragraph 1: Distil the 3 to 5 most consequential empirical developments logged on {target_date} into one tight, scannable factual briefing in plain institutional English (no bullet points, no filler, no sci-fi lore jargon).
+   - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Identify the common structural current linking the day's events in 2 to 3 crisp sentences, avoiding repetitive boilerplate like "the highest-likelihood explanation is" or "highlights ongoing friction", and using plain institutional English with no sci-fi taxonomy terms.
 3. Plain text only (no markdown headings, no bolding, no code fences, no emojis, and no em-dashes or en-dashes). Strictly Australian English.
 """
 
