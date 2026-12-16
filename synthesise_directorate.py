@@ -38,7 +38,7 @@ HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = ("2020", "2021", "2022", "2023", "
 DIRECTORATE_MODEL_CHAIN: tuple[tuple[str, int, int], ...] = (
     ("gemini-4-hydrogen", 2, 12),
     ("gemini-4-neon", 2, 10),
-    ("gemini-3.8-flash", 3, 12),
+    ("gemini-3.8-flash", 4, 15),
 )
 
 # Curated whole-word lexicon of human moral and emotive vocabulary used to
@@ -771,15 +771,27 @@ def main(argv: list[str] | None = None) -> int:
 
     existing_briefings = agent.load_all_directorate_briefings(agent.DIRECTORATE_DIR)
     written: list[dict[str, Any]] = []
+    failed_cycles: list[str] = []
 
     for cycle in target_cycles:
-        record = synthesise_cycle(
-            cycle,
-            utc_now,
-            existing_briefings,
-            dry_run=args.dry_run,
-            force=args.force,
-        )
+        try:
+            record = synthesise_cycle(
+                cycle,
+                utc_now,
+                existing_briefings,
+                dry_run=args.dry_run,
+                force=args.force,
+            )
+        except Exception as exc:
+            if not args.backfill_historical:
+                raise
+            print(
+                f"[WARN] Backfill halted on Cycle {cycle}: {exc}",
+                file=sys.stderr,
+                flush=True,
+            )
+            failed_cycles.append(cycle)
+            break
         if record is not None:
             existing_briefings.append(record)
             if not args.dry_run:
@@ -787,19 +799,25 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.dry_run:
         print("[INFO] Dry-run complete. No files were created or modified.", flush=True)
-        return 0
+        return 1 if failed_cycles else 0
 
-    if not written:
-        return 0
+    if written:
+        print("[INFO] Rebuilding static site via agent.py --render-only...", flush=True)
+        rc = agent.main(["--render-only"])
+        if rc != 0:
+            print(f"[ERROR] Static site render exited with code {rc}.", file=sys.stderr)
+            return rc
+        ids_summary = ", ".join(f"{r['briefingId']} ({r['cycle']})" for r in written)
+        print(f"[INFO] Published Directorate briefing(s) into site/: {ids_summary}", flush=True)
 
-    print("[INFO] Rebuilding static site via agent.py --render-only...", flush=True)
-    rc = agent.main(["--render-only"])
-    if rc != 0:
-        print(f"[ERROR] Static site render exited with code {rc}.", file=sys.stderr)
-        return rc
-
-    ids_summary = ", ".join(f"{r['briefingId']} ({r['cycle']})" for r in written)
-    print(f"[INFO] Published Directorate briefing(s) into site/: {ids_summary}", flush=True)
+    if failed_cycles:
+        print(
+            f"[WARN] Backfill stopped on {', '.join(failed_cycles)}; "
+            f"re-run --backfill-historical to complete remaining cycles.",
+            file=sys.stderr,
+            flush=True,
+        )
+        return 1
     return 0
 
 

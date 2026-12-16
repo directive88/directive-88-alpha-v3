@@ -58,6 +58,7 @@ jobs:
           fi
 
       - name: Commit and push updated Directorate archive
+        if: always()
         run: |
           git config user.name "Observer Unit 11-Gamma [bot]"
           git config user.email "observer-11-gamma@users.noreply.github.com"
