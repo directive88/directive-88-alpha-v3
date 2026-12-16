@@ -312,8 +312,15 @@ def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[s
     )
 
     last_error: Exception | None = None
-    attempts_plan = [(agent.PRIMARY_MODEL, 2, 12), (agent.FALLBACK_MODEL, 2, 8)]
-    for model_name, max_attempts, backoff_seconds in attempts_plan:
+    tertiary_model = os.environ.get("GEMINI_TERTIARY_MODEL", "gemini-2.5-flash").strip()
+    attempts_plan: list[tuple[str, int, int]] = [
+        (agent.PRIMARY_MODEL, 2, 12),
+        (agent.FALLBACK_MODEL, 2, 10),
+    ]
+    if tertiary_model and tertiary_model not in (agent.PRIMARY_MODEL, agent.FALLBACK_MODEL):
+        attempts_plan.append((tertiary_model, 3, 12))
+
+    for idx, (model_name, max_attempts, backoff_seconds) in enumerate(attempts_plan):
         for attempt in range(1, max_attempts + 1):
             try:
                 suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
@@ -338,15 +345,17 @@ def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[s
                 if attempt < max_attempts and (
                     agent._is_transient_model_error(exc) or isinstance(exc, (ValueError, json.JSONDecodeError))
                 ):
+                    wait_s = backoff_seconds * attempt
                     print(
-                        f"[INFO] Waiting {backoff_seconds}s before retry on {model_name}...",
+                        f"[INFO] Waiting {wait_s}s before retry on {model_name}...",
                         file=sys.stderr,
                     )
-                    time.sleep(backoff_seconds)
+                    time.sleep(wait_s)
                     continue
                 break
-        if model_name == agent.PRIMARY_MODEL:
-            print(f"[INFO] Falling back to {agent.FALLBACK_MODEL}...", file=sys.stderr)
+        if idx + 1 < len(attempts_plan):
+            next_model = attempts_plan[idx + 1][0]
+            print(f"[INFO] Falling back to {next_model}...", file=sys.stderr)
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}") from last_error
 
