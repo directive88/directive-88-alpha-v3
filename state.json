@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-12T17:17:09Z",
-      "summary": "Authorities in Iran have closed schools and government offices for the second time in a week as worsening energy shortages force a partial public-sector shutdown across the country, according to Al Jazeera English and...",
-      "full_text": "Headline: Iran Shuts Schools and Government Offices Amid Severe Energy Shortages\n\nAuthorities in Iran have closed schools and government offices for the second time in a week as worsening energy shortages force a partial public-sector shutdown across the country, according to Al Jazeera English and The Washington Post. Iranian officials framed the recurring closures as declared holidays to weather a tough winter, while the Trump administration stated that the shutdown demonstrates its pressure campaign is working.\n\n[Inference] Curtailing institutional operating hours is a triage mechanism to shed non-essential electricity and natural gas loads so grid capacity can be preserved for residential heating during peak winter demand. Deprived of foreign capital and replacement parts by external sanctions, the state is rationing public-sector energy consumption to avoid uncontrolled blackouts and potential domestic unrest.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/12/iran-shuts-down-schools-offices-as-energy-shortage-bites\n- Washington Post World: https://www.washingtonpost.com/world/2026/12/12/holidays-declared-iran-amount-public-sector-shutdown-under-us-pressure/"
-    },
-    {
       "timestamp": "2026-12-12T19:20:48Z",
       "summary": "United States President Donald Trump has urged Ukrainian President Volodymyr Zelenskyy to travel to Moscow for direct negotiations with Russian President Vladimir Putin, according to the Financial Times, Channel News...",
       "full_text": "Headline: Trump Urges Zelenskyy to Travel to Moscow for Peace Talks\n\nUnited States President Donald Trump has urged Ukrainian President Volodymyr Zelenskyy to travel to Moscow for direct negotiations with Russian President Vladimir Putin, according to the Financial Times, Channel News Asia, and The Straits Times. During a 50-minute telephone call, Trump accused Zelenskyy of obstructing peace efforts and pressed Kyiv to secure a settlement ending the kinetic conflict, while publicly characterising the exchange as positive.\n\n[Inference] Washington is leveraging its control over future congressional weapons allocations and battlefield intelligence sharing to compel Kyiv into direct negotiations before Ukrainian front-line manpower deficits erode its bargaining position further. By demanding that Zelenskyy meet Putin on Russian soil, the White House aims to shift responsibility for any diplomatic breakdown onto Kyiv and clear fiscal headroom to redirect federal defence spending away from European theatre commitments.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722?syn-25a6b1a6=1\n- Channel News Asia: https://www.channelnewsasia.com/world/trump-urges-zelenskyy-moscow-peace-talks-6712381\n- The Straits Times: https://www.straitstimes.com/world/europe/trump-urges-zelenskiy-to-go-to-moscow-for-peace-talks-ft-reports"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-16T04:51:41Z",
       "summary": "The United States Food and Drug Administration has approved the first blood test designed to screen healthy adults aged 50 and over for multiple cancers, according to The Straits Times and Ars Technica.",
       "full_text": "Headline: US Regulator Approves First Blood Test for Multiple Cancers\n\nThe United States Food and Drug Administration has approved the first blood test designed to screen healthy adults aged 50 and over for multiple cancers, according to The Straits Times and Ars Technica. Priced at US$800, the diagnostic assay extends early malignancy detection across the Primary Shell to asymptomatic older cohorts. However, medical specialists cited by Ars Technica warned that the unproven test carries substantial risks of false positives and false negatives.\n\n[Inference] Lowering federal clearance thresholds enables diagnostic manufacturers to capture direct-to-consumer revenue and unlock private insurer reimbursement schedules before multi-year mortality trials conclude. Because every false positive triggers expensive follow-up imaging and biopsies, shifting screening costs onto out-of-pocket payers or health networks prioritises biotech commercialisation speed over hospital diagnostic capacity and clinical certainty.\n\nVerified Signals:\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people\n- Ars Technica: https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/"
+    },
+    {
+      "timestamp": "2026-12-16T07:02:16Z",
+      "summary": "Japan posted a wider trade deficit in November as the value of imports rose 27.5 per cent from a year earlier, exceeding analyst expectations, according to the Japan Times and CNBC.",
+      "full_text": "Headline: Japan November Trade Deficit Widens Amid Surging Energy Import Costs\n\nJapan posted a wider trade deficit in November as the value of imports rose 27.5 per cent from a year earlier, exceeding analyst expectations, according to the Japan Times and CNBC. The Japan Times reported that energy imports offset export gains, and CNBC noted that outbound shipments expanded 11.5 per cent, missing median forecasts and recording their slowest pace since February. The November trade data shows rising import costs outpacing export revenue across Japan's external accounts.\n\n[Inference] Because Japan relies heavily on seaborne energy imports and foreign industrial inputs, elevated resource prices immediately inflate its domestic import bill regardless of local consumption restraint. At the same time, weaker export momentum reduces foreign-exchange inflows for major conglomerates, narrowing Tokyo's fiscal and monetary room to shield households from imported inflation or support the yen without lifting borrowing yields.\n\nVerified Signals:\n- Japan Times: https://www.japantimes.co.jp/business/2026/12/16/economy/trade-deficit-november/\n- CNBC World Markets: https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html"
     }
   ],
   "recent_urls": [
-    "https://arstechnica.com/security/2026/12/the-passport-data-of-world-leaders-was-exposed-by-flaws-in-border-systems/",
-    "https://www.bbc.co.uk/news/articles/cm782y0v445do",
     "https://www.dw.com/en/ukraine-kyiv-car-explosion-kills-several/a-80200258",
     "https://www.euronews.com/video/2026/12/11/ukraine-four-killed-in-car-explosion-in-central-kyiv",
     "https://www.nytimes.com/2026/12/11/world/europe/car-bomb-kyiv-ukraine-war.html",
@@ -303,7 +301,9 @@
     "https://www.nytimes.com/2026/12/15/world/americas/cuba-agriculture-farming-us-sanctions.html",
     "https://news.un.org/feed/view/en/story/2026/12/1169010",
     "https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people",
-    "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/"
+    "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
+    "https://www.japantimes.co.jp/business/2026/12/16/economy/trade-deficit-november/",
+    "https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
