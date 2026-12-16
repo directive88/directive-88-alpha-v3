@@ -12,7 +12,21 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Wed, 16 Dec 2026 02:50:16 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 04:51:41 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.50.3-03] US Regulator Approves First Blood Test for Multiple Cancers</title>
+      <link>https://directive88.org/entry/88.VII.50.3-03</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.3-03</guid>
+      <pubDate>Wed, 16 Dec 2026 04:51:41 +0000</pubDate>
+      <category>Public Health</category>
+      <description>The United States Food and Drug Administration has approved the first blood test designed to screen healthy adults aged 50 and over for multiple cancers, according to The Straits Times and Ars Technica. Priced at US$800, the diagnostic assay extends early malignancy detection across the Primary Shell to asymptomatic older cohorts. However, medical specialists cited by Ars Technica warned that the unproven test carries substantial risks of false positives and false negatives.
+
+[Inference] Lowering federal clearance thresholds enables diagnostic manufacturers to capture direct-to-consumer revenue and unlock private insurer reimbursement schedules before multi-year mortality trials conclude. Because every false positive triggers expensive follow-up imaging and biopsies, shifting screening costs onto out-of-pocket payers or health networks prioritises biotech commercialisation speed over hospital diagnostic capacity and clinical certainty.
+
+Verified Signals:
+- The Straits Times: https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people
+- Ars Technica: https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/</description>
+    </item>
     <item>
       <title>[88.VII.50.3-02] Cuban Food Production Collapses Under Tightened US Sanctions</title>
       <link>https://directive88.org/entry/88.VII.50.3-02</link>
@@ -748,21 +762,6 @@ Verified Signals:
 - PBS NewsHour World: https://www.pbs.org/newshour/world/putin-says-trump-informed-him-of-the-decision-to-free-russian-journalist-arrested-in-the-u-s-earlier-this-month
 - Straits Times World: https://www.straitstimes.com/world/europe/trump-says-russias-putin-has-agreed-to-a-holiday-ceasefire
 - CNBC World Markets: https://www.cnbc.com/2026/12/11/trump-putin-russia-ceasefire-ukraine.html</description>
-    </item>
-    <item>
-      <title>[88.VII.50.5-08] Maldives Declares National Disaster Amid Rare Landfall by Cyclone Kaani</title>
-      <link>https://directive88.org/entry/88.VII.50.5-08</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.5-08</guid>
-      <pubDate>Fri, 11 Dec 2026 17:42:16 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <description>Authorities in the Maldives declared a state of national disaster on 11 December as Cyclone Kaani lashed the Indian Ocean state after triggering floods in Sri Lanka, according to BBC World and Africanews. BBC World reported that officials issued the national disaster declaration ahead of the storm's arrival, while Africanews documented the rare cyclone landfall across the archipelago.
-
-[Inference] Invoking a state of national disaster allows the Maldivian administration to bypass routine parliamentary budget approvals, release emergency treasury funds, and trigger international humanitarian assistance and sovereign catastrophe insurance payouts. Because the island state relies on uninterrupted aviation corridors and resort operations for foreign currency reserves and sovereign debt servicing, storm damage to inter-island shipping ports, coastal seawalls, and diesel power grids directly constrains central fiscal capacity.
-
-Verified Signals:
-- BBC World: https://www.bbc.co.uk/news/articles/cw8082m5ydx7o
-- Africanews: http://www.africanews.com/2026/12/11/pix-of-the-day-11-december-2026-rare-cyclone-landfall-in-maldives/</description>
     </item>
   </channel>
 </rss>
