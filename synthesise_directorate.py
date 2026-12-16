@@ -33,6 +33,13 @@ MIN_CITED_LOGS = 4
 MAX_CITED_LOGS = 6
 CYCLE_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
+# Ordered Gemini model failover chain: (model_id, max_attempts, base_backoff_seconds)
+DIRECTORATE_MODEL_CHAIN: tuple[tuple[str, int, int], ...] = (
+    ("gemini-4-hydrogen", 2, 12),
+    ("gemini-4-neon", 2, 10),
+    ("gemini-3.8-flash", 3, 12),
+)
+
 # Curated whole-word lexicon of human moral and emotive vocabulary used to
 # compute 11-Gamma's monthly semantic drift index (occurrences per 1,000 words).
 EMOTIVE_MORAL_LEXICON: tuple[str, ...] = (
@@ -293,8 +300,72 @@ def _extract_json_object(raw_text: str) -> dict[str, Any]:
     raise ValueError("Model response did not contain a valid JSON object.")
 
 
+def _is_transient_directorate_error(exc: Exception) -> bool:
+    """Return True only for transient errors (503, 504, timeouts, temporary 429 rate limits).
+
+    Non-transient errors (400, 401, 403, 404, billing/tier ineligibility) return False
+    so failover proceeds immediately to the next model without sleeping.
+    """
+    if isinstance(exc, (TimeoutError, ConnectionError)):
+        return True
+
+    msg = str(exc)
+    lower = msg.lower()
+    status_code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+
+    non_transient_codes = {400, 401, 403, 404}
+    if isinstance(status_code, int) and status_code in non_transient_codes:
+        return False
+
+    non_transient_markers = (
+        "400 ",
+        "401 ",
+        "403 ",
+        "404 ",
+        "invalid_argument",
+        "permission_denied",
+        "not_found",
+        "unauthenticated",
+        "failed_precondition",
+        "api_key_invalid",
+        "billing",
+        "tier",
+        "ineligible",
+        "not enabled",
+        "not supported",
+        "paid plan",
+        "upgrade your plan",
+        "limit: 0",
+    )
+    if any(marker in lower for marker in non_transient_markers):
+        return False
+
+    if isinstance(status_code, int) and status_code in (429, 503, 504):
+        return True
+
+    transient_markers = (
+        "503",
+        "unavailable",
+        "504",
+        "deadline_exceeded",
+        "429",
+        "resource_exhausted",
+        "rate limit",
+        "too many requests",
+        "timeout",
+        "timed out",
+        "connection reset",
+        "connection aborted",
+        "connection refused",
+        "temporarily unavailable",
+        "high demand",
+        "overloaded",
+    )
+    return any(marker in lower for marker in transient_markers)
+
+
 def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[str, Any], str]:
-    """Invoke Gemini with JSON response mode, transient retries, and primary->fallback failover."""
+    """Invoke Gemini with JSON response mode, transient retries, and ordered model failover."""
     from google import genai
     from google.genai import types
 
@@ -312,19 +383,13 @@ def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[s
     )
 
     last_error: Exception | None = None
-    tertiary_model = os.environ.get("GEMINI_TERTIARY_MODEL", "gemini-2.5-flash").strip()
-    attempts_plan: list[tuple[str, int, int]] = [
-        (agent.PRIMARY_MODEL, 2, 12),
-        (agent.FALLBACK_MODEL, 2, 10),
-    ]
-    if tertiary_model and tertiary_model not in (agent.PRIMARY_MODEL, agent.FALLBACK_MODEL):
-        attempts_plan.append((tertiary_model, 3, 12))
+    attempts_plan = DIRECTORATE_MODEL_CHAIN
 
     for idx, (model_name, max_attempts, backoff_seconds) in enumerate(attempts_plan):
         for attempt in range(1, max_attempts + 1):
             try:
                 suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
-                print(f"[INFO] Invoking Gemini model: {model_name}{suffix}")
+                print(f"[INFO] Invoking Gemini model: {model_name}{suffix}", flush=True)
                 response = client.models.generate_content(
                     model=model_name,
                     contents=prompt,
@@ -341,21 +406,27 @@ def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[s
                 return payload, model_name
             except Exception as exc:
                 last_error = exc
-                print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
-                if attempt < max_attempts and (
-                    agent._is_transient_model_error(exc) or isinstance(exc, (ValueError, json.JSONDecodeError))
-                ):
+                print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr, flush=True)
+                is_transient = _is_transient_directorate_error(exc)
+                if is_transient and attempt < max_attempts:
                     wait_s = backoff_seconds * attempt
                     print(
-                        f"[INFO] Waiting {wait_s}s before retry on {model_name}...",
+                        f"[INFO] Transient error on {model_name}; waiting {wait_s}s before retry...",
                         file=sys.stderr,
+                        flush=True,
                     )
                     time.sleep(wait_s)
                     continue
+                if not is_transient:
+                    print(
+                        f"[INFO] Non-transient error on {model_name}; skipping retries and failing over immediately.",
+                        file=sys.stderr,
+                        flush=True,
+                    )
                 break
         if idx + 1 < len(attempts_plan):
             next_model = attempts_plan[idx + 1][0]
-            print(f"[INFO] Falling back to {next_model}...", file=sys.stderr)
+            print(f"[INFO] Falling back to {next_model}...", file=sys.stderr, flush=True)
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}") from last_error
 
@@ -610,18 +681,21 @@ def main(argv: list[str] | None = None) -> int:
     log_by_id = {str(log["id"]): log for log in logs}
     valid_ids = [str(log["id"]) for log in logs]
 
-    print(f"[INFO] Starting Pass 1 (Monthly Triage) for {briefing_id} ({cycle_label})...")
+    print(f"[INFO] Starting Pass 1 (Monthly Triage) for {briefing_id} ({cycle_label})...", flush=True)
     pass1_prompt = build_pass1_prompt(target_cycle, logs, existing_briefings)
     pass1_raw, pass1_model = _call_gemini_json(pass1_prompt, temperature=0.3)
     pass1_title, pass1_thesis, cited_ids = validate_pass1_result(pass1_raw, valid_ids)
-    print(f"[INFO] Pass 1 complete via {pass1_model}.")
-    print(f"[INFO] Pass 1 Title: {pass1_title}")
-    print(f"[INFO] Pass 1 Thesis: {pass1_thesis}")
-    print(f"[INFO] Pass 1 Cited Logs ({len(cited_ids)}): {', '.join(cited_ids)}")
+    print(f"[INFO] Pass 1 succeeded using model: {pass1_model}", flush=True)
+    print(f"[INFO] Pass 1 Title: {pass1_title}", flush=True)
+    print(f"[INFO] Pass 1 Thesis: {pass1_thesis}", flush=True)
+    print(f"[INFO] Pass 1 Cited Logs ({len(cited_ids)}): {', '.join(cited_ids)}", flush=True)
 
     selected_logs = [log_by_id[cid] for cid in cited_ids]
 
-    print(f"[INFO] Starting Pass 2 (Deep Synthesis) for {briefing_id} with {len(selected_logs)} full logs...")
+    print(
+        f"[INFO] Starting Pass 2 (Deep Synthesis) for {briefing_id} with {len(selected_logs)} full logs...",
+        flush=True,
+    )
     pass2_prompt = build_pass2_prompt(
         target_cycle,
         briefing_id,
@@ -637,7 +711,7 @@ def main(argv: list[str] | None = None) -> int:
         pass1_title,
         pass1_thesis,
     )
-    print(f"[INFO] Pass 2 complete via {pass2_model}.")
+    print(f"[INFO] Pass 2 succeeded using model: {pass2_model}", flush=True)
 
     briefing_record: dict[str, Any] = {
         "briefingId": briefing_id,
