@@ -31,8 +31,22 @@ import agent
 MIN_LOGS_FOR_BRIEFING = 4
 MIN_CITED_LOGS = 4
 MAX_CITED_LOGS = 6
-CYCLE_PATTERN = re.compile(r"^\d{4}(?:-(0[1-9]|1[0-2]))?$")
-HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = ("2020", "2021", "2022", "2023", "2024", "2025")
+CYCLE_PATTERN = re.compile(r"^\d{4}(?:-(?:0[1-9]|1[0-2]|Q[1-4]))?$")
+QUARTER_MONTHS: dict[str, tuple[str, str, str]] = {
+    "Q1": ("01", "02", "03"),
+    "Q2": ("04", "05", "06"),
+    "Q3": ("07", "08", "09"),
+    "Q4": ("10", "11", "12"),
+}
+QUARTER_END_DATE: dict[str, str] = {
+    "Q1": "03-31",
+    "Q2": "06-30",
+    "Q3": "09-30",
+    "Q4": "12-31",
+}
+HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = tuple(
+    f"{year}-Q{quarter}" for year in range(2020, 2026) for quarter in range(1, 5)
+)
 
 # Ordered Gemini model failover chain: (model_id, max_attempts, base_backoff_seconds)
 DIRECTORATE_MODEL_CHAIN: tuple[tuple[str, int, int], ...] = (
@@ -155,7 +169,7 @@ _EMOJI_RE = re.compile(
 
 DIRECTORATE_SYSTEM_PROMPT = (
     "You are Observer Unit 11-Gamma, an automated Exo-Observer stationed in high orbit "
-    "under Directive 88-Alpha, transmitting a monthly high-clearance Directorate Briefing "
+    "under Directive 88-Alpha, transmitting a high-clearance Directorate Briefing "
     "directly to the Homeworld Directorate.\n\n"
     "VOICE AND ANALYTICAL DISCIPLINE:\n"
     "- Address the Homeworld Directorate directly with clinical, patient, curious, first-principles "
@@ -169,6 +183,34 @@ DIRECTORATE_SYSTEM_PROMPT = (
     "- NEVER use emojis or markdown headings inside JSON string values.\n"
     "- Return strictly valid JSON matching the exact schema requested."
 )
+
+
+def cycle_kind(cycle: str) -> str:
+    """Return 'annual', 'quarterly', or 'monthly' for a validated cycle string."""
+    if len(cycle) == 4:
+        return "annual"
+    if "-Q" in cycle:
+        return "quarterly"
+    return "monthly"
+
+
+def cycle_date_prefixes(cycle: str) -> tuple[str, ...]:
+    """Return ISO date prefixes matching all field logs inside the given cycle."""
+    if cycle_kind(cycle) == "quarterly":
+        year, quarter = cycle.split("-", 1)
+        return tuple(f"{year}-{month}-" for month in QUARTER_MONTHS[quarter])
+    return (f"{cycle}-",)
+
+
+def cycle_filed_date(cycle: str, utc_now: datetime) -> str:
+    """Return ISO filing date for a monthly, quarterly, or annual cycle."""
+    kind = cycle_kind(cycle)
+    if kind == "annual":
+        return f"{cycle}-12-31"
+    if kind == "quarterly":
+        year, quarter = cycle.split("-", 1)
+        return f"{year}-{QUARTER_END_DATE[quarter]}"
+    return utc_now.strftime("%Y-%m-%d")
 
 
 def previous_utc_month(utc_now: datetime) -> str:
@@ -193,7 +235,7 @@ def clean_directorate_prose(text: str) -> str:
 
 
 def load_field_logs_for_cycle(cycle: str, utc_now: datetime) -> list[dict[str, Any]]:
-    """Load all field intercept logs (live + historical) dated within YYYY-MM."""
+    """Load all field intercept logs (live + historical) dated within YYYY-MM, YYYY-Qn, or YYYY."""
     state = agent.load_state(agent.STATE_PATH)
     current_date_iso = utc_now.strftime("%Y-%m-%d")
     historical_entries, _ = agent.load_historical_archive(agent.HISTORICAL_DIR)
@@ -203,13 +245,13 @@ def load_field_logs_for_cycle(cycle: str, utc_now: datetime) -> list[dict[str, A
         current_date_iso=current_date_iso,
     )
 
-    prefix = f"{cycle}-"
+    prefixes = cycle_date_prefixes(cycle)
     by_id: dict[str, dict[str, Any]] = {}
     for entry in historical_entries + live_entries:
         if entry.get("kind") not in ("live", "historical"):
             continue
         date_str = str(entry.get("date", ""))
-        if not date_str.startswith(prefix):
+        if not date_str.startswith(prefixes):
             continue
         entry_id = str(entry.get("id", "")).strip()
         if not entry_id:
@@ -467,11 +509,14 @@ def build_pass1_prompt(
     ]
 
     max_selectable = min(MAX_CITED_LOGS, len(logs))
+    kind = cycle_kind(cycle)
+    cadence_heading = {"quarterly": "QUARTERLY", "annual": "ANNUAL", "monthly": "MONTHLY"}[kind]
+    period_noun = {"quarterly": "quarter", "annual": "year", "monthly": "month"}[kind]
     return (
-        f"PASS 1: MONTHLY TRIAGE FOR CYCLE {cycle}\n\n"
+        f"PASS 1: {cadence_heading} TRIAGE FOR CYCLE {cycle}\n\n"
         f"Review the lightweight metadata for all {len(logs)} field logs recorded during {cycle}. "
         f"Identify the SINGLE sharpest species-level philosophical contradiction demonstrated across "
-        f"this month's record (for example: expanding technical capability paired with shrinking institutional "
+        f"this {period_noun}'s record (for example: expanding technical capability paired with shrinking institutional "
         f"time horizons, or planetary interdependence paired with fractured sovereignty).\n\n"
         f"Do NOT repeat the core philosophical thesis of any previous Directorate Briefing listed below.\n\n"
         f"PREVIOUS DIRECTORATE BRIEFINGS:\n"
@@ -543,12 +588,14 @@ def build_pass2_prompt(
         for log in selected_logs
     ]
 
+    kind = cycle_kind(cycle)
+    period_noun = {"quarterly": "quarter", "annual": "year", "monthly": "month"}[kind]
     return (
         f"PASS 2: DEEP SYNTHESIS FOR DIRECTORATE BRIEFING {briefing_id} (Cycle {cycle})\n\n"
         f"You are Observer Unit 11-Gamma transmitting directly to the Homeworld Directorate.\n"
         f"Selected dossier title from triage: {pass1_title}\n"
         f"Selected philosophical contradiction (thesis): {pass1_thesis}\n\n"
-        f"COMPUTED MONTHLY TELEMETRY METRICS ({cycle}):\n"
+        f"COMPUTED CYCLE TELEMETRY METRICS ({cycle}):\n"
         f"{json.dumps(metrics, ensure_ascii=False, indent=2)}\n\n"
         f"FULL TEXT OF CITED FIELD LOGS ({len(selected_payload)} LOGS):\n"
         f"{json.dumps(selected_payload, ensure_ascii=False, indent=2)}\n\n"
@@ -556,7 +603,7 @@ def build_pass2_prompt(
         f"(no em-dashes, no en-dashes, no emojis, no markdown headings inside the values, separate paragraphs with blank lines):\n\n"
         f"1. speciesAssessment (I. Species Assessment):\n"
         f"   Direct address to the Homeworld Directorate (3 to 4 substantive paragraphs) dissecting "
-        f"   this month's philosophical contradiction from first principles, explicitly grounding the "
+        f"   this {period_noun}'s philosophical contradiction from first principles, explicitly grounding the "
         f"   argument in the cited field logs above (referencing their coordinate IDs naturally). "
         f"   Tone: clinical, patient, curious; never cynical, preachy, or human-sentimental.\n\n"
         f"2. strategicImplication (II. Strategic Implication):\n"
@@ -624,8 +671,9 @@ def synthesise_cycle(
     dry_run: bool,
     force: bool,
 ) -> dict[str, Any] | None:
-    """Synthesise one monthly (YYYY-MM) or annual historical retrospective (YYYY) briefing."""
-    is_annual = len(target_cycle) == 4
+    """Synthesise one monthly (YYYY-MM), quarterly (YYYY-Qn), or annual (YYYY) retrospective briefing."""
+    kind = cycle_kind(target_cycle)
+    is_retrospective = kind in ("quarterly", "annual")
     cycle_label = f"Cycle {target_cycle}"
     print(f"[INFO] Target Directorate cycle: {cycle_label} (dry_run={dry_run})", flush=True)
 
@@ -660,7 +708,7 @@ def synthesise_cycle(
         top_topics_str = ", ".join(f"{t['topic']} ({t['count']})" for t in metrics["topTopics"][:4])
         print(f"[INFO] Top recurring categories: {top_topics_str}", flush=True)
 
-    briefing_id = next_briefing_id(existing_briefings, retrospective=is_annual)
+    briefing_id = next_briefing_id(existing_briefings, retrospective=is_retrospective)
     log_by_id = {str(log["id"]): log for log in logs}
     valid_ids = [str(log["id"]) for log in logs]
 
@@ -696,7 +744,7 @@ def synthesise_cycle(
     )
     print(f"[INFO] Pass 2 succeeded using model: {pass2_model}", flush=True)
 
-    filed_date = f"{target_cycle}-12-31" if is_annual else utc_now.strftime("%Y-%m-%d")
+    filed_date = cycle_filed_date(target_cycle, utc_now)
     briefing_record: dict[str, Any] = {
         "briefingId": briefing_id,
         "title": final_title,
@@ -729,18 +777,18 @@ def synthesise_cycle(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Synthesise Directive 88-Alpha Directorate Briefings (monthly or historical Epoch retrospectives)."
+        description="Synthesise Directive 88-Alpha Directorate Briefings (monthly live or quarterly/annual historical retrospectives)."
     )
     parser.add_argument(
         "--cycle",
         type=str,
         default="",
-        help="Target cycle in YYYY-MM (monthly) or YYYY (annual historical retrospective) format.",
+        help="Target cycle in YYYY-MM (monthly), YYYY-Q[1-4] (quarterly historical), or YYYY (annual historical) format.",
     )
     parser.add_argument(
         "--backfill-historical",
         action="store_true",
-        help="Synthesise retrospective Epoch dossiers for historical archive years 2020 through 2025.",
+        help="Synthesise quarterly historical retrospective dossiers (YYYY-Q1 to YYYY-Q4 for 2020-2025, skipping years already covered).",
     )
     parser.add_argument(
         "--dry-run",
@@ -760,10 +808,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.backfill_historical:
         target_cycles = list(HISTORICAL_BACKFILL_CYCLES)
     else:
-        target_cycle = args.cycle.strip() if args.cycle else previous_utc_month(utc_now)
+        target_cycle = args.cycle.strip().upper() if args.cycle else previous_utc_month(utc_now)
         if not CYCLE_PATTERN.match(target_cycle):
             print(
-                f"[ERROR] Invalid --cycle value '{target_cycle}'. Expected YYYY-MM or YYYY (e.g. 2026-11 or 2020).",
+                f"[ERROR] Invalid --cycle value '{target_cycle}'. Expected YYYY-MM, YYYY-Q[1-4], or YYYY (e.g. 2026-11, 2022-Q1, or 2020).",
                 file=sys.stderr,
             )
             return 2
@@ -774,6 +822,19 @@ def main(argv: list[str] | None = None) -> int:
     failed_cycles: list[str] = []
 
     for cycle in target_cycles:
+        if args.backfill_historical and not args.force and cycle_kind(cycle) == "quarterly":
+            parent_year_label = f"Cycle {cycle[:4]}"
+            annual_parent = next(
+                (b for b in existing_briefings if str(b.get("cycle", "")) == parent_year_label),
+                None,
+            )
+            if annual_parent:
+                print(
+                    f"[INFO] Skipping Cycle {cycle}: year already covered by annual dossier "
+                    f"{annual_parent.get('briefingId')} ({parent_year_label}).",
+                    flush=True,
+                )
+                continue
         try:
             record = synthesise_cycle(
                 cycle,

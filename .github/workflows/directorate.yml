@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       cycle:
-        description: "Optional target cycle (YYYY-MM or YYYY). Leave blank for previous UTC month."
+        description: "Optional target cycle (YYYY-MM monthly, YYYY-Q[1-4] quarterly, or YYYY annual). Leave blank for previous UTC month."
         required: false
         default: ""
         type: string
       backfill_historical:
-        description: "Synthesise retrospective Epoch dossiers for historical archive years 2020-2025"
+        description: "Synthesise quarterly historical retrospective dossiers (YYYY-Q1 to YYYY-Q4 for 2020-2025, skipping covered years)"
         required: false
         default: false
         type: boolean

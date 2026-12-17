@@ -4775,7 +4775,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         <span>Recipient: <strong>Homeworld Directorate</strong></span>
         <span>Filed Dossiers: <strong id="dir-count">{{TOTAL_BRIEFINGS}}</strong></span>
         <span>Latest Drift Index: <strong id="dir-latest-drift">{{LATEST_DRIFT}}</strong></span>
-        <span>Cadence: <strong>Monthly (1st · 04:23 UTC)</strong></span>
+        <span>Cadence: <strong>Monthly Live · Quarterly Archive</strong></span>
         <span>Sync: <strong>{{LAST_SYNC}}</strong></span>
       </div>
     </header>
@@ -5119,14 +5119,27 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 """
 
 
-def _directorate_sort_key(briefing: dict[str, Any]) -> tuple[str, str, int]:
-    """Sort Directorate briefings newest-first by cycle/date, then numeric briefingId."""
-    cycle = str(briefing.get("cycle", ""))
-    date_str = str(briefing.get("date", ""))
-    bid = str(briefing.get("briefingId", ""))
-    m = re.search(r"(\d+)$", bid)
-    seq = int(m.group(1)) if m else 0
-    return (cycle, date_str, seq)
+def _directorate_sort_key(briefing: dict[str, Any]) -> tuple[int, int, int, str, int]:
+    """Sort Directorate briefings newest-first chronologically across monthly, quarterly, and annual cycles."""
+    cycle = str(briefing.get("cycle", "")).strip()
+    date_str = str(briefing.get("date", "")).strip()
+    bid = str(briefing.get("briefingId", "")).strip()
+    m_seq = re.search(r"(\d+)$", bid)
+    seq = int(m_seq.group(1)) if m_seq else 0
+
+    m_monthly = re.search(r"(\d{4})-(\d{2})$", cycle)
+    if m_monthly:
+        return (int(m_monthly.group(1)), int(m_monthly.group(2)), 3, date_str, seq)
+
+    m_quarterly = re.search(r"(\d{4})-Q([1-4])$", cycle, flags=re.IGNORECASE)
+    if m_quarterly:
+        return (int(m_quarterly.group(1)), int(m_quarterly.group(2)) * 3, 2, date_str, seq)
+
+    m_annual = re.search(r"(\d{4})$", cycle)
+    if m_annual:
+        return (int(m_annual.group(1)), 12, 1, date_str, seq)
+
+    return (0, 0, 0, date_str, seq)
 
 
 def load_all_directorate_briefings(directorate_dir: Path) -> list[dict[str, Any]]:
