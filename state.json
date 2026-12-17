@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-14T08:29:57Z",
-      "summary": "State media and international wire services including BBC World, Deutsche Welle, and The New York Times report that a strong earthquake has struck northwestern China's Gansu Province, killing at least 61 people while...",
-      "full_text": "Headline: China Declares Emergency Rescue After Earthquake Hits Gansu Province\n\nState media and international wire services including BBC World, Deutsche Welle, and The New York Times report that a strong earthquake has struck northwestern China's Gansu Province, killing at least 61 people while hundreds of emergency workers struggle to reach survivors trapped in freezing weather. Local authorities confirmed that thousands of residential structures collapsed across the remote terrain, prompting central leadership to mobilise immediate deployment of heavy equipment and heating supplies to combat sub-zero temperatures.\n\n[Inference] Beijing directs immediate financial and material reserves toward the disaster zone to maintain social stability and mitigate public discontent over rural infrastructure vulnerability. This rapid allocation leverages centralised administrative control to bypass regional bureaucratic delays, ensuring vital recovery funds and relief logistics are deployed before winter conditions escalate unrest.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/c6p9d30727jro\n- Deutsche Welle (DW): https://www.dw.com/en/deadly-earthquake-jolts-northwest-china/a-80214901\n- New York Times World: https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html"
-    },
-    {
       "timestamp": "2026-12-14T12:00:20Z",
       "summary": "Reporting by BBC World, Deutsche Welle, and ABC News Australia confirms that the British government has publicly blamed Russia for a cyber attack on the national energy sector that occurred during the summer months.",
       "full_text": "Headline: British Government Accuses Russia of Cyber Attacks on Energy Sector\n\nReporting by BBC World, Deutsche Welle, and ABC News Australia confirms that the British government has publicly blamed Russia for a cyber attack on the national energy sector that occurred during the summer months. London announced targeted sanctions against the responsible FSB spy unit, linking the digital sabotage to an escalating pattern of hybrid warfare across Europe.\n\n[Inference] Moscow relies on persistent hybrid operations to test Western critical infrastructure resilience without triggering conventional military retaliation under NATO deterrence thresholds. By intentionally targeting grid management nodes, Russian intelligence seeks to impose long-term maintenance costs on European economies while maintaining plausible deniability through asymmetric digital warfare.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cmwy0zje01glo\n- Deutsche Welle: https://www.dw.com/en/uk-blames-russia-for-energy-sector-cyberattack-sanctions-spy-unit/a-80215510\n- ABC News Australia: https://www.abc.net.au/news/2026-12-14/uk-accuses-russia-of-energy-cyber-attack/107499214"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-17T16:51:12Z",
       "summary": "The United States House of Representatives voted four hundred and fifteen to five on Thursday to override a presidential veto of the Jeffrey Epstein Transparency Act, according to reports from Deutsche Welle, the Fina...",
       "full_text": "Headline: United States House Overrides Presidential Veto of Jeffrey Epstein Transparency Bill\n\nThe United States House of Representatives voted four hundred and fifteen to five on Thursday to override a presidential veto of the Jeffrey Epstein Transparency Act, according to reports from Deutsche Welle, the Financial Times, and Straits Times. Lawmakers achieved the required two-thirds threshold to enact the legislation, despite the executive branch vowing to block the release of further files regarding the deceased sex offender.\n\n[Inference] Lawmakers utilised their constitutional override power to bypass executive resistance, capitalising on deep bipartisan consensus and intense public pressure to force transparency regarding historical institutional misconduct. This legislative defeat reflects a rare breakdown in party discipline where congressional leaders protected institutional oversight against executive overreach.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/us-house-overrides-trump-veto-of-epstein-bill/a-80257955\n- Financial Times World: https://www.ft.com/content/32254b5b-fd87-4578-a5ed-f9bc2f54007a?syn-25a6b1a6=1\n- Straits Times World: https://www.straitstimes.com/world/united-states/us-house-votes-to-overturn-trumps-epstein-veto-in-extraordinary-act-of-defiance"
+    },
+    {
+      "timestamp": "2026-12-17T18:52:41Z",
+      "summary": "British Prime Minister Andy Burnham announced in London on 17 December 2026 a ten-year governance plan to abolish the unelected House of Lords before 2030 and replace it with an elected senate of the nations and regio...",
+      "full_text": "Headline: United Kingdom Prime Minister Proposes Replacing House of Lords With Elected Senate\n\nBritish Prime Minister Andy Burnham announced in London on 17 December 2026 a ten-year governance plan to abolish the unelected House of Lords before 2030 and replace it with an elected senate of the nations and regions, according to the Financial Times, The New York Times, The Washington Post, and PBS NewsHour. The proposal would eliminate the chamber of roughly 800 lifetime appointees that has operated for more than 700 years. Peers criticised the measure immediately, while King Charles publicly signalled concerns over the proposed constitutional restructuring.\n\n[Inference] With constrained government borrowing capacity limiting large-scale fiscal spending, Burnham's administration is using constitutional and regional representation reform as a low-cost lever to consolidate Labour Party and regional voter support ahead of the 2030 legislative cycle. Replacing lifetime appointees with an elected regional chamber also aims to remove upper-house legislative vetoes over domestic bills while binding devolved nations more closely to Westminster.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1\n- The New York Times: https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/17/uks-burnham-seeks-replace-700-year-old-house-lords-with-elected-senate/\n- PBS NewsHour: https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"
     }
   ],
   "recent_urls": [
-    "https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533",
-    "https://www.thehindu.com/news/national/it-is-a-done-deal-goyal-on-conclusion-of-india-canada-trade-pact/article71809864.ece",
-    "https://www.thehindu.com/news/international/ulrich-siegmund-a-dent-in-the-firewall/article71808740.ece",
-    "https://www.politico.eu/podcast/berlin-playbook-podcast/die-afd-regiert-und-die-ara-schwesig-beginnt-mit-rasmus-buchsteiner/",
     "http://www.africanews.com/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right/",
     "https://www.euronews.com/video/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right",
     "https://www.sciencedaily.com/releases/2026/12/261212012807.htm",
@@ -303,7 +299,11 @@
     "https://www.washingtonpost.com/world/2026/12/17/sara-duterte-convicted-philippines-impeachment-trial/",
     "https://www.dw.com/en/us-house-overrides-trump-veto-of-epstein-bill/a-80257955",
     "https://www.ft.com/content/32254b5b-fd87-4578-a5ed-f9bc2f54007a?syn-25a6b1a6=1",
-    "https://www.straitstimes.com/world/united-states/us-house-votes-to-overturn-trumps-epstein-veto-in-extraordinary-act-of-defiance"
+    "https://www.straitstimes.com/world/united-states/us-house-votes-to-overturn-trumps-epstein-veto-in-extraordinary-act-of-defiance",
+    "https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1",
+    "https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html",
+    "https://www.washingtonpost.com/world/2026/12/17/uks-burnham-seeks-replace-700-year-old-house-lords-with-elected-senate/",
+    "https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
