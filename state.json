@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-14T12:00:20Z",
-      "summary": "Reporting by BBC World, Deutsche Welle, and ABC News Australia confirms that the British government has publicly blamed Russia for a cyber attack on the national energy sector that occurred during the summer months.",
-      "full_text": "Headline: British Government Accuses Russia of Cyber Attacks on Energy Sector\n\nReporting by BBC World, Deutsche Welle, and ABC News Australia confirms that the British government has publicly blamed Russia for a cyber attack on the national energy sector that occurred during the summer months. London announced targeted sanctions against the responsible FSB spy unit, linking the digital sabotage to an escalating pattern of hybrid warfare across Europe.\n\n[Inference] Moscow relies on persistent hybrid operations to test Western critical infrastructure resilience without triggering conventional military retaliation under NATO deterrence thresholds. By intentionally targeting grid management nodes, Russian intelligence seeks to impose long-term maintenance costs on European economies while maintaining plausible deniability through asymmetric digital warfare.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cmwy0zje01glo\n- Deutsche Welle: https://www.dw.com/en/uk-blames-russia-for-energy-sector-cyberattack-sanctions-spy-unit/a-80215510\n- ABC News Australia: https://www.abc.net.au/news/2026-12-14/uk-accuses-russia-of-energy-cyber-attack/107499214"
-    },
-    {
       "timestamp": "2026-12-14T13:59:48Z",
       "summary": "Rio Tinto has announced a US$4 billion capital allocation directed towards global copper development projects, as reported by CNBC World Markets, to meet surging industrial demand driven by data centre infrastructure.",
       "full_text": "Headline: Rio Tinto Commits US$4 Billion to Copper Projects Amid AI Expansion\n\nRio Tinto has announced a US$4 billion capital allocation directed towards global copper development projects, as reported by CNBC World Markets, to meet surging industrial demand driven by data centre infrastructure. Company executives noted that despite recent market corrections in artificial intelligence equities, underlying physical requirements for electrification and grid expansion remain robust.\n\n[Inference] Mining conglomerates are front-loading heavy capital expenditure to capture high-margin supply contracts before grade degradation across aging mineral deposits constricts output. This allocation reflects corporate strategy to hedge against commodity deficit risks created by rapid data centre buildouts and power grid modernisation programs.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/14/rio-tinto-copper-investment-ai-data-centers-simon-trott.html"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-17T18:52:41Z",
       "summary": "British Prime Minister Andy Burnham announced in London on 17 December 2026 a ten-year governance plan to abolish the unelected House of Lords before 2030 and replace it with an elected senate of the nations and regio...",
       "full_text": "Headline: United Kingdom Prime Minister Proposes Replacing House of Lords With Elected Senate\n\nBritish Prime Minister Andy Burnham announced in London on 17 December 2026 a ten-year governance plan to abolish the unelected House of Lords before 2030 and replace it with an elected senate of the nations and regions, according to the Financial Times, The New York Times, The Washington Post, and PBS NewsHour. The proposal would eliminate the chamber of roughly 800 lifetime appointees that has operated for more than 700 years. Peers criticised the measure immediately, while King Charles publicly signalled concerns over the proposed constitutional restructuring.\n\n[Inference] With constrained government borrowing capacity limiting large-scale fiscal spending, Burnham's administration is using constitutional and regional representation reform as a low-cost lever to consolidate Labour Party and regional voter support ahead of the 2030 legislative cycle. Replacing lifetime appointees with an elected regional chamber also aims to remove upper-house legislative vetoes over domestic bills while binding devolved nations more closely to Westminster.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1\n- The New York Times: https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/17/uks-burnham-seeks-replace-700-year-old-house-lords-with-elected-senate/\n- PBS NewsHour: https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"
+    },
+    {
+      "timestamp": "2026-12-17T20:47:34Z",
+      "summary": "Official demographic data published by outlets including the Associated Press, Deutsche Welle, and Channel News Asia reveal that the United States recorded a net migration loss for the first time in 72 years.",
+      "full_text": "Headline: United States Census Bureau Reports First Net Migration Loss in Decades\n\nOfficial demographic data published by outlets including the Associated Press, Deutsche Welle, and Channel News Asia reveal that the United States recorded a net migration loss for the first time in 72 years. The statistics indicate that more individuals departed the nation than entered it over the monitoring period. This demographic shift follows a concerted federal policy tightening of borders, increased deportations, and heightened visa restrictions.\n\n[Inference] The contraction in foreign arrivals reflects an aggressive executive strategy to curb population growth through strict immigration enforcement and deterrence policies. Sustained net population outflows threaten to accelerate domestic labour shortages and pressure long-term entitlement funding across state and federal tax bases.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/us-records-first-net-migration-loss-in-more-70-years-census-bureau-says-6724046\n- Deutsche Welle (DW): https://www.dw.com/en/us-sees-more-departures-than-arrivals-amid-immigration-crackdown/a-80260027"
     }
   ],
   "recent_urls": [
-    "http://www.africanews.com/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right/",
-    "https://www.euronews.com/video/2026/12/12/mass-protests-in-rome-and-berlin-over-italys-government-and-germanys-far-right",
     "https://www.sciencedaily.com/releases/2026/12/261212012807.htm",
     "https://www.sciencedaily.com/releases/2026/12/261212012815.htm",
     "https://www.aljazeera.com/news/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi-amid-global-tensions",
@@ -303,7 +301,9 @@
     "https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1",
     "https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html",
     "https://www.washingtonpost.com/world/2026/12/17/uks-burnham-seeks-replace-700-year-old-house-lords-with-elected-senate/",
-    "https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"
+    "https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030",
+    "https://www.channelnewsasia.com/world/us-records-first-net-migration-loss-in-more-70-years-census-bureau-says-6724046",
+    "https://www.dw.com/en/us-sees-more-departures-than-arrivals-amid-immigration-crackdown/a-80260027"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
