@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-13T23:14:15Z",
-      "summary": "Global debt financing deals backed by artificial intelligence microchips have surpassed US$200 billion, according to the Financial Times.",
-      "full_text": "Headline: Chip-Backed Artificial Intelligence Debt Deals Surpass US$200 Billion Worldwide\n\nGlobal debt financing deals backed by artificial intelligence microchips have surpassed US$200 billion, according to the Financial Times. The publication reports that this emerging asset class, which finances the compute infrastructure underlying Agentic Delegate systems, is projected to outpace conventional data centre debt over the coming years. While the structure unlocks rapid liquidity for technology firms, the Financial Times warns that creditors extending loans against physical silicon face direct exposure to hardware depreciation.\n\n[Inference] Technology operators are pledging semiconductor inventory as loan collateral to preserve equity ownership and bypass higher corporate bond yields while funding massive capital expenditure cycles. By accepting fast-depreciating processors as security, private credit funds and institutional lenders capture elevated interest spreads, shifting hardware obsolescence risk from compute developers onto global credit markets.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1"
-    },
-    {
       "timestamp": "2026-12-14T01:49:44Z",
       "summary": "The United Kingdom's top military chief warned that Russia is highly likely to intensify its war in Ukraine in 2027, according to Sky News, the Financial Times, and The Straits Times.",
       "full_text": "Headline: UK Military Chief Warns Russia Will Intensify Ukraine War in 2027\n\nThe United Kingdom's top military chief warned that Russia is highly likely to intensify its war in Ukraine in 2027, according to Sky News, the Financial Times, and The Straits Times. The commander's assessment states that Moscow will probably launch increasingly aggressive cyber hacks, sabotage, and other hybrid warfare attacks against Britain and fellow NATO allies across Europe next year. The public briefing indicates that British defence planners expect sustained Kinetic pressure on Ukrainian territory to be paired with heightened covert disruption inside allied states.\n\n[Inference] Publicising this intelligence assessment gives British defence leaders leverage to secure parliamentary backing for higher military procurement budgets and grid protections while Washington pressures European allies to shoulder greater security costs. For Moscow, pairing battlefield offensives with low-cost cyber intrusions and sabotage against European energy networks and munitions supply chains raises fiscal and political costs for NATO capitals without triggering direct military retaliation.\n\nVerified Signals:\n- Sky News: https://news.sky.com/story/uk-says-highly-likely-russia-will-intensify-war-in-ukraine-and-ramp-up-attacks-on-europe-13623561\n- Financial Times: https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1\n- The Straits Times: https://www.straitstimes.com/world/europe/russia-to-intensify-ukraine-attacks-and-hybrid-warfare-in-2027-uk-military-chief-to-warn"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-17T08:57:54Z",
       "summary": "Britain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange,...",
       "full_text": "Headline: United Kingdom Secures Multi-Billion Stock Exchange Listings From Central Asia\n\nBritain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange, according to reporting by Sky News. The pact was negotiated to deepen capital market integration between London and resource-rich Central Asian economies seeking alternative Western financing venues. \n\n[Inference] London policymakers are aggressively leveraging domestic capital markets to secure sovereign financial flows and shore up post-Brexit financial services revenue against mounting European competition. Central Asian state entities are using foreign stock listings to reduce reliance on regional lenders, diversify export debt instruments, and attract institutional capital pools.\n\nVerified Signals:\n- Sky News World: https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606"
+    },
+    {
+      "timestamp": "2026-12-17T10:50:50Z",
+      "summary": "As reported by Channel News Asia, Financial Times, and CNBC, the United States government has formally capped artificial intelligence semiconductor exports to China at the level of Nvidia Corporation's H200 processor.",
+      "full_text": "Headline: United States Limits Advanced Artificial Intelligence Chip Sales To Nvidia H200 Level\n\nAs reported by Channel News Asia, Financial Times, and CNBC, the United States government has formally capped artificial intelligence semiconductor exports to China at the level of Nvidia Corporation's H200 processor. Treasury Secretary Scott Bessent stated that Beijing cannot access American technological crown jewels, formalising strict export controls to protect domestic computing supremacy.\n\n[Inference] Washington aims to preserve its technological advantage by weaponising supply chain bottlenecks and export licensing controls against Beijing. This policy leverages advanced chip architecture choke points to constrain the computational scaling required for foreign military modernisation and large language model training.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/us-caps-ai-chip-sales-china-nvidias-h200-level-says-treasury-secretary-6722821\n- Financial Times World: https://www.ft.com/content/3c0ab26b-4e82-4f1a-ac42-af2f9279d9ea?syn-25a6b1a6=1\n- CNBC World Markets: https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html"
     }
   ],
   "recent_urls": [
-    "https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334",
-    "https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/",
-    "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king",
     "https://www.thehindu.com/news/national/pm-modi-canada-toronto-rally-speech-indian-diaspora-carney-india-ties/article71806775.ece",
     "https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece",
     "https://www.dw.com/en/india-canada-seek-to-rebuild-ties-after-2023-killing-diplomatic-spat/a-80208203",
@@ -303,7 +300,10 @@
     "https://news.sky.com/story/no-agreement-on-next-un-leader-as-guterres-prepares-to-step-down-13624607",
     "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496",
     "https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html",
-    "https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606"
+    "https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606",
+    "https://www.channelnewsasia.com/world/us-caps-ai-chip-sales-china-nvidias-h200-level-says-treasury-secretary-6722821",
+    "https://www.ft.com/content/3c0ab26b-4e82-4f1a-ac42-af2f9279d9ea?syn-25a6b1a6=1",
+    "https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
