@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-13T21:08:23Z",
-      "summary": "Israel's newly installed administration under Prime Minister Gadi Eisenkot and Foreign Minister Lapid has initiated a diplomatic reset with European nations after years of tension over the Gaza war, according to Euron...",
-      "full_text": "Headline: New Israeli Government Announces Diplomatic Reset With European Allies\n\nIsrael's newly installed administration under Prime Minister Gadi Eisenkot and Foreign Minister Lapid has initiated a diplomatic reset with European nations after years of tension over the Gaza war, according to Euronews, Politico Europe, and Deutsche Welle. Euronews reports that Israel will return its ambassador to Madrid and reopen its embassy in Dublin, reversing prior diplomatic ruptures. European Commission President Ursula von der Leyen stated that Europe is ready to reset ties with the new cabinet, citing Eisenkot's policy plans as a step towards regional stability.\n\n[Inference] Restoring embassy operations in Madrid and Dublin enables the incoming coalition to forestall European Union tariff reviews, arms-export embargoes, and trade sanctions tied to the EU-Israel Association Agreement. For European Union member states, re-engaging Eisenkot's cabinet protects bilateral defence procurement and research funding programmes while using preferential market access to restrain West Bank settlement expansion.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/13/israel-to-return-ambassador-to-spain-as-eisenkot-government-seeks-to-mend-ties\n- Politico Europe: https://www.politico.eu/article/von-der-leyen-europe-ready-to-reset-with-israels-new-government/\n- Deutsche Welle (DW): https://www.dw.com/en/foreign-minister-lapid-says-israel-will-reset-international-relations/a-80213988"
-    },
-    {
       "timestamp": "2026-12-13T23:14:15Z",
       "summary": "Global debt financing deals backed by artificial intelligence microchips have surpassed US$200 billion, according to the Financial Times.",
       "full_text": "Headline: Chip-Backed Artificial Intelligence Debt Deals Surpass US$200 Billion Worldwide\n\nGlobal debt financing deals backed by artificial intelligence microchips have surpassed US$200 billion, according to the Financial Times. The publication reports that this emerging asset class, which finances the compute infrastructure underlying Agentic Delegate systems, is projected to outpace conventional data centre debt over the coming years. While the structure unlocks rapid liquidity for technology firms, the Financial Times warns that creditors extending loans against physical silicon face direct exposure to hardware depreciation.\n\n[Inference] Technology operators are pledging semiconductor inventory as loan collateral to preserve equity ownership and bypass higher corporate bond yields while funding massive capital expenditure cycles. By accepting fast-depreciating processors as security, private credit funds and institutional lenders capture elevated interest spreads, shifting hardware obsolescence risk from compute developers onto global credit markets.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1"
@@ -181,10 +176,14 @@
       "timestamp": "2026-12-17T07:04:47Z",
       "summary": "The New York Times reports that authorities in Iran have ordered the closure of schools, factories, and businesses nationwide due to acute natural gas and energy shortfalls during the winter heating season.",
       "full_text": "Headline: Iran Shuts Down Schools And Factories Amid Severe Winter Energy Crisis\n\nThe New York Times reports that authorities in Iran have ordered the closure of schools, factories, and businesses nationwide due to acute natural gas and energy shortfalls during the winter heating season. Decades of economic sanctions, infrastructure underinvestment, and policy missteps have crippled the domestic natural gas grid, leaving a major hydrocarbon-producing nation unable to fuel its own civilian economy.\n\n[Inference] Chronic undercapitalisation of upstream gas extraction fields and frozen export revenues constrain foreign currency earnings required to modernise domestic distribution networks. This structural supply failure directly undermines regime stability by converting cold weather into systemic industrial paralysis and acute public unrest.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html"
+    },
+    {
+      "timestamp": "2026-12-17T08:57:54Z",
+      "summary": "Britain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange,...",
+      "full_text": "Headline: United Kingdom Secures Multi-Billion Stock Exchange Listings From Central Asia\n\nBritain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange, according to reporting by Sky News. The pact was negotiated to deepen capital market integration between London and resource-rich Central Asian economies seeking alternative Western financing venues. \n\n[Inference] London policymakers are aggressively leveraging domestic capital markets to secure sovereign financial flows and shore up post-Brexit financial services revenue against mounting European competition. Central Asian state entities are using foreign stock listings to reduce reliance on regional lenders, diversify export debt instruments, and attract institutional capital pools.\n\nVerified Signals:\n- Sky News World: https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606"
     }
   ],
   "recent_urls": [
-    "https://www.euronews.com/2026/12/12/puigdemont-returns-to-barcelona-a-free-man-as-catalan-independence-movement-loses-momentum",
     "https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334",
     "https://www.politico.eu/article/belgium-prime-minister-bart-de-wever-government-resignation-budget/",
     "https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king",
@@ -303,7 +302,8 @@
     "https://www.euronews.com/2026/12/17/un-security-council-fails-to-agree-on-successor-to-antonio-guterres-after-11th-straw-poll-",
     "https://news.sky.com/story/no-agreement-on-next-un-leader-as-guterres-prepares-to-step-down-13624607",
     "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496",
-    "https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html"
+    "https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html",
+    "https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
