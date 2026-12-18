@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-14T15:59:32Z",
-      "summary": "Somali Airlines has officially resumed passenger flights with an inaugural route from Mogadishu to Nairobi, marking its return to commercial skies thirty-five years after operations were suspended due to civil war, ac...",
-      "full_text": "Headline: Somalia Resumes National Airline Operations After Three Decades\n\nSomali Airlines has officially resumed passenger flights with an inaugural route from Mogadishu to Nairobi, marking its return to commercial skies thirty-five years after operations were suspended due to civil war, according to reports by The Guardian. The relaunch ceremony at Mogadishu international airport underscores an incremental return of civil aviation infrastructure and administrative normality within the Horn of Africa region.\n\n[Inference] The revival of state carrier operations serves as a vital economic lever for local integration, driven by the imperative to capture regional passenger revenue and reduce reliance on foreign carriers. Re-establishing sovereign air connectivity allows federal authorities to project administrative legitimacy while securing valuable landing rights and transit fees in East African transport corridors.\n\nVerified Signals:\n- The Guardian World: https://www.theguardian.com/world/2026/dec/14/somalia-national-airline-takes-off-again-ceremony-mogadishu"
-    },
-    {
       "timestamp": "2026-12-14T17:45:07Z",
       "summary": "As reported by Euronews, The New York Times, and Reuters, more than fifty coal miners remain trapped underground following a major industrial explosion in an Indian mine, with lethal carbon monoxide concentrations sev...",
       "full_text": "Headline: Dozens of Miners Trapped Following Deadly Explosion in India\n\nAs reported by Euronews, The New York Times, and Reuters, more than fifty coal miners remain trapped underground following a major industrial explosion in an Indian mine, with lethal carbon monoxide concentrations severely impeding rescue operations. Local state officials and emergency responders are currently racing against time to reach the missing workers in freezing conditions, though toxic gas build-ups inside the shaft continue to delay extraction efforts.\n\n[Inference] Industrial safety regulators and state mine operators face intense scrutiny over compliance enforcement as rising domestic energy demands pressure facilities to accelerate extraction rates without adequate ventilation upgrades. This accident threatens to disrupt local coal supply chains and trigger stricter federal oversight inspections across energy-intensive industrial sectors throughout the region.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/14/rescuers-race-to-reach-more-than-50-workers-feared-trapped-after-india-mine-blast\n- The New York Times: https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html"
@@ -181,10 +176,14 @@
       "timestamp": "2026-12-17T22:42:00Z",
       "summary": "According to The Guardian and The New York Times, Egypt, United States President Donald Trump's Board of Peace, and a Washington-backed Palestinian administration signed an agreement on 17 December 2026 for Egypt to t...",
       "full_text": "Headline: Egypt Signs Deal to Train New Civilian Gaza Police Force\n\nAccording to The Guardian and The New York Times, Egypt, United States President Donald Trump's Board of Peace, and a Washington-backed Palestinian administration signed an agreement on 17 December 2026 for Egypt to train a new civilian police force in Gaza. The security arrangement is designed to replace Hamas governance in the enclave following recent political changes in Israel. Officials from the Board of Peace indicated optimism about implementing their administrative plans for Gaza in coordination with newly installed Israeli Prime Minister Gadi Eisenkot, who ousted Benjamin Netanyahu from office.\n\n[Inference] Cairo is committing police training capacity to curb militant cross-border movement near Sinai and unlock international reconstruction funds conditioned on non-Hamas administration. Washington and Egyptian planners are capitalising on Israel's coalition transition under Prime Minister Eisenkot to install a vetted domestic policing apparatus before armed factions consolidate authority.\n\nVerified Signals:\n- The Guardian: https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump\n- The New York Times: https://www.nytimes.com/2026/12/17/world/middleeast/gaza-police-board-of-peace-israel.html"
+    },
+    {
+      "timestamp": "2026-12-18T01:03:46Z",
+      "summary": "China's leading military aircraft manufacturer has released technical details concerning a newly developed low-cost, reusable interceptor designed specifically to neutralise unmanned aerial vehicle swarms, as reported...",
+      "full_text": "Headline: China Unveils Reusable Drone Interceptor to Counter Swarm Tactics\n\nChina's leading military aircraft manufacturer has released technical details concerning a newly developed low-cost, reusable interceptor designed specifically to neutralise unmanned aerial vehicle swarms, as reported by the South China Morning Post. The system aims to mitigate escalating defence expenditures associated with high-intensity air combat by replacing expensive surface-to-air missiles with recoverable kinetic interception units. Military planners intend to integrate these platforms into broader air defence networks to secure critical infrastructure against saturation attacks.\n\n[Inference] This deployment reflects mounting military urgency to solve the unsustainable cost asymmetry between multi-million-dollar air defence missiles and cheap mass-produced attack drones. By scaling reusable kinetic interceptors, state defence apparatuses seek to preserve surface-to-air missile stockpiles and maintain regional deterrence without exhausting national munitions budgets during protracted conflicts.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/china/military/article/3378468/china-unveils-reusable-drone-interceptor-counter-swarm-attacks-cut-air-defence-costs"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/news/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi-amid-global-tensions",
     "https://www.euronews.com/2026/12/13/trump-confident-putin-will-stop-escalating-ukraine-war",
     "https://www.thehindu.com/news/international/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi/article71810040.ece",
     "http://www.africanews.com/2026/12/12/g20-summit-trump-excludes-south-africa-from-florida-gathering/",
@@ -303,7 +302,8 @@
     "https://www.channelnewsasia.com/world/us-records-first-net-migration-loss-in-more-70-years-census-bureau-says-6724046",
     "https://www.dw.com/en/us-sees-more-departures-than-arrivals-amid-immigration-crackdown/a-80260027",
     "https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump",
-    "https://www.nytimes.com/2026/12/17/world/middleeast/gaza-police-board-of-peace-israel.html"
+    "https://www.nytimes.com/2026/12/17/world/middleeast/gaza-police-board-of-peace-israel.html",
+    "https://www.scmp.com/news/china/military/article/3378468/china-unveils-reusable-drone-interceptor-counter-swarm-attacks-cut-air-defence-costs"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
