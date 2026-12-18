@@ -16,6 +16,7 @@ Uses a two-pass Gemini pipeline to conserve tokens:
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
 import os
 import re
@@ -45,7 +46,7 @@ QUARTER_END_DATE: dict[str, str] = {
     "Q4": "12-31",
 }
 HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = tuple(
-    f"{year}-Q{quarter}" for year in range(2020, 2026) for quarter in range(1, 5)
+    f"{year}-Q{quarter}" for year in range(2020, 2027) for quarter in range(1, 5)
 )
 
 # Directorate synthesis involves multi-section Pass 2 reasoning; allow 150s per request.
@@ -218,15 +219,30 @@ def cycle_date_prefixes(cycle: str) -> tuple[str, ...]:
     return (f"{cycle}-",)
 
 
-def cycle_filed_date(cycle: str, utc_now: datetime) -> str:
-    """Return ISO filing date for a monthly, quarterly, or annual cycle."""
+def cycle_end_date(cycle: str) -> str:
+    """Return the ISO YYYY-MM-DD end date of a monthly, quarterly, or annual cycle."""
     kind = cycle_kind(cycle)
     if kind == "annual":
         return f"{cycle}-12-31"
     if kind == "quarterly":
         year, quarter = cycle.split("-", 1)
         return f"{year}-{QUARTER_END_DATE[quarter]}"
-    return utc_now.strftime("%Y-%m-%d")
+    year_int, month_int = (int(part) for part in cycle.split("-", 1))
+    last_day = calendar.monthrange(year_int, month_int)[1]
+    return f"{year_int:04d}-{month_int:02d}-{last_day:02d}"
+
+
+def cycle_filed_date(cycle: str, utc_now: datetime) -> str:
+    """Return ISO filing date for a cycle without future-dating in-progress cycles."""
+    today_iso = utc_now.strftime("%Y-%m-%d")
+    end_iso = cycle_end_date(cycle)
+    kind = cycle_kind(cycle)
+    if kind in ("annual", "quarterly"):
+        return min(end_iso, today_iso)
+    # Monthly cycle: use today for live/in-progress or immediately completed month; month-end for older months.
+    if today_iso < end_iso or cycle == previous_utc_month(utc_now):
+        return today_iso
+    return end_iso
 
 
 def previous_utc_month(utc_now: datetime) -> str:
@@ -237,6 +253,14 @@ def previous_utc_month(utc_now: datetime) -> str:
         year -= 1
         month = 12
     return f"{year:04d}-{month:02d}"
+
+
+def default_scheduled_cycle(utc_now: datetime) -> str:
+    """Return the default scheduled cycle: finalise 2026-Q4 on 2027-01-01, then monthly from 2027-01 onward."""
+    prev = previous_utc_month(utc_now)
+    if prev == "2026-12":
+        return "2026-Q4"
+    return prev
 
 
 _EXTRA_AU_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -757,9 +781,18 @@ def synthesise_cycle(
     cycle_label = f"Cycle {target_cycle}"
     print(f"[INFO] Target Directorate cycle: {cycle_label} (dry_run={dry_run})", flush=True)
 
-    if not dry_run and not force:
-        already = next((b for b in existing_briefings if str(b.get("cycle", "")) == cycle_label), None)
-        if already:
+    already = next((b for b in existing_briefings if str(b.get("cycle", "")) == cycle_label), None)
+    if already and not dry_run and not force:
+        end_iso = cycle_end_date(target_cycle)
+        today_iso = utc_now.strftime("%Y-%m-%d")
+        existing_date = str(already.get("date", ""))
+        if existing_date and existing_date < end_iso and today_iso >= end_iso:
+            print(
+                f"[INFO] Existing dossier {already.get('briefingId')} for {cycle_label} was filed mid-cycle "
+                f"({existing_date} < {end_iso}); finalising completed cycle now.",
+                flush=True,
+            )
+        else:
             print(
                 f"[INFO] Directorate briefing already exists for {cycle_label} "
                 f"({already.get('briefingId')}); skipping (use --force to generate another).",
@@ -792,8 +825,9 @@ def synthesise_cycle(
     log_by_id = {str(log["id"]): log for log in logs}
     valid_ids = [str(log["id"]) for log in logs]
 
+    prior_briefings = [b for b in existing_briefings if str(b.get("cycle", "")) != cycle_label]
     print(f"[INFO] Starting Pass 1 (Cycle Triage) for {briefing_id} ({cycle_label})...", flush=True)
-    pass1_prompt = build_pass1_prompt(target_cycle, logs, existing_briefings)
+    pass1_prompt = build_pass1_prompt(target_cycle, logs, prior_briefings)
     pass1_raw, pass1_model = _call_gemini_json(
         pass1_prompt,
         temperature=0.3,
@@ -876,7 +910,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--backfill-historical",
         action="store_true",
-        help="Synthesise quarterly historical retrospective dossiers (YYYY-Q1 to YYYY-Q4 for 2020-2025, skipping years already covered).",
+        help="Synthesise quarterly historical retrospective dossiers (YYYY-Q1 to YYYY-Q4 for 2020-2026, skipping years already covered).",
     )
     parser.add_argument(
         "--dry-run",
@@ -896,10 +930,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.backfill_historical:
         target_cycles = list(HISTORICAL_BACKFILL_CYCLES)
     else:
-        target_cycle = args.cycle.strip().upper() if args.cycle else previous_utc_month(utc_now)
+        target_cycle = args.cycle.strip().upper() if args.cycle else default_scheduled_cycle(utc_now)
         if not CYCLE_PATTERN.match(target_cycle):
             print(
-                f"[ERROR] Invalid --cycle value '{target_cycle}'. Expected YYYY-MM, YYYY-Q[1-4], or YYYY (e.g. 2026-11, 2022-Q1, or 2020).",
+                f"[ERROR] Invalid --cycle value '{target_cycle}'. Expected YYYY-MM, YYYY-Q[1-4], or YYYY (e.g. 2027-01, 2026-Q4, or 2020).",
                 file=sys.stderr,
             )
             return 2

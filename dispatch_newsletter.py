@@ -95,10 +95,26 @@ def fetch_active_subscribers(
     return subscribers
 
 
+def _load_latest_directorate_briefing() -> dict[str, Any] | None:
+    """Return the newest Directorate Briefing from site/directorate-index.json if present."""
+    idx_path = BASE_DIR / "site" / "directorate-index.json"
+    if not idx_path.is_file():
+        return None
+    try:
+        data = json.loads(idx_path.read_text(encoding="utf-8"))
+        briefings = data.get("briefings") if isinstance(data, dict) else None
+        if isinstance(briefings, list) and briefings and isinstance(briefings[0], dict):
+            return briefings[0]
+    except Exception:
+        return None
+    return None
+
+
 def render_email_bodies(
     internal_log: dict[str, Any],
     week_intercepts: list[dict[str, Any]],
     unsubscribe_url: str,
+    latest_briefing: dict[str, Any] | None = None,
 ) -> tuple[str, str, str]:
     """Build (subject, html_body, text_body) for the weekly dispatch."""
     log_id = str(internal_log.get("id", "LOG"))
@@ -107,6 +123,10 @@ def render_email_bodies(
     log_range = str(internal_log.get("date_range", ""))
     log_body = str(internal_log.get("body", "")).strip()
     log_url = f"{SITE_URL}/entry/{urllib.parse.quote(log_id)}"
+    current_year = datetime.now(timezone.utc).year
+
+    if latest_briefing is None:
+        latest_briefing = _load_latest_directorate_briefing()
 
     subject = f"Directive 88-Alpha Weekly Log [{log_id}]: {log_title}"
 
@@ -151,6 +171,33 @@ def render_email_bodies(
             "</div>"
         )
 
+    directorate_section_html = ""
+    directorate_text_lines: list[str] = []
+    if latest_briefing and latest_briefing.get("briefingId"):
+        dbid = str(latest_briefing.get("briefingId", ""))
+        dcycle = str(latest_briefing.get("cycle", dbid))
+        dtitle = str(latest_briefing.get("title", dbid))
+        dthesis = str(latest_briefing.get("thesis", ""))
+        durl = f"{SITE_URL}/directorate/{urllib.parse.quote(dbid)}"
+        directorate_section_html = (
+            '<div style="margin-top:20px;padding:14px 16px;background:#f3f7f5;border:1px solid #d5dfdc;border-left:3px solid #1f7a5c;">'
+            '<div style="font-size:11px;letter-spacing:0.08em;color:#1f7a5c;text-transform:uppercase;margin-bottom:4px;font-weight:700;">'
+            f"Latest Directorate Briefing &middot; {html.escape(dbid)} ({html.escape(dcycle)})"
+            "</div>"
+            f'<div style="font-size:15px;font-weight:700;color:#0f1916;margin-bottom:6px;">'
+            f'<a href="{durl}" style="color:#0f1916;text-decoration:none;">{html.escape(dtitle)}</a></div>'
+            f'<p style="margin:0 0 8px;font-size:13px;color:#33453f;">{html.escape(dthesis)}</p>'
+            f'<a href="{durl}" style="font-size:12px;font-weight:700;color:#135e46;text-decoration:none;">Read Full Dossier &rarr;</a>'
+            "</div>"
+        )
+        directorate_text_lines = [
+            "",
+            f"Latest Directorate Briefing [{dbid} - {dcycle}]:",
+            dtitle,
+            dthesis,
+            f"Read dossier: {durl}",
+        ]
+
     html_body = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -172,17 +219,19 @@ def render_email_bodies(
       <a href="{log_url}" style="display:inline-block;background:#1f7a5c;color:#ffffff;padding:10px 16px;text-decoration:none;font-size:13px;font-weight:600;border-radius:4px;">
         Read Log in Archive
       </a>
-      <a href="{SITE_URL}/" style="display:inline-block;margin-left:8px;background:#ffffff;color:#135e46;border:1px solid #bcd0ca;padding:9px 15px;text-decoration:none;font-size:13px;font-weight:600;border-radius:4px;">
-        Browse Full Archive
+      <a href="{SITE_URL}/directorate" style="display:inline-block;margin-left:8px;background:#ffffff;color:#135e46;border:1px solid #bcd0ca;padding:9px 15px;text-decoration:none;font-size:13px;font-weight:600;border-radius:4px;">
+        Directorate Briefings
       </a>
     </div>
     {intercepts_section_html}
+    {directorate_section_html}
     <hr style="border:none;border-top:1px solid #e3ebe8;margin:22px 0 14px;">
     <p style="margin:0 0 6px;font-size:12px;color:#4a5e58;">
       You are receiving this weekly dispatch because you subscribed at <a href="{SITE_URL}/" style="color:#135e46;">directive88.org</a>.
     </p>
     <p style="margin:0;font-size:12px;color:#4a5e58;">
-      &copy; 2026 Directive 88-Alpha &middot;
+      &copy; {current_year} Directive 88-Alpha &middot;
+      <a href="{SITE_URL}/directorate" style="color:#135e46;">Directorate</a> &middot;
       <a href="{SITE_URL}/rss" style="color:#135e46;">RSS 2.0 Feed</a> &middot;
       <a href="{html.escape(unsubscribe_url, quote=True)}" style="color:#4a5e58;">Unsubscribe with one click</a>
     </p>
@@ -201,10 +250,13 @@ def render_email_bodies(
     ]
     if intercept_text_items:
         text_parts.extend(["", "Top Verified Signals From This Cycle:", *intercept_text_items])
+    if directorate_text_lines:
+        text_parts.extend(directorate_text_lines)
     text_parts.extend(
         [
             "",
             f"Full archive: {SITE_URL}/",
+            f"Directorate Briefings: {SITE_URL}/directorate",
             f"You are receiving this weekly dispatch because you subscribed at {SITE_URL}/.",
             f"Unsubscribe: {unsubscribe_url}",
         ]

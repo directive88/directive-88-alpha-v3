@@ -542,9 +542,120 @@ def check_single_url(item: tuple[str, str, str]) -> dict[str, Any]:
         return {"file": fn, "id": eid, "url": url, "status": str(exc), "kind": "broken"}
 
 
+DIRECTORATE_DIR = BASE_DIR / "src" / "content" / "directorate"
+DIRECTORATE_TITLE_PREFIX_RE = re.compile(r"^(?:Directorate\s+)?Briefing\b|^DIR-|^Cycle\s+\d{4}|[.]$", re.IGNORECASE)
+DIRECTORATE_LORE_RE = re.compile(
+    r"\b(Primary Shells?|Synthetic Mirrors?|Digital Caves?|Kinetic Stalls?|Global Nervous System|"
+    r"Agentic Delegates?|Hardened Hives?|Isolation Mutation|bipeds?|Anomaly-19)\b",
+    re.IGNORECASE,
+)
+DIRECTORATE_US_RE = re.compile(
+    r"\b("
+    r"[a-z]+iz(?:e|es|ed|ing|ation|ations|ational)\b|"
+    r"behavior(?:al|s)?|civilization(?:s|al)?|organizational(?:ly)?|"
+    r"center(?:s|ed|ing)?|defense|defenses|offense|offenses|labor|labors|"
+    r"favor(?:s|ed|ing|able)?|color(?:s|ed|ing)?|neighbor(?:s|ing|hood)?|"
+    r"harbor(?:s|ed|ing)?|rigor|rigors|endeavor(?:s|ed|ing)?|skeptic(?:al|ism|s)?|"
+    r"artifact(?:s)?|modeling|signaling|labeled|labeling|traveled|traveling|"
+    r"canceled|canceling|fueling|fueled|electoral programs?"
+    r")\b",
+    re.IGNORECASE,
+)
+DIRECTORATE_US_ALLOW = {
+    "size", "sizes", "sized", "seize", "seized", "seizing", "prize", "prizes",
+    "citizen", "citizens", "horizon", "horizons", "seizure", "seizures",
+    "capsize", "capsized", "gaza", "brazil", "venezuela", "azerbaijan", "netanyahu", "elizabeth",
+}
+
+
+def audit_directorate_files(paths: list[Path]) -> list[dict[str, Any]]:
+    """Audit Directorate Briefing JSON dossiers for naming, readability, citations, and AU English."""
+    errors: list[dict[str, Any]] = []
+
+    def add_err(fn: str, bid: str, code: str, msg: str) -> None:
+        errors.append({"file": fn, "id": bid, "code": code, "message": msg})
+
+    for path in paths:
+        fn = path.name
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            add_err(fn, "-", "json_parse", f"Invalid JSON: {exc}")
+            continue
+        if not isinstance(data, dict):
+            add_err(fn, "-", "schema", "Top-level Directorate JSON must be an object")
+            continue
+
+        bid = str(data.get("briefingId", "")).strip()
+        cycle = str(data.get("cycle", "")).strip()
+        title = str(data.get("title", "")).strip()
+        thesis = str(data.get("thesis", "")).strip()
+        content = data.get("content") if isinstance(data.get("content"), dict) else {}
+
+        if not bid or path.name != f"{bid}.json":
+            add_err(fn, bid or "-", "filename_mismatch", f"Filename {fn} does not match briefingId {bid!r}")
+        expected_bid = f"DIR-{cycle.removeprefix('Cycle ').strip()}"
+        if cycle and bid != expected_bid:
+            add_err(fn, bid or "-", "id_cycle_mismatch", f"briefingId {bid!r} does not match expected {expected_bid!r}")
+        if not title or DIRECTORATE_TITLE_PREFIX_RE.search(title):
+            add_err(fn, bid or "-", "title_format", f"Title has redundant prefix or trailing period: {title!r}")
+        if not thesis or not thesis.endswith("."):
+            add_err(fn, bid or "-", "thesis_format", "Thesis must be a non-empty sentence ending with a period")
+
+        sec1 = str(content.get("speciesAssessment", "")).strip()
+        sec2 = str(content.get("strategicImplication", "")).strip()
+        sec3 = str(content.get("selfDiagnosticAddendum", "")).strip()
+        for sec_name, sec_val in (
+            ("speciesAssessment", sec1),
+            ("strategicImplication", sec2),
+            ("selfDiagnosticAddendum", sec3),
+        ):
+            if not sec_val:
+                add_err(fn, bid or "-", "missing_section", f"Empty mandatory section: {sec_name}")
+
+        if sec1 and not sec1.startswith("To the Homeworld Directorate: "):
+            add_err(fn, bid or "-", "opening_format", "speciesAssessment must open with 'To the Homeworld Directorate: '")
+        if sec1 and len(sec1.split("\n\n")[0].split()) < 20:
+            add_err(fn, bid or "-", "orphan_paragraph", "speciesAssessment opens with an orphaned short paragraph")
+
+        cited = data.get("citedLogs") if isinstance(data.get("citedLogs"), list) else []
+        for cid in cited:
+            if str(cid).strip() and str(cid).strip() not in sec1:
+                add_err(fn, bid or "-", "uncited_log", f"Cited log {cid} not referenced in speciesAssessment")
+
+        drift = data.get("driftIndex")
+        if isinstance(drift, (int, float)) and f"{float(drift):.2f}" not in sec3:
+            add_err(fn, bid or "-", "drift_mismatch", f"driftIndex {float(drift):.2f} not cited in selfDiagnosticAddendum")
+
+        for field_name, txt in (
+            ("title", title),
+            ("thesis", thesis),
+            ("speciesAssessment", sec1),
+            ("strategicImplication", sec2),
+            ("selfDiagnosticAddendum", sec3),
+        ):
+            if "\u2014" in txt or "\u2013" in txt:
+                add_err(fn, bid or "-", "dash_hygiene", f"Em/en-dash found in {field_name}")
+            lore_hits = DIRECTORATE_LORE_RE.findall(txt)
+            if lore_hits:
+                add_err(fn, bid or "-", "lore_jargon", f"Legacy sci-fi jargon in {field_name}: {sorted(set(lore_hits))}")
+            scrubbed = PROPER_NOUN_ALLOWLIST.sub("", txt)
+            us_hits = sorted(
+                set(
+                    m.group(0).lower()
+                    for m in DIRECTORATE_US_RE.finditer(scrubbed)
+                    if m.group(0).lower() not in DIRECTORATE_US_ALLOW
+                )
+            )
+            if us_hits:
+                add_err(fn, bid or "-", "us_spelling", f"US spelling in {field_name}: {us_hits}")
+
+    return errors
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Audit Directive 88-Alpha historical JSON archives.")
-    parser.add_argument("files", nargs="*", help="Specific JSON files to audit (defaults to all historical/*.json).")
+    parser = argparse.ArgumentParser(description="Audit Directive 88-Alpha historical JSON archives and Directorate dossiers.")
+    parser.add_argument("files", nargs="*", help="Specific JSON files to audit (defaults to all historical/*.json + directorate/*.json).")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if any audit error or broken link is found.")
     parser.add_argument("--report", action="store_true", help="Print detailed per-file summary and error breakdown.")
     parser.add_argument("--check-links", action="store_true", help="Verify live HTTP reachability of all signal URLs.")
@@ -556,6 +667,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     errors, meta = audit_files(paths)
+    dir_paths = sorted(DIRECTORATE_DIR.glob("*.json")) if (not args.files and DIRECTORATE_DIR.is_dir()) else []
+    dir_errors = audit_directorate_files(dir_paths) if dir_paths else []
+    all_errors = errors + dir_errors
+
     broken_links: list[dict[str, Any]] = []
     bot_blocked: list[dict[str, Any]] = []
 
@@ -576,8 +691,10 @@ def main(argv: list[str] | None = None) -> int:
         f"[AUDIT] Checked {len(paths)} file(s): {total_hist} historical intercepts, "
         f"{total_int} internal logs, {total_sigs} signals -> {len(errors)} error(s)"
     )
+    if dir_paths:
+        print(f"[AUDIT] Checked {len(dir_paths)} Directorate dossier(s) -> {len(dir_errors)} error(s)")
 
-    if args.report or errors:
+    if args.report or all_errors:
         for fn, st in meta["files"].items():
             print(
                 f"  - {fn}: hist={st['historical']}, int={st['internal_log']}, "
@@ -586,13 +703,13 @@ def main(argv: list[str] | None = None) -> int:
             if st["error_codes"]:
                 print(f"      breakdown: {st['error_codes']}")
 
-    if errors and not args.report:
+    if all_errors and not args.report:
         print("\nFirst 25 errors:")
-        for e in errors[:25]:
+        for e in all_errors[:25]:
             print(f"  [{e['file']}] {e['id']} ({e['code']}): {e['message']}")
-    elif errors and args.report:
+    elif all_errors and args.report:
         print("\nSample errors (up to 40):")
-        for e in errors[:40]:
+        for e in all_errors[:40]:
             print(f"  [{e['file']}] {e['id']} ({e['code']}): {e['message']}")
 
     if args.check_links:
@@ -604,7 +721,7 @@ def main(argv: list[str] | None = None) -> int:
         for b in broken_links:
             print(f"  [BROKEN] [{b['file']}] {b['id']} -> {b['status']} | {b['url']}")
 
-    if args.strict and (errors or broken_links):
+    if args.strict and (all_errors or broken_links):
         return 1
     return 0
 

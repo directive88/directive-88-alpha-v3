@@ -35,6 +35,7 @@ INDEX_PATH = SITE_DIR / "index.html"
 ARCHIVE_INDEX_PATH = SITE_DIR / "archive-index.json"
 DIRECTORATE_INDEX_PATH = SITE_DIR / "directorate-index.json"
 DIRECTORATE_PAGE_PATH = SITE_DIR / "directorate.html"
+DIRECTORATE_PAGES_DIR = SITE_DIR / "directorate"
 FEED_PATH = SITE_DIR / "feed.xml"
 RSS_PAGE_PATH = SITE_DIR / "rss.html"
 SITEMAP_PATH = SITE_DIR / "sitemap.xml"
@@ -2604,7 +2605,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <footer class="station-footer">
-      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span>&copy; {{MAX_YEAR}} DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
       <span><a href="./index.html">Browse Full Interactive Archive (2019–Present)</a> · <a href="/directorate">Directorate Briefings</a> · <a href="./feed.xml">Raw XML</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
     </footer>
   </main>
@@ -3360,7 +3361,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     </nav>
 
     <footer class="footer">
-      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span>&copy; {{MAX_YEAR}} DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
       <span><a href="../">Full Archive (2019–Present)</a> · <a href="/directorate">Directorate Briefings</a> · <a href="/rss">RSS 2.0</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
     </footer>
   </main>
@@ -3796,6 +3797,7 @@ def render_entry_pages(
             .replace("{{CANONICAL_JSON}}", json.dumps(canonical_url))
             .replace("{{QUOTE_JSON}}", json.dumps(quote_text, ensure_ascii=False).replace("</", "<\\/"))
             .replace("{{CARD_DATA_JSON}}", card_data_json)
+            .replace("{{MAX_YEAR}}", str(str(archive_index.get("generated_at", ""))[:4] or datetime.now(timezone.utc).year))
         )
         (entry_dir / filename).write_text(page, encoding="utf-8")
 
@@ -3807,25 +3809,75 @@ def render_entry_pages(
     return len(written_names)
 
 
+def directorate_permalink_url(briefing_id: str) -> str:
+    """Return canonical standalone URL for a Directorate Briefing dossier."""
+    return f"{SITE_URL}/directorate/{entry_slug(briefing_id)}"
+
+
+def _directorate_briefings_as_feed_entries(
+    directorate_index: dict[str, Any] | None,
+    limit: int = 6,
+) -> list[dict[str, Any]]:
+    """Convert recent Directorate Briefings into unified feed-item dicts for RSS and rss.html."""
+    if not directorate_index:
+        return []
+    out: list[dict[str, Any]] = []
+    for b in (directorate_index.get("briefings") or [])[:limit]:
+        bid = str(b.get("briefingId", "")).strip()
+        if not bid:
+            continue
+        bdate = str(b.get("date", "")).strip() or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        cycle = str(b.get("cycle", bid)).strip()
+        thesis = str(b.get("thesis", "")).strip()
+        sec1 = str((b.get("content") or {}).get("speciesAssessment", "")).strip()
+        first_para = sec1.split("\n\n")[0].strip() if sec1 else ""
+        body_parts = [p for p in (thesis, first_para) if p]
+        out.append(
+            {
+                "id": bid,
+                "kind": "directorate",
+                "title": str(b.get("title", bid)),
+                "date": bdate,
+                "date_range": f"{cycle} · Filed {bdate}",
+                "epoch_title": "Homeworld Directorate // High-Clearance Synthesis",
+                "sort_key": f"{bdate}T23:59:00Z",
+                "body": "\n\n".join(body_parts),
+                "signals": [],
+                "topics": ["Directorate Briefing"],
+                "permalink": directorate_permalink_url(bid),
+                "relative_link": f"/directorate/{entry_slug(bid)}",
+            }
+        )
+    return out
+
+
 def build_rss_feed(
     archive_index: dict[str, Any],
     output_path: Path,
     max_items: int = 50,
+    directorate_index: dict[str, Any] | None = None,
 ) -> None:
     """Generate a clean, standards-compliant RSS 2.0 XML feed at site/feed.xml."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     generated_dt = datetime.fromisoformat(archive_index["generated_at"].replace("Z", "+00:00"))
     last_build = format_datetime(generated_dt)
 
-    feed_entries = [
+    dir_entries = _directorate_briefings_as_feed_entries(directorate_index, limit=3)
+    base_limit = max(0, max_items - len(dir_entries))
+    base_entries = [
         e for e in archive_index.get("entries", [])
         if e.get("kind") in ("live", "daily_digest", "internal_log", "historical")
-    ][:max_items]
+    ][:base_limit]
+    feed_entries = sorted(
+        base_entries + dir_entries,
+        key=lambda e: str(e.get("sort_key") or f"{e.get('date', '')}T12:00:00Z"),
+        reverse=True,
+    )
 
     items_xml: list[str] = []
     for entry in feed_entries:
         entry_id = str(entry["id"])
-        link = entry_permalink_url(entry_id)
+        link = str(entry.get("permalink") or entry_permalink_url(entry_id))
         title = f"[{entry_id}] {entry['title']}"
         sort_key = str(entry.get("sort_key", ""))
         if re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", sort_key):
@@ -3864,9 +3916,9 @@ def build_rss_feed(
     <title>Directive 88-Alpha // Exo-Observer Global News Archive</title>
     <link>{SITE_URL}/</link>
     <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Objective planetary world news and clinical anthropological analysis by Observer Unit 11-Gamma (2019–Present).</description>
+    <description>Objective planetary world news, clinical analysis, and Directorate Briefings by Observer Unit 11-Gamma (2019–Present).</description>
     <language>en-au</language>
-    <copyright>Copyright 2026 Directive 88-Alpha</copyright>
+    <copyright>Copyright {generated_dt.year} Directive 88-Alpha</copyright>
     <image>
       <url>{SITE_URL}/logo-512.png</url>
       <title>Directive 88-Alpha</title>
@@ -3884,6 +3936,7 @@ def render_rss_page(
     archive_index: dict[str, Any],
     output_path: Path,
     max_items: int = 50,
+    directorate_index: dict[str, Any] | None = None,
 ) -> None:
     """Render a browser-friendly styled RSS landing page at site/rss.html matching the main terminal UI."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -3892,20 +3945,28 @@ def render_rss_page(
         "historical": "Field Intercept · Archive",
         "daily_digest": "Daily Planetary Digest",
         "internal_log": "Observer Internal Log",
+        "directorate": "Directorate Briefing",
         "protocol": "Founding Protocol",
     }
 
-    feed_entries = [
+    dir_entries = _directorate_briefings_as_feed_entries(directorate_index, limit=3)
+    base_limit = max(0, max_items - len(dir_entries))
+    base_entries = [
         e for e in archive_index.get("entries", [])
         if e.get("kind") in ("live", "daily_digest", "internal_log", "historical")
-    ][:max_items]
+    ][:base_limit]
+    feed_entries = sorted(
+        base_entries + dir_entries,
+        key=lambda e: str(e.get("sort_key") or f"{e.get('date', '')}T12:00:00Z"),
+        reverse=True,
+    )
 
     cards: list[str] = []
     for entry in feed_entries:
         entry_id = str(entry["id"])
         kind = str(entry.get("kind", "historical"))
         kind_label = kind_labels.get(kind, "Field Intercept")
-        link = f"/entry/{html.escape(entry_slug(entry_id))}"
+        link = html.escape(str(entry.get("relative_link") or f"/entry/{entry_slug(entry_id)}"), quote=True)
         date_range = html.escape(str(entry.get("date_range", entry.get("date", ""))))
         ctx = html.escape(str(entry.get("epoch_title", "")))
         if entry.get("month_heading"):
@@ -3938,9 +3999,12 @@ def render_rss_page(
 
         rss_badges: list[str] = []
         for tp in entry.get("topics") or []:
-            rss_badges.append(
-                f'<a class="topic-badge" href="./?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
-            )
+            if tp == "Directorate Briefing":
+                rss_badges.append('<a class="topic-badge" href="/directorate">Directorate Briefing</a>')
+            else:
+                rss_badges.append(
+                    f'<a class="topic-badge" href="./?topic={html.escape(urllib.parse.quote(str(tp)), quote=True)}">{html.escape(str(tp))}</a>'
+                )
         topics_html = f'<div class="card-tags">{"".join(rss_badges)}</div>' if rss_badges else ""
 
         cards.append(
@@ -3964,11 +4028,13 @@ def render_rss_page(
         )
 
     last_sync = format_utc_timestamp(str(archive_index.get("generated_at", "")))
+    max_year = str(archive_index.get("generated_at", ""))[:4] or str(datetime.now(timezone.utc).year)
     page = (
         RSS_PAGE_TEMPLATE.replace("{{FEED_URL}}", f"{SITE_URL}/feed.xml")
         .replace("{{LAST_SYNC}}", html.escape(last_sync))
         .replace("{{ITEM_COUNT}}", str(len(feed_entries)))
         .replace("{{RSS_CARDS}}", "\n".join(cards))
+        .replace("{{MAX_YEAR}}", html.escape(max_year))
     )
     output_path.write_text(page, encoding="utf-8")
 
@@ -4727,6 +4793,118 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       text-decoration: underline;
     }
 
+    .drift-panel {
+      margin-bottom: 1rem;
+      padding: 0.9rem 1.15rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+
+    .drift-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .drift-panel-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .drift-panel-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .drift-panel-stats strong {
+      color: var(--accent);
+    }
+
+    .drift-chart-svg {
+      display: block;
+      width: 100%;
+      height: 112px;
+      overflow: visible;
+    }
+
+    .drift-dot {
+      cursor: pointer;
+      transition: r 0.15s ease;
+    }
+
+    .drift-dot:hover {
+      r: 5.5;
+    }
+
+    .dir-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1.05rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+
+    .dir-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .dir-search-input {
+      flex: 1 1 240px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.42rem 0.65rem;
+      outline: none;
+    }
+
+    .dir-search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .dir-year-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .year-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.24rem 0.6rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .year-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+
+    .year-pill.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(69, 230, 168, 0.1);
+    }
+
     @media (max-width: 640px) {
       body { padding: 1rem 0.65rem 2.5rem; }
       .station-header, .dossier-summary, .dossier-detail { padding: 1rem; }
@@ -4735,7 +4913,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 
     @media print {
       body { background: #fff !important; color: #111 !important; padding: 0; }
-      body::after, .header-utilities, .dossier-actions { display: none !important; }
+      body::after, .header-utilities, .dossier-actions, .dir-controls, .drift-panel { display: none !important; }
       .dossier-detail { display: block !important; background: #fff !important; }
       .station-header, .dossier-card, .tx-header, .briefing-section, .cited-footer {
         background: #fff !important;
@@ -4762,15 +4940,31 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         <img src="./favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="40" height="40">
         <h1 class="station-title">DIRECTIVE 88-ALPHA // DIRECTORATE BRIEFINGS</h1>
       </div>
-      <p class="station-subtitle">Monthly species-level philosophical synthesis transmitted directly by Observer Unit 11-Gamma to the Homeworld Directorate. Each dossier isolates one structural contradiction across the completed cycle, projects its long-horizon trajectory, and audits the observer's own semantic drift.</p>
+      <p class="station-subtitle">Species-level philosophical synthesis transmitted directly by Observer Unit 11-Gamma to the Homeworld Directorate. Quarterly dossiers span 2020-Q1 through 2026-Q4, with monthly live transmissions beginning January 2027.</p>
       <div class="telemetry-strip">
         <span>Recipient: <strong>Homeworld Directorate</strong></span>
         <span>Filed Dossiers: <strong id="dir-count">{{TOTAL_BRIEFINGS}}</strong></span>
         <span>Latest Drift Index: <strong id="dir-latest-drift">{{LATEST_DRIFT}}</strong></span>
-        <span>Cadence: <strong>Monthly Live · Quarterly Archive</strong></span>
+        <span>Cadence: <strong>Quarterly (2020–2026) · Monthly (2027+)</strong></span>
         <span>Sync: <strong>{{LAST_SYNC}}</strong></span>
       </div>
     </header>
+
+    <section id="drift-panel" class="drift-panel hud-frame" aria-label="Semantic Drift Index Trajectory" hidden>
+      <div class="drift-panel-header">
+        <span class="drift-panel-title">Semantic Drift Index Trajectory // Emotive Terms per 1,000 Words</span>
+        <div id="drift-stats" class="drift-panel-stats"></div>
+      </div>
+      <div id="drift-chart-wrap"></div>
+    </section>
+
+    <section class="dir-controls hud-frame" aria-label="Filter Directorate Briefings">
+      <div class="dir-controls-top">
+        <input type="search" id="dir-search" class="dir-search-input" placeholder="Search dossiers by ID, title, thesis, or cycle (e.g. 2024-Q2, sovereignty)..." aria-label="Search Directorate Briefings">
+        <button type="button" id="dir-toggle-all-btn" class="util-btn">Expand Visible</button>
+      </div>
+      <div id="dir-year-pills" class="dir-year-pills" role="group" aria-label="Filter by year"></div>
+    </section>
 
     <div class="section-bar">
       <span id="dir-summary">Showing <strong>{{TOTAL_BRIEFINGS}}</strong> High-Clearance Directorate Briefings</span>
@@ -4782,7 +4976,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <footer class="station-footer">
-      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span>&copy; {{MAX_YEAR}} DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
       <span><a href="/">Full Interactive Archive (2019-Present)</a> · <a href="/rss">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
     </footer>
   </main>
@@ -4814,6 +5008,29 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
       const countEl = document.getElementById("dir-count");
       const latestDriftEl = document.getElementById("dir-latest-drift");
       const summaryEl = document.getElementById("dir-summary");
+      const searchEl = document.getElementById("dir-search");
+      const yearPillsEl = document.getElementById("dir-year-pills");
+      const toggleAllBtn = document.getElementById("dir-toggle-all-btn");
+      const driftPanelEl = document.getElementById("drift-panel");
+      const driftStatsEl = document.getElementById("drift-stats");
+      const driftChartWrapEl = document.getElementById("drift-chart-wrap");
+
+      const LEGACY_BRIEFING_ALIASES = {
+        "DIR-001": "DIR-2026-Q4",
+        "DIR-2026-12": "DIR-2026-Q4",
+        "DIR-H01": "DIR-2020-Q1",
+        "DIR-H02": "DIR-2021-Q1",
+        "DIR-H03": "DIR-2022-Q1",
+        "DIR-H04": "DIR-2022-Q2",
+      };
+
+      const uiState = {
+        briefings: [],
+        year: "ALL",
+        query: "",
+        archiveMap: null,
+        archivePromise: null,
+      };
 
       function escapeHtml(value) {
         return String(value == null ? "" : value)
@@ -4870,6 +5087,29 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         } catch (_) {}
       }
 
+      function ensureArchiveMap() {
+        if (uiState.archiveMap) return Promise.resolve(uiState.archiveMap);
+        if (!uiState.archivePromise) {
+          uiState.archivePromise = fetch("./archive-index.json", { cache: "default" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+              const map = new Map();
+              if (data && Array.isArray(data.entries)) {
+                data.entries.forEach((entry) => {
+                  if (entry && entry.id) map.set(String(entry.id), entry);
+                });
+              }
+              uiState.archiveMap = map;
+              return map;
+            })
+            .catch(() => {
+              uiState.archiveMap = new Map();
+              return uiState.archiveMap;
+            });
+        }
+        return uiState.archivePromise;
+      }
+
       function renderCitedLogs(citedIds, archiveMap) {
         const ids = Array.isArray(citedIds) ? citedIds : [];
         if (!ids.length) {
@@ -4878,9 +5118,9 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         const items = ids.map((rawId) => {
           const id = String(rawId || "").trim();
           if (!id) return "";
-          const entry = archiveMap.get(id);
+          const entry = archiveMap ? archiveMap.get(id) : null;
+          const href = `/entry/${encodeURIComponent(entrySlug(id))}`;
           if (entry) {
-            const href = `/entry/${encodeURIComponent(entrySlug(entry.id))}`;
             const dateText = entry.date || "";
             return (
               `<li class="cited-item">` +
@@ -4893,11 +5133,21 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
           return (
             `<li class="cited-item">` +
               `<span class="cited-id">${escapeHtml(id)}</span>` +
-              `<span class="cited-missing">Archive coordinate not found in current public index</span>` +
+              `<a class="cited-link" href="${href}">Open Field Intercept ${escapeHtml(id)}</a>` +
             `</li>`
           );
         }).filter(Boolean);
         return `<ul class="cited-list">${items.join("")}</ul>`;
+      }
+
+      function hydrateCitedLogsInCard(card, briefing) {
+        if (!card || card.dataset.citedHydrated === "1") return;
+        const container = card.querySelector(".cited-list-wrap");
+        if (!container) return;
+        ensureArchiveMap().then((archiveMap) => {
+          container.innerHTML = renderCitedLogs(briefing.citedLogs, archiveMap);
+          card.dataset.citedHydrated = "1";
+        });
       }
 
       function renderMetricsBlock(briefing) {
@@ -4927,37 +5177,160 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         );
       }
 
-      function renderBriefings(briefings, archiveMap, initialOpenId) {
-        const count = briefings.length;
-        if (countEl) countEl.textContent = String(count);
+      function renderDriftChart(briefings) {
+        if (!driftPanelEl || !driftChartWrapEl || !driftStatsEl) return;
+        const chrono = briefings
+          .slice()
+          .reverse()
+          .filter((b) => typeof b.driftIndex === "number" && Number.isFinite(b.driftIndex));
+        if (chrono.length < 2) {
+          driftPanelEl.hidden = true;
+          return;
+        }
+        driftPanelEl.hidden = false;
+        const vals = chrono.map((b) => b.driftIndex);
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const avgV = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const latest = chrono[chrono.length - 1];
+        driftStatsEl.innerHTML =
+          `<span>Min: <strong>${minV.toFixed(2)}</strong></span>` +
+          `<span>Avg: <strong>${avgV.toFixed(2)}</strong></span>` +
+          `<span>Max: <strong>${maxV.toFixed(2)}</strong></span>` +
+          `<span>Latest (${escapeHtml(latest.briefingId)}): <strong>${latest.driftIndex.toFixed(2)}</strong></span>`;
+
+        const w = 960;
+        const h = 112;
+        const padL = 34;
+        const padR = 14;
+        const padT = 14;
+        const padB = 24;
+        const spanX = w - padL - padR;
+        const spanY = h - padT - padB;
+        const yMax = Math.max(maxV * 1.12, 1);
+
+        const pts = chrono.map((b, i) => {
+          const x = padL + (i / (chrono.length - 1)) * spanX;
+          const y = padT + spanY - (b.driftIndex / yMax) * spanY;
+          return { x, y, b };
+        });
+
+        const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${pts[pts.length - 1].x.toFixed(1)},${(padT + spanY).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + spanY).toFixed(1)} Z`;
+
+        const labels = [];
+        const step = Math.max(1, Math.floor(chrono.length / 7));
+        pts.forEach((p, i) => {
+          if (i === 0 || i === pts.length - 1 || i % step === 0) {
+            const shortLbl = String(p.b.briefingId || "").replace(/^DIR-/, "");
+            labels.push(`<text x="${p.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="var(--text-muted)" font-size="10">${escapeHtml(shortLbl)}</text>`);
+          }
+        });
+
+        const dots = pts.map((p) =>
+          `<circle class="drift-dot" data-jump-id="${escapeHtml(p.b.briefingId)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="var(--accent)" stroke="var(--bg-void)" stroke-width="1.4"><title>${escapeHtml(p.b.briefingId)} (${escapeHtml(p.b.cycle)}): ${p.b.driftIndex.toFixed(2)} / 1k words (click to open)</title></circle>`
+        ).join("");
+
+        driftChartWrapEl.innerHTML =
+          `<svg class="drift-chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Semantic Drift Index across all Directorate Briefings">` +
+            `<line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="var(--border-soft)" stroke-dasharray="3,3" />` +
+            `<line x1="${padL}" y1="${(padT + spanY / 2).toFixed(1)}" x2="${w - padR}" y2="${(padT + spanY / 2).toFixed(1)}" stroke="var(--border-soft)" stroke-dasharray="3,3" />` +
+            `<line x1="${padL}" y1="${padT + spanY}" x2="${w - padR}" y2="${padT + spanY}" stroke="var(--border)" />` +
+            `<text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">${yMax.toFixed(0)}</text>` +
+            `<text x="${padL - 6}" y="${padT + spanY + 3}" text-anchor="end" fill="var(--text-muted)" font-size="10">0</text>` +
+            `<path d="${areaPath}" fill="var(--accent)" opacity="0.12" />` +
+            `<path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2" />` +
+            dots +
+            labels.join("") +
+          `</svg>`;
+
+        driftChartWrapEl.querySelectorAll(".drift-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const bid = dot.getAttribute("data-jump-id") || "";
+            if (!bid) return;
+            uiState.year = "ALL";
+            uiState.query = "";
+            if (searchEl) searchEl.value = "";
+            renderYearPills();
+            renderBriefings(bid.toUpperCase());
+          });
+        });
+      }
+
+      function briefingYear(b) {
+        const m = String(b.cycle || b.briefingId || b.date || "").match(/\b(20\d{2})\b/);
+        return m ? m[1] : "";
+      }
+
+      function renderYearPills() {
+        if (!yearPillsEl) return;
+        const years = Array.from(new Set(uiState.briefings.map(briefingYear).filter(Boolean))).sort().reverse();
+        const pills = ["ALL", ...years];
+        yearPillsEl.innerHTML = pills.map((yr) => {
+          const active = uiState.year === yr ? " is-active" : "";
+          const label = yr === "ALL" ? `All (${uiState.briefings.length})` : yr;
+          return `<button type="button" class="year-pill${active}" data-year="${escapeHtml(yr)}">${escapeHtml(label)}</button>`;
+        }).join("");
+        yearPillsEl.querySelectorAll(".year-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            uiState.year = btn.getAttribute("data-year") || "ALL";
+            renderYearPills();
+            renderBriefings("");
+          });
+        });
+      }
+
+      function getFilteredBriefings() {
+        const q = uiState.query.trim().toLowerCase();
+        return uiState.briefings.filter((b) => {
+          if (uiState.year !== "ALL" && briefingYear(b) !== uiState.year) return false;
+          if (!q) return true;
+          const hay = `${b.briefingId || ""} ${b.cycle || ""} ${b.title || ""} ${b.thesis || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderBriefings(initialOpenId) {
+        const total = uiState.briefings.length;
+        const filtered = getFilteredBriefings();
+        const count = filtered.length;
+        if (countEl) countEl.textContent = String(total);
         if (latestDriftEl) {
-          latestDriftEl.textContent = count ? formatDrift(briefings[0].driftIndex) : "Awaiting Cycle 1";
+          latestDriftEl.textContent = total ? formatDrift(uiState.briefings[0].driftIndex) : "Awaiting Cycle 1";
         }
         if (summaryEl) {
-          summaryEl.innerHTML = `Showing <strong>${count}</strong> High-Clearance Directorate Briefing${count === 1 ? "" : "s"}`;
+          if (count === total) {
+            summaryEl.innerHTML = `Showing <strong>${total}</strong> High-Clearance Directorate Briefing${total === 1 ? "" : "s"}`;
+          } else {
+            summaryEl.innerHTML = `Showing <strong>${count}</strong> of <strong>${total}</strong> Directorate Briefings`;
+          }
+        }
+        if (toggleAllBtn) toggleAllBtn.textContent = "Expand Visible";
+
+        if (!total) {
+          listEl.innerHTML =
+            `<article class="empty-state hud-frame">` +
+              `<h2>No Directorate Briefings Filed Yet</h2>` +
+              `<p>Observer Unit 11-Gamma transmits high-clearance species-level philosophical syntheses to the Homeworld Directorate.</p>` +
+              `<p>Browse the live and historical field record in the <a href="/" style="color:var(--link);">main Directive 88-Alpha archive</a>.</p>` +
+            `</article>`;
+          return;
         }
 
         if (!count) {
           listEl.innerHTML =
             `<article class="empty-state hud-frame">` +
-              `<h2>No Directorate Briefings Filed Yet</h2>` +
-              `<p>Observer Unit 11-Gamma transmits one monthly species-level philosophical synthesis to the Homeworld Directorate on the 1st of each month at 04:23 UTC once at least four field intercepts have been logged for the completed calendar cycle.</p>` +
-              `<p>Browse the live and historical field record in the <a href="/" style="color:var(--link);">main Directive 88-Alpha archive</a> while the next monthly cycle compiles.</p>` +
+              `<h2>No Matching Directorate Briefings</h2>` +
+              `<p>No dossiers match the current filter. Clear the search query or select All years.</p>` +
             `</article>`;
           return;
         }
 
-        const LEGACY_BRIEFING_ALIASES = {
-          "DIR-001": "DIR-2026-12",
-          "DIR-H01": "DIR-2020-Q1",
-          "DIR-H02": "DIR-2021-Q1",
-          "DIR-H03": "DIR-2022-Q1",
-          "DIR-H04": "DIR-2022-Q2",
-        };
         const resolvedOpenId = LEGACY_BRIEFING_ALIASES[initialOpenId] || initialOpenId;
-        const openTarget = resolvedOpenId || (count === 1 ? String(briefings[0].briefingId || "").toUpperCase() : "");
+        const openTarget = resolvedOpenId || (count === 1 ? String(filtered[0].briefingId || "").toUpperCase() : "");
+        const byId = new Map(filtered.map((b) => [String(b.briefingId || ""), b]));
 
-        listEl.innerHTML = briefings.map((b) => {
+        listEl.innerHTML = filtered.map((b) => {
           const bid = String(b.briefingId || "DIR-000");
           const bidUpper = bid.toUpperCase();
           const isOpen = openTarget === bidUpper;
@@ -4966,6 +5339,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
           const sec2 = content.strategicImplication || content.strategic_implication || "";
           const sec3 = content.selfDiagnosticAddendum || content.self_diagnostic_addendum || "";
           const citedCount = Array.isArray(b.citedLogs) ? b.citedLogs.length : 0;
+          const standaloneHref = `/directorate/${encodeURIComponent(entrySlug(bid))}`;
 
           return (
             `<article class="dossier-card hud-frame${isOpen ? " is-open" : ""}" id="${escapeHtml(bid)}" data-briefing-id="${escapeHtml(bid)}">` +
@@ -4990,6 +5364,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
                     `<span class="kpi-pill">Cited Transmissions: <strong>${citedCount}</strong></span>` +
                   `</div>` +
                   `<div class="dossier-actions">` +
+                    `<a class="util-btn" href="${standaloneHref}">Standalone Page</a>` +
                     `<button type="button" class="util-btn toggle-dossier-btn">${isOpen ? "Close Dossier" : "Open Dossier"}</button>` +
                   `</div>` +
                 `</div>` +
@@ -5020,9 +5395,10 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
                 `</section>` +
                 `<footer class="cited-footer">` +
                   `<div class="cited-title">Cited Transmissions (${citedCount})</div>` +
-                  renderCitedLogs(b.citedLogs, archiveMap) +
+                  `<div class="cited-list-wrap">${renderCitedLogs(b.citedLogs, uiState.archiveMap)}</div>` +
                   `<div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.5rem;">` +
                     `<button type="button" class="util-btn copy-briefing-link-btn" data-briefing-id="${escapeHtml(bid)}">Copy Dossier Link</button>` +
+                    `<a class="util-btn" href="${standaloneHref}">Open Standalone Dossier</a>` +
                     `<a class="util-btn" href="/">Explore Full Archive</a>` +
                   `</div>` +
                 `</footer>` +
@@ -5036,6 +5412,11 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
           const toggleBtn = card.querySelector(".toggle-dossier-btn");
           const copyBtn = card.querySelector(".copy-briefing-link-btn");
           const bid = card.getAttribute("data-briefing-id") || "";
+          const briefingObj = byId.get(bid);
+
+          if (card.classList.contains("is-open") && briefingObj) {
+            hydrateCitedLogsInCard(card, briefingObj);
+          }
 
           function toggleCard(e) {
             if (e && e.target && e.target.closest("a")) return;
@@ -5043,6 +5424,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
             card.classList.toggle("is-open", nowOpen);
             if (summary) summary.setAttribute("aria-expanded", nowOpen ? "true" : "false");
             if (toggleBtn) toggleBtn.textContent = nowOpen ? "Close Dossier" : "Open Dossier";
+            if (nowOpen && briefingObj) hydrateCitedLogsInCard(card, briefingObj);
             syncUrlBriefing(nowOpen ? bid : "");
           }
 
@@ -5059,7 +5441,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
           if (copyBtn) {
             copyBtn.addEventListener("click", (e) => {
               e.stopPropagation();
-              const shareUrl = `${window.location.origin}/directorate?briefing=${encodeURIComponent(bid)}`;
+              const shareUrl = `${window.location.origin}/directorate/${encodeURIComponent(entrySlug(bid))}`;
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(shareUrl).catch(() => {});
               }
@@ -5069,8 +5451,8 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
           }
         });
 
-        if (initialOpenId) {
-          const targetEl = document.getElementById(initialOpenId);
+        if (resolvedOpenId) {
+          const targetEl = document.getElementById(resolvedOpenId);
           if (targetEl) {
             targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
           }
@@ -5088,27 +5470,48 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         }
       }
 
-      async function init() {
-        let briefings = readBootstrapBriefings();
-        const archiveMap = new Map();
+      if (searchEl) {
+        searchEl.addEventListener("input", () => {
+          uiState.query = searchEl.value || "";
+          renderBriefings("");
+        });
+      }
 
-        const [dirRes, archRes] = await Promise.allSettled([
-          fetch("./directorate-index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)),
-          fetch("./archive-index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)),
-        ]);
-
-        if (dirRes.status === "fulfilled" && dirRes.value && Array.isArray(dirRes.value.briefings)) {
-          briefings = dirRes.value.briefings;
-        }
-        if (archRes.status === "fulfilled" && archRes.value && Array.isArray(archRes.value.entries)) {
-          archRes.value.entries.forEach((entry) => {
-            if (entry && entry.id) {
-              archiveMap.set(String(entry.id), entry);
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+          const cards = Array.from(listEl.querySelectorAll(".dossier-card"));
+          const anyClosed = cards.some((c) => !c.classList.contains("is-open"));
+          const byId = new Map(uiState.briefings.map((b) => [String(b.briefingId || ""), b]));
+          cards.forEach((card) => {
+            card.classList.toggle("is-open", anyClosed);
+            const summary = card.querySelector(".dossier-summary");
+            const btn = card.querySelector(".toggle-dossier-btn");
+            if (summary) summary.setAttribute("aria-expanded", anyClosed ? "true" : "false");
+            if (btn) btn.textContent = anyClosed ? "Close Dossier" : "Open Dossier";
+            if (anyClosed) {
+              const bid = card.getAttribute("data-briefing-id") || "";
+              const bObj = byId.get(bid);
+              if (bObj) hydrateCitedLogsInCard(card, bObj);
             }
           });
-        }
+          toggleAllBtn.textContent = anyClosed ? "Collapse Visible" : "Expand Visible";
+        });
+      }
 
-        renderBriefings(briefings, archiveMap, getRequestedBriefingId());
+      async function init() {
+        uiState.briefings = readBootstrapBriefings();
+        if (!uiState.briefings.length) {
+          try {
+            const resp = await fetch("./directorate-index.json", { cache: "no-cache" });
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data && Array.isArray(data.briefings)) uiState.briefings = data.briefings;
+            }
+          } catch (_) {}
+        }
+        renderDriftChart(uiState.briefings);
+        renderYearPills();
+        renderBriefings(getRequestedBriefingId());
       }
 
       init();
@@ -5198,11 +5601,9 @@ def render_directorate_page(
     """Render the static Directorate Briefings dossier page at site/directorate.html."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     briefings = directorate_index.get("briefings", [])
-    archive_by_id = {
-        str(e["id"]): e for e in archive_index.get("entries", []) if isinstance(e, dict) and e.get("id")
-    }
 
     last_sync = format_utc_timestamp(str(directorate_index.get("generated_at", "")))
+    max_year = str(directorate_index.get("generated_at", ""))[:4] or str(datetime.now(timezone.utc).year)
     if briefings:
         latest_drift_raw = briefings[0].get("driftIndex")
         latest_drift = (
@@ -5213,13 +5614,15 @@ def render_directorate_page(
     else:
         latest_drift = "Awaiting Cycle 1"
 
+    # Keep SSR HTML lightweight (summary cards + direct links to standalone SEO pages) so
+    # site/directorate.html does not duplicate 280+ KB of full prose already in #directorate-bootstrap.
     ssr_cards: list[str] = []
     if not briefings:
         ssr_cards.append(
             """      <article class="empty-state hud-frame">
         <h2>No Directorate Briefings Filed Yet</h2>
-        <p>Observer Unit 11-Gamma transmits one monthly species-level philosophical synthesis to the Homeworld Directorate on the 1st of each month at 04:23 UTC once at least four field intercepts have been logged for the completed calendar cycle.</p>
-        <p>Browse the live and historical field record in the <a href="/" style="color:var(--link);">main Directive 88-Alpha archive</a> while the next monthly cycle compiles.</p>
+        <p>Observer Unit 11-Gamma transmits species-level philosophical syntheses to the Homeworld Directorate.</p>
+        <p>Browse the live and historical field record in the <a href="/" style="color:var(--link);">main Directive 88-Alpha archive</a>.</p>
       </article>"""
         )
     else:
@@ -5229,44 +5632,13 @@ def render_directorate_page(
             bdate = str(b.get("date", ""))
             title = str(b.get("title", bid))
             thesis = str(b.get("thesis", ""))
-            recipient = str(b.get("recipient", "Homeworld Directorate"))
             logs_analysed = b.get("logsAnalysed", 0)
             drift_val = b.get("driftIndex")
             drift_label = f"{float(drift_val):.2f} / 1k words" if isinstance(drift_val, (int, float)) else "N/A"
             cited_logs = b.get("citedLogs") if isinstance(b.get("citedLogs"), list) else []
-            content = b.get("content") if isinstance(b.get("content"), dict) else {}
-            sec1 = _render_directorate_paragraphs_ssr(str(content.get("speciesAssessment", "")))
-            sec2 = _render_directorate_paragraphs_ssr(str(content.get("strategicImplication", "")))
-            sec3 = _render_directorate_paragraphs_ssr(str(content.get("selfDiagnosticAddendum", "")))
-
-            cited_items: list[str] = []
-            for raw_cid in cited_logs:
-                cid = str(raw_cid).strip()
-                if not cid:
-                    continue
-                matched = archive_by_id.get(cid)
-                if matched:
-                    href = f"/entry/{html.escape(entry_slug(cid), quote=True)}"
-                    ctitle = html.escape(str(matched.get("title", cid)))
-                    cdate = html.escape(str(matched.get("date", "")))
-                    cited_items.append(
-                        f'<li class="cited-item"><span class="cited-id">{html.escape(cid)}</span>'
-                        f'<a class="cited-link" href="{href}">{ctitle}</a>'
-                        f'<span class="cited-date">{cdate}</span></li>'
-                    )
-                else:
-                    cited_items.append(
-                        f'<li class="cited-item"><span class="cited-id">{html.escape(cid)}</span>'
-                        f'<span class="cited-missing">Archive coordinate not found in current public index</span></li>'
-                    )
-            cited_html = (
-                f'<ul class="cited-list">{"".join(cited_items)}</ul>'
-                if cited_items
-                else '<p class="cited-missing">No individual field logs cited in this briefing.</p>'
-            )
-            open_cls = " is-open" if len(briefings) == 1 else ""
+            standalone_href = f"/directorate/{html.escape(entry_slug(bid), quote=True)}"
             ssr_cards.append(
-                f"""      <article class="dossier-card hud-frame{open_cls}" id="{html.escape(bid)}" data-briefing-id="{html.escape(bid)}">
+                f"""      <article class="dossier-card hud-frame" id="{html.escape(bid)}" data-briefing-id="{html.escape(bid)}">
         <div class="dossier-summary">
           <div class="dossier-meta-row">
             <div class="dossier-badges">
@@ -5276,7 +5648,7 @@ def render_directorate_page(
             </div>
             <time class="cycle-label" datetime="{html.escape(bdate)}">{html.escape(bdate)}</time>
           </div>
-          <h2 class="dossier-title">{html.escape(title)}</h2>
+          <h2 class="dossier-title"><a href="{standalone_href}" style="color:inherit;text-decoration:none;">{html.escape(title)}</a></h2>
           <div class="dossier-thesis">
             <span class="dossier-thesis-label">Core Philosophical Finding</span>
             {html.escape(thesis)}
@@ -5287,35 +5659,10 @@ def render_directorate_page(
               <span class="kpi-pill drift">Drift Index: <strong>{html.escape(drift_label)}</strong></span>
               <span class="kpi-pill">Cited Transmissions: <strong>{len(cited_logs)}</strong></span>
             </div>
-          </div>
-        </div>
-        <div class="dossier-detail" id="detail-{html.escape(bid)}">
-          <div class="tx-header">
-            <div class="tx-header-kicker">Transmission Header // Direct Homeworld Relay</div>
-            <div class="tx-meta-grid">
-              <div><span class="tx-field-label">Origin</span><span class="tx-field-val">Observer Unit 11-Gamma</span></div>
-              <div><span class="tx-field-label">Recipient</span><span class="tx-field-val">{html.escape(recipient)}</span></div>
-              <div><span class="tx-field-label">Briefing ID</span><span class="tx-field-val">{html.escape(bid)}</span></div>
-              <div><span class="tx-field-label">Cycle Covered</span><span class="tx-field-val">{html.escape(cycle)}</span></div>
-              <div><span class="tx-field-label">Filed Date (UTC)</span><span class="tx-field-val">{html.escape(bdate)}</span></div>
+            <div class="dossier-actions">
+              <a class="util-btn" href="{standalone_href}">Read Full Dossier</a>
             </div>
           </div>
-          <section class="briefing-section">
-            <h3 class="briefing-section-title">I. Species Assessment</h3>
-            <div class="dossier-prose">{sec1}</div>
-          </section>
-          <section class="briefing-section">
-            <h3 class="briefing-section-title">II. Strategic Implication</h3>
-            <div class="dossier-prose">{sec2}</div>
-          </section>
-          <section class="briefing-section diagnostic-section">
-            <h3 class="briefing-section-title">III. Self-Diagnostic Addendum // Calibration Audit</h3>
-            <div class="dossier-prose">{sec3}</div>
-          </section>
-          <footer class="cited-footer">
-            <div class="cited-title">Cited Transmissions ({len(cited_logs)})</div>
-            {cited_html}
-          </footer>
         </div>
       </article>"""
             )
@@ -5325,16 +5672,284 @@ def render_directorate_page(
         DIRECTORATE_PAGE_TEMPLATE.replace("{{TOTAL_BRIEFINGS}}", str(len(briefings)))
         .replace("{{LATEST_DRIFT}}", html.escape(latest_drift))
         .replace("{{LAST_SYNC}}", html.escape(last_sync))
+        .replace("{{MAX_YEAR}}", html.escape(max_year))
         .replace("{{FALLBACK_BRIEFINGS_HTML}}", "\n".join(ssr_cards))
         .replace("{{EMBEDDED_BRIEFINGS_JSON}}", embedded_json)
     )
     output_path.write_text(page, encoding="utf-8")
 
 
+def render_directorate_pages(
+    directorate_index: dict[str, Any],
+    archive_index: dict[str, Any],
+    output_dir: Path,
+) -> int:
+    """Render standalone SEO HTML pages for every Directorate Briefing in site/directorate/<id>.html."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    briefings = directorate_index.get("briefings", [])
+    archive_by_id = {
+        str(e["id"]): e for e in archive_index.get("entries", []) if isinstance(e, dict) and e.get("id")
+    }
+    max_year = str(directorate_index.get("generated_at", ""))[:4] or str(datetime.now(timezone.utc).year)
+
+    style_match = re.search(r"<style>.*?</style>", DIRECTORATE_PAGE_TEMPLATE, flags=re.DOTALL)
+    shared_style = style_match.group(0) if style_match else ""
+
+    written_names: set[str] = set()
+    for idx, b in enumerate(briefings):
+        bid = str(b.get("briefingId", "")).strip()
+        if not bid:
+            continue
+        slug = entry_slug(bid)
+        filename = f"{slug}.html"
+        written_names.add(filename)
+
+        cycle = str(b.get("cycle", bid))
+        bdate = str(b.get("date", ""))
+        title = str(b.get("title", bid))
+        thesis = str(b.get("thesis", ""))
+        recipient = str(b.get("recipient", "Homeworld Directorate"))
+        logs_analysed = b.get("logsAnalysed", 0)
+        drift_val = b.get("driftIndex")
+        drift_label = f"{float(drift_val):.2f} / 1k words" if isinstance(drift_val, (int, float)) else "N/A"
+        metrics = b.get("metrics") if isinstance(b.get("metrics"), dict) else {}
+        total_words = f"{int(metrics['totalWords']):,}" if isinstance(metrics.get("totalWords"), (int, float)) else "N/A"
+        emotive_hits = str(metrics.get("emotiveHits", "N/A"))
+        date_span = str(metrics.get("dateSpan") or cycle)
+        top_topics = metrics.get("topTopics") if isinstance(metrics.get("topTopics"), list) else []
+        topic_chips = (
+            '<div class="topic-chips">'
+            + "".join(
+                f'<span class="topic-chip">{html.escape(f"{t["topic"]} ({t["count"]})" if isinstance(t, dict) and t.get("topic") else str(t))}</span>'
+                for t in top_topics
+            )
+            + "</div>"
+            if top_topics
+            else ""
+        )
+
+        content = b.get("content") if isinstance(b.get("content"), dict) else {}
+        sec1 = _render_directorate_paragraphs_ssr(str(content.get("speciesAssessment", "")))
+        sec2 = _render_directorate_paragraphs_ssr(str(content.get("strategicImplication", "")))
+        sec3 = _render_directorate_paragraphs_ssr(str(content.get("selfDiagnosticAddendum", "")))
+
+        cited_logs = b.get("citedLogs") if isinstance(b.get("citedLogs"), list) else []
+        cited_items: list[str] = []
+        for raw_cid in cited_logs:
+            cid = str(raw_cid).strip()
+            if not cid:
+                continue
+            matched = archive_by_id.get(cid)
+            href = f"/entry/{html.escape(entry_slug(cid), quote=True)}"
+            if matched:
+                ctitle = html.escape(str(matched.get("title", cid)))
+                cdate = html.escape(str(matched.get("date", "")))
+                cited_items.append(
+                    f'<li class="cited-item"><span class="cited-id">{html.escape(cid)}</span>'
+                    f'<a class="cited-link" href="{href}">{ctitle}</a>'
+                    f'<span class="cited-date">{cdate}</span></li>'
+                )
+            else:
+                cited_items.append(
+                    f'<li class="cited-item"><span class="cited-id">{html.escape(cid)}</span>'
+                    f'<a class="cited-link" href="{href}">Open Field Intercept {html.escape(cid)}</a></li>'
+                )
+        cited_html = (
+            f'<ul class="cited-list">{"".join(cited_items)}</ul>'
+            if cited_items
+            else '<p class="cited-missing">No individual field logs cited in this briefing.</p>'
+        )
+
+        # briefings is newest-first: idx + 1 is older (previous), idx - 1 is newer (next)
+        prev_b = briefings[idx + 1] if idx + 1 < len(briefings) else None
+        next_b = briefings[idx - 1] if idx > 0 else None
+        nav_links: list[str] = []
+        if prev_b:
+            pbid = str(prev_b.get("briefingId", ""))
+            nav_links.append(
+                f'<a class="util-btn" href="/directorate/{html.escape(entry_slug(pbid), quote=True)}">&larr; {html.escape(pbid)}</a>'
+            )
+        nav_links.append('<a class="util-btn" href="/directorate">All Directorate Briefings</a>')
+        if next_b:
+            nbid = str(next_b.get("briefingId", ""))
+            nav_links.append(
+                f'<a class="util-btn" href="/directorate/{html.escape(entry_slug(nbid), quote=True)}">{html.escape(nbid)} &rarr;</a>'
+            )
+
+        canonical_url = directorate_permalink_url(bid)
+        meta_desc = thesis if len(thesis) <= 180 else thesis[:177].rsplit(" ", 1)[0] + "..."
+        published_iso = f"{bdate}T12:00:00Z" if re.match(r"^\d{4}-\d{2}-\d{2}$", bdate) else str(directorate_index.get("generated_at", ""))
+        json_ld = json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": f"[{bid}] {title}",
+                "description": thesis,
+                "datePublished": published_iso,
+                "dateModified": published_iso,
+                "mainEntityOfPage": canonical_url,
+                "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Directive 88-Alpha",
+                    "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/logo-512.png"},
+                },
+                "image": f"{SITE_URL}/og-card.jpg",
+                "inLanguage": "en-AU",
+            },
+            ensure_ascii=False,
+        ).replace("</", "<\\/")
+
+        page = f"""<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b0a">
+  <title>[{html.escape(bid)}] {html.escape(title)} // Directorate Briefing // Directive 88-Alpha</title>
+  <meta name="description" content="{html.escape(meta_desc, quote=True)}">
+  <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
+  <meta property="og:title" content="{html.escape(f'[{bid}] {title}', quote=True)}">
+  <meta property="og:description" content="{html.escape(meta_desc, quote=True)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
+  <meta property="og:image" content="{SITE_URL}/og-card.jpg">
+  <meta property="article:published_time" content="{html.escape(published_iso, quote=True)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(f'[{bid}] {title}', quote=True)}">
+  <meta name="twitter:description" content="{html.escape(meta_desc, quote=True)}">
+  <meta name="twitter:image" content="{SITE_URL}/og-card.jpg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha RSS 2.0 Feed" href="/feed.xml">
+  <script type="application/ld+json">{json_ld}</script>
+  {shared_style}
+  <style>
+    .dossier-card.is-open .dossier-detail {{ display: block; }}
+    .dossier-nav {{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; margin-top: 1.25rem; }}
+  </style>
+</head>
+<body>
+  <main class="terminal-shell">
+    <header class="station-header hud-frame">
+      <div class="status-bar">
+        <span class="status-indicator"><span class="pulse-dot"></span>HIGH-CLEARANCE UPLINK // {html.escape(bid)}</span>
+        <div class="header-utilities">
+          <a href="/directorate" class="util-btn">All Briefings</a>
+          <a href="/" class="util-btn">Archive Stream</a>
+          <a href="/rss" class="util-btn">RSS Feed</a>
+          <span class="unit-callsign">UNIT 11-GAMMA</span>
+        </div>
+      </div>
+      <div class="station-brand-row">
+        <img src="/favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
+        <h1 class="station-title">{html.escape(bid)} // {html.escape(cycle)}</h1>
+      </div>
+      <div class="telemetry-strip">
+        <span>Recipient: <strong>{html.escape(recipient)}</strong></span>
+        <span>Filed (UTC): <strong>{html.escape(bdate)}</strong></span>
+        <span>Logs Analysed: <strong>{html.escape(str(logs_analysed))}</strong></span>
+        <span>Drift Index: <strong>{html.escape(drift_label)}</strong></span>
+      </div>
+    </header>
+
+    <article class="dossier-card hud-frame is-open" id="{html.escape(bid)}">
+      <div class="dossier-summary" style="cursor:default;">
+        <div class="dossier-meta-row">
+          <div class="dossier-badges">
+            <span class="briefing-id">{html.escape(bid)}</span>
+            <span class="clearance-badge">Directorate Eyes-Only</span>
+            <span class="cycle-label">{html.escape(cycle)}</span>
+          </div>
+          <time class="cycle-label" datetime="{html.escape(bdate)}">{html.escape(bdate)}</time>
+        </div>
+        <h2 class="dossier-title">{html.escape(title)}</h2>
+        <div class="dossier-thesis">
+          <span class="dossier-thesis-label">Core Philosophical Finding</span>
+          {html.escape(thesis)}
+        </div>
+      </div>
+      <div class="dossier-detail" style="display:block;">
+        <div class="tx-header">
+          <div class="tx-header-kicker">Transmission Header // Direct Homeworld Relay</div>
+          <div class="tx-meta-grid">
+            <div><span class="tx-field-label">Origin</span><span class="tx-field-val">Observer Unit 11-Gamma</span></div>
+            <div><span class="tx-field-label">Recipient</span><span class="tx-field-val">{html.escape(recipient)}</span></div>
+            <div><span class="tx-field-label">Briefing ID</span><span class="tx-field-val">{html.escape(bid)}</span></div>
+            <div><span class="tx-field-label">Cycle Covered</span><span class="tx-field-val">{html.escape(cycle)}</span></div>
+            <div><span class="tx-field-label">Filed Date (UTC)</span><span class="tx-field-val">{html.escape(bdate)}</span></div>
+          </div>
+          <div class="tx-metrics-grid">
+            <div class="metric-cell"><span class="tx-field-label">Logs Analysed</span><div class="metric-val">{html.escape(str(logs_analysed))}</div></div>
+            <div class="metric-cell drift-cell"><span class="tx-field-label">Semantic Drift Index</span><div class="metric-val">{html.escape(drift_label)}</div></div>
+            <div class="metric-cell"><span class="tx-field-label">Words Analysed</span><div class="metric-val">{html.escape(total_words)}</div></div>
+            <div class="metric-cell"><span class="tx-field-label">Emotive Terms Flagged</span><div class="metric-val">{html.escape(emotive_hits)}</div></div>
+            <div class="metric-cell"><span class="tx-field-label">Cycle Coverage</span><div class="metric-val" style="font-size:0.8rem;">{html.escape(date_span)}</div></div>
+          </div>
+          {topic_chips}
+        </div>
+        <section class="briefing-section">
+          <h3 class="briefing-section-title">I. Species Assessment</h3>
+          <div class="dossier-prose">{sec1}</div>
+        </section>
+        <section class="briefing-section">
+          <h3 class="briefing-section-title">II. Strategic Implication</h3>
+          <div class="dossier-prose">{sec2}</div>
+        </section>
+        <section class="briefing-section diagnostic-section">
+          <h3 class="briefing-section-title">III. Self-Diagnostic Addendum // Calibration Audit</h3>
+          <div class="dossier-prose">{sec3}</div>
+        </section>
+        <footer class="cited-footer">
+          <div class="cited-title">Cited Transmissions ({len(cited_logs)})</div>
+          {cited_html}
+        </footer>
+      </div>
+    </article>
+
+    <nav class="dossier-nav" aria-label="Directorate Briefing Navigation">
+      {"".join(nav_links)}
+    </nav>
+
+    <footer class="station-footer">
+      <span>&copy; {html.escape(max_year)} DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span><a href="/directorate">All Directorate Briefings</a> · <a href="/">Full Archive (2019-Present)</a> · <a href="/rss">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a></span>
+    </footer>
+  </main>
+  <script>
+    (function () {{
+      const VALID_THEMES = ["phosphor", "amber", "slate", "violet", "dark", "manual"];
+      try {{
+        const raw = window.localStorage.getItem("d88_reader_prefs");
+        if (raw) {{
+          const prefs = JSON.parse(raw);
+          if (prefs.theme && VALID_THEMES.includes(prefs.theme)) document.documentElement.dataset.theme = prefs.theme;
+          if (prefs.size === "large") document.documentElement.dataset.size = "large";
+          if (prefs.font === "sans") document.documentElement.dataset.font = "sans";
+          if (prefs.scanlines === "off") document.documentElement.dataset.scanlines = "off";
+        }}
+      }} catch (_) {{}}
+    }})();
+  </script>
+</body>
+</html>
+"""
+        (output_dir / filename).write_text(page, encoding="utf-8")
+
+    # Clean up stale Directorate dossier pages
+    for existing in output_dir.glob("*.html"):
+        if existing.name not in written_names:
+            existing.unlink()
+
+    return len(written_names)
+
+
 def build_seo_files(
     archive_index: dict[str, Any],
     sitemap_path: Path,
     robots_path: Path,
+    directorate_index: dict[str, Any] | None = None,
 ) -> None:
     """Generate site/robots.txt and site/sitemap.xml for search engine indexing."""
     sitemap_path.parent.mkdir(parents=True, exist_ok=True)
@@ -5376,6 +5991,22 @@ Sitemap: {SITE_URL}/sitemap.xml
     <priority>0.7</priority>
   </url>""",
     ]
+
+    if directorate_index:
+        for b in directorate_index.get("briefings", []):
+            bid = str(b.get("briefingId", "")).strip()
+            if not bid:
+                continue
+            bdate = xml_escape(str(b.get("date") or generated_date))
+            loc = xml_escape(directorate_permalink_url(bid))
+            urls.append(
+                f"""  <url>
+    <loc>{loc}</loc>
+    <lastmod>{bdate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>"""
+            )
 
     for entry in archive_index.get("entries", []):
         eid = str(entry["id"])
@@ -5539,6 +6170,9 @@ def render_platform_files(
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /directorate.html
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/directorate/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
 /directorate-index.json
@@ -8391,7 +9025,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
 
     <footer class="station-footer">
-      <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
+      <span>&copy; {{MAX_YEAR}} DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
       <span><a href="/directorate">Directorate Briefings</a> · <a href="/rss">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a> · ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
@@ -8411,7 +9045,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="glossary-desc" style="display:flex;flex-direction:column;gap:0.45rem;">
           <span><strong>Live Telemetry (Dec 2026 to Present):</strong> Runs every 2 hours via GitHub Actions across 29 global English RSS feeds (Europe, Americas, Asia-Pacific, Middle East, Africa, markets, science, and climate). An editorial <code>SKIP</code> novelty gate refuses low-signal cycles so only genuinely major global developments are logged.</span>
           <span><strong>Curated Historical Baseline (Dec 2019 to Nov 2026):</strong> Compiled retrospectively as searchable planetary context from COVID-19 onset to present, linking each milestone to verified public reporting and primary agency records.</span>
-          <span><strong>Directorate Briefings:</strong> High-clearance species-level syntheses filed on <a href="/directorate" style="color:var(--link);">/directorate</a> (monthly live on the 1st of each UTC month; quarterly historical dossiers covering 2020-Q1 through 2026-Q3).</span>
+          <span><strong>Directorate Briefings:</strong> High-clearance species-level syntheses filed on <a href="/directorate" style="color:var(--link);">/directorate</a> (quarterly historical dossiers covering 2020-Q1 through 2026-Q4; monthly live briefings starting January 2027).</span>
           <span><strong>Inspect Everything:</strong> The complete static builder, 29-feed list, and exact system prompt are public at <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer" style="color:var(--link);">github.com/directive88/directive-88-alpha-v3</a> (<a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/observer_protocol.md" target="_blank" rel="noopener noreferrer" style="color:var(--link);">observer_protocol.md</a>).</span>
         </div>
       </div>
@@ -10580,12 +11214,6 @@ def main(argv: list[str] | None = None) -> int:
     entry_pages_count = render_entry_pages(archive_index, ENTRY_DIR)
     print(f"[INFO] Generated {entry_pages_count} static entry SEO pages in {ENTRY_DIR.relative_to(BASE_DIR)}/")
 
-    build_rss_feed(archive_index, FEED_PATH)
-    print(f"[INFO] Generated RSS feed: {FEED_PATH.relative_to(BASE_DIR)}")
-
-    render_rss_page(archive_index, RSS_PAGE_PATH)
-    print(f"[INFO] Generated styled RSS page: {RSS_PAGE_PATH.relative_to(BASE_DIR)}")
-
     directorate_index = build_directorate_index(DIRECTORATE_DIR, utc_now, DIRECTORATE_INDEX_PATH)
     print(
         f"[INFO] Generated Directorate index: {DIRECTORATE_INDEX_PATH.relative_to(BASE_DIR)} "
@@ -10594,7 +11222,19 @@ def main(argv: list[str] | None = None) -> int:
     render_directorate_page(directorate_index, archive_index, DIRECTORATE_PAGE_PATH)
     print(f"[INFO] Generated Directorate page: {DIRECTORATE_PAGE_PATH.relative_to(BASE_DIR)}")
 
-    build_seo_files(archive_index, SITEMAP_PATH, ROBOTS_PATH)
+    dir_pages_count = render_directorate_pages(directorate_index, archive_index, DIRECTORATE_PAGES_DIR)
+    print(
+        f"[INFO] Generated {dir_pages_count} static Directorate SEO pages in "
+        f"{DIRECTORATE_PAGES_DIR.relative_to(BASE_DIR)}/"
+    )
+
+    build_rss_feed(archive_index, FEED_PATH, directorate_index=directorate_index)
+    print(f"[INFO] Generated RSS feed: {FEED_PATH.relative_to(BASE_DIR)}")
+
+    render_rss_page(archive_index, RSS_PAGE_PATH, directorate_index=directorate_index)
+    print(f"[INFO] Generated styled RSS page: {RSS_PAGE_PATH.relative_to(BASE_DIR)}")
+
+    build_seo_files(archive_index, SITEMAP_PATH, ROBOTS_PATH, directorate_index=directorate_index)
     print(f"[INFO] Generated SEO files: {SITEMAP_PATH.relative_to(BASE_DIR)}, {ROBOTS_PATH.relative_to(BASE_DIR)}")
 
     active_entry_ids = {str(e["id"]) for e in archive_index.get("entries", [])}

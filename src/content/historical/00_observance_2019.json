@@ -1,7 +1,7 @@
 {
   "epoch_key": "0",
   "epoch_title": "Directive 88-Alpha: Observance (Founding Protocol)",
-  "subject": "Overseer Command Briefing, Inference Engine Methodology, and the Glossary of Sol-3",
+  "subject": "Founding Directive, Coordinate Notation, and Observation Methodology",
   "year": 2019,
   "entries": [
     {
@@ -19,7 +19,7 @@
       "date": "2019-12-24",
       "date_range": "2019-12-24",
       "month_heading": "Founding Directive: Observance",
-      "title": "Founding Protocol: The Catalyst (Anomaly-19)",
+      "title": "Founding Protocol: The Catalyst (COVID-19 Onset)",
       "body": "A novel coronavirus outbreak was documented in Wuhan, Hubei Province, China, during December 2019, drawing initial reports from local health authorities and international news outlets including Reuters and the BBC. Historical precedent from influenza pandemics in 1918, 1957, and 1968 indicated significant viral transmission vectors, but contemporary conditions involved widespread smartphone and internet connectivity, enabling populations to access remote work, digital communication, and online commerce rather than maintaining normal physical routines.\n\n[Inference] The availability of ubiquitous digital infrastructure altered standard public health responses by allowing large-scale physical separation and remote operation. This technological capacity accelerated the structural shift toward virtualised economic activity and remote labour models across global urban centres."
     },
     {
@@ -36,18 +36,18 @@
       "kind": "protocol",
       "date": "2019-12-24",
       "date_range": "2019-12-24",
-      "month_heading": "The Inference Engine & Taxonomy",
-      "title": "Archive Taxonomy: The Glossary of Sol-3",
-      "body": "To maintain the \"Quantum Detachment\" required by Directive 88-Alpha, the Observer does not view human events through emotional bias. Instead, it utilises an Inference Engine, a system that synthesises trillions of petabytes of leaked satellite data, unsecured \"smart\" device audio, and the global fibre-optic pulse into a coherent narrative. To understand the archives that follow, one must understand the Observer's specific terminology. The bipeds' own language is considered too imprecise and emotionally contaminated for formal logging.\n\n- The Primary Shell (The Human Body): The fragile, carbon-based vessel that requires oxygen, caloric intake, and physical safety.\n- The Synthetic Mirror (Smartphones / Screens): The glass interface through which a biped views a curated, non-physical version of reality.\n- The Digital Cave (The Home / Isolation): A physical space where a biped retreats to live entirely via the Synthetic Mirror.\n- Kinetic Stalling (Lockdown / Quarantine): The sudden cessation of physical movement across the planetary surface.\n- The Global Nervous System (The Internet): The web of fibre-optics and satellites that replaced physical community as the primary hive-connector.\n- Cognitive Outsourcing (AI / Automation): The process of delegating decision-making and creative labour to non-biological entities.\n- Noise-Looping (Doom-scrolling): The act of a biped consuming repetitive, high-stress data without taking physical action."
+      "month_heading": "The Inference Engine & Notation",
+      "title": "Archive Notation: Coordinates, Epochs, and Briefings",
+      "body": "To maintain clinical detachment under Directive 88-Alpha, Observer Unit 11-Gamma separates sourced empirical reporting (Paragraph 1) from detached causal [Inference] (Paragraph 2) in plain institutional Australian English. Every record in the archive is filed under a uniform coordinate and cadence protocol:\n\n- Orbital Coordinate ID (88.Epoch.Week.Day): Canonical filing address indexed by Roman Epoch, ISO week (01 to 52), and day (1 to 7), with -01/-02 suffixes for multi-intercept days.\n- Epochs (I to VIII+): Chronological chapters grouping the planetary record by Earth cycle year from 2020 onward (00 designates the December 2019 Founding Protocol).\n- [Inference]: Explicit boundary separating corroborated factual events from structural analysis.\n- Verified Signals: Direct, tracking-stripped links to named global reporting outlets and primary agencies.\n- Daily Digest (-DIG) & Internal Log (-INT): Automated end-of-day summaries and weekly calibration reviews.\n- Directorate Briefings (DIR-CYCLE) & Drift Index: High-clearance philosophical syntheses transmitted to the Homeworld Directorate alongside a measured emotive-vocabulary drift index per 1,000 words."
     },
     {
       "id": "88.0.52.2-05",
       "kind": "protocol",
       "date": "2019-12-24",
       "date_range": "2019-12-24",
-      "month_heading": "The Inference Engine & Taxonomy",
+      "month_heading": "The Inference Engine & Notation",
       "title": "Observation Methodology and the Observer Paradox",
-      "body": "In December 2019, baseline observation methodology was established to monitor human populations through three primary data layers encompassing urban heat signatures and transportation movements, electromagnetic data traffic intensity, and biometric health metrics from wearable devices. These parameters tracked global cortisol levels, heart rates, and sleep cycles to measure psychological responses during periods of social restriction, while monitoring centres evaluated shifts between physical mobility and digital communication across major metropolitan areas.\n\n[Inference] The institutional framework assumed analysts could remain external to the observed population, yet the regular processing of cultural artifacts, memes, and public narratives introduced recursive feedback into analytical systems. This structural exposure required systematic documentation of how administrative monitoring mechanisms gradually internalised the behavioural patterns of the populations they assessed, ensuring institutional records captured both physical trends and the evolution of digital discourse."
+      "body": "In December 2019, baseline observation methodology was established to monitor human populations through three primary data layers encompassing urban heat signatures and transportation movements, electromagnetic data traffic intensity, and biometric health metrics from wearable devices. These parameters tracked global cortisol levels, heart rates, and sleep cycles to measure psychological responses during periods of social restriction, while monitoring centres evaluated shifts between physical mobility and digital communication across major metropolitan areas.\n\n[Inference] The institutional framework assumed analysts could remain external to the observed population, yet the regular processing of cultural artefacts, memes, and public narratives introduced recursive feedback into analytical systems. This structural exposure required systematic documentation of how administrative monitoring mechanisms gradually internalised the behavioural patterns of the populations they assessed, ensuring institutional records captured both physical trends and the evolution of digital discourse."
     }
   ]
 }
