@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-15T01:49:08Z",
-      "summary": "According to France 24, Al Jazeera English, and Channel News Asia, North Korean state media announced on Tuesday that Pyongyang will overhaul its nuclear defence strategy and revise its weapons build-up programme.",
-      "full_text": "Headline: Nuclear Defence Overhaul Unveiled by North Korea\n\nAccording to France 24, Al Jazeera English, and Channel News Asia, North Korean state media announced on Tuesday that Pyongyang will overhaul its nuclear defence strategy and revise its weapons build-up programme. The declaration followed a military base visit by Kim and coincided with bilateral talks between Washington and Seoul. Officials in Pyongyang stated that the revised nuclear posture responds to expanding trilateral military cooperation among the United States, South Korea, and Japan, while defying international calls to denuclearise.\n\n[Inference] Codifying an expanded nuclear posture during active Washington and Seoul consultations raises Pyongyang's Kinetic deterrence threshold and increases the diplomatic price required for sanctions relief or security concessions. Anchoring these programme revisions to military base inspections also locks in domestic defence budget priority while warning Tokyo and Seoul that deeper trilateral missile integration will trigger escalated force deployment.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/asia-pacific/20261215-north-korea-to-revise-nuclear-posture-over-threats-from-south-korea-and-japan\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/15/north-korea-sets-nuclear-programme-goals-defying-calls-to-denuclearise\n- Channel News Asia: https://www.channelnewsasia.com/east-asia/north-korea-japan-us-seoul-threat-nuclear-posture-reset-6716361"
-    },
-    {
       "timestamp": "2026-12-15T03:48:33Z",
       "summary": "Venezuela's acting President Delcy Rodriguez pardoned approximately 1,200 people in a sweeping amnesty announced on Monday, according to France 24 and The Washington Post.",
       "full_text": "Headline: Historic Amnesty in Venezuela Pardons 1,200 Detainees\n\nVenezuela's acting President Delcy Rodriguez pardoned approximately 1,200 people in a sweeping amnesty announced on Monday, according to France 24 and The Washington Post. Rodriguez characterised the decree as the largest pardon in the South American country's history, noting that the measure encompasses more than 300 detainees currently held in custody as well as hundreds of additional recipients.\n\n[Inference] An interim executive presiding over a fractured state apparatus must convert imprisoned political leverage into concrete concessions on energy export sanctions, foreign oilfield licensing, and sovereign debt restructuring. By freeing more than 300 prisoners ahead of any settled electoral transition, Rodriguez seeks to disarm domestic opposition coalitions and satisfy external diplomatic conditions needed to restore commercial credit and hard currency inflows.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/americas/20261215-venezuela-rodriguez-pardons-1200-people-in-major-amnesty-push\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/14/venezuelas-acting-president-announces-sweeping-pardon-more-than-1000-people/"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-18T10:50:34Z",
       "summary": "According to reporting from the New York Times, the German government has advanced comprehensive legislation to grant sweeping new operational powers to federal intelligence agencies.",
       "full_text": "Headline: German Intelligence Agencies Set to Receive Vast New Powers\n\nAccording to reporting from the New York Times, the German government has advanced comprehensive legislation to grant sweeping new operational powers to federal intelligence agencies. The policy changes are designed to bolster internal security and counter external hybrid operations, responding directly to persistent warnings from European allies regarding vulnerabilities to foreign sabotage and espionage.\n\n[Inference] Berlin is systematically dismantling post-Cold War intelligence constraints as cross-border cyber incursions and infrastructure attacks expose the fragility of domestic security architectures. This expansion of state surveillance authority reflects an urgent institutional consensus among coalition lawmakers to prioritise hard counter-intelligence capabilities over traditional civil liberty restrictions.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/18/world/europe/germany-new-intelligence-law.html"
+    },
+    {
+      "timestamp": "2026-12-18T12:58:57Z",
+      "summary": "Ukrainian forces have struck the Kerch Bridge linking mainland Russia to the Russian-annexed Crimean Peninsula, halting traffic and temporarily suspending train services, according to ABC News Australia, BBC World, an...",
+      "full_text": "Headline: Crimean Bridge Traffic Halted After Ukrainian Strike\n\nUkrainian forces have struck the Kerch Bridge linking mainland Russia to the Russian-annexed Crimean Peninsula, halting traffic and temporarily suspending train services, according to ABC News Australia, BBC World, and Politico Europe. Moscow-installed officials in Crimea reported the attack one week before a Christmas ceasefire, though the extent of the damage remains unclear. Politico Europe reported that the strike follows an attack a month earlier that brought down a section of the crossing.\n\n[Inference] Targeting the Kerch Bridge immediately before a ceasefire deadline degrades Russian military supply lines into southern Ukraine and forces Moscow to divert air-defence batteries and repair funds from frontline sectors. Repeated damage to this rail and road artery also increases the logistical cost of garrisoning Crimea, strengthening Kyiv's bargaining position ahead of truce negotiations.\n\nVerified Signals:\n- ABC News Australia: https://www.abc.net.au/news/2026-12-18/ukraine-strikes-crimean-bridge-according-to-russian-officials/107519126\n- BBC World: https://www.bbc.co.uk/news/articles/cvglrr7804rro\n- Politico Europe: https://www.politico.eu/article/ukraine-strikes-crimean-bridge-again-halting-traffic/"
     }
   ],
   "recent_urls": [
-    "https://www.nytimes.com/2026/12/13/world/americas/pope-leo-archbishop-new-york-cardinal.html",
-    "https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop",
-    "https://www.france24.com/en/israel-to-probe-october-7-failures",
     "https://www.dw.com/en/israeli-pm-eisenkot-to-launch-independent-probe-into-october-7-attacks/a-80213057",
     "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
     "https://www.thehindu.com/news/international/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz/article71811522.ece",
@@ -303,7 +300,10 @@
     "https://www.nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-defense.html",
     "https://www.ft.com/content/6692743e-56d1-4f27-9b7e-f1ea9cd19da5?syn-25a6b1a6=1",
     "https://www.channelnewsasia.com/east-asia/japan-security-prepare-military-civilians-prolonged-conflict-6725141",
-    "https://www.nytimes.com/2026/12/18/world/europe/germany-new-intelligence-law.html"
+    "https://www.nytimes.com/2026/12/18/world/europe/germany-new-intelligence-law.html",
+    "https://www.abc.net.au/news/2026-12-18/ukraine-strikes-crimean-bridge-according-to-russian-officials/107519126",
+    "https://www.bbc.co.uk/news/articles/cvglrr7804rro",
+    "https://www.politico.eu/article/ukraine-strikes-crimean-bridge-again-halting-traffic/"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
