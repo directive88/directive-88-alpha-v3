@@ -4957,8 +4957,8 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 
         const LEGACY_BRIEFING_ALIASES = {
           "DIR-001": "DIR-2026-12",
-          "DIR-H01": "DIR-2020",
-          "DIR-H02": "DIR-2021",
+          "DIR-H01": "DIR-2020-Q1",
+          "DIR-H02": "DIR-2021-Q1",
           "DIR-H03": "DIR-2022-Q1",
           "DIR-H04": "DIR-2022-Q2",
         };
