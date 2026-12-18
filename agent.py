@@ -273,7 +273,7 @@ Incoming Raw Planetary Signals:
 Task Instructions:
 1. Novelty Gate (Strict): First check whether a genuinely high-significance global development exists in the Incoming Raw Planetary Signals that has NOT already been covered in Recent Intercepts Already Logged. Strongly prefer events corroborated by 2+ international outlets (or unmistakable landmark scientific, economic, climate, or spaceflight developments). If only minor updates, routine commentary, local/sports/celebrity items, or already-covered angles remain, output strictly `SKIP: <brief 5-12 word reason>` and nothing else so the archive stays high-signal (roughly 3 to 6 entries per day).
 2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. NEVER merge two unrelated stories, regions, or domains into one intercept. Vary regions and domains naturally across successive runs.
-3. Output Line 1 as `Headline: <concise 7-12 word objective world-news headline focused exclusively on this single event>`, followed by a blank line. NEVER splice two separate events with "as", "while", or "and" (for example, never write "<Event A> as <Unrelated Event B>").
+3. Output Line 1 as `Headline: <concise 5-12 word objective world-news headline focused exclusively on this single event>`, followed by a blank line. Deliberately vary your headline cadence, length, and grammatical opener from the last 4 entries in Recent Intercepts Already Logged instead of defaulting every time to `<Country> <Verb> <Object> Amid <Noun>`: rotate naturally among actor-verb leads, outcome- or figure-first leads (e.g. `Two-Billion-Euro EU Fine Hits ...`), colon-framed topic tags (e.g. `UN Deadlock: Security Council Splits on ...`), crisp 5-7 word short leads, and event- or subject-first forms. Prefer crisp `US` or `UK` where natural instead of repeating `United States` / `United Kingdom`, avoid overusing `Amid`, and NEVER splice two separate events with "as", "while", or "and" (for example, never write "<Event A> as <Unrelated Event B>").
 4. Write a Field Intercept strictly between 110 and 160 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
    - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Stay strictly on this ONE event: NEVER use pivot words such as "Separately,", "Simultaneously,", "Concurrently,", "Meanwhile,", "Elsewhere,", or "In separate developments,". Write strictly in plain institutional English: NEVER use sci-fi lore terms (such as "bipeds", "Primary Shell", "Synthetic Mirror", "Digital Cave", "Kinetic Stall", "Global Nervous System", "Agentic Delegate", or "Hardened Hive") or first-person narrator commentary.
    - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Write 2 crisp, concrete sentences in plain institutional English (no sci-fi lore terms, no first-person pronouns) diagnosing the specific strategic, economic, or institutional mechanism behind this event (name real levers like tariffs, debt yields, coalition votes, energy chokepoints, or grid capacity). NEVER use vague abstract filler or boilerplate such as "protracted institutional friction", "systemic exposure", "cascading disruption", "the highest-likelihood explanation is", "weighs competing strategic incentives", or "highlights ongoing friction".
@@ -1659,6 +1659,7 @@ def build_daily_digest_prompt(
     day_intercepts: list[dict[str, Any]],
     state: dict[str, Any],
     utc_now: datetime,
+    recent_digest_titles: list[str] | None = None,
 ) -> str:
     """Construct the Gemini prompt to synthesise a crisp end-of-day Daily Planetary Digest."""
     lines: list[str] = []
@@ -1666,18 +1667,26 @@ def build_daily_digest_prompt(
         lines.append(f"- [{item['id']}] ({item['date_range']}) {item['title']}: {item['body']}")
     block = "\n\n".join(lines)
 
+    recent_digests_section = ""
+    if recent_digest_titles:
+        digest_list = "\n".join(f"- {t}" for t in recent_digest_titles[-6:])
+        recent_digests_section = (
+            f"\nRecent Daily Digest Headlines (DO NOT repeat their phrasing, cadence, or verb skeleton):\n"
+            f"{digest_list}\n"
+        )
+
     return f"""Current Orbital Telemetry Context:
 - Target Daily Planetary Digest Date: {target_date}
 - UTC Generation Timestamp: {utc_now.strftime('%Y-%m-%dT%H:%M:%SZ')}
 - Current Epoch: {state.get('current_epoch', 'Unknown')}
 - Current Quarter: {state.get('current_quarter', 'Unknown')}
-
+{recent_digests_section}
 Verified Field Intercepts Logged on {target_date} ({len(day_intercepts)} total):
 {block}
 
 Task Instructions:
 Write a concise end-of-day Daily Planetary Digest for {target_date} in a crisp, clinical, institutional voice (third-person only, no first-person commentary).
-1. Line 1 MUST be: `Headline: <concise 7-12 word synthesis headline capturing the day's defining global shift>`, followed by a blank line.
+1. Line 1 MUST be: `Headline: <concise 6-12 word synthesis headline grounded in the day's actual anchor events>`, followed by a blank line. NEVER use generic macro-cliches such as "Reshape Global Order", "Reshape Global Power", "Reshape Global Governance", "Global Geopolitical Shifts", or "Strain Under Concentrated Geopolitical Pressure". Deliberately vary the structure against Recent Daily Digest Headlines: rotate among concrete anchor summaries (e.g. `Veto Overrides, TikTok Fines, and Tighter AI Chip Caps`), colon-framed leads (e.g. `Hormuz Mines and Tariff Deals: Leverage Replaces Consensus`), tight thematic noun phrases, and crisp active declarations naming real actors or mechanisms.
 2. Write strictly between 110 and 160 words across exactly two short paragraphs:
    - Paragraph 1: Distil the 3 to 5 most consequential empirical developments logged on {target_date} into one tight, scannable factual briefing in plain institutional English (no bullet points, no filler, no sci-fi lore jargon).
    - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Identify the common structural current linking the day's events in 2 to 3 crisp sentences, avoiding repetitive boilerplate like "the highest-likelihood explanation is" or "highlights ongoing friction", and using plain institutional English with no sci-fi taxonomy terms.
@@ -11122,7 +11131,18 @@ def main(argv: list[str] | None = None) -> int:
                     f"[INFO] Synthesising Daily Planetary Digest for {target_digest_date} "
                     f"from {len(day_items)} intercepts..."
                 )
-                dg_prompt = build_daily_digest_prompt(target_digest_date, day_items, state, utc_now)
+                recent_digests = [
+                    d["title"]
+                    for d in load_all_daily_digests(DIGESTS_DIR, state)
+                    if d.get("date") != target_digest_date and d.get("title")
+                ]
+                dg_prompt = build_daily_digest_prompt(
+                    target_digest_date,
+                    day_items,
+                    state,
+                    utc_now,
+                    recent_digest_titles=recent_digests,
+                )
                 raw_dg, dg_model = generate_intercept(protocol, dg_prompt)
                 dg_headline, dg_body = extract_live_headline_and_body(
                     raw_dg,

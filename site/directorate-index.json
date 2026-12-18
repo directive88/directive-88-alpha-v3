@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-18T06:12:58Z",
+  "generated_at": "2026-12-18T06:27:21Z",
   "total_briefings": 28,
   "briefings": [
     {
       "briefingId": "DIR-2026-Q4",
-      "title": "Escalating Artificial Intelligence Infrastructure Expansion Amid Severe Energy Deficits and Geopolitical Friction",
+      "title": "Compute Ambition, Rationed Power",
       "date": "2026-12-18",
       "cycle": "Cycle 2026-Q4",
       "recipient": "Homeworld Directorate",
@@ -110,7 +110,7 @@
     },
     {
       "briefingId": "DIR-2026-Q3",
-      "title": "Escalating Military Procurement and Border Infrastructure Disruptions Amid Accelerating El Nino Weather Extremes",
+      "title": "Rearmament Under an Unstable Sky",
       "date": "2026-09-30",
       "cycle": "Cycle 2026-Q3",
       "recipient": "Homeworld Directorate",
@@ -185,7 +185,7 @@
     },
     {
       "briefingId": "DIR-2026-Q2",
-      "title": "Deep Space Expansion and Commercial Orbital Capital Amid Maritime Escalation and Biological Pathogen Threats",
+      "title": "The Lunar Surge and the Blockaded Strait",
       "date": "2026-06-30",
       "cycle": "Cycle 2026-Q2",
       "recipient": "Homeworld Directorate",
@@ -267,7 +267,7 @@
     },
     {
       "briefingId": "DIR-2026-Q1",
-      "title": "Extraterrestrial Scientific Precision Amid Escalating Intercontinental Military Hostilities",
+      "title": "Sharp Instruments in an Era of Direct Strikes",
       "date": "2026-03-31",
       "cycle": "Cycle 2026-Q1",
       "recipient": "Homeworld Directorate",
@@ -350,7 +350,7 @@
     },
     {
       "briefingId": "DIR-2025-Q4",
-      "title": "Diplomatic Pragmatism and Accord Protocols Juxtaposed With Sovereign Boycotts and Violent Attrition",
+      "title": "Selective Diplomacy: Accords Without Consensus",
       "date": "2025-12-31",
       "cycle": "Cycle 2025-Q4",
       "recipient": "Homeworld Directorate",
@@ -450,7 +450,7 @@
     },
     {
       "briefingId": "DIR-2025-Q3",
-      "title": "Codified Normative Accountability Confronting Unchecked Sovereign Attrition and Algorithmic Realism",
+      "title": "Accountability on Paper, Attrition in Practice",
       "date": "2025-09-30",
       "cycle": "Cycle 2025-Q3",
       "recipient": "Homeworld Directorate",
@@ -542,7 +542,7 @@
     },
     {
       "briefingId": "DIR-2025-Q2",
-      "title": "Systemic Disruption of Transnational Architecture Amid Astronomical Observation Breakthroughs",
+      "title": "Mapping Deep Space, Dismantling Water Treaties",
       "date": "2025-06-30",
       "cycle": "Cycle 2025-Q2",
       "recipient": "Homeworld Directorate",
@@ -625,7 +625,7 @@
     },
     {
       "briefingId": "DIR-2025-Q1",
-      "title": "Systemic Disengagement From Multilateral Architecture Amid High-Density Technological and Environmental Interdependence",
+      "title": "The Retreat From Multilateral Architecture",
       "date": "2025-03-31",
       "cycle": "Cycle 2025-Q1",
       "recipient": "Homeworld Directorate",
@@ -707,7 +707,7 @@
     },
     {
       "briefingId": "DIR-2024-Q4",
-      "title": "Accelerating Sovereign Political Volatility Juxtaposed With Rapid Technological Acceleration and Climate Threshold Breaches",
+      "title": "Regime Fractures and Faster Machines",
       "date": "2024-12-31",
       "cycle": "Cycle 2024-Q4",
       "recipient": "Homeworld Directorate",
@@ -806,7 +806,7 @@
     },
     {
       "briefingId": "DIR-2024-Q3",
-      "title": "Institutional Democratic Resilience Confronting Weaponised Digital Networks and Asymmetric Supply Sabotage",
+      "title": "Weaponised Devices and the Strain on Civic Order",
       "date": "2024-09-30",
       "cycle": "Cycle 2024-Q3",
       "recipient": "Homeworld Directorate",
@@ -897,7 +897,7 @@
     },
     {
       "briefingId": "DIR-2024-Q2",
-      "title": "Fragile Sovereign Custodianship Confronting Deepening Regional Escalation and Acute Thermal Destabilisation",
+      "title": "Heat Thresholds Meet Institutional Fragility",
       "date": "2024-06-30",
       "cycle": "Cycle 2024-Q2",
       "recipient": "Homeworld Directorate",
@@ -984,7 +984,7 @@
     },
     {
       "briefingId": "DIR-2024-Q1",
-      "title": "Private Space Exploration and Mixed Reality Immersion Amid Geopolitical Consolidation and Counter-Terrorism Vulnerabilities",
+      "title": "Commercial Moon Landings, Hardened States",
       "date": "2024-03-31",
       "cycle": "Cycle 2024-Q1",
       "recipient": "Homeworld Directorate",
@@ -1066,7 +1066,7 @@
     },
     {
       "briefingId": "DIR-2023-Q4",
-      "title": "Aspirational Global Stewardship Fractured by Concentrated Commercial Power and Asymmetric Violence",
+      "title": "Pledges Without Enforcement: Governance After the Summits",
       "date": "2023-12-31",
       "cycle": "Cycle 2023-Q4",
       "recipient": "Homeworld Directorate",
@@ -1164,7 +1164,7 @@
     },
     {
       "briefingId": "DIR-2023-Q3",
-      "title": "Extraterrestrial Ambition and Networked Acceleration Amid Acute Terrestrial Vulnerability and Decaying Civil Baselines",
+      "title": "South-Pole Landings Above Failing Baselines",
       "date": "2023-09-30",
       "cycle": "Cycle 2023-Q3",
       "recipient": "Homeworld Directorate",
@@ -1250,7 +1250,7 @@
     },
     {
       "briefingId": "DIR-2023-Q2",
-      "title": "Frontier Sensory Immersion Juxtaposed With Fragile Infrastructure and State Cohesion",
+      "title": "High-Resolution Interfaces in a Smoke-Darkened Quarter",
       "date": "2023-06-30",
       "cycle": "Cycle 2023-Q2",
       "recipient": "Homeworld Directorate",
@@ -1353,7 +1353,7 @@
     },
     {
       "briefingId": "DIR-2023-Q1",
-      "title": "Uncontrolled Frontier Cognitive Commercialisation Confronting Acute Institutional and Systemic Panic",
+      "title": "The Race to Ship What Architects Fear",
       "date": "2023-03-31",
       "cycle": "Cycle 2023-Q1",
       "recipient": "Homeworld Directorate",
@@ -1448,7 +1448,7 @@
     },
     {
       "briefingId": "DIR-2022-Q4",
-      "title": "Unprecedented Frontiers of Energy and Intelligence Juxtaposed With Fragile Infrastructure",
+      "title": "Fusion Ignition and Financial Collapse",
       "date": "2022-12-31",
       "cycle": "Cycle 2022-Q4",
       "recipient": "Homeworld Directorate",
@@ -1530,7 +1530,7 @@
     },
     {
       "briefingId": "DIR-2022-Q3",
-      "title": "Cosmic and Synthetic Expansion Juxtaposed With Fragile Critical Terrestrial Baselines",
+      "title": "Sabotaged Pipelines Beneath Deep-Space Lenses",
       "date": "2022-09-30",
       "cycle": "Cycle 2022-Q3",
       "recipient": "Homeworld Directorate",
@@ -1625,7 +1625,7 @@
     },
     {
       "briefingId": "DIR-2022-Q2",
-      "title": "Speculative Capital Abundance Amid Sovereign Insolvency and Domestic Institutional Erosion",
+      "title": "Speculative Abundance and Sovereign Insolvency",
       "date": "2022-06-30",
       "cycle": "Cycle 2022-Q2",
       "recipient": "Homeworld Directorate",
@@ -1721,7 +1721,7 @@
     },
     {
       "briefingId": "DIR-2022-Q1",
-      "title": "Weaponised Interdependence and Territorial Warfare Fracturing Planetary Supply Networks",
+      "title": "Supply Chains as Weapons",
       "date": "2022-03-31",
       "cycle": "Cycle 2022-Q1",
       "recipient": "Homeworld Directorate",
@@ -1808,7 +1808,7 @@
     },
     {
       "briefingId": "DIR-2021-Q4",
-      "title": "Corporate Virtual Expansion and Networked Ambition Confronting Critical Infrastructure Fragility and Biological Shock",
+      "title": "Virtual Ambition on Failing Grids",
       "date": "2021-12-31",
       "cycle": "Cycle 2021-Q4",
       "recipient": "Homeworld Directorate",
@@ -1886,7 +1886,7 @@
     },
     {
       "briefingId": "DIR-2021-Q3",
-      "title": "Private Aerospace Luxury and Geopolitical Alignment Amid Acute State Collapse and Infrastructure Destabilisation",
+      "title": "Suborbital Tourism and Abrupt State Collapse",
       "date": "2021-09-30",
       "cycle": "Cycle 2021-Q3",
       "recipient": "Homeworld Directorate",
@@ -1985,7 +1985,7 @@
     },
     {
       "briefingId": "DIR-2021-Q2",
-      "title": "Asymmetric Global Biomedical Allocation Juxtaposed With Speculative Capital Concentration and Infrastructure Vulnerability",
+      "title": "Unequal Immunity: Capital Concentration and Pipeline Paralysis",
       "date": "2021-06-30",
       "cycle": "Cycle 2021-Q2",
       "recipient": "Homeworld Directorate",
@@ -2069,7 +2069,7 @@
     },
     {
       "briefingId": "DIR-2021-Q1",
-      "title": "Interplanetary Exploration and Speculative Digital Finance Juxtaposed With Domestic Insurrection and Critical Logistics Collapse",
+      "title": "Mars Landings, Capitol Breaches, and a Blocked Canal",
       "date": "2021-03-31",
       "cycle": "Cycle 2021-Q1",
       "recipient": "Homeworld Directorate",
@@ -2148,7 +2148,7 @@
     },
     {
       "briefingId": "DIR-2020-Q4",
-      "title": "Rapid Molecular Immunisation Frontiers Juxtaposed With Institutional Polarisation and Public Fatigue",
+      "title": "Immunisation Breakthroughs Meet Civic Exhaustion",
       "date": "2020-12-31",
       "cycle": "Cycle 2020-Q4",
       "recipient": "Homeworld Directorate",
@@ -2236,7 +2236,7 @@
     },
     {
       "briefingId": "DIR-2020-Q3",
-      "title": "Institutional Attrition and Civil Paralysis Confronting Accelerating Planetary Biological Shock",
+      "title": "One Million Dead Under Virtualised Governance",
       "date": "2020-09-30",
       "cycle": "Cycle 2020-Q3",
       "recipient": "Homeworld Directorate",
@@ -2327,7 +2327,7 @@
     },
     {
       "briefingId": "DIR-2020-Q2",
-      "title": "Frontier Computational and Molecular Precision Amid Acute Civic Fracturing and Epidemic Volatility",
+      "title": "Laboratory Precision Inside Civic Rupture",
       "date": "2020-06-30",
       "cycle": "Cycle 2020-Q2",
       "recipient": "Homeworld Directorate",
@@ -2422,7 +2422,7 @@
     },
     {
       "briefingId": "DIR-2020-Q1",
-      "title": "Global Bio-Pathogen Transmission Confronting Fragmented Sovereign Containment and Urban Enclosure",
+      "title": "The Quarantine Economy: Borders Close on a Connected Planet",
       "date": "2020-03-31",
       "cycle": "Cycle 2020-Q1",
       "recipient": "Homeworld Directorate",

@@ -193,7 +193,7 @@
       "date": "2021-03-17",
       "date_range": "2021-03-17",
       "month_heading": "March: The Kinetic Blockage",
-      "title": "European Commission Proposes Digital Green Certificate for Cross-Border Travel",
+      "title": "Digital Green Certificate Proposed by Brussels for Cross-Border Travel",
       "body": "On 17 March 2021, the European Commission proposed a bloc-wide Digital Green Certificate system certifying COVID-19 vaccination, recent negative tests, or viral recovery to restore summer travel across European Union borders, according to the European Commission and AP News. Governments and rights monitors immediately debated equitable access for unvaccinated residents and technical compatibility across disparate national health registries.\n\n[Inference] Restoring continental mobility required converting health status into standardised, machine-readable credentials. Administrative digitisation eased border bottlenecks for inoculated travellers while institutionalising sharp mobility asymmetries between regions with abundant vaccine supply and those excluded from early access programmes.",
       "signals": [
         {
@@ -354,7 +354,7 @@
       "date": "2021-05-11",
       "date_range": "2021-05-07 → 2021-05-11",
       "month_heading": "May: The Great Refusal",
-      "title": "US Job Openings Hit Record 8.1 Million Amid Service Labour Shortages",
+      "title": "Record 8.1 Million US Job Openings Signal Service Labour Crunch",
       "body": "On 11 May 2021, United States Bureau of Labor Statistics data indicated that job openings rose to a record 8.1 million at the end of March while April payroll growth slowed sharply to 266,000 positions, according to Al Jazeera and AP News. Restaurants, manufacturers, and logistics employers experienced widespread hiring shortfalls despite elevated unemployment, which prompted ongoing disputes over childcare barriers, infection risks, and wage levels, as reported by PBS NewsHour.\n\n[Inference] Pandemic financial assistance programmes and accumulated household savings temporarily altered worker willingness to re-enter low-wage, high-exposure service roles on pre-2020 terms. This sudden labour scarcity forced employers across hospitality and freight sectors to raise compensation and modify operational structures to attract staff.",
       "signals": [
         {

@@ -927,7 +927,7 @@
       "date": "2020-12-08",
       "date_range": "2020-12-08 → 2020-12-09",
       "month_heading": "December: The Chemical Solstice",
-      "title": "United Kingdom Administers First Public Pfizer COVID-19 Vaccination",
+      "title": "First Public Pfizer COVID-19 Dose Administered in Britain",
       "body": "On 8 December 2020, 90-year-old Margaret Keenan received the first non-trial dose of the Pfizer-BioNTech COVID-19 vaccine at University Hospital Coventry, inaugurating the National Health Service mass immunisation campaign, according to AP News and The Guardian. British hospitals established ultra-low-temperature cold chains to begin inoculating elderly cohorts and medical workers ahead of winter hospital pressures.\n\n[Inference] Transitioning from laboratory approval to public injection marked the start of the largest peacetime logistical mobilisation in modern medical history. Executing that rollout would test national supply chains, healthcare staffing, and public vaccine trust across every continent.",
       "signals": [
         {
