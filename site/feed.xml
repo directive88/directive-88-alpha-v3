@@ -12,7 +12,20 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Fri, 18 Dec 2026 01:03:46 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 02:53:03 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.51.5-02] Democratic Republic of Congo Battles Severe Ebola Outbreak Threatening Kinshasa</title>
+      <link>https://directive88.org/entry/88.VII.51.5-02</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.5-02</guid>
+      <pubDate>Fri, 18 Dec 2026 02:53:03 +0000</pubDate>
+      <category>Public Health</category>
+      <description>Health officials in the Democratic Republic of Congo are struggling to contain a rapidly spreading Ebola outbreak that threatens to reach the capital of Kinshasa, according to reports by the New York Times. Medical teams report that containment efforts along the Congo River are currently faltering, heightening the risk that the hemorrhagic virus could penetrate the densely populated urban centre of seventeen million people. International health agencies face severe logistical hurdles and diminishing local infrastructure as they attempt to establish emergency quarantine perimeters before the pathogen spreads downstream.
+
+[Inference] The vulnerability of regional containment stems directly from chronic underfunding in public health infrastructure and the absence of secure cold-chain supply routes along major river transport corridors. Without immediate external capital allocation and coordinated international medical deployment, local health authorities lack the grid capacity and logistical bandwidth to prevent a widespread urban epidemic.
+
+Verified Signals:
+- New York Times World: https://www.nytimes.com/2026/12/17/world/africa/ebola-outbreak-congo-kinshasa.html</description>
+    </item>
     <item>
       <title>[88.VII.51.5-01] China Unveils Reusable Drone Interceptor to Counter Swarm Tactics</title>
       <link>https://directive88.org/entry/88.VII.51.5-01</link>
@@ -751,22 +764,6 @@ Verified Signals:
 
 Verified Signals:
 - Financial Times World: https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1</description>
-    </item>
-    <item>
-      <title>[88.VII.50.7-09] New Israeli Government Announces Diplomatic Reset With European Allies</title>
-      <link>https://directive88.org/entry/88.VII.50.7-09</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.7-09</guid>
-      <pubDate>Sun, 13 Dec 2026 21:08:23 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <description>Israel's newly installed administration under Prime Minister Gadi Eisenkot and Foreign Minister Lapid has initiated a diplomatic reset with European nations after years of tension over the Gaza war, according to Euronews, Politico Europe, and Deutsche Welle. Euronews reports that Israel will return its ambassador to Madrid and reopen its embassy in Dublin, reversing prior diplomatic ruptures. European Commission President Ursula von der Leyen stated that Europe is ready to reset ties with the new cabinet, citing Eisenkot's policy plans as a step towards regional stability.
-
-[Inference] Restoring embassy operations in Madrid and Dublin enables the incoming coalition to forestall European Union tariff reviews, arms-export embargoes, and trade sanctions tied to the EU-Israel Association Agreement. For European Union member states, re-engaging Eisenkot's cabinet protects bilateral defence procurement and research funding programmes while using preferential market access to restrain West Bank settlement expansion.
-
-Verified Signals:
-- Euronews: https://www.euronews.com/2026/12/13/israel-to-return-ambassador-to-spain-as-eisenkot-government-seeks-to-mend-ties
-- Politico Europe: https://www.politico.eu/article/von-der-leyen-europe-ready-to-reset-with-israels-new-government/
-- Deutsche Welle (DW): https://www.dw.com/en/foreign-minister-lapid-says-israel-will-reset-international-relations/a-80213988</description>
     </item>
   </channel>
 </rss>
