@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-14T19:33:42Z",
-      "summary": "Russia's Defence Ministry announced on Monday that its military will pause kinetic hostilities in Ukraine for three 48-hour holiday ceasefires covering Christmas and New Year, according to PBS NewsHour, South China Mo...",
-      "full_text": "Headline: Three Temporary Holiday Ceasefires Declared by Russia in Ukraine\n\nRussia's Defence Ministry announced on Monday that its military will pause kinetic hostilities in Ukraine for three 48-hour holiday ceasefires covering Christmas and New Year, according to PBS NewsHour, South China Morning Post, Euronews, and The Hindu. Moscow confirmed the temporary pauses after United States President Donald Trump said Vladimir Putin agreed during a call to a holiday truce and prisoner swap. Russian officials warned they would respond if Kyiv continued fighting, and Ukrainian authorities signalled support for the proposal despite condemning recent strikes on buses in Zaporizhzhia that killed at least 25 people.\n\n[Inference] Offering bounded 48-hour truces lets Moscow signal tactical compliance with Washington's diplomatic push and pursue sanctions relief without ceding occupied Ukrainian territory. Short operational pauses also allow Russian commanders to rotate frontline troops and replenish ammunition depots while shifting blame onto Kyiv if hostilities resume.\n\nVerified Signals:\n- PBS NewsHour: https://www.pbs.org/newshour/world/russia-announces-3-holiday-ceasefires-in-ukraine-urges-kyiv-to-reciprocate\n- South China Morning Post: https://www.scmp.com/news/world/russia-central-asia/article/3378061/russia-announces-3-holiday-ceasefires-ukraine-warns-it-will-respond-if-kyiv-fights\n- Euronews: https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires\n- The Hindu: https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece"
-    },
-    {
       "timestamp": "2026-12-14T21:20:33Z",
       "summary": "German Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.",
       "full_text": "Headline: AI Catastrophe Warning Issued by Finland's President at G20\n\nGerman Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.\n\n[Inference] Rapid capital allocation into advanced neural architectures has outpaced institutional capacity to establish binding legislative guardrails. State leaders are therefore attempting to leverage multilateral forums to force compliance before autonomous software agents render traditional financial and security protocols obsolete.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20\n- Politico Europe: https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/\n- Euronews: https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-18T02:53:03Z",
       "summary": "Health officials in the Democratic Republic of Congo are struggling to contain a rapidly spreading Ebola outbreak that threatens to reach the capital of Kinshasa, according to reports by the New York Times.",
       "full_text": "Headline: Ebola Outbreak Escalates in DR Congo, Threatening Kinshasa\n\nHealth officials in the Democratic Republic of Congo are struggling to contain a rapidly spreading Ebola outbreak that threatens to reach the capital of Kinshasa, according to reports by the New York Times. Medical teams report that containment efforts along the Congo River are currently faltering, heightening the risk that the hemorrhagic virus could penetrate the densely populated urban centre of seventeen million people. International health agencies face severe logistical hurdles and diminishing local infrastructure as they attempt to establish emergency quarantine perimeters before the pathogen spreads downstream.\n\n[Inference] The vulnerability of regional containment stems directly from chronic underfunding in public health infrastructure and the absence of secure cold-chain supply routes along major river transport corridors. Without immediate external capital allocation and coordinated international medical deployment, local health authorities lack the grid capacity and logistical bandwidth to prevent a widespread urban epidemic.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/17/world/africa/ebola-outbreak-congo-kinshasa.html"
+    },
+    {
+      "timestamp": "2026-12-18T07:06:20Z",
+      "summary": "The Bank of Japan lifted its benchmark interest rate to a fresh thirty-one-year high, responding to surging domestic core inflation that reached two and a half percent annually.",
+      "full_text": "Headline: Bank of Japan Raises Interest Rates to Thirty-One-Year High\n\nThe Bank of Japan lifted its benchmark interest rate to a fresh thirty-one-year high, responding to surging domestic core inflation that reached two and a half percent annually. According to reports from CNBC World Markets, Channel News Asia, and the Financial Times, Governor Kazuo Ueda confirmed the policy adjustment during a Tokyo news conference following a unanimous board vote. This monetary tightening marks a decisive departure from decades of ultra-loose monetary policy as Japanese monetary authorities grapple with persistent currency depreciation and rising import costs.\n\n[Inference] Central bank leaders are overriding traditional growth concerns to protect domestic purchasing power as imported commodity inflation erodes household stability. Policymakers are utilising interest rate hikes to stabilise bond yields and strengthen the national currency against external economic pressures.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html\n- Channel News Asia (CNA): https://www.channelnewsasia.com/business/bank-japan-governor-uedas-comments-news-conference-6725111\n- Financial Times World: https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1"
     }
   ],
   "recent_urls": [
-    "https://www.thehindu.com/news/international/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi/article71810040.ece",
-    "http://www.africanews.com/2026/12/12/g20-summit-trump-excludes-south-africa-from-florida-gathering/",
-    "https://www.dw.com/en/friedrich-merz-has-low-expectations-for-trump-s-g20-summit-in-miami/a-80204695",
     "https://www.straitstimes.com/world/europe/french-green-party-backs-hard-left-melenchons-presidential-candidacy",
     "https://www.france24.com/en/france/20261213-french-green-party-members-approve-alliance-with-far-left-m%C3%A9lenchon",
     "https://www.france24.com/en/europe/20261213-pope-leo-announces-his-first-new-cardinals-including-paris-archbishop",
@@ -303,7 +300,10 @@
     "https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump",
     "https://www.nytimes.com/2026/12/17/world/middleeast/gaza-police-board-of-peace-israel.html",
     "https://www.scmp.com/news/china/military/article/3378468/china-unveils-reusable-drone-interceptor-counter-swarm-attacks-cut-air-defence-costs",
-    "https://www.nytimes.com/2026/12/17/world/africa/ebola-outbreak-congo-kinshasa.html"
+    "https://www.nytimes.com/2026/12/17/world/africa/ebola-outbreak-congo-kinshasa.html",
+    "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
+    "https://www.channelnewsasia.com/business/bank-japan-governor-uedas-comments-news-conference-6725111",
+    "https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",

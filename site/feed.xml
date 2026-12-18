@@ -12,7 +12,7 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Fri, 18 Dec 2026 06:27:21 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 07:06:20 +0000</lastBuildDate>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
       <link>https://directive88.org/directorate/DIR-2026-Q4</link>
@@ -22,6 +22,21 @@
       <description>Humanity is committing hundreds of billions of dollars to advanced artificial intelligence infrastructure and industrial data centre expansion, even as extreme El Nino weather anomalies, regional military conflicts, and severe energy shortages force sovereign states to shutter public facilities and experience cascading utility failures.
 
 To the Homeworld Directorate: During the current observation cycle, human civilisation has demonstrated a striking systemic divergence. While regional authorities shutter schools, factories, and public administrative offices to manage acute energy shortages, financial markets continue to pledge billions of dollars toward the rapid expansion of digital compute infrastructure. This dynamic reveals a species prioritising long-term cognitive automation over immediate biological and civic stability. As documented in log 88.VII.49.3-03, Iranian state authorities suspended public operations to preserve dwindling gas reserves, attributing the deficit to external kinetic strikes rather than decades of infrastructure underinvestment, a tactical narrative adjustment designed to deflect domestic unrest.</description>
+    </item>
+    <item>
+      <title>[88.VII.51.5-03] Bank of Japan Raises Interest Rates to Thirty-One-Year High</title>
+      <link>https://directive88.org/entry/88.VII.51.5-03</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.5-03</guid>
+      <pubDate>Fri, 18 Dec 2026 07:06:20 +0000</pubDate>
+      <category>Economy &amp; Markets</category>
+      <description>The Bank of Japan lifted its benchmark interest rate to a fresh thirty-one-year high, responding to surging domestic core inflation that reached two and a half percent annually. According to reports from CNBC World Markets, Channel News Asia, and the Financial Times, Governor Kazuo Ueda confirmed the policy adjustment during a Tokyo news conference following a unanimous board vote. This monetary tightening marks a decisive departure from decades of ultra-loose monetary policy as Japanese monetary authorities grapple with persistent currency depreciation and rising import costs.
+
+[Inference] Central bank leaders are overriding traditional growth concerns to protect domestic purchasing power as imported commodity inflation erodes household stability. Policymakers are utilising interest rate hikes to stabilise bond yields and strengthen the national currency against external economic pressures.
+
+Verified Signals:
+- CNBC World Markets: https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html
+- Channel News Asia (CNA): https://www.channelnewsasia.com/business/bank-japan-governor-uedas-comments-news-conference-6725111
+- Financial Times World: https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1</description>
     </item>
     <item>
       <title>[88.VII.51.5-02] Ebola Outbreak Escalates in DR Congo, Threatening Kinshasa</title>
@@ -713,24 +728,6 @@ Verified Signals:
 - Euronews: https://www.euronews.com/2026/12/14/kuwaiti-authorities-report-drone-interceptions-early-on-monday-amid-suspicions-of-renewed-
 - Al Jazeera English: https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase
 - The Straits Times: https://www.straitstimes.com/world/middle-east/irans-irgc-says-it-targeted-us-drone-communication-centre-in-kuwait</description>
-    </item>
-    <item>
-      <title>[88.VII.50.1-02] Magnitude 5.8 Earthquake Strikes North-Western China, Killing at Least 39</title>
-      <link>https://directive88.org/entry/88.VII.50.1-02</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.1-02</guid>
-      <pubDate>Mon, 14 Dec 2026 03:46:53 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <category>Climate &amp; Energy</category>
-      <description>A 5.8-magnitude earthquake struck Huining County in north-western China's Gansu province at 5:13 am local time on Monday, killing at least 39 people and injuring 88, according to reports from Al Jazeera English, France 24, Sky News World, and ABC News Australia citing Chinese state media. The tremor collapsed homes and buildings and left residents trapped beneath debris, producing a severe local transport halt as blocked roads severed access across affected communities. Authorities mobilised more than 900 rescue personnel to clear obstructed transport corridors and extract survivors from the rubble.
-
-[Inference] Moderate seismic events generate disproportionate fatalities in inland provinces such as Gansu because constrained municipal budgets and weak building-code enforcement leave older rural housing stock unreinforced against structural collapse. Rapidly deploying over 900 centralised rescue personnel reflects Beijing's institutional priority to compensate for local fiscal deficits with visible state emergency capacity and prevent social unrest across peripheral regions.
-
-Verified Signals:
-- Al Jazeera English: https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39
-- France 24: https://www.france24.com/en/asia-pacific/20261214-39-dead-powerful-earthquake-north-western-china
-- Sky News World: https://news.sky.com/story/at-least-37-dead-and-over-80-injured-after-earthquake-hits-china-13623582
-- ABC News Australia: https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062</description>
     </item>
     <item>
       <title>[DIR-2026-Q3] Rearmament Under an Unstable Sky</title>
