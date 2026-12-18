@@ -48,11 +48,27 @@ HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = tuple(
     f"{year}-Q{quarter}" for year in range(2020, 2026) for quarter in range(1, 5)
 )
 
-# Ordered Gemini model failover chain: (model_id, max_attempts, base_backoff_seconds)
+# Directorate synthesis involves multi-section Pass 2 reasoning; allow 150s per request.
+DIRECTORATE_TIMEOUT_MS = 150_000
+
+# Models that accept ThinkingConfig(thinking_level="LOW" | "MEDIUM" | "HIGH").
+THINKING_LEVEL_MODELS: frozenset[str] = frozenset(
+    {
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+    }
+)
+
+# Ordered Gemini Free Tier model failover chain: (model_id, max_attempts, base_backoff_seconds).
+# Avoids paid-only models (such as gemini-4-neon, which has Free Tier limit: 0) and ends
+# on high-availability Flash-Lite models with independent daily Free Tier quota pools.
 DIRECTORATE_MODEL_CHAIN: tuple[tuple[str, int, int], ...] = (
-    ("gemini-4-hydrogen", 2, 12),
-    ("gemini-4-neon", 2, 10),
-    ("gemini-3.8-flash", 4, 15),
+    ("gemini-4-hydrogen", 2, 10),
+    ("gemini-3.8-flash", 2, 10),
+    ("gemini-3.6-flash", 2, 10),
+    ("gemini-3.5-flash-lite", 3, 10),
+    ("gemini-2.5-flash-lite", 2, 10),
 )
 
 # Curated whole-word lexicon of human moral and emotive vocabulary used to
@@ -382,6 +398,9 @@ def _is_transient_directorate_error(exc: Exception) -> bool:
         "paid plan",
         "upgrade your plan",
         "limit: 0",
+        "per day",
+        "perday",
+        "daily limit",
     )
     if any(marker in lower for marker in non_transient_markers):
         return False
@@ -410,7 +429,32 @@ def _is_transient_directorate_error(exc: Exception) -> bool:
     return any(marker in lower for marker in transient_markers)
 
 
-def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[str, Any], str]:
+def _build_model_config(
+    types_mod: Any,
+    model_name: str,
+    *,
+    temperature: float,
+    thinking_level: str | None,
+) -> Any:
+    """Construct a model-appropriate GenerateContentConfig for Directorate synthesis."""
+    kwargs: dict[str, Any] = {
+        "system_instruction": DIRECTORATE_SYSTEM_PROMPT,
+        "response_mime_type": "application/json",
+    }
+    # Gemini 4 models recommend omitting sampling parameters such as temperature.
+    if not model_name.startswith("gemini-4"):
+        kwargs["temperature"] = temperature
+    if thinking_level and model_name in THINKING_LEVEL_MODELS:
+        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=thinking_level)
+    return types_mod.GenerateContentConfig(**kwargs)
+
+
+def _call_gemini_json(
+    prompt: str,
+    *,
+    temperature: float = 0.35,
+    thinking_level: str | None = None,
+) -> tuple[dict[str, Any], str]:
     """Invoke Gemini with JSON response mode, transient retries, and ordered model failover."""
     from google import genai
     from google.genai import types
@@ -421,17 +465,18 @@ def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[s
             "Export GEMINI_API_KEY or place it in a local .env file before running synthesise_directorate.py."
         )
 
-    client = genai.Client(http_options=types.HttpOptions(timeout=agent.GEMINI_TIMEOUT_MS))
-    config = types.GenerateContentConfig(
-        system_instruction=DIRECTORATE_SYSTEM_PROMPT,
-        temperature=temperature,
-        response_mime_type="application/json",
-    )
+    client = genai.Client(http_options=types.HttpOptions(timeout=DIRECTORATE_TIMEOUT_MS))
 
     last_error: Exception | None = None
     attempts_plan = DIRECTORATE_MODEL_CHAIN
 
     for idx, (model_name, max_attempts, backoff_seconds) in enumerate(attempts_plan):
+        config = _build_model_config(
+            types,
+            model_name,
+            temperature=temperature,
+            thinking_level=thinking_level,
+        )
         for attempt in range(1, max_attempts + 1):
             try:
                 suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
@@ -453,7 +498,8 @@ def _call_gemini_json(prompt: str, *, temperature: float = 0.35) -> tuple[dict[s
             except Exception as exc:
                 last_error = exc
                 print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr, flush=True)
-                is_transient = _is_transient_directorate_error(exc)
+                is_parse_error = isinstance(exc, (ValueError, json.JSONDecodeError))
+                is_transient = is_parse_error or _is_transient_directorate_error(exc)
                 if is_transient and attempt < max_attempts:
                     wait_s = backoff_seconds * attempt
                     print(
@@ -714,7 +760,11 @@ def synthesise_cycle(
 
     print(f"[INFO] Starting Pass 1 (Cycle Triage) for {briefing_id} ({cycle_label})...", flush=True)
     pass1_prompt = build_pass1_prompt(target_cycle, logs, existing_briefings)
-    pass1_raw, pass1_model = _call_gemini_json(pass1_prompt, temperature=0.3)
+    pass1_raw, pass1_model = _call_gemini_json(
+        pass1_prompt,
+        temperature=0.3,
+        thinking_level="LOW",
+    )
     pass1_title, pass1_thesis, cited_ids = validate_pass1_result(pass1_raw, valid_ids)
     print(f"[INFO] Pass 1 succeeded using model: {pass1_model}", flush=True)
     print(f"[INFO] Pass 1 Title: {pass1_title}", flush=True)
@@ -736,7 +786,11 @@ def synthesise_cycle(
         drift_index,
         metrics,
     )
-    pass2_raw, pass2_model = _call_gemini_json(pass2_prompt, temperature=0.45)
+    pass2_raw, pass2_model = _call_gemini_json(
+        pass2_prompt,
+        temperature=0.45,
+        thinking_level="MEDIUM",
+    )
     final_title, final_thesis, content_sections = validate_pass2_result(
         pass2_raw,
         pass1_title,
