@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-15T08:03:09Z",
-      "summary": "Apple has implemented rigorous compliance measures regarding international sanctions on Russia, requiring expatriate software developers who fled the country to completely remove their applications before their accoun...",
-      "full_text": "Headline: Russia Sanctions Compliance Prompts Apple Developer Account Curbs\n\nApple has implemented rigorous compliance measures regarding international sanctions on Russia, requiring expatriate software developers who fled the country to completely remove their applications before their accounts can be reinstated, as reported by Ars Technica. The tech corporation has enforced these account restrictions based entirely on geographic developer profiles rather than current citizenship or residency status.\n\n[Inference] Technology firms operating under tightening regulatory jurisdictions prioritise administrative expediency over individual appeals to mitigate potential secondary sanction liabilities from sovereign governments. This blunt enforcement mechanism externalises the compliance burden onto displaced workers, reflecting how corporate legal departments insulate balance sheets against regulatory penalties in contested markets.\n\nVerified Signals:\n- Ars Technica: https://arstechnica.com/tech-policy/2026/12/apples-messy-compliance-with-russia-sanctions-hits-developers-who-left-country/"
-    },
-    {
       "timestamp": "2026-12-15T11:48:36Z",
       "summary": "Data monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining regional industrial output.",
       "full_text": "Headline: Serbian Explosives Factory Blast Threatens European TNT Supply Chains\n\nData monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining regional industrial output. The incident occurred as European states struggle with constrained ordnance production lines driven by ongoing continental military commitments.\n\n[Inference] The sudden loss of this manufacturing capacity severely constrains regional ammunition supply chains, forcing defence ministries to bid aggressively for scarce precursor chemicals and raw materials. This physical disruption directly elevates procurement costs across regional armaments programmes and risks severe Kinetic Stall in European military resupply timelines.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/europe/20261215-serbian-explosives-plant-blast-threatens-already-tight-european-tnt-supply"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-18T18:54:22Z",
       "summary": "The United States Department of Commerce has placed an Indonesian unit of the Singaporean cloud computing firm Megaspeed on its trade blacklist, according to reports by the South China Morning Post and CNBC.",
       "full_text": "Headline: US Blacklists Singaporean Cloud Firm Over Nvidia Smuggling Risks\n\nThe United States Department of Commerce has placed an Indonesian unit of the Singaporean cloud computing firm Megaspeed on its trade blacklist, according to reports by the South China Morning Post and CNBC. Officials initiated the trade restriction following a Senate hearing focused on advanced semiconductor diversion, targeting entities accused of routing high-performance Nvidia hardware toward unauthorized foreign jurisdictions. \n\n[Inference] Washington is systematically tightening enforcement chokepoints along global technology supply chains to prevent secondary smuggling networks from bypassing federal export controls. By penalising intermediary cloud providers in Southeast Asia, trade regulators aim to force foreign data operators into rigorous compliance monitoring under threat of total exclusion from American hardware markets.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit\n- CNBC World Markets: https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+    },
+    {
+      "timestamp": "2026-12-18T20:44:21Z",
+      "summary": "The United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English.",
+      "full_text": "Headline: Phased Drawdown Approved for UN Peacekeepers in Lebanon\n\nThe United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English. Under the mandate, the United Nations Interim Force in Lebanon is authorised to escort humanitarian convoys and assist the Lebanese armed forces with specified tasks during the transition. Lebanon's prime minister cautiously welcomed the resolution as a step to avert a security vacuum, while noting the lack of a permanent ceasefire agreement with Israel.\n\n[Inference] Security Council members and major donor states are winding down long-running peacekeeping mandates to cut recurring assessment budgets and limit troop exposure in conflict zones lacking enforcement authority. Conditioning the exit on convoy escorts and support tasks transfers border responsibility to the Lebanese military while maintaining aid corridors without a formal truce.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"
     }
   ],
   "recent_urls": [
-    "https://www.dw.com/en/foreign-minister-lapid-says-israel-will-reset-international-relations/a-80213988",
-    "https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1",
     "https://news.sky.com/story/uk-says-highly-likely-russia-will-intensify-war-in-ukraine-and-ramp-up-attacks-on-europe-13623561",
     "https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1",
     "https://www.straitstimes.com/world/europe/russia-to-intensify-ukraine-attacks-and-hybrid-warfare-in-2027-uk-military-chief-to-warn",
@@ -303,7 +301,9 @@
     "https://www.thehindu.com/news/international/uk-pm-burnham-details-plan-to-reduce-house-of-lords-by-at-least-half/article71831893.ece",
     "https://www.scmp.com/news/world/europe/article/3378670/burnham-says-no-royal-rift-king-charles-over-plan-abolish-uk-house-lords",
     "https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit",
-    "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
+    "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
+    "https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon",
+    "https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
