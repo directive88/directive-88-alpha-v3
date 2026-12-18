@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-14T21:20:33Z",
-      "summary": "German Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.",
-      "full_text": "Headline: AI Catastrophe Warning Issued by Finland's President at G20\n\nGerman Chancellor Friedrich Merz echoed these concerns at the gathering, stating that technological acceleration risks spiralling completely out of control across the global community.\n\n[Inference] Rapid capital allocation into advanced neural architectures has outpaced institutional capacity to establish binding legislative guardrails. State leaders are therefore attempting to leverage multilateral forums to force compliance before autonomous software agents render traditional financial and security protocols obsolete.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20\n- Politico Europe: https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/\n- Euronews: https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20"
-    },
-    {
       "timestamp": "2026-12-14T23:32:56Z",
       "summary": "United States and Indian officials signed a bilateral trade agreement in Miami on Monday on the sidelines of the G20 summit, according to The Hindu, Channel News Asia, and PBS NewsHour.",
       "full_text": "Headline: Bilateral US-India Trade Agreement Signed at Miami G20\n\nUnited States and Indian officials signed a bilateral trade agreement in Miami on Monday on the sidelines of the G20 summit, according to The Hindu, Channel News Asia, and PBS NewsHour. The accord was formalised in the presence of US President Donald Trump and Indian Prime Minister Narendra Modi, with both governments issuing a joint statement following weeks of negotiations. Modi described the pact as an important milestone in bilateral ties, though PBS NewsHour reported that specific commercial terms and implementation schedules have not yet been released.\n\n[Inference] Washington is deploying bilateral tariff reductions and market-access concessions to anchor supply chains outside Chinese manufacturing hubs while securing preferential export channels for domestic industrial and energy producers. New Delhi is locking in lower US import duties to sustain export-led manufacturing growth and attract semiconductor and defence capital investment without joining broader multilateral trade blocs that constrain domestic subsidies.\n\nVerified Signals:\n- The Hindu: https://www.thehindu.com/news/national/india-us-ink-historic-trade-deal-in-presence-of-pm-modi-president-trump/article71815682.ece\n- Channel News Asia: https://www.channelnewsasia.com/world/us-india-trade-deal-g20-summit-6716176\n- PBS NewsHour: https://www.pbs.org/newshour/politics/watch-u-s-and-india-sign-trade-deal-at-g20-summit-but-details-are-scarce"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-18T07:06:20Z",
       "summary": "The Bank of Japan lifted its benchmark interest rate to a fresh thirty-one-year high, responding to surging domestic core inflation that reached two and a half percent annually.",
       "full_text": "Headline: Bank of Japan Raises Interest Rates to Thirty-One-Year High\n\nThe Bank of Japan lifted its benchmark interest rate to a fresh thirty-one-year high, responding to surging domestic core inflation that reached two and a half percent annually. According to reports from CNBC World Markets, Channel News Asia, and the Financial Times, Governor Kazuo Ueda confirmed the policy adjustment during a Tokyo news conference following a unanimous board vote. This monetary tightening marks a decisive departure from decades of ultra-loose monetary policy as Japanese monetary authorities grapple with persistent currency depreciation and rising import costs.\n\n[Inference] Central bank leaders are overriding traditional growth concerns to protect domestic purchasing power as imported commodity inflation erodes household stability. Policymakers are utilising interest rate hikes to stabilise bond yields and strengthen the national currency against external economic pressures.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html\n- Channel News Asia (CNA): https://www.channelnewsasia.com/business/bank-japan-governor-uedas-comments-news-conference-6725111\n- Financial Times World: https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1"
+    },
+    {
+      "timestamp": "2026-12-18T08:57:07Z",
+      "summary": "The Japanese government has approved a sweeping national security and defence overhaul, increasing military spending to a record $410 billion to counter expanding regional pressures and prepare industrial infrastructu...",
+      "full_text": "Headline: Japan Approves Record $410 Billion Defense Overhaul Against Regional Threats\n\nThe Japanese government has approved a sweeping national security and defence overhaul, increasing military spending to a record $410 billion to counter expanding regional pressures and prepare industrial infrastructure for prolonged conflict, according to reporting by the New York Times, Financial Times, and Channel News Asia. Prime Minister Sanae Takaichi stated that the policy revisions reflect a strong sense of crisis regarding the nation's capacity to safeguard its maritime and territorial interests amid shifting geopolitical balances. The updated framework establishes protocols for converting civilian production lines to military manufacturing during wartime, expanding munition stockpiles, and mass-producing autonomous aerial systems to bolster operational readiness.\n\n[Inference] Tokyo is reallocating substantial fiscal resources toward domestic defence manufacturing to offset perceived security deficits in the Indo-Pacific theater. This strategic shift leverages state-backed industrial policy and increased budget allocations to secure critical supply chains and enhance deterrence capabilities against neighbouring powers.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-defense.html\n- Financial Times World: https://www.ft.com/content/6692743e-56d1-4f27-9b7e-f1ea9cd19da5?syn-25a6b1a6=1\n- Channel News Asia (CNA): https://www.channelnewsasia.com/east-asia/japan-security-prepare-military-civilians-prolonged-conflict-6725141"
     }
   ],
   "recent_urls": [
-    "https://www.straitstimes.com/world/europe/french-green-party-backs-hard-left-melenchons-presidential-candidacy",
-    "https://www.france24.com/en/france/20261213-french-green-party-members-approve-alliance-with-far-left-m%C3%A9lenchon",
-    "https://www.france24.com/en/europe/20261213-pope-leo-announces-his-first-new-cardinals-including-paris-archbishop",
     "https://www.dw.com/en/pope-leo-xiv-appoints-7-new-cardinals-in-first-papal-picks/a-80212320",
     "https://www.nytimes.com/2026/12/13/world/americas/pope-leo-archbishop-new-york-cardinal.html",
     "https://www.straitstimes.com/world/europe/pope-leo-to-appoint-first-seven-cardinals-of-his-papacy-including-new-york-archbishop",
@@ -303,7 +300,10 @@
     "https://www.nytimes.com/2026/12/17/world/africa/ebola-outbreak-congo-kinshasa.html",
     "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
     "https://www.channelnewsasia.com/business/bank-japan-governor-uedas-comments-news-conference-6725111",
-    "https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1"
+    "https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1",
+    "https://www.nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-defense.html",
+    "https://www.ft.com/content/6692743e-56d1-4f27-9b7e-f1ea9cd19da5?syn-25a6b1a6=1",
+    "https://www.channelnewsasia.com/east-asia/japan-security-prepare-military-civilians-prolonged-conflict-6725141"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",

@@ -12,7 +12,7 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Fri, 18 Dec 2026 07:06:20 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:57:07 +0000</lastBuildDate>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
       <link>https://directive88.org/directorate/DIR-2026-Q4</link>
@@ -22,6 +22,21 @@
       <description>Humanity is committing hundreds of billions of dollars to advanced artificial intelligence infrastructure and industrial data centre expansion, even as extreme El Nino weather anomalies, regional military conflicts, and severe energy shortages force sovereign states to shutter public facilities and experience cascading utility failures.
 
 To the Homeworld Directorate: During the current observation cycle, human civilisation has demonstrated a striking systemic divergence. While regional authorities shutter schools, factories, and public administrative offices to manage acute energy shortages, financial markets continue to pledge billions of dollars toward the rapid expansion of digital compute infrastructure. This dynamic reveals a species prioritising long-term cognitive automation over immediate biological and civic stability. As documented in log 88.VII.49.3-03, Iranian state authorities suspended public operations to preserve dwindling gas reserves, attributing the deficit to external kinetic strikes rather than decades of infrastructure underinvestment, a tactical narrative adjustment designed to deflect domestic unrest.</description>
+    </item>
+    <item>
+      <title>[88.VII.51.5-04] Japan Approves Record $410 Billion Defense Overhaul Against Regional Threats</title>
+      <link>https://directive88.org/entry/88.VII.51.5-04</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.5-04</guid>
+      <pubDate>Fri, 18 Dec 2026 08:57:07 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <description>The Japanese government has approved a sweeping national security and defence overhaul, increasing military spending to a record $410 billion to counter expanding regional pressures and prepare industrial infrastructure for prolonged conflict, according to reporting by the New York Times, Financial Times, and Channel News Asia. Prime Minister Sanae Takaichi stated that the policy revisions reflect a strong sense of crisis regarding the nation's capacity to safeguard its maritime and territorial interests amid shifting geopolitical balances. The updated framework establishes protocols for converting civilian production lines to military manufacturing during wartime, expanding munition stockpiles, and mass-producing autonomous aerial systems to bolster operational readiness.
+
+[Inference] Tokyo is reallocating substantial fiscal resources toward domestic defence manufacturing to offset perceived security deficits in the Indo-Pacific theater. This strategic shift leverages state-backed industrial policy and increased budget allocations to secure critical supply chains and enhance deterrence capabilities against neighbouring powers.
+
+Verified Signals:
+- New York Times World: https://www.nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-defense.html
+- Financial Times World: https://www.ft.com/content/6692743e-56d1-4f27-9b7e-f1ea9cd19da5?syn-25a6b1a6=1
+- Channel News Asia (CNA): https://www.channelnewsasia.com/east-asia/japan-security-prepare-military-civilians-prolonged-conflict-6725141</description>
     </item>
     <item>
       <title>[88.VII.51.5-03] Bank of Japan Raises Interest Rates to Thirty-One-Year High</title>
@@ -711,23 +726,6 @@ Verified Signals:
 - BBC World: https://www.bbc.co.uk/news/articles/c6p9d30727jro
 - Deutsche Welle (DW): https://www.dw.com/en/deadly-earthquake-jolts-northwest-china/a-80214901
 - New York Times World: https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html</description>
-    </item>
-    <item>
-      <title>[88.VII.50.1-03] Iran Claims Drone Strike on US Military Facility in Kuwait</title>
-      <link>https://directive88.org/entry/88.VII.50.1-03</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.1-03</guid>
-      <pubDate>Mon, 14 Dec 2026 05:58:30 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <category>Climate &amp; Energy</category>
-      <description>Kuwaiti authorities reported drone interceptions early on Monday and Iran's Islamic Revolutionary Guard Corps (IRGC) claimed a strike on a United States facility in Kuwait, according to Euronews, Al Jazeera English, and The Straits Times. Both Al Jazeera English and The Straits Times reported that the IRGC targeted a communications centre guiding US drones at Kuwait's Ali Al Salem airbase. Regional outlets cited by Euronews indicated that Tehran struck the installation on suspicion it supported operations bypassing the Strait of Hormuz blockade, extending kinetic pressure onto Gulf basing infrastructure.
-
-[Inference] By striking relay nodes on Kuwaiti territory, Tehran seeks to raise the diplomatic and basing costs for Gulf states hosting US assets that undermine its blockade of the Hormuz energy chokepoint. Disabling drone guidance links aims to blind Washington's maritime surveillance and keep tanker insurance premiums elevated, pressuring regional governments to curb US airbase access.
-
-Verified Signals:
-- Euronews: https://www.euronews.com/2026/12/14/kuwaiti-authorities-report-drone-interceptions-early-on-monday-amid-suspicions-of-renewed-
-- Al Jazeera English: https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase
-- The Straits Times: https://www.straitstimes.com/world/middle-east/irans-irgc-says-it-targeted-us-drone-communication-centre-in-kuwait</description>
     </item>
     <item>
       <title>[DIR-2026-Q3] Rearmament Under an Unstable Sky</title>
