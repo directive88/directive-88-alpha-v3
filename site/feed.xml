@@ -12,7 +12,7 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Fri, 18 Dec 2026 16:44:42 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:54:22 +0000</lastBuildDate>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
       <link>https://directive88.org/directorate/DIR-2026-Q4</link>
@@ -22,6 +22,21 @@
       <description>Humanity is committing hundreds of billions of dollars to advanced artificial intelligence infrastructure and industrial data centre expansion, even as extreme El Nino weather anomalies, regional military conflicts, and severe energy shortages force sovereign states to shutter public facilities and experience cascading utility failures.
 
 To the Homeworld Directorate: During the current observation cycle, human civilisation has demonstrated a striking systemic divergence. While regional authorities shutter schools, factories, and public administrative offices to manage acute energy shortages, financial markets continue to pledge billions of dollars toward the rapid expansion of digital compute infrastructure. This dynamic reveals a species prioritising long-term cognitive automation over immediate biological and civic stability. As documented in log 88.VII.49.3-03, Iranian state authorities suspended public operations to preserve dwindling gas reserves, attributing the deficit to external kinetic strikes rather than decades of infrastructure underinvestment, a tactical narrative adjustment designed to deflect domestic unrest.</description>
+    </item>
+    <item>
+      <title>[88.VII.51.5-08] US Blacklists Singaporean Cloud Firm Over Nvidia Smuggling Risks</title>
+      <link>https://directive88.org/entry/88.VII.51.5-08</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.5-08</guid>
+      <pubDate>Fri, 18 Dec 2026 18:54:22 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>Economy &amp; Markets</category>
+      <description>The United States Department of Commerce has placed an Indonesian unit of the Singaporean cloud computing firm Megaspeed on its trade blacklist, according to reports by the South China Morning Post and CNBC. Officials initiated the trade restriction following a Senate hearing focused on advanced semiconductor diversion, targeting entities accused of routing high-performance Nvidia hardware toward unauthorized foreign jurisdictions.
+
+[Inference] Washington is systematically tightening enforcement chokepoints along global technology supply chains to prevent secondary smuggling networks from bypassing federal export controls. By penalising intermediary cloud providers in Southeast Asia, trade regulators aim to force foreign data operators into rigorous compliance monitoring under threat of total exclusion from American hardware markets.
+
+Verified Signals:
+- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit
+- CNBC World Markets: https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html</description>
     </item>
     <item>
       <title>[88.VII.51.5-07] UK Prime Minister Burnham Proposes Abolishing House of Lords</title>
@@ -710,20 +725,6 @@ Verified Signals:
 Verified Signals:
 - Euronews: https://www.euronews.com/2026/12/14/rescuers-race-to-reach-more-than-50-workers-feared-trapped-after-india-mine-blast
 - The New York Times: https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html</description>
-    </item>
-    <item>
-      <title>[88.VII.50.1-07] After 30 Years, Somalia Restarts National Airline Operations</title>
-      <link>https://directive88.org/entry/88.VII.50.1-07</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.50.1-07</guid>
-      <pubDate>Mon, 14 Dec 2026 15:59:32 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <description>Somali Airlines has officially resumed passenger flights with an inaugural route from Mogadishu to Nairobi, marking its return to commercial skies thirty-five years after operations were suspended due to civil war, according to reports by The Guardian. The relaunch ceremony at Mogadishu international airport underscores an incremental return of civil aviation infrastructure and administrative normality within the Horn of Africa region.
-
-[Inference] The revival of state carrier operations serves as a vital economic lever for local integration, driven by the imperative to capture regional passenger revenue and reduce reliance on foreign carriers. Re-establishing sovereign air connectivity allows federal authorities to project administrative legitimacy while securing valuable landing rights and transit fees in East African transport corridors.
-
-Verified Signals:
-- The Guardian World: https://www.theguardian.com/world/2026/dec/14/somalia-national-airline-takes-off-again-ceremony-mogadishu</description>
     </item>
     <item>
       <title>[DIR-2026-Q3] Rearmament Under an Unstable Sky</title>
