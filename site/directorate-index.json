@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T03:15:46Z",
+  "generated_at": "2026-12-18T03:21:52Z",
   "total_briefings": 5,
   "briefings": [
     {
-      "briefingId": "DIR-001",
+      "briefingId": "DIR-2026-12",
       "title": "Frontier Technical Synchronisation Amid Fracturing Terrestrial Governance",
       "date": "2026-12-16",
       "cycle": "Cycle 2026-12",
@@ -107,7 +107,7 @@
       }
     },
     {
-      "briefingId": "DIR-H04",
+      "briefingId": "DIR-2022-Q2",
       "title": "Speculative Capital Abundance Amid Sovereign Insolvency and Domestic Institutional Erosion",
       "date": "2022-06-30",
       "cycle": "Cycle 2022-Q2",
@@ -203,7 +203,7 @@
       }
     },
     {
-      "briefingId": "DIR-H03",
+      "briefingId": "DIR-2022-Q1",
       "title": "Weaponised Interdependence and Territorial Warfare Fracturing Planetary Supply Networks",
       "date": "2022-03-31",
       "cycle": "Cycle 2022-Q1",
@@ -290,7 +290,7 @@
       }
     },
     {
-      "briefingId": "DIR-H02",
+      "briefingId": "DIR-2021",
       "title": "Domestic Insulation Strategies Fractured by Planetary Systemic Interdependence",
       "date": "2021-12-31",
       "cycle": "Cycle 2021",
@@ -393,7 +393,7 @@
       }
     },
     {
-      "briefingId": "DIR-H01",
+      "briefingId": "DIR-2020",
       "title": "Rapid Pandemic Mobilisation Eroded by Behavioural Fatigue and Institutional Distrust",
       "date": "2020-12-31",
       "cycle": "Cycle 2020",

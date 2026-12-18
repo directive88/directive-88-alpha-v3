@@ -4955,7 +4955,15 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
           return;
         }
 
-        const openTarget = initialOpenId || (count === 1 ? String(briefings[0].briefingId || "").toUpperCase() : "");
+        const LEGACY_BRIEFING_ALIASES = {
+          "DIR-001": "DIR-2026-12",
+          "DIR-H01": "DIR-2020",
+          "DIR-H02": "DIR-2021",
+          "DIR-H03": "DIR-2022-Q1",
+          "DIR-H04": "DIR-2022-Q2",
+        };
+        const resolvedOpenId = LEGACY_BRIEFING_ALIASES[initialOpenId] || initialOpenId;
+        const openTarget = resolvedOpenId || (count === 1 ? String(briefings[0].briefingId || "").toUpperCase() : "");
 
         listEl.innerHTML = briefings.map((b) => {
           const bid = String(b.briefingId || "DIR-000");

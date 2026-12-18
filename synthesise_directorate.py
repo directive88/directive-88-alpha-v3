@@ -327,18 +327,9 @@ def compute_monthly_metrics(cycle: str, logs: list[dict[str, Any]]) -> tuple[flo
     return drift_index, metrics
 
 
-def next_briefing_id(existing_briefings: list[dict[str, Any]], *, retrospective: bool = False) -> str:
-    """Compute the next sequential DIR-NNN (monthly) or DIR-HNN (historical retrospective) ID."""
-    pattern = r"^DIR-H(\d+)$" if retrospective else r"^DIR-(\d+)$"
-    max_seq = 0
-    for briefing in existing_briefings:
-        bid = str(briefing.get("briefingId", ""))
-        m = re.match(pattern, bid.strip(), flags=re.IGNORECASE)
-        if m:
-            max_seq = max(max_seq, int(m.group(1)))
-    if retrospective:
-        return f"DIR-H{max_seq + 1:02d}"
-    return f"DIR-{max_seq + 1:03d}"
+def briefing_id_for_cycle(cycle: str) -> str:
+    """Return the canonical uniform Directorate briefing ID for a cycle (e.g. DIR-2026-12, DIR-2022-Q1, DIR-2020)."""
+    return f"DIR-{cycle}"
 
 
 def _extract_json_object(raw_text: str) -> dict[str, Any]:
@@ -718,8 +709,6 @@ def synthesise_cycle(
     force: bool,
 ) -> dict[str, Any] | None:
     """Synthesise one monthly (YYYY-MM), quarterly (YYYY-Qn), or annual (YYYY) retrospective briefing."""
-    kind = cycle_kind(target_cycle)
-    is_retrospective = kind in ("quarterly", "annual")
     cycle_label = f"Cycle {target_cycle}"
     print(f"[INFO] Target Directorate cycle: {cycle_label} (dry_run={dry_run})", flush=True)
 
@@ -754,7 +743,7 @@ def synthesise_cycle(
         top_topics_str = ", ".join(f"{t['topic']} ({t['count']})" for t in metrics["topTopics"][:4])
         print(f"[INFO] Top recurring categories: {top_topics_str}", flush=True)
 
-    briefing_id = next_briefing_id(existing_briefings, retrospective=is_retrospective)
+    briefing_id = briefing_id_for_cycle(target_cycle)
     log_by_id = {str(log["id"]): log for log in logs}
     valid_ids = [str(log["id"]) for log in logs]
 
