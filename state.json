@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-15T11:48:36Z",
-      "summary": "Data monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining regional industrial output.",
-      "full_text": "Headline: Serbian Explosives Factory Blast Threatens European TNT Supply Chains\n\nData monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining regional industrial output. The incident occurred as European states struggle with constrained ordnance production lines driven by ongoing continental military commitments.\n\n[Inference] The sudden loss of this manufacturing capacity severely constrains regional ammunition supply chains, forcing defence ministries to bid aggressively for scarce precursor chemicals and raw materials. This physical disruption directly elevates procurement costs across regional armaments programmes and risks severe Kinetic Stall in European military resupply timelines.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/europe/20261215-serbian-explosives-plant-blast-threatens-already-tight-european-tnt-supply"
-    },
-    {
       "timestamp": "2026-12-15T13:50:07Z",
       "summary": "According to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November.",
       "full_text": "Headline: Nigeria Emerges as World's Deadliest Conflict Zone Outside Ukraine\n\nAccording to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November. The data illustrates an accelerating expansion of rural banditry and insurgent violence throughout the West African state. This escalation severely strains federal military resources and deepens humanitarian instability across the region.\n\n[Inference] Rising mortality rates stem from prolonged funding shortfalls in conventional security forces and the lucrative underground economy of rural kidnapping syndicates. State authorities must balance ballooning debt servicing costs against counter-insurgency spending, constraining their capacity to secure porous territorial borders.\n\nVerified Signals:\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-18T20:44:21Z",
       "summary": "The United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English.",
       "full_text": "Headline: Phased Drawdown Approved for UN Peacekeepers in Lebanon\n\nThe United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English. Under the mandate, the United Nations Interim Force in Lebanon is authorised to escort humanitarian convoys and assist the Lebanese armed forces with specified tasks during the transition. Lebanon's prime minister cautiously welcomed the resolution as a step to avert a security vacuum, while noting the lack of a permanent ceasefire agreement with Israel.\n\n[Inference] Security Council members and major donor states are winding down long-running peacekeeping mandates to cut recurring assessment budgets and limit troop exposure in conflict zones lacking enforcement authority. Conditioning the exit on convoy escorts and support tasks transfers border responsibility to the Lebanese military while maintaining aid corridors without a formal truce.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"
+    },
+    {
+      "timestamp": "2026-12-18T22:41:08Z",
+      "summary": "French Prime Minister Sébastien Lecornu's minority government secured adoption of France's 2027 budget on 18 December after surviving four final no-confidence votes in the National Assembly, according to France 24, th...",
+      "full_text": "Headline: French 2027 Budget Adopted After Four Confidence Votes\n\nFrench Prime Minister Sébastien Lecornu's minority government secured adoption of France's 2027 budget on 18 December after surviving four final no-confidence votes in the National Assembly, according to France 24, the Financial Times, Politico Europe, and The Straits Times. To retain parliamentary backing for President Macron's final budget ahead of next year's presidential election, the administration agreed to more generous state pensions. Passing the package reassured investors concerned about political and economic instability and averted an immediate market backlash, though fiscal pressures persist.\n\n[Inference] Granting pension concessions allowed the minority government to secure coalition votes and avoid a cabinet collapse that would have spiked French sovereign debt yields. However, trading higher entitlement spending for short-term parliamentary survival locks in elevated deficit obligations, leaving the incoming administration narrower room to stabilise public finances without tax rises or expenditure cuts.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94?syn-25a6b1a6=1\n- Politico Europe: https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/\n- France 24: https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes\n- Straits Times World: https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote"
     }
   ],
   "recent_urls": [
-    "https://news.sky.com/story/uk-says-highly-likely-russia-will-intensify-war-in-ukraine-and-ramp-up-attacks-on-europe-13623561",
-    "https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1",
-    "https://www.straitstimes.com/world/europe/russia-to-intensify-ukraine-attacks-and-hybrid-warfare-in-2027-uk-military-chief-to-warn",
-    "https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39",
     "https://www.france24.com/en/asia-pacific/20261214-39-dead-powerful-earthquake-north-western-china",
     "https://news.sky.com/story/at-least-37-dead-and-over-80-injured-after-earthquake-hits-china-13623582",
     "https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062",
@@ -303,10 +299,14 @@
     "https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit",
     "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
     "https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon",
-    "https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"
+    "https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal",
+    "https://www.ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94?syn-25a6b1a6=1",
+    "https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/",
+    "https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes",
+    "https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-17",
+  "last_daily_digest_date": "2026-12-18",
   "last_dispatched_email_week": "2026-W50"
 }
