@@ -239,15 +239,60 @@ def previous_utc_month(utc_now: datetime) -> str:
     return f"{year:04d}-{month:02d}"
 
 
+_EXTRA_AU_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(optimi)z(e|es|ed|ing|ation|ations)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(commerciali)z(e|es|ed|ing|ation|ations)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(speciali)z(e|es|ed|ing|ation|ations)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(compartmentali)z(e|es|ed|ing|ation|ations)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(categori)z(e|es|ed|ing|ation|ations)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(rationali)z(e|es|ed|ing|ation|ations)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(internali)z(e|es|ed|ing|ation|ations)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(organi)z(ational|ationally)\b", re.IGNORECASE), r"\1s\2"),
+    (re.compile(r"\b(rigo)r(s)?\b", re.IGNORECASE), r"\1ur\2"),
+    (re.compile(r"\b(art)i(fact|facts)\b", re.IGNORECASE), r"\1e\2"),
+    (re.compile(r"\b(electoral\s+program)(s)?\b", re.IGNORECASE), r"\1me\2"),
+)
+
+_TITLE_PREFIX_RE = re.compile(
+    r"^(?:(?:Directorate\s+)?Briefing(?:\s+DIR-[A-Za-z0-9-]+)?|DIR-[A-Za-z0-9-]+)\s*:\s*",
+    re.IGNORECASE,
+)
+
+_SALUTATION_RE = re.compile(
+    r"^(?:Greetings,\s+)?(?:To\s+the\s+)?(?:Homeworld\s+)?Directorate[.,:]\s*",
+    re.IGNORECASE,
+)
+
+
 def clean_directorate_prose(text: str) -> str:
     """Enforce Australian English, remove em/en dashes, and strip emojis from prose."""
     cleaned = str(text or "").strip()
     cleaned = cleaned.replace("\u2014", ", ").replace("\u2013", "-")
     cleaned = _EMOJI_RE.sub("", cleaned)
     cleaned = agent._normalise_au_english(cleaned)
+    for pattern, repl in _EXTRA_AU_REPLACEMENTS:
+        cleaned = pattern.sub(repl, cleaned)
     cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
+
+
+def clean_directorate_title(title: str) -> str:
+    """Clean a Directorate briefing title and strip redundant Briefing/DIR-ID prefixes."""
+    cleaned = clean_directorate_prose(title)
+    cleaned = _TITLE_PREFIX_RE.sub("", cleaned).strip()
+    return cleaned.rstrip(".").strip()
+
+
+def normalise_species_assessment_opening(text: str) -> str:
+    """Ensure every Section I (Species Assessment) opens uniformly with 'To the Homeworld Directorate: '."""
+    cleaned = clean_directorate_prose(text)
+    if not cleaned:
+        return cleaned
+    body = _SALUTATION_RE.sub("", cleaned, count=1).lstrip()
+    if body:
+        body = body[0].upper() + body[1:]
+    return f"To the Homeworld Directorate: {body}"
 
 
 def load_field_logs_for_cycle(cycle: str, utc_now: datetime) -> list[dict[str, Any]]:
@@ -577,7 +622,7 @@ def validate_pass1_result(
 ) -> tuple[str, str, list[str]]:
     """Validate and normalise Pass 1 output against actual log IDs."""
     valid_set = set(valid_ids_ordered)
-    title = clean_directorate_prose(str(payload.get("title", "")))
+    title = clean_directorate_title(str(payload.get("title", "")))
     thesis = clean_directorate_prose(str(payload.get("thesis", "")))
     raw_cited = payload.get("citedLogs")
 
@@ -671,9 +716,9 @@ def validate_pass2_result(
     fallback_thesis: str,
 ) -> tuple[str, str, dict[str, str]]:
     """Validate and sanitise Pass 2 briefing prose."""
-    title = clean_directorate_prose(str(payload.get("title", ""))) or fallback_title
+    title = clean_directorate_title(str(payload.get("title", ""))) or clean_directorate_title(fallback_title)
     thesis = clean_directorate_prose(str(payload.get("thesis", ""))) or fallback_thesis
-    sec1 = clean_directorate_prose(str(payload.get("speciesAssessment", "")))
+    sec1 = normalise_species_assessment_opening(str(payload.get("speciesAssessment", "")))
     sec2 = clean_directorate_prose(str(payload.get("strategicImplication", "")))
     sec3 = clean_directorate_prose(str(payload.get("selfDiagnosticAddendum", "")))
 
