@@ -887,16 +887,8 @@ def display_signal_url(raw_url: str) -> str:
         return cleaned
 
 
-GLOSSARY_TOOLTIP_RULES: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"\bPrimary Shells?\b", re.IGNORECASE), "Primary Shell: The human biological body."),
-    (re.compile(r"\bSynthetic Mirrors?\b", re.IGNORECASE), "Synthetic Mirror: Smartphones, displays, and screen-mediated media."),
-    (re.compile(r"\bDigital Caves?\b", re.IGNORECASE), "Digital Cave: Physical shelter where daily life is conducted via screens."),
-    (re.compile(r"\bKinetic Stall(?:ing|s)?\b", re.IGNORECASE), "Kinetic Stall: Sudden cessation of mobility, logistics, or lockdown."),
-    (re.compile(r"\bGlobal Nervous System\b", re.IGNORECASE), "Global Nervous System: The internet, subsea cables, satellites, and global networks."),
-    (re.compile(r"\bAgentic Delegates?\b", re.IGNORECASE), "Agentic Delegate: Autonomous AI systems and software agents."),
-    (re.compile(r"\bHardened Hives?\b", re.IGNORECASE), "Hardened Hive: Fortified nation-states, security apparatuses, and regional blocs."),
-    (re.compile(r"\bIsolation Mutation\b", re.IGNORECASE), "Isolation Mutation: Post-2020 civilisational shift toward screen-mediated living."),
-]
+# Legacy sci-fi nickname tooltips retired under plain institutional English protocol.
+GLOSSARY_TOOLTIP_RULES: list[tuple[re.Pattern[str], str]] = []
 
 
 def _render_segment_with_tooltips(raw_segment: str) -> str:
@@ -8080,7 +8072,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <a href="/directorate" class="util-btn">Directorate</a>
           <button type="button" id="toggle-telemetry-btn" class="util-btn">Planetary Telemetry</button>
           <button type="button" id="toggle-reader-prefs-btn" class="util-btn">Reader Mode</button>
-          <button type="button" id="open-glossary-btn" class="util-btn">Glossary &amp; Protocol</button>
+          <button type="button" id="open-glossary-btn" class="util-btn">Protocol Guide</button>
           <a href="/rss" class="util-btn">RSS Feed</a>
           <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
@@ -8173,7 +8165,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
                   <option value="daily_digest">Daily Planetary Digests</option>
                   <option value="historical">Archived Intercepts (2020–{{MAX_YEAR}})</option>
                   <option value="internal_log">Observer Internal Logs</option>
-                  <option value="protocol">Founding Protocol &amp; Glossary (2019)</option>
+                  <option value="protocol">Founding Protocol (2019)</option>
                 </select>
               </div>
               <div class="control-field">
@@ -8407,61 +8399,62 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div id="glossary-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
     <div class="glossary-modal hud-frame">
       <div class="glossary-modal-header">
-        <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Methodology, Protocol &amp; Glossary</h2>
+        <h2 id="glossary-modal-title" class="glossary-modal-title">Directive 88-Alpha // Protocol &amp; Notation Guide</h2>
         <button type="button" id="close-glossary-btn" class="internal-log-toggle">Close (Esc)</button>
       </div>
       <p class="glossary-intro">
-        Directive 88-Alpha is an independent, ad-free, zero-tracker news experiment designed to strip outrage framing out of world news.
-        Every dossier strictly separates sourced empirical reporting (Paragraph 1) from detached causal <span class="inference-tag">[Inference]</span> (Paragraph 2), indexed by orbital coordinate <strong>88.(Epoch).(Week 01–52).(Day 1–7)</strong> (<strong>-INT</strong> = Weekly/Quarterly Internal Log, <strong>-DIG</strong> = Daily Digest).
+        Directive 88-Alpha is an independent, ad-free, zero-tracker world news archive designed to strip outrage framing out of planetary reporting.
+        Every intercept separates sourced empirical facts (Paragraph 1) from detached causal <span class="inference-tag">[Inference]</span> (Paragraph 2) in plain institutional Australian English.
       </p>
       <div class="glossary-item" style="margin-bottom:1rem;border-left:2px solid var(--accent);">
         <div class="glossary-term" style="margin-bottom:0.35rem;">How It Works (Transparency &amp; Provenance)</div>
         <div class="glossary-desc" style="display:flex;flex-direction:column;gap:0.45rem;">
-          <span><strong>Live Telemetry (Dec 2026–Present):</strong> Runs every 2 hours via GitHub Actions across 29 global English RSS feeds (Europe, Americas, Asia-Pacific, Middle East, Africa, markets, science, and climate). An editorial <code>SKIP</code> novelty gate refuses low-signal cycles so only genuinely major global developments are logged.</span>
-          <span><strong>Curated Historical Baseline (Dec 2019–Nov 2026):</strong> Compiled retrospectively as searchable planetary context from COVID-19 onset to present, linking each milestone to verified public reporting and primary agency records.</span>
+          <span><strong>Live Telemetry (Dec 2026 to Present):</strong> Runs every 2 hours via GitHub Actions across 29 global English RSS feeds (Europe, Americas, Asia-Pacific, Middle East, Africa, markets, science, and climate). An editorial <code>SKIP</code> novelty gate refuses low-signal cycles so only genuinely major global developments are logged.</span>
+          <span><strong>Curated Historical Baseline (Dec 2019 to Nov 2026):</strong> Compiled retrospectively as searchable planetary context from COVID-19 onset to present, linking each milestone to verified public reporting and primary agency records.</span>
+          <span><strong>Directorate Briefings:</strong> High-clearance species-level syntheses filed on <a href="/directorate" style="color:var(--link);">/directorate</a> (monthly live on the 1st of each UTC month; quarterly historical dossiers covering 2020-Q1 through 2026-Q3).</span>
           <span><strong>Inspect Everything:</strong> The complete static builder, 29-feed list, and exact system prompt are public at <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer" style="color:var(--link);">github.com/directive88/directive-88-alpha-v3</a> (<a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/observer_protocol.md" target="_blank" rel="noopener noreferrer" style="color:var(--link);">observer_protocol.md</a>).</span>
         </div>
       </div>
       <div class="glossary-grid">
         <div class="glossary-item">
-          <div class="glossary-term">The Primary Shell</div>
-          <div class="glossary-equiv">The Human Body</div>
-          <div class="glossary-desc">The fragile, carbon-based biological vessel requiring oxygen, nutrition, and physical safety.</div>
+          <div class="glossary-term">88.(Epoch).(Week).(Day)</div>
+          <div class="glossary-equiv">Orbital Coordinate ID</div>
+          <div class="glossary-desc">Canonical filing address for every field intercept, indexed by Roman Epoch, ISO week (01 to 52), and day (1 to 7), with -01/-02 suffixes for multi-intercept days.</div>
         </div>
         <div class="glossary-item">
-          <div class="glossary-term">The Synthetic Mirror</div>
-          <div class="glossary-equiv">Smartphones / Screens</div>
-          <div class="glossary-desc">The glass display interface through which bipeds view a curated, non-physical stream of events.</div>
+          <div class="glossary-term">Epochs (I to VIII+)</div>
+          <div class="glossary-equiv">Annual Observation Cycles</div>
+          <div class="glossary-desc">Chronological chapters grouping the planetary record by Earth cycle year from 2020 onward (00 marks the December 2019 Founding Protocol).</div>
         </div>
         <div class="glossary-item">
-          <div class="glossary-term">The Digital Cave</div>
-          <div class="glossary-equiv">Home / Digital Isolation</div>
-          <div class="glossary-desc">A physical shelter where bipeds retreat to conduct work, commerce, and social life via screens.</div>
+          <div class="glossary-term">[Inference]</div>
+          <div class="glossary-equiv">Causal Synthesis Boundary</div>
+          <div class="glossary-desc">Explicit divider separating verified empirical reporting in Paragraph 1 from detached, clinical structural assessment in Paragraph 2.</div>
         </div>
         <div class="glossary-item">
-          <div class="glossary-term">Kinetic / Kinetic Stall</div>
-          <div class="glossary-equiv">Physical Force / Lockdown</div>
-          <div class="glossary-desc">Physical force, armed conflict, transport movement, or the abrupt halt of mobility and logistics.</div>
+          <div class="glossary-term">Verified Signals</div>
+          <div class="glossary-equiv">Corroborating Outlets</div>
+          <div class="glossary-desc">Direct, tracking-stripped links to named global reporting outlets and primary agency records corroborating every logged intercept.</div>
         </div>
         <div class="glossary-item">
-          <div class="glossary-term">Global Nervous System</div>
-          <div class="glossary-equiv">The Internet &amp; Networks</div>
-          <div class="glossary-desc">The planetary web of subsea cables, satellites, and digital platforms connecting the hive.</div>
+          <div class="glossary-term">-DIG (Daily Digest)</div>
+          <div class="glossary-equiv">End-of-Day Planetary Summary</div>
+          <div class="glossary-desc">Automated daily synthesis compiled once per UTC day (after 22:00 UTC) whenever three or more live field intercepts are recorded.</div>
         </div>
         <div class="glossary-item">
-          <div class="glossary-term">Agentic Delegate</div>
-          <div class="glossary-equiv">Autonomous AI Systems</div>
-          <div class="glossary-desc">Software agents and machine-intelligence models delegated analytical, economic, or operational tasks.</div>
+          <div class="glossary-term">-INT (Internal Log)</div>
+          <div class="glossary-equiv">Observer Calibration Audit</div>
+          <div class="glossary-desc">Periodic meta-review filed Sundays evaluating structural trajectories across the completed observation window and dispatched to subscribers.</div>
         </div>
         <div class="glossary-item">
-          <div class="glossary-term">Hardened Hive</div>
-          <div class="glossary-equiv">Fortified Nation-States</div>
-          <div class="glossary-desc">Sovereign security states and regional blocs prioritising border, energy, and resource resilience.</div>
+          <div class="glossary-term">DIR-&lt;CYCLE&gt;</div>
+          <div class="glossary-equiv">Directorate Briefings</div>
+          <div class="glossary-desc">High-clearance philosophical dossiers transmitted to the Homeworld Directorate, using uniform cycle IDs (DIR-YYYY-MM live monthly; DIR-YYYY-Qn historical quarterly).</div>
         </div>
         <div class="glossary-item">
-          <div class="glossary-term">Isolation Mutation</div>
-          <div class="glossary-equiv">Post-2020 Digital Shift</div>
-          <div class="glossary-desc">The durable civilisational transition from physical proximity toward screen-mediated living.</div>
+          <div class="glossary-term">Drift Index</div>
+          <div class="glossary-equiv">Semantic Calibration Metric</div>
+          <div class="glossary-desc">Measured occurrences of emotive or moral vocabulary per 1,000 words across a briefing cycle, audited in every Directorate Self-Diagnostic Addendum.</div>
         </div>
       </div>
     </div>
@@ -8486,16 +8479,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         return `${window.location.origin}/entry/${entrySlug(id)}`;
       }
 
-      const GLOSSARY_DEFS = [
-        { pattern: /\bPrimary Shells?\b/gi, def: "Primary Shell — The human biological body." },
-        { pattern: /\bSynthetic Mirrors?\b/gi, def: "Synthetic Mirror — Smartphones, displays, and screen-mediated media." },
-        { pattern: /\bDigital Caves?\b/gi, def: "Digital Cave — Physical shelter where daily life is conducted via screens." },
-        { pattern: /\bKinetic Stall(?:ing|s)?\b/gi, def: "Kinetic Stall — Sudden cessation of mobility, logistics, or lockdown." },
-        { pattern: /\bGlobal Nervous System\b/gi, def: "Global Nervous System — The internet, subsea cables, satellites, and global networks." },
-        { pattern: /\bAgentic Delegates?\b/gi, def: "Agentic Delegate — Autonomous AI systems and software agents." },
-        { pattern: /\bHardened Hives?\b/gi, def: "Hardened Hive — Fortified nation-states, security apparatuses, and regional blocs." },
-        { pattern: /\bIsolation Mutation\b/gi, def: "Isolation Mutation — Post-2020 civilisational shift toward screen-mediated living." },
-      ];
+      // Legacy sci-fi nickname tooltips retired under plain institutional English protocol.
+      const GLOSSARY_DEFS = [];
 
       const state = {
         index: null,
