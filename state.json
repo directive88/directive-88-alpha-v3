@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-16T07:02:16Z",
-      "summary": "Japan posted a wider trade deficit in November as the value of imports rose 27.5 per cent from a year earlier, exceeding analyst expectations, according to the Japan Times and CNBC.",
-      "full_text": "Headline: Surging Energy Imports Widen Japan's November Trade Deficit\n\nJapan posted a wider trade deficit in November as the value of imports rose 27.5 per cent from a year earlier, exceeding analyst expectations, according to the Japan Times and CNBC. The Japan Times reported that energy imports offset export gains, and CNBC noted that outbound shipments expanded 11.5 per cent, missing median forecasts and recording their slowest pace since February. The November trade data shows rising import costs outpacing export revenue across Japan's external accounts.\n\n[Inference] Because Japan relies heavily on seaborne energy imports and foreign industrial inputs, elevated resource prices immediately inflate its domestic import bill regardless of local consumption restraint. At the same time, weaker export momentum reduces foreign-exchange inflows for major conglomerates, narrowing Tokyo's fiscal and monetary room to shield households from imported inflation or support the yen without lifting borrowing yields.\n\nVerified Signals:\n- Japan Times: https://www.japantimes.co.jp/business/2026/12/16/economy/trade-deficit-november/\n- CNBC World Markets: https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html"
-    },
-    {
       "timestamp": "2026-12-16T09:02:09Z",
       "summary": "European government ministers meeting in Europe have voted to reallocate 260 million euros of public funding toward an independent human and robotic space exploration programme, according to reports from Sky News and...",
       "full_text": "Headline: European Funding Backs Sovereign Crewed Spaceflight Effort\n\nEuropean government ministers meeting in Europe have voted to reallocate 260 million euros of public funding toward an independent human and robotic space exploration programme, according to reports from Sky News and associated regional media outlets. This political adjustment bypasses traditional reliance on external launch providers, establishing an autonomous pathway for orbital operations.\n\n[Inference] European ministries are deploying capital to secure independent aerospace capabilities, driven by the risk of supply chain fragmentation and shifting security guarantees from traditional allies. Sustaining a sovereign orbital presence requires uninterrupted funding streams and indigenous rocket technology to avoid strategic exclusion in future resource competition.\n\nVerified Signals:\n- Sky News World: https://news.sky.com/story/europe-agrees-funds-to-kickstart-its-human-spaceflight-programme-13624052"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-19T14:41:07Z",
       "summary": "Three ships were struck by drones off Romania's Black Sea coast on Saturday, prompting a security briefing with Romanian President Nicusor Dan, according to Politico Europe and The Straits Times.",
       "full_text": "Headline: Drone Strikes Hit Three Vessels Off Romania's Black Sea Coast\n\nThree ships were struck by drones off Romania's Black Sea coast on Saturday, prompting a security briefing with Romanian President Nicusor Dan, according to Politico Europe and The Straits Times. President Dan blamed Russia for the drone attacks on maritime traffic in the Black Sea. The Straits Times reports that eighteen ships have now been hit off the coasts of Romania and Bulgaria since October 2026.\n\n[Inference] Repeated drone strikes off Romania and Bulgaria raise maritime war-risk insurance premiums and disrupt commercial shipping lanes linking Black Sea grain and energy terminals to the Bosphorus Strait. Targeting vessels near European Union and NATO member coastlines also tests allied air-defence and naval patrol thresholds while imposing defence-spending and deterrence costs without triggering formal Article 5 collective action.\n\nVerified Signals:\n- Politico Europe: https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/\n- Straits Times World: https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea"
+    },
+    {
+      "timestamp": "2026-12-19T16:44:23Z",
+      "summary": "Syria and Nepal have pressed for an independent United Nations investigation after Israeli military fire killed four peacekeepers serving with the UN Disengagement Observer Force in southern Syria, according to The Hi...",
+      "full_text": "Headline: Deadliest UNDOF Attack in Decades Sparks Demand for Probe\n\nSyria and Nepal have pressed for an independent United Nations investigation after Israeli military fire killed four peacekeepers serving with the UN Disengagement Observer Force in southern Syria, according to The Hindu and The Straits Times. Both outlets reported that the fatalities represent the deadliest incident involving the UN observer mission in decades, intensifying international pressure on Israel to halt military operations in southern Syria and withdraw from the area.\n\n[Inference] Troop-contributing nations such as Nepal rely on Security Council accountability mechanisms and strict rules of engagement to maintain domestic political backing for overseas peacekeeping deployments. By seeking an independent inquiry, Damascus and Kathmandu raise the diplomatic cost of Israeli buffer-zone incursions and force UN member states to reassess the viability of the observer mission's mandate without enforceable security guarantees.\n\nVerified Signals:\n- The Hindu International: https://www.thehindu.com/news/international/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers/article71835827.ece\n- Straits Times World: https://www.straitstimes.com/world/middle-east/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers"
     }
   ],
   "recent_urls": [
-    "https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires",
-    "https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece",
     "https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20",
     "https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/",
     "https://www.euronews.com/2026/12/14/tokayev-discusses-space-ai-and-industrial-cooperation-with-us-companies-ahead-of-g20",
@@ -303,7 +301,9 @@
     "https://www.pbs.org/newshour/politics/somali-refugees-without-permanent-residence-can-be-deported-rubio-determines",
     "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo",
     "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/",
-    "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea"
+    "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea",
+    "https://www.thehindu.com/news/international/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers/article71835827.ece",
+    "https://www.straitstimes.com/world/middle-east/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
