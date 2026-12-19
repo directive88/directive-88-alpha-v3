@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-15T15:47:56Z",
-      "summary": "Open Government Products issued an apology after a cybersecurity lapse exposed 47,820 parking session records belonging to 38,679 vehicle numbers, as reported by Channel News Asia.",
-      "full_text": "Headline: Parking Data Breach Draws Public Apology in Singapore\n\nOpen Government Products issued an apology after a cybersecurity lapse exposed 47,820 parking session records belonging to 38,679 vehicle numbers, as reported by Channel News Asia. The security failure occurred due to two distinct vulnerabilities that allowed unauthorised external access to the municipal platform on Saturday.\n\n[Inference] Digital security administrators face mounting pressure to harden municipal data pipelines against automated scraping attacks as public sector agencies digitise citizen interactions. This incident will trigger mandatory security audits and capital reallocations toward defensive infrastructure to protect citizen databases from regulatory fines and public backlash.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121"
-    },
-    {
       "timestamp": "2026-12-15T17:37:45Z",
       "summary": "According to reporting from France 24, Deutsche Welle, and Reuters, European Union member states have approved Tesla's assisted driving software for use on regional roads.",
       "full_text": "Headline: EU Regulators Clear Tesla Assisted-Driving Software\n\nAccording to reporting from France 24, Deutsche Welle, and Reuters, European Union member states have approved Tesla's assisted driving software for use on regional roads. The regulatory clearance permits the automated system to control vehicle steering and speed under the supervision of a human operator, overcoming previous bureaucratic resistance within the transport sector.\n\n[Inference] The regulatory approval provides the manufacturer with a vital pathway to monetise advanced driver-assistance software within a lucrative consumer market despite stringent regional safety standards. This bureaucratic concession reflects growing pressure on European transport regulators to accommodate autonomy-enabling algorithms or risk falling behind international competitors in artificial intelligence deployment.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/europe/20261215-tesla-surges-forward-in-ev-battle-as-its-assisted-driving-software-wins-eu-approval\n- Deutsche Welle (DW): https://www.dw.com/en/eu-greenlights-assisted-driving-software-for-musk-s-tesla/a-80229749"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-19T01:02:03Z",
       "summary": "As international technology corporations accelerate digital infrastructure expansion across South America, local populations in Brazil have expressed growing concern regarding the associated climate and energy impacts...",
       "full_text": "Headline: Brazil Faces Rising Public Anxiety Over Fossil-Powered Data Centres\n\nAs international technology corporations accelerate digital infrastructure expansion across South America, local populations in Brazil have expressed growing concern regarding the associated climate and energy impacts, according to reporting by NPR World and MIT Technology Review. The debate intensified as federal policy makers weighed targeted tax incentives designed to attract large-scale computing facilities, which rely heavily on natural gas generation to satisfy intensive power demands.\n\n[Inference] Rapid artificial intelligence capital expenditure is shifting energy grid priorities away from decarbonisation targets toward immediate fossil fuel baseload capacity. Regional policymakers must balance short-term foreign direct investment inflows against long-term domestic carbon reduction commitments and escalating local electricity tariffs.\n\nVerified Signals:\n- NPR World: https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas\n- MIT Technology Review: https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
+    },
+    {
+      "timestamp": "2026-12-19T02:50:18Z",
+      "summary": "A US special forces operative, Gannon Ken Van Dyke, has been convicted of wire fraud after earning more than $400,000 on the prediction market Polymarket through trades tied to the raid that captured former Venezuelan...",
+      "full_text": "Headline: Prediction Markets: Soldier Convicted Over Maduro Raid Bets\n\nA US special forces operative, Gannon Ken Van Dyke, has been convicted of wire fraud after earning more than $400,000 on the prediction market Polymarket through trades tied to the raid that captured former Venezuelan president Nicolas Maduro, according to the Financial Times, CNBC, the BBC, and Deutsche Welle. Jurors acquitted Van Dyke on four other counts, including unlawfully using confidential information to place the wagers.\n\n[Inference] The split verdict exposes a statutory gap between classified defence operations and event-based financial markets, leaving federal prosecutors reliant on general wire fraud laws because insider-trading rules for securities do not cleanly govern event contracts. With military operational secrecy now vulnerable to real-time price signals generated by anonymous capital pools, defence departments and financial regulators face pressure to impose explicit trading bans on cleared personnel and stricter identity verification on prediction platforms.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1\n- CNBC World Markets: https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html\n- BBC World: https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o\n- Deutsche Welle (DW): https://www.dw.com/en/us-soldier-convicted-of-fraud-over-polymarket-bets-on-maduro-s-capture/a-80265434"
     }
   ],
   "recent_urls": [
-    "https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062",
-    "https://www.euronews.com/2026/12/14/kuwaiti-authorities-report-drone-interceptions-early-on-monday-amid-suspicions-of-renewed-",
-    "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase",
-    "https://www.straitstimes.com/world/middle-east/irans-irgc-says-it-targeted-us-drone-communication-centre-in-kuwait",
     "https://www.bbc.co.uk/news/articles/c6p9d30727jro",
     "https://www.dw.com/en/deadly-earthquake-jolts-northwest-china/a-80214901",
     "https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html",
@@ -303,7 +299,11 @@
     "https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes",
     "https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote",
     "https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas",
-    "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
+    "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
+    "https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1",
+    "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+    "https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o",
+    "https://www.dw.com/en/us-soldier-convicted-of-fraud-over-polymarket-bets-on-maduro-s-capture/a-80265434"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
