@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-16T02:50:16Z",
-      "summary": "According to The New York Times and UN News, domestic food production in Cuba has collapsed to wartime levels following tightened United States sanctions imposed in January and an ongoing oil blockade.",
-      "full_text": "Headline: Cuban Food Production Collapses Under Tightened US Sanctions\n\nAccording to The New York Times and UN News, domestic food production in Cuba has collapsed to wartime levels following tightened United States sanctions imposed in January and an ongoing oil blockade. The New York Times reports that more than five decades of centralised planning left the island's agricultural sector fragile before the latest fuel restrictions induced a severe Kinetic Stall across rural food production. UN News notes that acute shortages of food, water, and healthcare supplies have grown sharply throughout 2026, creating the country's most difficult humanitarian period in decades.\n\n[Inference] Washington's maritime energy chokepoint starves Cuban irrigation pumps, diesel tractors, and cold-chain freight, leaving an import-reliant state without sovereign credit access or foreign-exchange reserves unable to offset domestic crop losses. By pairing hydrocarbon interdiction with financial sanctions, United States policymakers aim to exhaust Havana's capacity to fund state-subsidised food rations and compel strategic concessions.\n\nVerified Signals:\n- The New York Times: https://www.nytimes.com/2026/12/15/world/americas/cuba-agriculture-farming-us-sanctions.html\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169010"
-    },
-    {
       "timestamp": "2026-12-16T04:51:41Z",
       "summary": "The United States Food and Drug Administration has approved the first blood test designed to screen healthy adults aged 50 and over for multiple cancers, according to The Straits Times and Ars Technica.",
       "full_text": "Headline: First Multi-Cancer Blood Test Cleared by US Regulator\n\nThe United States Food and Drug Administration has approved the first blood test designed to screen healthy adults aged 50 and over for multiple cancers, according to The Straits Times and Ars Technica. Priced at US$800, the diagnostic assay extends early malignancy detection across the Primary Shell to asymptomatic older cohorts. However, medical specialists cited by Ars Technica warned that the unproven test carries substantial risks of false positives and false negatives.\n\n[Inference] Lowering federal clearance thresholds enables diagnostic manufacturers to capture direct-to-consumer revenue and unlock private insurer reimbursement schedules before multi-year mortality trials conclude. Because every false positive triggers expensive follow-up imaging and biopsies, shifting screening costs onto out-of-pocket payers or health networks prioritises biotech commercialisation speed over hospital diagnostic capacity and clinical certainty.\n\nVerified Signals:\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people\n- Ars Technica: https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-19T10:40:21Z",
       "summary": "According to CNBC World Markets, artificial intelligence company Anthropic surged 12 per cent on 18 December 2026 to close above a $2 trillion market capitalisation for the first time.",
       "full_text": "Headline: Anthropic Closes Above $2 Trillion Market Valuation\n\nAccording to CNBC World Markets, artificial intelligence company Anthropic surged 12 per cent on 18 December 2026 to close above a $2 trillion market capitalisation for the first time. The rally followed a record initial public offering in November 2026 on the Nasdaq exchange and an initially uneven period of early public trading. Crossing the threshold places the frontier model developer among the highest-valued listed corporations globally, reflecting sustained institutional equity appetite for commercial AI infrastructure and enterprise software providers.\n\n[Inference] Capital markets are pricing frontier model developers as core digital utilities rather than speculative software startups, betting that high switching costs and enterprise cloud integration will sustain recurring margins. The rapid post-listing rebound also lowers Anthropic's cost of equity capital, enabling it to fund multi-billion-dollar compute clusters and chip procurement contracts without relying exclusively on sovereign or venture debt.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+    },
+    {
+      "timestamp": "2026-12-19T12:52:53Z",
+      "summary": "On Friday, US Secretary of State Marco Rubio issued a formal determination clearing the Department of Homeland Security to initiate removal proceedings against thousands of Somali refugees in the United States who hav...",
+      "full_text": "Headline: US Refugee Policy: Somali Removals Cleared by State Department\n\nOn Friday, US Secretary of State Marco Rubio issued a formal determination clearing the Department of Homeland Security to initiate removal proceedings against thousands of Somali refugees in the United States who have not obtained lawful permanent residence. As reported by PBS NewsHour World and BBC World, the State Department stated that the decision applies to all Somali refugees lacking permanent legal status and cited a claimed \"persistent terrorist threat\" to justify the policy shift.\n\n[Inference] By invoking a national-security determination from the State Department rather than pursuing legislative revisions to asylum statutes in Congress, the administration bypasses statutory hurdles and shifts enforcement discretion directly to immigration courts and removal officers. This measure signals a broader reallocation of federal enforcement budgets toward revoking existing humanitarian protections, consolidating executive leverage over refugee admission quotas ahead of upcoming appropriations negotiations.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/politics/somali-refugees-without-permanent-residence-can-be-deported-rubio-determines\n- BBC World: https://www.bbc.co.uk/news/articles/c60qjqldx1kxo"
     }
   ],
   "recent_urls": [
-    "https://www.euronews.com/2026/12/14/rescuers-race-to-reach-more-than-50-workers-feared-trapped-after-india-mine-blast",
-    "https://www.nytimes.com/2026/12/14/world/asia/india-coal-mine-explosion.html",
     "https://www.pbs.org/newshour/world/russia-announces-3-holiday-ceasefires-in-ukraine-urges-kyiv-to-reciprocate",
     "https://www.scmp.com/news/world/russia-central-asia/article/3378061/russia-announces-3-holiday-ceasefires-ukraine-warns-it-will-respond-if-kyiv-fights",
     "https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires",
@@ -303,7 +301,9 @@
     "https://www.japantimes.co.jp/news/2026/12/19/asia-pacific/politics/trump-us-troops-south-korea/",
     "https://news.sky.com/story/german-states-back-motion-which-could-lead-to-ban-of-far-right-afd-party-13625362",
     "https://www.straitstimes.com/world/europe/german-states-vote-to-explore-a-ban-on-the-far-right-afd-party",
-    "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+    "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+    "https://www.pbs.org/newshour/politics/somali-refugees-without-permanent-residence-can-be-deported-rubio-determines",
+    "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
