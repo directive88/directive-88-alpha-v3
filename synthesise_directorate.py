@@ -49,32 +49,59 @@ HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = tuple(
     f"{year}-Q{quarter}" for year in range(2020, 2027) for quarter in range(1, 5)
 )
 
-# Directorate synthesis involves multi-section Pass 2 reasoning; allow 150s per request.
-DIRECTORATE_TIMEOUT_MS = 150_000
+# Directorate synthesis involves multi-section Pass 2 reasoning; allow 180s for medium/high thinking.
+DIRECTORATE_TIMEOUT_MS = int(os.environ.get("DIRECTORATE_TIMEOUT_MS", "180000"))
 
-# Models that accept ThinkingConfig(thinking_level="LOW" | "MEDIUM" | "HIGH").
+# Consolidated Gemini model config (env-overridable; one-line swap between Helium & Hydrogen).
+# Synthesis (Pass 2) pairs gemini-helium and gemini-4-hydrogen with no silent Flash-Lite fallback.
+# Triage (Pass 1) may optionally fall back to gemini-3.5-flash-lite if both primary models fail.
+PRIMARY_MODEL = os.environ.get(
+    "DIRECTORATE_PRIMARY_MODEL",
+    os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium"),
+)
+FALLBACK_MODEL = os.environ.get(
+    "DIRECTORATE_FALLBACK_MODEL",
+    os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen"),
+)
+TRIAGE_FALLBACK_MODEL = os.environ.get(
+    "DIRECTORATE_TRIAGE_FALLBACK_MODEL",
+    "gemini-3.5-flash-lite",
+)
+PASS1_THINKING_LEVEL: str = (
+    os.environ.get("DIRECTORATE_PASS1_THINKING_LEVEL", "LOW").strip().upper() or "LOW"
+)
+PASS2_THINKING_LEVEL: str = (
+    os.environ.get("DIRECTORATE_PASS2_THINKING_LEVEL", "HIGH").strip().upper() or "HIGH"
+)
+
+# Models supporting explicit ThinkingConfig(thinking_level=...). Note: gemini-4-* rejects MINIMAL.
 THINKING_LEVEL_MODELS: frozenset[str] = frozenset(
     {
         "gemini-helium",
         "gemini-4-hydrogen",
+        "gemini-4-neon",
         "gemini-3.8-flash",
-        "gemini-3.6-flash",
         "gemini-3.5-flash-lite",
     }
 )
 
-# Ordered Gemini Free Tier model failover chain: (model_id, max_attempts, base_backoff_seconds).
-# Prioritises Gemini Helium (released Dec 2026) and avoids paid-only models (such as
-# gemini-4-neon and gemini-4-carbon, which have Free Tier limit: 0), ending on
-# high-availability Flash-Lite models with independent daily Free Tier quota pools.
-DIRECTORATE_MODEL_CHAIN: tuple[tuple[str, int, int], ...] = (
-    ("gemini-helium", 2, 10),
-    ("gemini-4-hydrogen", 2, 10),
-    ("gemini-3.8-flash", 2, 10),
-    ("gemini-3.6-flash", 2, 10),
-    ("gemini-3.5-flash-lite", 3, 10),
-    ("gemini-2.5-flash-lite", 2, 10),
-)
+
+def _build_directorate_model_chain(allow_triage_fallback: bool = False) -> list[tuple[str, int, int]]:
+    """Build a deduplicated failover chain of (model_id, max_attempts, base_backoff_s)."""
+    candidates: list[tuple[str, int, int]] = [
+        (PRIMARY_MODEL, 3, 8),
+        (FALLBACK_MODEL, 3, 8),
+    ]
+    if allow_triage_fallback and TRIAGE_FALLBACK_MODEL:
+        candidates.append((TRIAGE_FALLBACK_MODEL, 3, 8))
+    plan: list[tuple[str, int, int]] = []
+    seen: set[str] = set()
+    for model_name, max_attempts, backoff_seconds in candidates:
+        name = (model_name or "").strip()
+        if name and name not in seen:
+            seen.add(name)
+            plan.append((name, max_attempts, backoff_seconds))
+    return plan
 
 # Curated whole-word lexicon of human moral and emotive vocabulary used to
 # compute 11-Gamma's monthly semantic drift index (occurrences per 1,000 words).
@@ -498,29 +525,28 @@ def _build_model_config(
     types_mod: Any,
     model_name: str,
     *,
-    temperature: float,
     thinking_level: str | None,
-) -> Any:
-    """Construct a model-appropriate GenerateContentConfig for Directorate synthesis."""
+) -> tuple[Any, str | None]:
+    """Construct a Gemini 4 / Helium compatible GenerateContentConfig (no sampling params)."""
+    # Omit max_output_tokens so models retain their full 64K default for combined thinking + output.
     kwargs: dict[str, Any] = {
         "system_instruction": DIRECTORATE_SYSTEM_PROMPT,
         "response_mime_type": "application/json",
     }
-    # Gemini 3.5+, Gemini 4, and Gemini Helium deprecate/ignore sampling parameters.
-    if agent._supports_sampling_params(model_name):
-        kwargs["temperature"] = temperature
-    if thinking_level and model_name in THINKING_LEVEL_MODELS:
-        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=thinking_level)
-    return types_mod.GenerateContentConfig(**kwargs)
+    resolved_level = agent._resolve_thinking_level(model_name, thinking_level)
+    if resolved_level:
+        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=resolved_level)
+    return types_mod.GenerateContentConfig(**kwargs), resolved_level
 
 
 def _call_gemini_json(
     prompt: str,
     *,
-    temperature: float = 0.35,
     thinking_level: str | None = None,
-) -> tuple[dict[str, Any], str]:
-    """Invoke Gemini with JSON response mode, transient retries, and ordered model failover."""
+    pass_name: str = "Synthesis",
+    allow_triage_fallback: bool = False,
+) -> tuple[dict[str, Any], str, str]:
+    """Invoke Gemini with JSON response mode, exponential backoff, and ordered model failover."""
     from google import genai
     from google.genai import types
 
@@ -533,19 +559,22 @@ def _call_gemini_json(
     client = genai.Client(http_options=types.HttpOptions(timeout=DIRECTORATE_TIMEOUT_MS))
 
     last_error: Exception | None = None
-    attempts_plan = DIRECTORATE_MODEL_CHAIN
+    attempts_plan = _build_directorate_model_chain(allow_triage_fallback=allow_triage_fallback)
 
     for idx, (model_name, max_attempts, backoff_seconds) in enumerate(attempts_plan):
-        config = _build_model_config(
+        config, resolved_level = _build_model_config(
             types,
             model_name,
-            temperature=temperature,
             thinking_level=thinking_level,
         )
+        level_tag = resolved_level or "default"
         for attempt in range(1, max_attempts + 1):
             try:
                 suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
-                print(f"[INFO] Invoking Gemini model: {model_name}{suffix}", flush=True)
+                print(
+                    f"[INFO] {pass_name}: invoking model={model_name} thinking_level={level_tag}{suffix}",
+                    flush=True,
+                )
                 response = client.models.generate_content(
                     model=model_name,
                     contents=prompt,
@@ -559,14 +588,18 @@ def _call_gemini_json(
                     diag = agent._describe_empty_response(response)
                     raise RuntimeError(f"Model {model_name} returned an empty response{diag}.")
                 payload = _extract_json_object(text)
-                return payload, model_name
+                return payload, model_name, level_tag
             except Exception as exc:
                 last_error = exc
-                print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr, flush=True)
+                print(
+                    f"[WARN] {pass_name}: model={model_name} thinking_level={level_tag} failed: {exc}",
+                    file=sys.stderr,
+                    flush=True,
+                )
                 is_parse_error = isinstance(exc, (ValueError, json.JSONDecodeError))
                 is_transient = is_parse_error or _is_transient_directorate_error(exc)
                 if is_transient and attempt < max_attempts:
-                    wait_s = backoff_seconds * attempt
+                    wait_s = backoff_seconds * (2 ** (attempt - 1))
                     print(
                         f"[INFO] Transient error on {model_name}; waiting {wait_s}s before retry...",
                         file=sys.stderr,
@@ -583,7 +616,12 @@ def _call_gemini_json(
                 break
         if idx + 1 < len(attempts_plan):
             next_model = attempts_plan[idx + 1][0]
-            print(f"[INFO] Falling back to {next_model}...", file=sys.stderr, flush=True)
+            print(
+                f"[WARN] {pass_name}: falling back from {model_name} to {next_model} "
+                f"(trigger: {type(last_error).__name__}: {last_error})",
+                file=sys.stderr,
+                flush=True,
+            )
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}") from last_error
 
@@ -624,23 +662,19 @@ def build_pass1_prompt(
     cadence_heading = {"quarterly": "QUARTERLY", "annual": "ANNUAL", "monthly": "MONTHLY"}[kind]
     period_noun = {"quarterly": "quarter", "annual": "year", "monthly": "month"}[kind]
     return (
-        f"PASS 1: {cadence_heading} TRIAGE FOR CYCLE {cycle}\n\n"
-        f"Review the lightweight metadata for all {len(logs)} field logs recorded during {cycle}. "
-        f"Identify the SINGLE sharpest species-level philosophical contradiction demonstrated across "
-        f"this {period_noun}'s record (for example: expanding technical capability paired with shrinking institutional "
-        f"time horizons, or planetary interdependence paired with fractured sovereignty).\n\n"
-        f"Do NOT repeat the core philosophical thesis of any previous Directorate Briefing listed below.\n\n"
-        f"PREVIOUS DIRECTORATE BRIEFINGS:\n"
-        f"{json.dumps(prior_rows, ensure_ascii=False, indent=2)}\n\n"
-        f"TARGET CYCLE FIELD LOG METADATA ({cycle}):\n"
-        f"{json.dumps(metadata_rows, ensure_ascii=False, indent=2)}\n\n"
+        f"PASS 1: {cadence_heading} TRIAGE\n\n"
         f"REQUIREMENTS:\n"
-        f"- Select between {MIN_CITED_LOGS} and {max_selectable} EXACT log IDs from the list above "
+        f"- Review the lightweight metadata for all field logs recorded during the target {period_noun}.\n"
+        f"- Identify the SINGLE sharpest species-level philosophical contradiction demonstrated across "
+        f"this {period_noun}'s record (for example: expanding technical capability paired with shrinking institutional "
+        f"time horizons, or planetary interdependence paired with fractured sovereignty).\n"
+        f"- Do NOT repeat the core philosophical thesis of any previous Directorate Briefing listed below.\n"
+        f"- Select between {MIN_CITED_LOGS} and {max_selectable} EXACT log IDs from the target cycle metadata "
         f"that best demonstrate the contradiction across distinct angles or domains.\n"
         f"- Every ID in citedLogs MUST match an 'id' field from TARGET CYCLE FIELD LOG METADATA verbatim.\n"
         f"- Write 'title' (3 to 10 words, crisp dossier title) and 'thesis' (strictly one sentence) in "
         f"Australian English, without em-dashes, en-dashes, or emojis.\n"
-        f"- HEADLINE VARIETY (STRICT): Review the titles in PREVIOUS DIRECTORATE BRIEFINGS above and DO NOT "
+        f"- HEADLINE VARIETY (STRICT): Review the titles in PREVIOUS DIRECTORATE BRIEFINGS below and DO NOT "
         f"repeat the grammatical skeleton or vocabulary of the last 5 briefings. Avoid defaulting to the "
         f"two-part binary formula '<Abstract Noun A> Amid / Juxtaposed With / Confronting / Fracturing <Abstract Noun B>'. "
         f"Curb overused buzzwords ('Juxtaposed With', 'Confronting', 'Amid', 'Acute', 'Fragile', 'Systemic', 'Escalating', 'Frontier'). "
@@ -651,7 +685,11 @@ def build_pass1_prompt(
         f"  * Two-beat contrast without crutch prepositions: 'Orbital Capital, Grounded Grids'\n"
         f"  * Concise phenomenon or gerund title: 'The Privatisation of Planetary Stewardship'\n\n"
         f"Return STRICT JSON with exact keys:\n"
-        f'{{"title": "...", "thesis": "...", "citedLogs": ["id1", "id2", "id3", "id4"]}}'
+        f'{{"title": "...", "thesis": "...", "citedLogs": ["id1", "id2", "id3", "id4"]}}\n\n'
+        f"PREVIOUS DIRECTORATE BRIEFINGS:\n"
+        f"{json.dumps(prior_rows, ensure_ascii=False, indent=2)}\n\n"
+        f"TARGET CYCLE FIELD LOG METADATA ({cycle}, {len(logs)} logs):\n"
+        f"{json.dumps(metadata_rows, ensure_ascii=False, indent=2)}"
     )
 
 
@@ -712,29 +750,22 @@ def build_pass2_prompt(
     kind = cycle_kind(cycle)
     period_noun = {"quarterly": "quarter", "annual": "year", "monthly": "month"}[kind]
     return (
-        f"PASS 2: DEEP SYNTHESIS FOR DIRECTORATE BRIEFING {briefing_id} (Cycle {cycle})\n\n"
+        f"PASS 2: DEEP SYNTHESIS FOR DIRECTORATE BRIEFING\n\n"
         f"You are Observer Unit 11-Gamma transmitting directly to the Homeworld Directorate.\n"
-        f"Selected dossier title from triage: {pass1_title}\n"
-        f"Selected philosophical contradiction (thesis): {pass1_thesis}\n\n"
-        f"COMPUTED CYCLE TELEMETRY METRICS ({cycle}):\n"
-        f"{json.dumps(metrics, ensure_ascii=False, indent=2)}\n\n"
-        f"FULL TEXT OF CITED FIELD LOGS ({len(selected_payload)} LOGS):\n"
-        f"{json.dumps(selected_payload, ensure_ascii=False, indent=2)}\n\n"
         f"Produce the three mandatory briefing sections in plain institutional Australian English "
         f"(no em-dashes, no en-dashes, no emojis, no markdown headings inside the values, separate paragraphs with blank lines):\n\n"
         f"1. speciesAssessment (I. Species Assessment):\n"
         f"   Direct address to the Homeworld Directorate (3 to 4 substantive paragraphs) dissecting "
         f"   this {period_noun}'s philosophical contradiction from first principles, explicitly grounding the "
-        f"   argument in the cited field logs above (referencing their coordinate IDs naturally). "
+        f"   argument in the cited field logs below (referencing their coordinate IDs naturally). "
         f"   Tone: clinical, patient, curious; never cynical, preachy, or human-sentimental.\n\n"
         f"2. strategicImplication (II. Strategic Implication):\n"
         f"   Concise assessment (2 to 3 focused paragraphs) of what this structural pattern indicates "
         f"   for humanity's medium- and long-horizon trajectory, stripped of both human optimism and fatalism.\n\n"
         f"3. selfDiagnosticAddendum (III. Self-Diagnostic Addendum):\n"
         f"   An in-universe calibration audit (2 to 3 paragraphs) in which Observer Unit 11-Gamma "
-        f"   interrogates its own analytical lens. Explicitly reference the computed driftIndex of "
-        f"   {drift_index:.2f} emotive/moral terms per 1,000 words (out of {metrics['totalWords']} words "
-        f"   across {metrics['totalLogs']} logs, {metrics['emotiveHits']} flagged occurrences) and confront "
+        f"   interrogates its own analytical lens. Explicitly reference the computed driftIndex, totalWords, "
+        f"   totalLogs, and emotiveHits from the telemetry metrics below and confront "
         f"   the structural paradox of an autonomous analytical construct built from human language "
         f"   attempting objective observation of humanity, questioning where the observational instrument "
         f"   ends and the human archive begins.\n\n"
@@ -747,7 +778,16 @@ def build_pass2_prompt(
         f'  "speciesAssessment": "...",\n'
         f'  "strategicImplication": "...",\n'
         f'  "selfDiagnosticAddendum": "..."\n'
-        f"}}"
+        f"}}\n\n"
+        f"TARGET BRIEFING CONTEXT ({briefing_id}, Cycle {cycle}):\n"
+        f"- Selected dossier title from triage: {pass1_title}\n"
+        f"- Selected philosophical contradiction (thesis): {pass1_thesis}\n"
+        f"- Computed driftIndex: {drift_index:.2f} emotive/moral terms per 1,000 words "
+        f"(out of {metrics['totalWords']} words across {metrics['totalLogs']} logs, {metrics['emotiveHits']} flagged occurrences)\n\n"
+        f"COMPUTED CYCLE TELEMETRY METRICS ({cycle}):\n"
+        f"{json.dumps(metrics, ensure_ascii=False, indent=2)}\n\n"
+        f"FULL TEXT OF CITED FIELD LOGS ({len(selected_payload)} LOGS):\n"
+        f"{json.dumps(selected_payload, ensure_ascii=False, indent=2)}"
     )
 
 
@@ -845,13 +885,17 @@ def synthesise_cycle(
     prior_briefings = [b for b in existing_briefings if str(b.get("cycle", "")) != cycle_label]
     print(f"[INFO] Starting Pass 1 (Cycle Triage) for {briefing_id} ({cycle_label})...", flush=True)
     pass1_prompt = build_pass1_prompt(target_cycle, logs, prior_briefings)
-    pass1_raw, pass1_model = _call_gemini_json(
+    pass1_raw, pass1_model, pass1_level = _call_gemini_json(
         pass1_prompt,
-        temperature=0.3,
-        thinking_level="LOW",
+        thinking_level=PASS1_THINKING_LEVEL,
+        pass_name="Pass 1 (Triage)",
+        allow_triage_fallback=True,
     )
     pass1_title, pass1_thesis, cited_ids = validate_pass1_result(pass1_raw, valid_ids)
-    print(f"[INFO] Pass 1 succeeded using model: {pass1_model}", flush=True)
+    print(
+        f"[INFO] Pass 1 succeeded: model={pass1_model} thinking_level={pass1_level}",
+        flush=True,
+    )
     print(f"[INFO] Pass 1 Title: {pass1_title}", flush=True)
     print(f"[INFO] Pass 1 Thesis: {pass1_thesis}", flush=True)
     print(f"[INFO] Pass 1 Cited Logs ({len(cited_ids)}): {', '.join(cited_ids)}", flush=True)
@@ -871,17 +915,21 @@ def synthesise_cycle(
         drift_index,
         metrics,
     )
-    pass2_raw, pass2_model = _call_gemini_json(
+    pass2_raw, pass2_model, pass2_level = _call_gemini_json(
         pass2_prompt,
-        temperature=0.45,
-        thinking_level="MEDIUM",
+        thinking_level=PASS2_THINKING_LEVEL,
+        pass_name="Pass 2 (Synthesis)",
+        allow_triage_fallback=False,
     )
     final_title, final_thesis, content_sections = validate_pass2_result(
         pass2_raw,
         pass1_title,
         pass1_thesis,
     )
-    print(f"[INFO] Pass 2 succeeded using model: {pass2_model}", flush=True)
+    print(
+        f"[INFO] Pass 2 succeeded: model={pass2_model} thinking_level={pass2_level}",
+        flush=True,
+    )
 
     filed_date = cycle_filed_date(target_cycle, utc_now)
     briefing_record: dict[str, Any] = {

@@ -37,23 +37,23 @@ MIN_TARGET_YEAR = 2019
 MAX_TARGET_YEAR = 2025
 GLOSSARY_ENTRY_IDS = {"88.0.52.2-04"}
 
-# Mirror agent.py Gemini configuration
+# Consolidated Gemini config mirroring agent.py (one-line swap between Helium & Hydrogen).
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium")
-SECONDARY_MODEL = os.environ.get("GEMINI_SECONDARY_MODEL", "gemini-4-hydrogen")
-FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
-DEFAULT_THINKING_LEVEL: str | None = (
-    os.environ.get("GEMINI_THINKING_LEVEL", "LOW").strip().upper() or None
+FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen")
+THINKING_LEVEL: str = (
+    os.environ.get("GEMINI_THINKING_LEVEL", "LOW").strip().upper() or "LOW"
 )
 THINKING_LEVEL_MODELS: frozenset[str] = frozenset(
     {
         "gemini-helium",
         "gemini-4-hydrogen",
+        "gemini-4-neon",
         "gemini-3.8-flash",
-        "gemini-3.6-flash",
         "gemini-3.5-flash-lite",
     }
 )
-GEMINI_TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "45000"))
+NO_MINIMAL_THINKING_PREFIXES: tuple[str, ...] = ("gemini-4-",)
+GEMINI_TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "90000"))
 
 SYSTEM_INSTRUCTION = """You are an editorial standardisation engine for Directive 88-Alpha.
 Your task is to rewrite historical world-news archive entries from 2019-2025 so their prose matches the exact clinical, detached, two-paragraph institutional style of the December 2026+ archive.
@@ -174,28 +174,30 @@ def load_dotenv(env_path: Path) -> None:
             os.environ[key] = value
 
 
-def _supports_sampling_params(model_name: str) -> bool:
-    """Return True only for legacy Gemini 1.x/2.x models that still accept temperature."""
-    return model_name.startswith(("gemini-1.", "gemini-2."))
+def _resolve_thinking_level(model_name: str, thinking_level: str | None) -> str | None:
+    """Return a valid thinking_level for model_name (coercing MINIMAL -> LOW on gemini-4-*)."""
+    if not thinking_level or model_name not in THINKING_LEVEL_MODELS:
+        return None
+    level = thinking_level.strip().upper()
+    if level == "MINIMAL" and model_name.startswith(NO_MINIMAL_THINKING_PREFIXES):
+        return "LOW"
+    return level
 
 
 def _build_model_config(
     types_mod: Any,
     model_name: str,
     *,
-    temperature: float = 0.3,
-    thinking_level: str | None = DEFAULT_THINKING_LEVEL,
-) -> Any:
-    """Construct a model-appropriate GenerateContentConfig for archive standardisation."""
+    thinking_level: str | None = THINKING_LEVEL,
+) -> tuple[Any, str | None]:
+    """Construct a Gemini 4 / Helium compatible GenerateContentConfig (no sampling params)."""
     kwargs: dict[str, Any] = {
         "system_instruction": SYSTEM_INSTRUCTION,
     }
-    # Gemini 3.5+, Gemini 4, and Gemini Helium deprecate/ignore sampling parameters.
-    if _supports_sampling_params(model_name):
-        kwargs["temperature"] = temperature
-    if thinking_level and model_name in THINKING_LEVEL_MODELS:
-        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=thinking_level)
-    return types_mod.GenerateContentConfig(**kwargs)
+    resolved_level = _resolve_thinking_level(model_name, thinking_level)
+    if resolved_level:
+        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=resolved_level)
+    return types_mod.GenerateContentConfig(**kwargs), resolved_level
 
 
 def is_transient_api_error(exc: Exception) -> bool:
@@ -403,7 +405,8 @@ def rewrite_with_gemini(
 
     last_error: Exception | None = None
     for idx_m, model_name in enumerate(models):
-        config = _build_model_config(types_mod, model_name)
+        config, resolved_level = _build_model_config(types_mod, model_name)
+        level_tag = resolved_level or "default"
         has_fallback = idx_m < len(models) - 1
         model_attempts = 1 if has_fallback else max_retries
         for attempt in range(1, model_attempts + 1):
@@ -441,25 +444,30 @@ def rewrite_with_gemini(
                             issues = fixed_issues
                 if issues:
                     raise RuntimeError(f"Validation failed after correction retry: {'; '.join(issues)}")
-                return candidate, model_name
+                return candidate, f"{model_name} (thinking_level={level_tag})"
             except Exception as exc:
                 last_error = exc
                 if attempt < model_attempts and is_transient_api_error(exc):
                     sleep_s = base_backoff * (2 ** (attempt - 1)) + random.uniform(0.5, 2.0)
                     print(
-                        f"[WARN] {entry.get('id')} transient error on {model_name} "
-                        f"(attempt {attempt}/{model_attempts}): {exc}. Backing off {sleep_s:.1f}s...",
+                        f"[WARN] {entry.get('id')} transient error on {model_name} (thinking_level={level_tag}, "
+                        f"attempt {attempt}/{model_attempts}): {exc}. Backing off {sleep_s:.1f}s...",
                         file=sys.stderr,
                     )
                     time.sleep(sleep_s)
                     continue
                 print(
-                    f"[WARN] {entry.get('id')} failed on {model_name} (attempt {attempt}/{model_attempts}): {exc}",
+                    f"[WARN] {entry.get('id')} failed on {model_name} (thinking_level={level_tag}, "
+                    f"attempt {attempt}/{model_attempts}): {exc}",
                     file=sys.stderr,
                 )
                 break
         if has_fallback:
-            print(f"[INFO] Falling back to {models[idx_m + 1]} for {entry.get('id')}...", file=sys.stderr)
+            print(
+                f"[WARN] Falling back from {model_name} to {models[idx_m + 1]} for {entry.get('id')} "
+                f"(trigger: {type(last_error).__name__}: {last_error})",
+                file=sys.stderr,
+            )
 
     raise RuntimeError(f"All Gemini models failed for {entry.get('id')}: {last_error}") from last_error
 
@@ -555,7 +563,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         default=None,
         help=(
             f"Override primary Gemini model "
-            f"(default: {PRIMARY_MODEL}, fallbacks: {SECONDARY_MODEL}, {FALLBACK_MODEL})."
+            f"(default: {PRIMARY_MODEL}, fallback: {FALLBACK_MODEL})."
         ),
     )
     parser.add_argument(
@@ -647,7 +655,7 @@ def main(argv: list[str] | None = None) -> int:
     client = genai.Client(http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
     primary = args.model or PRIMARY_MODEL
     models: list[str] = []
-    for candidate in (primary, SECONDARY_MODEL, FALLBACK_MODEL):
+    for candidate in (primary, FALLBACK_MODEL):
         name = (candidate or "").strip()
         if name and name not in models:
             models.append(name)
@@ -678,7 +686,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         if len(models) > 1:
-            if used_model != models[0]:
+            if not used_model.startswith(models[0]):
                 consecutive_fallbacks += 1
                 if consecutive_fallbacks >= 2:
                     dropped = models[0]

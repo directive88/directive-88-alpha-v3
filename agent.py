@@ -47,26 +47,29 @@ LEGACY_REDIRECTS_PATH = BASE_DIR / "src" / "content" / "legacy_redirects.json"
 ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive88.org"
+# Consolidated Gemini synthesis config (env-overridable; swap Helium <-> Hydrogen in one line).
+# Synthesis passes pair gemini-helium and gemini-4-hydrogen rather than silently falling back to Flash-Lite.
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium")
-SECONDARY_MODEL = os.environ.get("GEMINI_SECONDARY_MODEL", "gemini-4-hydrogen")
-FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
-DEFAULT_THINKING_LEVEL: str | None = (
-    os.environ.get("GEMINI_THINKING_LEVEL", "MEDIUM").strip().upper() or None
+FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen")
+THINKING_LEVEL: str = (
+    os.environ.get("GEMINI_THINKING_LEVEL", "MEDIUM").strip().upper() or "MEDIUM"
 )
-# Models that accept ThinkingConfig(thinking_level="LOW" | "MEDIUM" | "HIGH").
+# Models supporting explicit ThinkingConfig(thinking_level=...). Note: gemini-4-* rejects MINIMAL.
 THINKING_LEVEL_MODELS: frozenset[str] = frozenset(
     {
         "gemini-helium",
         "gemini-4-hydrogen",
+        "gemini-4-neon",
         "gemini-3.8-flash",
-        "gemini-3.6-flash",
         "gemini-3.5-flash-lite",
     }
 )
+NO_MINIMAL_THINKING_PREFIXES: tuple[str, ...] = ("gemini-4-",)
 FEED_TIMEOUT_SECONDS = 15
 MAX_FEED_BYTES = 2 * 1024 * 1024
 FETCH_ALL_FEEDS_TIMEOUT_SECONDS = 45
-GEMINI_TIMEOUT_MS = 90_000
+# Allow 120s read timeout for medium/high thinking passes.
+GEMINI_TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "120000"))
 ENTRIES_PER_FEED = 4
 MAX_RECENT_INTERCEPTS = 36
 MAX_RECENT_URLS = 120
@@ -273,7 +276,17 @@ def build_prompt(signals: list[dict[str, str]], state: dict[str, Any], utc_now: 
         signal_lines.append(entry_str)
     signals_block = "\n".join(signal_lines)
 
-    return f"""Current Orbital Telemetry Context:
+    return f"""Task Instructions:
+1. Novelty Gate (Strict): First check whether a genuinely high-significance global development exists in the Incoming Raw Planetary Signals that has NOT already been covered in Recent Intercepts Already Logged. Strongly prefer events corroborated by 2+ international outlets (or unmistakable landmark scientific, economic, climate, or spaceflight developments). If only minor updates, routine commentary, local/sports/celebrity items, or already-covered angles remain, output strictly `SKIP: <brief 5-12 word reason>` and nothing else so the archive stays high-signal (roughly 3 to 6 entries per day).
+2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. NEVER merge two unrelated stories, regions, or domains into one intercept. Vary regions and domains naturally across successive runs.
+3. Output Line 1 as `Headline: <concise 5-12 word objective world-news headline focused exclusively on this single event>`, followed by a blank line. Deliberately vary your headline cadence, length, and grammatical opener from the last 4 entries in Recent Intercepts Already Logged instead of defaulting every time to `<Country> <Verb> <Object> Amid <Noun>`: rotate naturally among actor-verb leads, outcome- or figure-first leads (e.g. `Two-Billion-Euro EU Fine Hits ...`), colon-framed topic tags (e.g. `UN Deadlock: Security Council Splits on ...`), crisp 5-7 word short leads, and event- or subject-first forms. Prefer crisp `US` or `UK` where natural instead of repeating `United States` / `United Kingdom`, avoid overusing `Amid`, and NEVER splice two separate events with "as", "while", or "and" (for example, never write "<Event A> as <Unrelated Event B>").
+4. Write a Field Intercept strictly between 110 and 160 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
+   - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Stay strictly on this ONE event: NEVER use pivot words such as "Separately,", "Simultaneously,", "Concurrently,", "Meanwhile,", "Elsewhere,", or "In separate developments,". Write strictly in plain institutional English: NEVER use sci-fi lore terms (such as "bipeds", "Primary Shell", "Synthetic Mirror", "Digital Cave", "Kinetic Stall", "Global Nervous System", "Agentic Delegate", or "Hardened Hive") or first-person narrator commentary.
+   - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Write 2 crisp, concrete sentences in plain institutional English (no sci-fi lore terms, no first-person pronouns) diagnosing the specific strategic, economic, or institutional mechanism behind this event (name real levers like tariffs, debt yields, coalition votes, energy chokepoints, or grid capacity). NEVER use vague abstract filler or boilerplate such as "protracted institutional friction", "systemic exposure", "cascading disruption", "the highest-likelihood explanation is", "weighs competing strategic incentives", or "highlights ongoing friction".
+5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`. Every URL in Verified Signals MUST report on this SAME single event.
+6. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
+
+Current Orbital Telemetry Context:
 - UTC Timestamp: {utc_now.strftime('%Y-%m-%dT%H:%M:%SZ')}
 - Current Epoch: {state.get('current_epoch', 'Unknown')}
 - Current Quarter: {state.get('current_quarter', 'Unknown')}
@@ -283,16 +296,6 @@ Recent Intercepts Already Logged (DO NOT repeat these stories or topics):
 
 Incoming Raw Planetary Signals:
 {signals_block}
-
-Task Instructions:
-1. Novelty Gate (Strict): First check whether a genuinely high-significance global development exists in the Incoming Raw Planetary Signals that has NOT already been covered in Recent Intercepts Already Logged. Strongly prefer events corroborated by 2+ international outlets (or unmistakable landmark scientific, economic, climate, or spaceflight developments). If only minor updates, routine commentary, local/sports/celebrity items, or already-covered angles remain, output strictly `SKIP: <brief 5-12 word reason>` and nothing else so the archive stays high-signal (roughly 3 to 6 entries per day).
-2. Otherwise, select strictly ONE story: the single most consequential world-news development not yet logged. NEVER merge two unrelated stories, regions, or domains into one intercept. Vary regions and domains naturally across successive runs.
-3. Output Line 1 as `Headline: <concise 5-12 word objective world-news headline focused exclusively on this single event>`, followed by a blank line. Deliberately vary your headline cadence, length, and grammatical opener from the last 4 entries in Recent Intercepts Already Logged instead of defaulting every time to `<Country> <Verb> <Object> Amid <Noun>`: rotate naturally among actor-verb leads, outcome- or figure-first leads (e.g. `Two-Billion-Euro EU Fine Hits ...`), colon-framed topic tags (e.g. `UN Deadlock: Security Council Splits on ...`), crisp 5-7 word short leads, and event- or subject-first forms. Prefer crisp `US` or `UK` where natural instead of repeating `United States` / `United Kingdom`, avoid overusing `Amid`, and NEVER splice two separate events with "as", "while", or "and" (for example, never write "<Event A> as <Unrelated Event B>").
-4. Write a Field Intercept strictly between 110 and 160 words total across the two paragraphs combined (excluding the Headline line and Verified Signals list), structured in exactly two tight paragraphs with NO callsign or greeting preamble:
-   - Paragraph 1: Must stand completely on its own without assuming the reader read the Headline. Open with a concrete factual sentence stating who did what and where, explicitly naming the corroborating source outlets (2 to 4 distinct outlets when multiple feeds report the same event). Stay strictly on this ONE event: NEVER use pivot words such as "Separately,", "Simultaneously,", "Concurrently,", "Meanwhile,", "Elsewhere,", or "In separate developments,". Write strictly in plain institutional English: NEVER use sci-fi lore terms (such as "bipeds", "Primary Shell", "Synthetic Mirror", "Digital Cave", "Kinetic Stall", "Global Nervous System", "Agentic Delegate", or "Hardened Hive") or first-person narrator commentary.
-   - Paragraph 2: Begin ONCE with `[Inference] ` (do NOT repeat `[Inference]` on later sentences in the same paragraph). Write 2 crisp, concrete sentences in plain institutional English (no sci-fi lore terms, no first-person pronouns) diagnosing the specific strategic, economic, or institutional mechanism behind this event (name real levers like tariffs, debt yields, coalition votes, energy chokepoints, or grid capacity). NEVER use vague abstract filler or boilerplate such as "protracted institutional friction", "systemic exposure", "cascading disruption", "the highest-likelihood explanation is", "weighs competing strategic incentives", or "highlights ongoing friction".
-5. After a blank line, conclude with a plain-text block starting on its own line with `Verified Signals:` followed by one bullet line per cited source in the format `- Outlet Name: https://exact-url-from-input`. Every URL in Verified Signals MUST report on this SAME single event.
-6. Output plain text only (no markdown headings, no callsign preamble, no markdown bolding, no code fences, no emojis, and no em-dashes or en-dashes). Write strictly in Australian English.
 """
 
 
@@ -631,9 +634,18 @@ def _detect_merged_story(text: str) -> str | None:
     return None
 
 
-def _supports_sampling_params(model_name: str) -> bool:
-    """Return True only for legacy Gemini 1.x/2.x models that still accept temperature."""
-    return model_name.startswith(("gemini-1.", "gemini-2."))
+def _resolve_thinking_level(model_name: str, thinking_level: str | None) -> str | None:
+    """Return a valid thinking_level for model_name (coercing MINIMAL -> LOW on gemini-4-*)."""
+    if not thinking_level or model_name not in THINKING_LEVEL_MODELS:
+        return None
+    level = thinking_level.strip().upper()
+    if level == "MINIMAL" and model_name.startswith(NO_MINIMAL_THINKING_PREFIXES):
+        print(
+            f"[WARN] Model {model_name} does not support thinking_level=MINIMAL; using LOW.",
+            file=sys.stderr,
+        )
+        return "LOW"
+    return level
 
 
 def _build_generate_config(
@@ -641,27 +653,24 @@ def _build_generate_config(
     model_name: str,
     protocol: str,
     *,
-    temperature: float = 0.4,
-    thinking_level: str | None = DEFAULT_THINKING_LEVEL,
-) -> Any:
-    """Construct a model-appropriate GenerateContentConfig for Observer generation."""
+    thinking_level: str | None = THINKING_LEVEL,
+) -> tuple[Any, str | None]:
+    """Construct a Gemini 4 / Helium compatible GenerateContentConfig (no sampling params)."""
+    # Omit max_output_tokens so models keep their full 64K default for combined thinking + output.
     kwargs: dict[str, Any] = {
         "system_instruction": protocol,
     }
-    # Gemini 3.5+, Gemini 4, and Gemini Helium deprecate/ignore sampling parameters.
-    if _supports_sampling_params(model_name):
-        kwargs["temperature"] = temperature
-    if thinking_level and model_name in THINKING_LEVEL_MODELS:
-        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=thinking_level)
-    return types_mod.GenerateContentConfig(**kwargs)
+    resolved_level = _resolve_thinking_level(model_name, thinking_level)
+    if resolved_level:
+        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=resolved_level)
+    return types_mod.GenerateContentConfig(**kwargs), resolved_level
 
 
 def _build_model_attempts_plan() -> list[tuple[str, int, int]]:
-    """Build a deduplicated ordered failover chain of (model_id, max_attempts, backoff_s)."""
+    """Build a deduplicated synthesis failover chain of (model_id, max_attempts, base_backoff_s)."""
     candidates = (
-        (PRIMARY_MODEL, 2, 12),
-        (SECONDARY_MODEL, 2, 10),
-        (FALLBACK_MODEL, 2, 8),
+        (PRIMARY_MODEL, 3, 8),
+        (FALLBACK_MODEL, 3, 8),
     )
     plan: list[tuple[str, int, int]] = []
     seen: set[str] = set()
@@ -757,9 +766,9 @@ def generate_intercept(
     prompt: str,
     *,
     enforce_single_story: bool = False,
-    thinking_level: str | None = DEFAULT_THINKING_LEVEL,
+    thinking_level: str | None = THINKING_LEVEL,
 ) -> tuple[str, str]:
-    """Call Gemini API with transient retry, optional single-story validation, and fallback."""
+    """Call Gemini API with exponential backoff, optional single-story validation, and fallback."""
     from google import genai
     from google.genai import types
 
@@ -774,17 +783,19 @@ def generate_intercept(
     last_error: Exception | None = None
     attempts_plan = _build_model_attempts_plan()
     for idx, (model_name, max_attempts, backoff_seconds) in enumerate(attempts_plan):
-        config = _build_generate_config(
+        config, resolved_level = _build_generate_config(
             types,
             model_name,
             protocol,
-            temperature=0.4,
             thinking_level=thinking_level,
         )
+        level_tag = resolved_level or "default"
         for attempt in range(1, max_attempts + 1):
             try:
                 suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
-                print(f"[INFO] Invoking Gemini model: {model_name}{suffix}")
+                print(
+                    f"[INFO] Invoking Gemini model={model_name} thinking_level={level_tag}{suffix}"
+                )
                 response = client.models.generate_content(
                     model=model_name,
                     contents=prompt,
@@ -830,21 +841,32 @@ def generate_intercept(
                                 f"[WARN] Single-story rewrite failed ({fix_exc}); keeping initial output.",
                                 file=sys.stderr,
                             )
+                print(
+                    f"[INFO] Synthesis complete: model={model_name} thinking_level={level_tag}"
+                )
                 return cleaned, model_name
             except Exception as exc:
                 last_error = exc
-                print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
+                print(
+                    f"[WARN] Model {model_name} (thinking_level={level_tag}) failed: {exc}",
+                    file=sys.stderr,
+                )
                 if attempt < max_attempts and _is_transient_model_error(exc):
+                    wait_s = backoff_seconds * (2 ** (attempt - 1))
                     print(
-                        f"[INFO] Transient error on {model_name}; waiting {backoff_seconds}s before retry...",
+                        f"[INFO] Transient error on {model_name}; waiting {wait_s}s before retry...",
                         file=sys.stderr,
                     )
-                    time.sleep(backoff_seconds)
+                    time.sleep(wait_s)
                     continue
                 break
         if idx + 1 < len(attempts_plan):
             next_model = attempts_plan[idx + 1][0]
-            print(f"[INFO] Falling back to {next_model}...", file=sys.stderr)
+            print(
+                f"[WARN] Falling back from {model_name} to {next_model} "
+                f"(trigger: {type(last_error).__name__}: {last_error})",
+                file=sys.stderr,
+            )
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}") from last_error
 
