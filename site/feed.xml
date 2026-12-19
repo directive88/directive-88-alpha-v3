@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Directive 88-Alpha // Exo-Observer Global News Archive</title>
+    <title>Directive 88-Alpha · Global News Archive</title>
     <link>https://directive88.org/</link>
     <atom:link href="https://directive88.org/feed.xml" rel="self" type="application/rss+xml" />
     <description>Objective planetary world news, clinical analysis, and Directorate Briefings by Observer Unit 11-Gamma (2019–Present).</description>
@@ -12,7 +12,7 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Sat, 19 Dec 2026 01:02:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 02:15:03 +0000</lastBuildDate>
     <item>
       <title>[88.VII.51.6-01] Brazil Faces Rising Public Anxiety Over Fossil-Powered Data Centres</title>
       <link>https://directive88.org/entry/88.VII.51.6-01</link>

@@ -2038,9 +2038,10 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIRECTIVE 88-ALPHA // RSS 2.0 TELEMETRY FEED</title>
+  <meta name="theme-color" content="#070b0a">
+  <title>RSS Feed · Directive 88-Alpha</title>
   <meta name="description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
-  <meta property="og:title" content="Directive 88-Alpha // RSS 2.0 Telemetry Feed">
+  <meta property="og:title" content="RSS Feed · Directive 88-Alpha">
   <meta property="og:description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/rss">
@@ -2049,10 +2050,11 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/rss">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <style>
@@ -2779,10 +2781,11 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:description" content="{{META_DESCRIPTION}}">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="../feed.xml">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <script type="application/ld+json">{{JSON_LD}}</script>
@@ -3878,8 +3881,8 @@ def render_entry_pages(
         epoch_label = epochs_by_key.get(epoch_key, f"Epoch {epoch_key}")
 
         page = (
-            ENTRY_PAGE_TEMPLATE.replace("{{PAGE_TITLE}}", html.escape(f"[{entry_id}] {title} // Directive 88-Alpha"))
-            .replace("{{OG_TITLE}}", html.escape(f"[{entry_id}] {title}"))
+            ENTRY_PAGE_TEMPLATE.replace("{{PAGE_TITLE}}", html.escape(f"{title} · Directive 88-Alpha"))
+            .replace("{{OG_TITLE}}", html.escape(title))
             .replace("{{META_DESCRIPTION}}", html.escape(compact_desc, quote=True))
             .replace("{{CANONICAL_URL}}", html.escape(canonical_url, quote=True))
             .replace("{{PUBLISHED_ISO}}", html.escape(published_iso, quote=True))
@@ -4020,7 +4023,7 @@ def build_rss_feed(
     rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Directive 88-Alpha // Exo-Observer Global News Archive</title>
+    <title>Directive 88-Alpha · Global News Archive</title>
     <link>{SITE_URL}/</link>
     <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Objective planetary world news, clinical analysis, and Directorate Briefings by Observer Unit 11-Gamma (2019–Present).</description>
@@ -4152,9 +4155,9 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
-  <title>DIRECTIVE 88-ALPHA // DIRECTORATE BRIEFINGS</title>
+  <title>Directorate · Directive 88-Alpha</title>
   <meta name="description" content="Monthly high-clearance philosophical and species-synthesis dossiers transmitted by Observer Unit 11-Gamma directly to the Homeworld Directorate.">
-  <meta property="og:title" content="Directive 88-Alpha // Directorate Briefings">
+  <meta property="og:title" content="Directorate Briefings · Directive 88-Alpha">
   <meta property="og:description" content="Monthly high-clearance philosophical and species-synthesis dossiers transmitted by Observer Unit 11-Gamma directly to the Homeworld Directorate.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/directorate">
@@ -4163,10 +4166,11 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/directorate">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <style>
@@ -5913,22 +5917,26 @@ def render_directorate_pages(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
-  <title>[{html.escape(bid)}] {html.escape(title)} // Directorate Briefing // Directive 88-Alpha</title>
+  <title>{html.escape(title)} · Directorate · Directive 88-Alpha</title>
   <meta name="description" content="{html.escape(meta_desc, quote=True)}">
   <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
-  <meta property="og:title" content="{html.escape(f'[{bid}] {title}', quote=True)}">
+  <meta property="og:title" content="{html.escape(f'{title} · Directive 88-Alpha', quote=True)}">
   <meta property="og:description" content="{html.escape(meta_desc, quote=True)}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{html.escape(canonical_url, quote=True)}">
   <meta property="og:image" content="{SITE_URL}/og-card.jpg">
   <meta property="article:published_time" content="{html.escape(published_iso, quote=True)}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{html.escape(f'[{bid}] {title}', quote=True)}">
+  <meta name="twitter:title" content="{html.escape(f'{title} · Directive 88-Alpha', quote=True)}">
   <meta name="twitter:description" content="{html.escape(meta_desc, quote=True)}">
   <meta name="twitter:image" content="{SITE_URL}/og-card.jpg">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha RSS 2.0 Feed" href="/feed.xml">
   <script type="application/ld+json">{json_ld}</script>
   {shared_style}
@@ -6151,12 +6159,13 @@ def render_platform_files(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
-  <title>404 // SIGNAL COORDINATE NOT FOUND // DIRECTIVE 88-ALPHA</title>
+  <title>404 Not Found · Directive 88-Alpha</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <style>
@@ -6309,7 +6318,13 @@ def render_platform_files(
 /logo.svg
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
+/favicon.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
 /favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/favicon-32x32.png
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
 /favicon-48x48.png
@@ -6370,9 +6385,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
-  <title>DIRECTIVE 88-ALPHA // EXO-OBSERVER GLOBAL NEWS ARCHIVE (2019–PRESENT)</title>
+  <title>Directive 88-Alpha · Global News Archive</title>
   <meta name="description" content="Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold [Inference] for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.">
-  <meta property="og:title" content="Directive 88-Alpha // Exo-Observer Global News Archive">
+  <meta property="og:title" content="Directive 88-Alpha · Global News Archive">
   <meta property="og:description" content="Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold [Inference] for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/">
@@ -6383,10 +6398,11 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="./archive-index.json" as="fetch" crossorigin="anonymous">
