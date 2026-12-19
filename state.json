@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-15T13:50:07Z",
-      "summary": "According to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November.",
-      "full_text": "Headline: Nigeria Emerges as World's Deadliest Conflict Zone Outside Ukraine\n\nAccording to reports published by The Washington Post, armed conflict and jihadist activity resulted in over 15,400 fatalities across Nigeria in the year leading to November. The data illustrates an accelerating expansion of rural banditry and insurgent violence throughout the West African state. This escalation severely strains federal military resources and deepens humanitarian instability across the region.\n\n[Inference] Rising mortality rates stem from prolonged funding shortfalls in conventional security forces and the lucrative underground economy of rural kidnapping syndicates. State authorities must balance ballooning debt servicing costs against counter-insurgency spending, constraining their capacity to secure porous territorial borders.\n\nVerified Signals:\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/15/nigeria-has-most-conflict-deaths-world-after-ukraine-says-report/"
-    },
-    {
       "timestamp": "2026-12-15T15:47:56Z",
       "summary": "Open Government Products issued an apology after a cybersecurity lapse exposed 47,820 parking session records belonging to 38,679 vehicle numbers, as reported by Channel News Asia.",
       "full_text": "Headline: Parking Data Breach Draws Public Apology in Singapore\n\nOpen Government Products issued an apology after a cybersecurity lapse exposed 47,820 parking session records belonging to 38,679 vehicle numbers, as reported by Channel News Asia. The security failure occurred due to two distinct vulnerabilities that allowed unauthorised external access to the municipal platform on Saturday.\n\n[Inference] Digital security administrators face mounting pressure to harden municipal data pipelines against automated scraping attacks as public sector agencies digitise citizen interactions. This incident will trigger mandatory security audits and capital reallocations toward defensive infrastructure to protect citizen databases from regulatory fines and public backlash.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/singapore/open-government-products-parkingsg-data-breach-6718121"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-18T22:41:08Z",
       "summary": "French Prime Minister Sébastien Lecornu's minority government secured adoption of France's 2027 budget on 18 December after surviving four final no-confidence votes in the National Assembly, according to France 24, th...",
       "full_text": "Headline: French 2027 Budget Adopted After Four Confidence Votes\n\nFrench Prime Minister Sébastien Lecornu's minority government secured adoption of France's 2027 budget on 18 December after surviving four final no-confidence votes in the National Assembly, according to France 24, the Financial Times, Politico Europe, and The Straits Times. To retain parliamentary backing for President Macron's final budget ahead of next year's presidential election, the administration agreed to more generous state pensions. Passing the package reassured investors concerned about political and economic instability and averted an immediate market backlash, though fiscal pressures persist.\n\n[Inference] Granting pension concessions allowed the minority government to secure coalition votes and avoid a cabinet collapse that would have spiked French sovereign debt yields. However, trading higher entitlement spending for short-term parliamentary survival locks in elevated deficit obligations, leaving the incoming administration narrower room to stabilise public finances without tax rises or expenditure cuts.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94?syn-25a6b1a6=1\n- Politico Europe: https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/\n- France 24: https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes\n- Straits Times World: https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote"
+    },
+    {
+      "timestamp": "2026-12-19T01:02:03Z",
+      "summary": "As international technology corporations accelerate digital infrastructure expansion across South America, local populations in Brazil have expressed growing concern regarding the associated climate and energy impacts...",
+      "full_text": "Headline: Brazil Faces Rising Public Anxiety Over Fossil-Powered Data Centres\n\nAs international technology corporations accelerate digital infrastructure expansion across South America, local populations in Brazil have expressed growing concern regarding the associated climate and energy impacts, according to reporting by NPR World and MIT Technology Review. The debate intensified as federal policy makers weighed targeted tax incentives designed to attract large-scale computing facilities, which rely heavily on natural gas generation to satisfy intensive power demands.\n\n[Inference] Rapid artificial intelligence capital expenditure is shifting energy grid priorities away from decarbonisation targets toward immediate fossil fuel baseload capacity. Regional policymakers must balance short-term foreign direct investment inflows against long-term domestic carbon reduction commitments and escalating local electricity tariffs.\n\nVerified Signals:\n- NPR World: https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas\n- MIT Technology Review: https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
     }
   ],
   "recent_urls": [
-    "https://www.france24.com/en/asia-pacific/20261214-39-dead-powerful-earthquake-north-western-china",
-    "https://news.sky.com/story/at-least-37-dead-and-over-80-injured-after-earthquake-hits-china-13623582",
     "https://www.abc.net.au/news/2026/12/14/earthquake-in-china-kills-more-than-30-people/107497062",
     "https://www.euronews.com/2026/12/14/kuwaiti-authorities-report-drone-interceptions-early-on-monday-amid-suspicions-of-renewed-",
     "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase",
@@ -303,7 +301,9 @@
     "https://www.ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94?syn-25a6b1a6=1",
     "https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/",
     "https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes",
-    "https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote"
+    "https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote",
+    "https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas",
+    "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
