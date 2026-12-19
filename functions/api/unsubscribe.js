@@ -59,7 +59,7 @@ async function processUnsubscribe(env, token) {
 
   if (existing.status !== "unsubscribed") {
     await env.SUBSCRIBERS_DB.prepare(
-      "UPDATE subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE id = ?"
+      "UPDATE subscribers SET status = 'unsubscribed', unsubscribed_at = ?, confirm_token = NULL, confirm_expires_at = NULL, pending_cadence = NULL WHERE id = ?"
     )
       .bind(new Date().toISOString(), existing.id)
       .run();
@@ -68,7 +68,7 @@ async function processUnsubscribe(env, token) {
   return {
     ok: true,
     status: 200,
-    message: "Your address has been unsubscribed from all Directive 88-Alpha weekly email dispatches. You can still follow the archive anytime via the website or RSS 2.0 feed.",
+    message: "Your address has been unsubscribed from all Directive 88-Alpha email dispatches. You can still follow the archive anytime via the website or RSS 2.0 feed.",
   };
 }
 

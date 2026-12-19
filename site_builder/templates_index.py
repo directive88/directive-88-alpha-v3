@@ -3273,6 +3273,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 autocomplete="email"
                 aria-label="Email address for Directive 88-Alpha briefings"
               >
+              <div class="turnstile-slot" style="width:100%;"></div>
               <button type="submit" class="subscribe-submit">Subscribe Free</button>
             </form>
             <div class="subscribe-status" aria-live="polite"></div>
@@ -3410,6 +3411,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               autocomplete="email"
               aria-label="Email address for Directive 88-Alpha briefings"
             >
+            <div class="turnstile-slot" style="width:100%;"></div>
             <button type="submit" id="subscribe-submit" class="subscribe-submit">Subscribe Free</button>
           </form>
           <div id="subscribe-status" class="subscribe-status" aria-live="polite"></div>
@@ -5526,6 +5528,29 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       function wireSubscribePanels() {
+        const TURNSTILE_SITEKEY = "0x4AAAAAAG3I7USRee23uxYV";
+        const tsSlots = [];
+
+        function renderAllTurnstile() {
+          if (typeof window.turnstile === "undefined") return;
+          const isLight = document.documentElement.getAttribute("data-theme") === "manual";
+          tsSlots.forEach((slot) => {
+            if (!slot || slot.dataset.tsWidgetId) return;
+            const widgetId = window.turnstile.render(slot, {
+              sitekey: TURNSTILE_SITEKEY,
+              action: "subscribe",
+              theme: isLight ? "light" : "dark",
+              appearance: "interaction-only",
+              size: "flexible",
+              callback: (token) => { slot.dataset.tsToken = token || ""; },
+              "expired-callback": () => { slot.dataset.tsToken = ""; },
+              "error-callback": () => { slot.dataset.tsToken = ""; },
+            });
+            slot.dataset.tsWidgetId = String(widgetId);
+          });
+        }
+        window.onD88TurnstileLoad = renderAllTurnstile;
+
         document.querySelectorAll(".subscribe-panel").forEach((panel) => {
           const form = panel.querySelector(".js-subscribe-form");
           if (!form) return;
@@ -5535,6 +5560,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const submitBtn = form.querySelector('button[type="submit"]');
           const statusEl = panel.querySelector(".subscribe-status");
           const cadenceBtns = panel.querySelectorAll(".cadence-btn");
+          const tsSlot = form.querySelector(".turnstile-slot");
+          if (tsSlot) tsSlots.push(tsSlot);
 
           cadenceBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -5558,10 +5585,23 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               statusEl.textContent = "Please enter a valid email address.";
               return;
             }
+            if (tsSlot && !tsSlot.dataset.tsWidgetId && typeof window.turnstile !== "undefined") {
+              renderAllTurnstile();
+            }
+            const liveToken =
+              (tsSlot && tsSlot.dataset.tsToken) ||
+              (tsSlot && tsSlot.dataset.tsWidgetId && typeof window.turnstile !== "undefined"
+                ? window.turnstile.getResponse(tsSlot.dataset.tsWidgetId) || ""
+                : "");
+            if (!liveToken) {
+              statusEl.className = "subscribe-status err";
+              statusEl.textContent = "Completing human verification. Please click Subscribe again in a moment.";
+              return;
+            }
             submitBtn.disabled = true;
-            submitBtn.textContent = "Subscribing...";
+            submitBtn.textContent = "Sending link...";
             statusEl.className = "subscribe-status";
-            statusEl.textContent = "Confirming your briefing preference...";
+            statusEl.textContent = "Sending confirmation link...";
             try {
               const resp = await fetch("/api/subscribe", {
                 method: "POST",
@@ -5571,12 +5611,13 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
                   cadence,
                   website: hpInput ? hpInput.value : "",
                   source: form.dataset.subSource || "index",
+                  "cf-turnstile-response": liveToken,
                 }),
               });
               const data = await resp.json().catch(() => ({}));
               if (resp.ok && data.ok) {
                 statusEl.className = "subscribe-status ok";
-                statusEl.textContent = data.message || "Confirmed. Check your inbox for your welcome dispatch.";
+                statusEl.textContent = data.message || "Check your inbox to confirm your briefing subscription.";
                 emailInput.value = "";
               } else {
                 statusEl.className = "subscribe-status err";
@@ -5586,11 +5627,19 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
               statusEl.className = "subscribe-status err";
               statusEl.textContent = "Service temporarily unreachable. Please try again shortly.";
             } finally {
+              if (tsSlot) {
+                tsSlot.dataset.tsToken = "";
+                if (tsSlot.dataset.tsWidgetId && typeof window.turnstile !== "undefined") {
+                  try { window.turnstile.reset(tsSlot.dataset.tsWidgetId); } catch (_) {}
+                }
+              }
               submitBtn.disabled = false;
               submitBtn.textContent = "Subscribe Free";
             }
           });
         });
+
+        if (typeof window.turnstile !== "undefined") renderAllTurnstile();
       }
 
       function wireMobileMenu() {
@@ -5679,6 +5728,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       boot();
     })();
   </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onD88TurnstileLoad&render=explicit" async defer></script>
 </body>
 </html>
 """
