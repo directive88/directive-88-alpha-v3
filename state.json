@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-16T18:52:07Z",
-      "summary": "Israeli military forces fired an artillery shell that struck a United Nations facility in southern Syria on 16 December, killing two Nepalese peacekeepers, according to reports from the BBC, Deutsche Welle, Al Jazeera...",
-      "full_text": "Headline: Israeli Artillery Strike Kills Two UN Peacekeepers in Southern Syria\n\nIsraeli military forces fired an artillery shell that struck a United Nations facility in southern Syria on 16 December, killing two Nepalese peacekeepers, according to reports from the BBC, Deutsche Welle, Al Jazeera, and The Washington Post. The Israeli military confirmed the strike and expressed regret over what it described as an unintended hit during operations in the area. United Nations Secretary-General Antonio Guterres expressed profound sorrow over the deaths, and the Syrian Foreign Ministry condemned the shelling as a blatant attack while demanding the withdrawal of Israeli forces from Syrian territory.\n\n[Inference] Forward-deployed Israeli artillery units operating inside southern Syria prioritise rapid perimeter suppression over strict deconfliction with fixed peacekeeping compounds. Fatalities among troop-contributing states such as Nepal trigger formal United Nations investigations and mandate reviews, constraining Israeli rules of engagement along the border zone and strengthening the Syrian government's diplomatic leverage to demand territorial withdrawals.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/c6j9mkke711no\n- Deutsche Welle: https://www.dw.com/en/un-peacekeepers-from-nepal-killed-in-israeli-strike-in-syria/a-80243384\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/16/un-chief-guterres-mourns-two-peacekeepers-killed-by-israeli-fire\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/"
-    },
-    {
       "timestamp": "2026-12-16T20:49:52Z",
       "summary": "European governments have voted to reallocate 260 million euros to kickstart an independent human and robotic space exploration programme, moving away from total reliance on the United States and NASA, as reported by...",
       "full_text": "Headline: Independent Human Spaceflight: Europe Commits Dedicated Launch Funding\n\nEuropean governments have voted to reallocate 260 million euros to kickstart an independent human and robotic space exploration programme, moving away from total reliance on the United States and NASA, as reported by Nature, Sky News World, and European outlets. The decision addresses long-standing strategic vulnerabilities in orbital access and guarantees that European astronauts can reach low Earth orbit independently.\n\n[Inference] Facing persistent delays in transatlantic partnership frameworks and soaring commercial launch costs, European ministries reallocated capital to secure sovereign access to strategic orbits. This institutional pivot reflects a broader regional push to protect critical space infrastructure capabilities from external political shifts and budgetary constraints.\n\nVerified Signals:\n- Nature: https://www.nature.com/articles/d41586-026-04137-1\n- Sky News World: https://news.sky.com/story/europe-agrees-funds-to-kickstart-human-spaceflight-programme-13624052"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-19T20:42:02Z",
       "summary": "On 19 December 2026, Yemen's Iran-aligned Houthi movement threatened to strike Saudi Arabia's Red Sea ports and urged port evacuations after Saudi-led forces attacked Yemen's port of Ras Isa, according to the Straits...",
       "full_text": "Headline: Houthis Threaten Saudi Red Sea Ports After Ras Isa Strikes\n\nOn 19 December 2026, Yemen's Iran-aligned Houthi movement threatened to strike Saudi Arabia's Red Sea ports and urged port evacuations after Saudi-led forces attacked Yemen's port of Ras Isa, according to the Straits Times World, Channel News Asia (CNA), ABC News Australia, and Al Jazeera English. Houthi forces also claimed attacks on Saudi power stations, while Saudi-led air strikes on Yemen's capital killed seven people, ABC News Australia and Al Jazeera English reported.\n\n[Inference] By threatening Red Sea port infrastructure and claiming hits on Saudi electricity generation, the Houthis are targeting two high-leverage economic chokepoints: maritime export capacity and domestic grid reliability. Demonstrating the ability to disrupt commercial shipping lanes and power networks raises the military and insurance costs of continued Saudi-led air operations in Yemen, aiming to force Riyadh to halt strikes on Houthi-controlled ports such as Ras Isa.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations\n- ABC News Australia: https://www.abc.net.au/news/2026-12-20/houthis-and-saudis-exchange-strikes-in-yemen-conflict/107520660\n- Straits Times World: https://www.straitstimes.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/yemen-houthi-threaten-saudi-port-ras-isa-6727426"
+    },
+    {
+      "timestamp": "2026-12-19T22:39:17Z",
+      "summary": "French security forces arrested more than 650 people nationwide on Saturday after an estimated 73,000 demonstrators defied protest bans to rally against rising living costs, according to Sky News World, Deutsche Welle...",
+      "full_text": "Headline: France Cost-of-Living Unrest: Over 650 Arrested Nationwide\n\nFrench security forces arrested more than 650 people nationwide on Saturday after an estimated 73,000 demonstrators defied protest bans to rally against rising living costs, according to Sky News World, Deutsche Welle, the Washington Post, and Al Jazeera English. Authorities deployed roughly 70,000 police officers across France to prevent a repeat of October's looting. Sky News World reported 662 arrests, while Al Jazeera English documented officers firing tear gas, though the Washington Post noted no major incidents of widespread violence occurred.\n\n[Inference] The heavy pre-emptive deployment aims to protect retail commerce and prevent property damage ahead of the year-end holiday spending peak, while containing street opposition immediately after the government relied on parliamentary confidence votes to force through its 2027 budget. Sustained domestic unrest threatens to push up French sovereign borrowing costs and complicate coalition efforts to curb deficits without triggering further tax-fuelled backlash before upcoming elections.\n\nVerified Signals:\n- Sky News World: https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889\n- Deutsche Welle (DW): https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005\n- Washington Post World: https://www.washingtonpost.com/world/2026/12/19/france-deploys-70000-police-staunch-protests-over-high-costs/\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/news/2026/12/15/north-korea-sets-nuclear-programme-goals-defying-calls-to-denuclearise",
-    "https://www.channelnewsasia.com/east-asia/north-korea-japan-us-seoul-threat-nuclear-posture-reset-6716361",
-    "https://www.france24.com/en/americas/20261215-venezuela-rodriguez-pardons-1200-people-in-major-amnesty-push",
-    "https://www.washingtonpost.com/world/2026/12/14/venezuelas-acting-president-announces-sweeping-pardon-more-than-1000-people/",
     "https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit",
     "https://www.dw.com/en/g20-summit-germany-s-merz-calls-out-russia-over-ukraine-war/live-80214236",
     "https://www.japantimes.co.jp/news/2026/12/15/world/politics/g20-putin-defense/",
@@ -303,11 +299,15 @@
     "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations",
     "https://www.abc.net.au/news/2026-12-20/houthis-and-saudis-exchange-strikes-in-yemen-conflict/107520660",
     "https://www.straitstimes.com/world/middle-east/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation",
-    "https://www.channelnewsasia.com/world/yemen-houthi-threaten-saudi-port-ras-isa-6727426"
+    "https://www.channelnewsasia.com/world/yemen-houthi-threaten-saudi-port-ras-isa-6727426",
+    "https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889",
+    "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005",
+    "https://www.washingtonpost.com/world/2026/12/19/france-deploys-70000-police-staunch-protests-over-high-costs/",
+    "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-18",
+  "last_daily_digest_date": "2026-12-19",
   "last_dispatched_email_week": "2026-W50",
-  "last_dispatched_daily_date": "2026-12-18"
+  "last_dispatched_daily_date": "2026-12-19"
 }
