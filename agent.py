@@ -47,8 +47,22 @@ LEGACY_REDIRECTS_PATH = BASE_DIR / "src" / "content" / "legacy_redirects.json"
 ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive88.org"
-PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-4-hydrogen")
+PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium")
+SECONDARY_MODEL = os.environ.get("GEMINI_SECONDARY_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+DEFAULT_THINKING_LEVEL: str | None = (
+    os.environ.get("GEMINI_THINKING_LEVEL", "MEDIUM").strip().upper() or None
+)
+# Models that accept ThinkingConfig(thinking_level="LOW" | "MEDIUM" | "HIGH").
+THINKING_LEVEL_MODELS: frozenset[str] = frozenset(
+    {
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+    }
+)
 FEED_TIMEOUT_SECONDS = 15
 MAX_FEED_BYTES = 2 * 1024 * 1024
 FETCH_ALL_FEEDS_TIMEOUT_SECONDS = 45
@@ -617,18 +631,97 @@ def _detect_merged_story(text: str) -> str | None:
     return None
 
 
+def _supports_sampling_params(model_name: str) -> bool:
+    """Return True only for legacy Gemini 1.x/2.x models that still accept temperature."""
+    return model_name.startswith(("gemini-1.", "gemini-2."))
+
+
+def _build_generate_config(
+    types_mod: Any,
+    model_name: str,
+    protocol: str,
+    *,
+    temperature: float = 0.4,
+    thinking_level: str | None = DEFAULT_THINKING_LEVEL,
+) -> Any:
+    """Construct a model-appropriate GenerateContentConfig for Observer generation."""
+    kwargs: dict[str, Any] = {
+        "system_instruction": protocol,
+    }
+    # Gemini 3.5+, Gemini 4, and Gemini Helium deprecate/ignore sampling parameters.
+    if _supports_sampling_params(model_name):
+        kwargs["temperature"] = temperature
+    if thinking_level and model_name in THINKING_LEVEL_MODELS:
+        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=thinking_level)
+    return types_mod.GenerateContentConfig(**kwargs)
+
+
+def _build_model_attempts_plan() -> list[tuple[str, int, int]]:
+    """Build a deduplicated ordered failover chain of (model_id, max_attempts, backoff_s)."""
+    candidates = (
+        (PRIMARY_MODEL, 2, 12),
+        (SECONDARY_MODEL, 2, 10),
+        (FALLBACK_MODEL, 2, 8),
+    )
+    plan: list[tuple[str, int, int]] = []
+    seen: set[str] = set()
+    for model_name, max_attempts, backoff_seconds in candidates:
+        name = (model_name or "").strip()
+        if name and name not in seen:
+            seen.add(name)
+            plan.append((name, max_attempts, backoff_seconds))
+    return plan
+
+
 def _is_transient_model_error(exc: Exception) -> bool:
+    """Return True only for transient errors; fail over immediately on 4xx/daily-quota errors."""
+    if isinstance(exc, (TimeoutError, ConnectionError)):
+        return True
+
     msg = str(exc).lower()
+    status_code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+
+    if isinstance(status_code, int) and status_code in {400, 401, 403, 404}:
+        return False
+
+    non_transient_markers = (
+        "400 ",
+        "401 ",
+        "403 ",
+        "404 ",
+        "invalid_argument",
+        "permission_denied",
+        "not_found",
+        "unauthenticated",
+        "failed_precondition",
+        "api_key_invalid",
+        "paid plan",
+        "upgrade your plan",
+        "limit: 0",
+        "per day",
+        "perday",
+        "daily limit",
+    )
+    if any(marker in msg for marker in non_transient_markers):
+        return False
+
+    if isinstance(status_code, int) and status_code in (429, 500, 503, 504, 529):
+        return True
+
     return any(
         tok in msg
         for tok in (
+            "529",
+            "504",
             "503",
             "500",
             "429",
             "unavailable",
             "resource_exhausted",
             "overloaded",
+            "high demand",
             "timeout",
+            "timed out",
             "deadline",
             "empty response",
             "internal",
@@ -664,6 +757,7 @@ def generate_intercept(
     prompt: str,
     *,
     enforce_single_story: bool = False,
+    thinking_level: str | None = DEFAULT_THINKING_LEVEL,
 ) -> tuple[str, str]:
     """Call Gemini API with transient retry, optional single-story validation, and fallback."""
     from google import genai
@@ -676,14 +770,17 @@ def generate_intercept(
         )
 
     client = genai.Client(http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
-    config = types.GenerateContentConfig(
-        system_instruction=protocol,
-        temperature=0.4,
-    )
 
     last_error: Exception | None = None
-    attempts_plan = [(PRIMARY_MODEL, 2, 12), (FALLBACK_MODEL, 2, 8)]
-    for model_name, max_attempts, backoff_seconds in attempts_plan:
+    attempts_plan = _build_model_attempts_plan()
+    for idx, (model_name, max_attempts, backoff_seconds) in enumerate(attempts_plan):
+        config = _build_generate_config(
+            types,
+            model_name,
+            protocol,
+            temperature=0.4,
+            thinking_level=thinking_level,
+        )
         for attempt in range(1, max_attempts + 1):
             try:
                 suffix = f" (retry {attempt}/{max_attempts})" if attempt > 1 else ""
@@ -745,8 +842,9 @@ def generate_intercept(
                     time.sleep(backoff_seconds)
                     continue
                 break
-        if model_name == PRIMARY_MODEL:
-            print(f"[INFO] Falling back to {FALLBACK_MODEL}...", file=sys.stderr)
+        if idx + 1 < len(attempts_plan):
+            next_model = attempts_plan[idx + 1][0]
+            print(f"[INFO] Falling back to {next_model}...", file=sys.stderr)
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}") from last_error
 

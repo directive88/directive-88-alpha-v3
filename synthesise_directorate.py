@@ -55,16 +55,20 @@ DIRECTORATE_TIMEOUT_MS = 150_000
 # Models that accept ThinkingConfig(thinking_level="LOW" | "MEDIUM" | "HIGH").
 THINKING_LEVEL_MODELS: frozenset[str] = frozenset(
     {
+        "gemini-helium",
         "gemini-4-hydrogen",
         "gemini-3.8-flash",
         "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
     }
 )
 
 # Ordered Gemini Free Tier model failover chain: (model_id, max_attempts, base_backoff_seconds).
-# Avoids paid-only models (such as gemini-4-neon, which has Free Tier limit: 0) and ends
-# on high-availability Flash-Lite models with independent daily Free Tier quota pools.
+# Prioritises Gemini Helium (released Dec 2026) and avoids paid-only models (such as
+# gemini-4-neon and gemini-4-carbon, which have Free Tier limit: 0), ending on
+# high-availability Flash-Lite models with independent daily Free Tier quota pools.
 DIRECTORATE_MODEL_CHAIN: tuple[tuple[str, int, int], ...] = (
+    ("gemini-helium", 2, 10),
     ("gemini-4-hydrogen", 2, 10),
     ("gemini-3.8-flash", 2, 10),
     ("gemini-3.6-flash", 2, 10),
@@ -465,10 +469,11 @@ def _is_transient_directorate_error(exc: Exception) -> bool:
     if any(marker in lower for marker in non_transient_markers):
         return False
 
-    if isinstance(status_code, int) and status_code in (429, 503, 504):
+    if isinstance(status_code, int) and status_code in (429, 503, 504, 529):
         return True
 
     transient_markers = (
+        "529",
         "503",
         "unavailable",
         "504",
@@ -501,8 +506,8 @@ def _build_model_config(
         "system_instruction": DIRECTORATE_SYSTEM_PROMPT,
         "response_mime_type": "application/json",
     }
-    # Gemini 4 models recommend omitting sampling parameters such as temperature.
-    if not model_name.startswith("gemini-4"):
+    # Gemini 3.5+, Gemini 4, and Gemini Helium deprecate/ignore sampling parameters.
+    if agent._supports_sampling_params(model_name):
         kwargs["temperature"] = temperature
     if thinking_level and model_name in THINKING_LEVEL_MODELS:
         kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=thinking_level)

@@ -38,8 +38,21 @@ MAX_TARGET_YEAR = 2025
 GLOSSARY_ENTRY_IDS = {"88.0.52.2-04"}
 
 # Mirror agent.py Gemini configuration
-PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-4-hydrogen")
+PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium")
+SECONDARY_MODEL = os.environ.get("GEMINI_SECONDARY_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+DEFAULT_THINKING_LEVEL: str | None = (
+    os.environ.get("GEMINI_THINKING_LEVEL", "LOW").strip().upper() or None
+)
+THINKING_LEVEL_MODELS: frozenset[str] = frozenset(
+    {
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+    }
+)
 GEMINI_TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "45000"))
 
 SYSTEM_INSTRUCTION = """You are an editorial standardisation engine for Directive 88-Alpha.
@@ -161,9 +174,52 @@ def load_dotenv(env_path: Path) -> None:
             os.environ[key] = value
 
 
+def _supports_sampling_params(model_name: str) -> bool:
+    """Return True only for legacy Gemini 1.x/2.x models that still accept temperature."""
+    return model_name.startswith(("gemini-1.", "gemini-2."))
+
+
+def _build_model_config(
+    types_mod: Any,
+    model_name: str,
+    *,
+    temperature: float = 0.3,
+    thinking_level: str | None = DEFAULT_THINKING_LEVEL,
+) -> Any:
+    """Construct a model-appropriate GenerateContentConfig for archive standardisation."""
+    kwargs: dict[str, Any] = {
+        "system_instruction": SYSTEM_INSTRUCTION,
+    }
+    # Gemini 3.5+, Gemini 4, and Gemini Helium deprecate/ignore sampling parameters.
+    if _supports_sampling_params(model_name):
+        kwargs["temperature"] = temperature
+    if thinking_level and model_name in THINKING_LEVEL_MODELS:
+        kwargs["thinking_config"] = types_mod.ThinkingConfig(thinking_level=thinking_level)
+    return types_mod.GenerateContentConfig(**kwargs)
+
+
 def is_transient_api_error(exc: Exception) -> bool:
-    """Detect rate limits (429), quota bursts, timeouts, and transient 5xx responses."""
+    """Detect rate limits (429), timeouts, and transient 5xx responses while failing over on daily quotas/4xx."""
     msg = str(exc).lower()
+    non_transient = (
+        "400 ",
+        "401 ",
+        "403 ",
+        "404 ",
+        "invalid_argument",
+        "permission_denied",
+        "not_found",
+        "unauthenticated",
+        "api_key_invalid",
+        "paid plan",
+        "limit: 0",
+        "per day",
+        "perday",
+        "daily limit",
+    )
+    if any(m in msg for m in non_transient):
+        return False
+
     markers = (
         "429",
         "rate limit",
@@ -173,7 +229,9 @@ def is_transient_api_error(exc: Exception) -> bool:
         "502",
         "503",
         "504",
+        "529",
         "unavailable",
+        "high demand",
         "deadline",
         "timed out",
         "timeout",
@@ -342,13 +400,10 @@ def rewrite_with_gemini(
     """Call Gemini with exponential backoff on rate limits and 1 validation-correction retry."""
     prompt = build_entry_prompt(epoch_title, entry)
     orig_body = str(entry.get("body", "")).strip()
-    config = types_mod.GenerateContentConfig(
-        system_instruction=SYSTEM_INSTRUCTION,
-        temperature=0.3,
-    )
 
     last_error: Exception | None = None
     for idx_m, model_name in enumerate(models):
+        config = _build_model_config(types_mod, model_name)
         has_fallback = idx_m < len(models) - 1
         model_attempts = 1 if has_fallback else max_retries
         for attempt in range(1, model_attempts + 1):
@@ -498,7 +553,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         "--model",
         type=str,
         default=None,
-        help=f"Override primary Gemini model (default: {PRIMARY_MODEL}, fallback: {FALLBACK_MODEL}).",
+        help=(
+            f"Override primary Gemini model "
+            f"(default: {PRIMARY_MODEL}, fallbacks: {SECONDARY_MODEL}, {FALLBACK_MODEL})."
+        ),
     )
     parser.add_argument(
         "--delay",
@@ -588,7 +646,11 @@ def main(argv: list[str] | None = None) -> int:
 
     client = genai.Client(http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
     primary = args.model or PRIMARY_MODEL
-    models = [primary] if primary == FALLBACK_MODEL else [primary, FALLBACK_MODEL]
+    models: list[str] = []
+    for candidate in (primary, SECONDARY_MODEL, FALLBACK_MODEL):
+        name = (candidate or "").strip()
+        if name and name not in models:
+            models.append(name)
 
     processed = 0
     failed = 0
@@ -619,13 +681,15 @@ def main(argv: list[str] | None = None) -> int:
             if used_model != models[0]:
                 consecutive_fallbacks += 1
                 if consecutive_fallbacks >= 2:
+                    dropped = models[0]
+                    models = models[1:]
+                    consecutive_fallbacks = 0
                     print(
-                        f"[INFO] Primary model {models[0]} failed over twice consecutively; "
-                        f"using {models[-1]} directly for remaining entries.",
+                        f"[INFO] Primary model {dropped} failed over twice consecutively; "
+                        f"switching to {models[0]} for remaining entries.",
                         file=sys.stderr,
                         flush=True,
                     )
-                    models = [models[-1]]
             else:
                 consecutive_fallbacks = 0
 
