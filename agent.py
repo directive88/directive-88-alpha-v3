@@ -2040,9 +2040,11 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
   <title>RSS Feed · Directive 88-Alpha</title>
-  <meta name="description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
+  <meta name="description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for daily global news intercepts, weekly summaries, and Directorate synthesis briefings.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:site_name" content="Directive 88-Alpha">
   <meta property="og:title" content="RSS Feed · Directive 88-Alpha">
-  <meta property="og:description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for automated global news intercepts and weekly Observer Internal Logs.">
+  <meta property="og:description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for daily global news intercepts, weekly summaries, and Directorate synthesis briefings.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/rss">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
@@ -2684,7 +2686,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="station-brand-row">
-        <img src="./favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
+        <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
         <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
       </div>
       <p class="station-subtitle">Subscribe in any RSS reader app (Feedly, Inoreader, NetNewsWire, Reeder) to receive automated world-news intercepts every two hours plus weekly Observer Internal Logs.</p>
@@ -2767,7 +2769,9 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="theme-color" content="#070b0a">
   <title>{{PAGE_TITLE}}</title>
   <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="{{CANONICAL_URL}}">
+  <meta property="og:site_name" content="Directive 88-Alpha">
   <meta property="og:title" content="{{OG_TITLE}}">
   <meta property="og:description" content="{{META_DESCRIPTION}}">
   <meta property="og:type" content="article">
@@ -3416,7 +3420,7 @@ ENTRY_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <a class="skip-link" href="#entry-content">Skip to dossier</a>
   <main class="shell">
     <nav class="topbar" aria-label="Archive navigation">
-      <a class="brand" href="../"><img src="../favicon-96x96.png" alt="" class="brand-logo" width="24" height="24" aria-hidden="true"><span>DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</span></a>
+      <a class="brand" href="../"><img src="/logo.svg" alt="" class="brand-logo" width="24" height="24" aria-hidden="true"><span>DIRECTIVE 88-ALPHA // SOL-3 ARCHIVE</span></a>
       <div class="top-actions">
         <a class="btn" href="../?entry={{ENTRY_ID_ENC}}">Open in Archive</a>
         <a class="btn" href="/directorate">Directorate</a>
@@ -3840,28 +3844,59 @@ def render_entry_pages(
         else:
             related_html = ""
 
+        epoch_key = str(entry.get("epoch_key", "VII"))
+        epoch_label = epochs_by_key.get(epoch_key, f"Epoch {epoch_key}")
+
         json_ld = json.dumps(
             {
                 "@context": "https://schema.org",
-                "@type": "NewsArticle",
-                "headline": title,
-                "datePublished": published_iso,
-                "dateModified": published_iso,
-                "description": compact_desc,
-                "mainEntityOfPage": canonical_url,
-                "image": [f"{SITE_URL}/og-card.jpg"],
-                "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "Directive 88-Alpha",
-                    "url": f"{SITE_URL}/",
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": f"{SITE_URL}/logo-512.png",
-                        "width": 512,
-                        "height": 512,
+                "@graph": [
+                    {
+                        "@type": "NewsArticle",
+                        "headline": title,
+                        "datePublished": published_iso,
+                        "dateModified": published_iso,
+                        "description": compact_desc,
+                        "mainEntityOfPage": canonical_url,
+                        "image": [f"{SITE_URL}/og-card.jpg"],
+                        "inLanguage": "en-AU",
+                        "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "Directive 88-Alpha",
+                            "url": f"{SITE_URL}/",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": f"{SITE_URL}/logo-512.png",
+                                "width": 512,
+                                "height": 512,
+                            },
+                        },
                     },
-                },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Home",
+                                "item": f"{SITE_URL}/",
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": epoch_label,
+                                "item": f"{SITE_URL}/?epoch={urllib.request.quote(epoch_key)}",
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": title,
+                                "item": canonical_url,
+                            },
+                        ],
+                    },
+                ],
             },
             ensure_ascii=False,
         ).replace("</", "<\\/")
@@ -3876,9 +3911,6 @@ def render_entry_pages(
             },
             ensure_ascii=False,
         ).replace("</", "<\\/")
-
-        epoch_key = str(entry.get("epoch_key", "VII"))
-        epoch_label = epochs_by_key.get(epoch_key, f"Epoch {epoch_key}")
 
         page = (
             ENTRY_PAGE_TEMPLATE.replace("{{PAGE_TITLE}}", html.escape(f"{title} · Directive 88-Alpha"))
@@ -4026,7 +4058,7 @@ def build_rss_feed(
     <title>Directive 88-Alpha · Global News Archive</title>
     <link>{SITE_URL}/</link>
     <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Objective planetary world news, clinical analysis, and Directorate Briefings by Observer Unit 11-Gamma (2019–Present).</description>
+    <description>Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.</description>
     <language>en-au</language>
     <copyright>Copyright {generated_dt.year} Directive 88-Alpha</copyright>
     <image>
@@ -4156,9 +4188,11 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
   <title>Directorate · Directive 88-Alpha</title>
-  <meta name="description" content="Monthly high-clearance philosophical and species-synthesis dossiers transmitted by Observer Unit 11-Gamma directly to the Homeworld Directorate.">
+  <meta name="description" content="Periodic strategic synthesis dossiers analysing global trends, institutional shifts, and archive telemetry across the Directive 88-Alpha record.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:site_name" content="Directive 88-Alpha">
   <meta property="og:title" content="Directorate Briefings · Directive 88-Alpha">
-  <meta property="og:description" content="Monthly high-clearance philosophical and species-synthesis dossiers transmitted by Observer Unit 11-Gamma directly to the Homeworld Directorate.">
+  <meta property="og:description" content="Periodic strategic synthesis dossiers analysing global trends, institutional shifts, and archive telemetry across the Directive 88-Alpha record.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/directorate">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
@@ -4173,6 +4207,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://directive88.org/directorate","name":"Directorate Briefings","url":"https://directive88.org/directorate","description":"Periodic strategic synthesis dossiers analysing global trends, institutional shifts, and archive telemetry across the Directive 88-Alpha record.","inLanguage":"en-AU","isPartOf":{"@id":"https://directive88.org/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://directive88.org/"},{"@type":"ListItem","position":2,"name":"Directorate","item":"https://directive88.org/directorate"}]}]}</script>
   <style>
     :root {
       --bg: #070b0a;
@@ -5048,7 +5083,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="station-brand-row">
-        <img src="./favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="40" height="40">
+        <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="40" height="40">
         <h1 class="station-title">DIRECTIVE 88-ALPHA // DIRECTORATE BRIEFINGS</h1>
       </div>
       <p class="station-subtitle">Species-level philosophical synthesis transmitted directly by Observer Unit 11-Gamma to the Homeworld Directorate. Quarterly dossiers span 2020-Q1 through 2026-Q4, with monthly live transmissions beginning January 2027.</p>
@@ -5888,25 +5923,58 @@ def render_directorate_pages(
             )
 
         canonical_url = directorate_permalink_url(bid)
-        meta_desc = thesis if len(thesis) <= 180 else thesis[:177].rsplit(" ", 1)[0] + "..."
+        meta_desc = thesis if len(thesis) <= 158 else thesis[:155].rsplit(" ", 1)[0] + "..."
         published_iso = f"{bdate}T12:00:00Z" if re.match(r"^\d{4}-\d{2}-\d{2}$", bdate) else str(directorate_index.get("generated_at", ""))
         json_ld = json.dumps(
             {
                 "@context": "https://schema.org",
-                "@type": "Article",
-                "headline": f"[{bid}] {title}",
-                "description": thesis,
-                "datePublished": published_iso,
-                "dateModified": published_iso,
-                "mainEntityOfPage": canonical_url,
-                "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "Directive 88-Alpha",
-                    "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/logo-512.png"},
-                },
-                "image": f"{SITE_URL}/og-card.jpg",
-                "inLanguage": "en-AU",
+                "@graph": [
+                    {
+                        "@type": "Article",
+                        "headline": title,
+                        "description": thesis,
+                        "datePublished": published_iso,
+                        "dateModified": published_iso,
+                        "mainEntityOfPage": canonical_url,
+                        "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"},
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": "Directive 88-Alpha",
+                            "url": f"{SITE_URL}/",
+                            "logo": {
+                                "@type": "ImageObject",
+                                "url": f"{SITE_URL}/logo-512.png",
+                                "width": 512,
+                                "height": 512,
+                            },
+                        },
+                        "image": [f"{SITE_URL}/og-card.jpg"],
+                        "inLanguage": "en-AU",
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Home",
+                                "item": f"{SITE_URL}/",
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Directorate",
+                                "item": f"{SITE_URL}/directorate",
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 3,
+                                "name": title,
+                                "item": canonical_url,
+                            },
+                        ],
+                    },
+                ],
             },
             ensure_ascii=False,
         ).replace("</", "<\\/")
@@ -5919,7 +5987,9 @@ def render_directorate_pages(
   <meta name="theme-color" content="#070b0a">
   <title>{html.escape(title)} · Directorate · Directive 88-Alpha</title>
   <meta name="description" content="{html.escape(meta_desc, quote=True)}">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
+  <meta property="og:site_name" content="Directive 88-Alpha">
   <meta property="og:title" content="{html.escape(f'{title} · Directive 88-Alpha', quote=True)}">
   <meta property="og:description" content="{html.escape(meta_desc, quote=True)}">
   <meta property="og:type" content="article">
@@ -5958,7 +6028,7 @@ def render_directorate_pages(
         </div>
       </div>
       <div class="station-brand-row">
-        <img src="/favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
+        <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
         <h1 class="station-title">{html.escape(bid)} // {html.escape(cycle)}</h1>
       </div>
       <div class="telemetry-strip">
@@ -6386,9 +6456,11 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
   <title>Directive 88-Alpha · Global News Archive</title>
-  <meta name="description" content="Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold [Inference] for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.">
+  <meta name="description" content="Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:site_name" content="Directive 88-Alpha">
   <meta property="og:title" content="Directive 88-Alpha · Global News Archive">
-  <meta property="og:description" content="Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold [Inference] for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.">
+  <meta property="og:description" content="Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://directive88.org/">
   <meta property="og:image" content="https://directive88.org/og-card.jpg">
@@ -6406,7 +6478,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="./archive-index.json" as="fetch" crossorigin="anonymous">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://directive88.org/#organization","name":"Directive 88-Alpha","url":"https://directive88.org/","logo":{"@type":"ImageObject","url":"https://directive88.org/logo-512.png","width":512,"height":512},"sameAs":["https://github.com/directive88/directive-88-alpha-v3"]},{"@type":"WebSite","@id":"https://directive88.org/#website","name":"Directive 88-Alpha","url":"https://directive88.org/","publisher":{"@id":"https://directive88.org/#organization"},"description":"Automated Exo-Observer global news archive logging Earth events from December 2019 to present into verified empirical facts and detached [Inference].","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://directive88.org/#organization","name":"Directive 88-Alpha","url":"https://directive88.org/","logo":{"@type":"ImageObject","url":"https://directive88.org/logo-512.png","width":512,"height":512},"sameAs":["https://github.com/directive88/directive-88-alpha-v3"]},{"@type":"WebSite","@id":"https://directive88.org/#website","name":"Directive 88-Alpha","url":"https://directive88.org/","publisher":{"@id":"https://directive88.org/#organization"},"description":"Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
   <style>
     :root {
       --bg: #070b0a;
@@ -8835,7 +8907,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="station-brand-row">
-        <img src="./favicon-96x96.png" alt="Directive 88-Alpha emblem" class="station-logo" width="42" height="42">
+        <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="42" height="42">
         <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
       </div>
       <p class="station-subtitle">Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold <span class="inference-tag">[Inference]</span> for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.</p>
