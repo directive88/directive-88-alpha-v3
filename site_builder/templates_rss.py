@@ -6,6 +6,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
+  <meta name="color-scheme" content="dark light">
   <title>RSS Feed · Directive 88-Alpha</title>
   <meta name="description" content="Subscribe to Directive 88-Alpha via RSS 2.0 for daily global news intercepts, weekly summaries, and Directorate synthesis briefings.">
   <meta name="robots" content="max-image-preview:large">
@@ -28,6 +29,7 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <link rel="manifest" href="/site.webmanifest">
   <style>
     :root {
+      color-scheme: dark;
       --bg: #070b0a;
       --surface: #0c1412;
       --surface-alt: #101c19;
@@ -653,7 +655,16 @@ RSS_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="station-brand-row">
-        <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="38" height="38">
+        <svg class="station-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38" role="img" aria-label="Directive 88-Alpha emblem" style="background:#070b0a;display:block;forced-color-adjust:none;">
+          <rect width="64" height="64" rx="12" fill="#070b0a"/>
+          <path d="M 10 32 A 22 22 0 0 1 32 10" fill="none" stroke="#45e6a8" stroke-width="1" opacity="0.78"/>
+          <path d="M 54 32 A 22 22 0 0 1 32 54" fill="none" stroke="#45e6a8" stroke-width="1" opacity="0.78"/>
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#45e6a8" stroke-width="2.4"/>
+          <circle cx="32" cy="32" r="4.2" fill="none" stroke="#45e6a8" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="1.6" fill="#45e6a8"/>
+          <ellipse cx="32" cy="32" rx="30" ry="10.5" fill="none" stroke="#5fd7e6" stroke-width="2.2" transform="rotate(-42 32 32)"/>
+          <circle cx="53.5" cy="12.5" r="4.4" fill="#f2c14e"/>
+        </svg>
         <h1 class="station-title">DIRECTIVE 88-ALPHA // RSS FEED</h1>
       </div>
       <p class="station-subtitle">Subscribe in any RSS reader app (Feedly, Inoreader, NetNewsWire, Reeder) to receive automated world-news intercepts every two hours plus weekly Observer Internal Logs.</p>

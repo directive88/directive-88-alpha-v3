@@ -6,6 +6,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
+  <meta name="color-scheme" content="dark light">
   <title>Directive 88-Alpha · Global News Archive</title>
   <meta name="description" content="Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.">
   <meta name="robots" content="max-image-preview:large">
@@ -31,6 +32,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://directive88.org/#organization","name":"Directive 88-Alpha","url":"https://directive88.org/","logo":{"@type":"ImageObject","url":"https://directive88.org/logo-512.png","width":512,"height":512},"sameAs":["https://github.com/directive88/directive-88-alpha-v3"]},{"@type":"WebSite","@id":"https://directive88.org/#website","name":"Directive 88-Alpha","url":"https://directive88.org/","publisher":{"@id":"https://directive88.org/#organization"},"description":"Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #070b0a;
       --surface: #0c1412;
       --surface-alt: #101c19;
@@ -142,6 +144,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     :root[data-theme="manual"] {
+      color-scheme: light;
       --bg: #f2f3ef;
       --surface: #ffffff;
       --surface-alt: #eaede8;
@@ -504,6 +507,9 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .station-logo {
       width: 42px;
       height: 42px;
+      display: block;
+      background: #070b0a;
+      forced-color-adjust: none;
       border-radius: 8px;
       border: 1px solid var(--border-bright);
       flex-shrink: 0;
@@ -2777,6 +2783,114 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.38;
     }
 
+    /* Mobile Top Menu Controls & Expandable Drawer (shown on <=980px) */
+    .mobile-top-controls {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.35rem 0.78rem;
+      border-radius: 5px;
+      border: 1px solid var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn.active {
+      background: var(--accent);
+      color: #06100d;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      margin: 0.75rem 0 0.85rem;
+      padding: 0.85rem;
+      background: var(--inset);
+      border: 1px solid var(--border-bright);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+    }
+
+    .mobile-nav-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-section-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .mobile-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 44px;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-bright);
+      background: var(--surface);
+      color: var(--heading);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .mobile-nav-btn:hover,
+    .mobile-nav-btn:active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mobile-nav-btn.primary {
+      border-color: rgba(242, 193, 78, 0.55);
+      background: var(--inference-bg);
+      color: var(--inference);
+    }
+
+    .mobile-nav-btn.accent {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .mobile-nav-jumps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .mobile-nav-jumps .jump-item {
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
+    }
+
     /* Mobile Inline Conversion Block (hidden on desktop where right sidebar is sticky) */
     .mobile-inline-conversion {
       display: none;
@@ -2792,11 +2906,20 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         position: static;
       }
 
+      .header-utilities {
+        display: none;
+      }
+
+      .mobile-top-controls {
+        display: inline-flex;
+      }
+
       .mobile-inline-conversion {
         display: block;
       }
 
-      .orbital-sidebar #subscribe-panel {
+      .orbital-sidebar #subscribe-panel,
+      .orbital-sidebar #sidebar-quick-jumps {
         display: none;
       }
 
@@ -2856,24 +2979,13 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       .status-bar {
         font-size: 0.71rem;
         gap: 0.45rem;
-      }
-
-      .header-utilities {
-        width: 100%;
-        gap: 0.4rem;
         flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 0.25rem;
-        -webkit-overflow-scrolling: touch;
       }
 
-      .header-utilities .util-btn {
-        flex-shrink: 0;
+      .status-indicator {
         white-space: nowrap;
-      }
-
-      .header-utilities .unit-callsign {
-        display: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .util-btn,
@@ -2884,7 +2996,8 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
       .subscribe-submit,
       .explore-archive-btn,
       .dir-feat-primary,
-      .dir-feat-secondary {
+      .dir-feat-secondary,
+      .mobile-menu-btn {
         min-height: 44px;
       }
 
@@ -3001,11 +3114,55 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <a href="/rss" class="util-btn">RSS</a>
           <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
+        <div class="mobile-top-controls">
+          <a href="/directorate" class="util-btn">Directorate</a>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer">&#9776; Menu</button>
+        </div>
       </div>
       <div class="station-brand-row">
-        <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="42" height="42">
+        <svg class="station-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Directive 88-Alpha emblem">
+          <rect width="64" height="64" rx="12" fill="#070b0a"/>
+          <path d="M 10 32 A 22 22 0 0 1 32 10" fill="none" stroke="#45e6a8" stroke-width="1" opacity="0.78"/>
+          <path d="M 54 32 A 22 22 0 0 1 32 54" fill="none" stroke="#45e6a8" stroke-width="1" opacity="0.78"/>
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#45e6a8" stroke-width="2.4"/>
+          <circle cx="32" cy="32" r="4.2" fill="none" stroke="#45e6a8" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="1.6" fill="#45e6a8"/>
+          <ellipse cx="32" cy="32" rx="30" ry="10.5" fill="none" stroke="#5fd7e6" stroke-width="2.2" transform="rotate(-42 32 32)"/>
+          <circle cx="53.5" cy="12.5" r="4.4" fill="#f2c14e"/>
+        </svg>
         <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
       </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation Menu">
+        <div class="mobile-nav-section-label">Navigate &amp; Tools</div>
+        <div class="mobile-nav-grid">
+          <a href="/directorate" class="mobile-nav-btn primary">Directorate ({{DIRECTORATE_COUNT}})</a>
+          <button type="button" class="mobile-nav-btn accent" data-mobile-action="subscribe">Email Briefings</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-action="search">Search Archive</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-action="how">How It Works</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-action="reader">Reader Mode</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-action="telemetry">Telemetry Chart</button>
+          <button type="button" class="mobile-nav-btn" data-mobile-action="glossary">Protocol Guide</button>
+          <a href="/rss" class="mobile-nav-btn">RSS 2.0 Feed</a>
+        </div>
+        <div class="mobile-nav-section-label">Quick Orbital Jumps</div>
+        <div class="mobile-nav-jumps">
+          <a href="{{LATEST_DAILY_HREF}}" class="jump-item">
+            <span class="jump-label"><span>Latest Daily Planetary Digest</span><span class="jump-tag">22:00 UTC &rarr;</span></span>
+          </a>
+          <button type="button" class="jump-item" data-mobile-action="internal-logs">
+            <span class="jump-label"><span>Weekly Observer Internal Logs</span><span class="jump-tag">{{INTERNAL_LOG_COUNT}} Logs</span></span>
+          </button>
+          <button type="button" class="jump-item" data-mobile-action="daily-view">
+            <span class="jump-label"><span>Daily Briefing Archive Mode</span><span class="jump-tag">By Day</span></span>
+          </button>
+          <button type="button" class="jump-item" data-mobile-action="random">
+            <span class="jump-label"><span>Orbital Recall</span><span class="jump-tag">Random</span></span>
+          </button>
+          <button type="button" class="jump-item" data-mobile-action="covid">
+            <span class="jump-label"><span>Origin Point · Dec 2019</span><span class="jump-tag">Epoch 00</span></span>
+          </button>
+        </div>
+      </nav>
       <p class="station-subtitle">Real global news distilled every 2 hours from 29 international newsrooms into verified facts and detached <span class="inference-tag">[Inference]</span>. Ad-free, zero-tracker, and archived unbroken from December 2019 to present by Observer Unit 11-Gamma.</p>
       <div class="telemetry-strip">
         <span>Last 24h: <strong id="telemetry-24h-count">{{LAST_24H_COUNT}} records</strong></span>
@@ -3262,7 +3419,7 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </section>
 
-        <section class="sidebar-card" aria-label="Quick Orbital Jumps">
+        <section id="sidebar-quick-jumps" class="sidebar-card" aria-label="Quick Orbital Jumps">
           <div class="sidebar-card-title">Quick Orbital Jumps</div>
           <div class="jump-list">
             <a href="/directorate" class="jump-item jump-highlight">
@@ -5436,10 +5593,64 @@ SITE_HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
       }
 
+      function wireMobileMenu() {
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const drawer = document.getElementById("mobile-nav-drawer");
+        if (!menuBtn || !drawer) return;
+
+        function setOpen(open) {
+          drawer.classList.toggle("open", open);
+          menuBtn.classList.toggle("active", open);
+          menuBtn.setAttribute("aria-expanded", String(open));
+          menuBtn.innerHTML = open ? "&#10005; Close" : "&#9776; Menu";
+        }
+
+        menuBtn.addEventListener("click", () => {
+          setOpen(!drawer.classList.contains("open"));
+        });
+
+        drawer.addEventListener("click", async (ev) => {
+          const btn = ev.target.closest("[data-mobile-action]");
+          if (!btn) return;
+          const action = btn.dataset.mobileAction;
+          setOpen(false);
+          if (action === "subscribe") {
+            const target = document.getElementById("mobile-inline-conversion") || document.getElementById("subscribe-panel");
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+              const inp = target.querySelector('input[type="email"]');
+              if (inp) setTimeout(() => inp.focus(), 250);
+            }
+          } else if (action === "search") {
+            if (els.search) {
+              els.search.scrollIntoView({ behavior: "smooth", block: "center" });
+              els.search.focus();
+            }
+          } else if (action === "how") {
+            if (els.toggleHow) els.toggleHow.click();
+          } else if (action === "reader") {
+            if (els.readerPrefsBar) els.readerPrefsBar.classList.toggle("open");
+          } else if (action === "telemetry") {
+            if (els.toggleTelemetry) els.toggleTelemetry.click();
+          } else if (action === "glossary") {
+            openGlossaryModal();
+          } else if (action === "internal-logs") {
+            await showInternalLogs(true);
+          } else if (action === "daily-view") {
+            if (els.todayBriefing) els.todayBriefing.click();
+          } else if (action === "random") {
+            if (els.randomEntry) els.randomEntry.click();
+          } else if (action === "covid") {
+            if (els.jumpCovid) els.jumpCovid.click();
+          }
+        });
+      }
+
       async function boot() {
         applyReaderPrefs();
         initOrbitalTelemetry();
         wireSubscribePanels();
+        wireMobileMenu();
         readUrlParams();
 
         const bootEl = document.getElementById("d88-bootstrap");

@@ -6,6 +6,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b0a">
+  <meta name="color-scheme" content="dark light">
   <title>Directorate · Directive 88-Alpha</title>
   <meta name="description" content="Periodic strategic synthesis dossiers analysing global trends, institutional shifts, and archive telemetry across the Directive 88-Alpha record.">
   <meta name="robots" content="max-image-preview:large">
@@ -29,6 +30,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://directive88.org/directorate","name":"Directorate Briefings","url":"https://directive88.org/directorate","description":"Periodic strategic synthesis dossiers analysing global trends, institutional shifts, and archive telemetry across the Directive 88-Alpha record.","inLanguage":"en-AU","isPartOf":{"@id":"https://directive88.org/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://directive88.org/"},{"@type":"ListItem","position":2,"name":"Directorate","item":"https://directive88.org/directorate"}]}]}</script>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #070b0a;
       --surface: #0c1412;
       --surface-alt: #101c19;
@@ -904,7 +906,16 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="station-brand-row">
-        <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="40" height="40">
+        <svg class="station-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="Directive 88-Alpha emblem" style="background:#070b0a;display:block;forced-color-adjust:none;">
+          <rect width="64" height="64" rx="12" fill="#070b0a"/>
+          <path d="M 10 32 A 22 22 0 0 1 32 10" fill="none" stroke="#45e6a8" stroke-width="1" opacity="0.78"/>
+          <path d="M 54 32 A 22 22 0 0 1 32 54" fill="none" stroke="#45e6a8" stroke-width="1" opacity="0.78"/>
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#45e6a8" stroke-width="2.4"/>
+          <circle cx="32" cy="32" r="4.2" fill="none" stroke="#45e6a8" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="1.6" fill="#45e6a8"/>
+          <ellipse cx="32" cy="32" rx="30" ry="10.5" fill="none" stroke="#5fd7e6" stroke-width="2.2" transform="rotate(-42 32 32)"/>
+          <circle cx="53.5" cy="12.5" r="4.4" fill="#f2c14e"/>
+        </svg>
         <h1 class="station-title">DIRECTIVE 88-ALPHA // DIRECTORATE BRIEFINGS</h1>
       </div>
       <p class="station-subtitle">Long-form geopolitical and civilisational syntheses distilled from the Directive 88-Alpha archive by Observer Unit 11-Gamma. Quarterly dossiers span 2020-Q1 through 2026-Q4, with monthly live briefings beginning January 2027.</p>
