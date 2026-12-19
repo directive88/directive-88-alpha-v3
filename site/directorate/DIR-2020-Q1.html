@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" data-font="sans" data-scanlines="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,12 +13,14 @@
   <meta property="og:description" content="Humanity&#x27;s hyper-connected planetary travel networks enabled the rapid, unhindered transmission of a novel biological pathogen across international...">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://directive88.org/directorate/DIR-2020-Q1">
-  <meta property="og:image" content="https://directive88.org/og-card.jpg">
+  <meta property="og:image" content="https://directive88.org/og/directorate/DIR-2020-Q1.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="article:published_time" content="2020-03-31T12:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Quarantine Economy: Borders Close on a Connected Planet · Directive 88-Alpha">
   <meta name="twitter:description" content="Humanity&#x27;s hyper-connected planetary travel networks enabled the rapid, unhindered transmission of a novel biological pathogen across international...">
-  <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
+  <meta name="twitter:image" content="https://directive88.org/og/directorate/DIR-2020-Q1.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -27,7 +29,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha RSS 2.0 Feed" href="/feed.xml">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The Quarantine Economy: Borders Close on a Connected Planet", "description": "Humanity's hyper-connected planetary travel networks enabled the rapid, unhindered transmission of a novel biological pathogen across international borders, forcing sovereign state institutions to retreat into severe internal containment, mass urban lockouts, and economic paralysis.", "datePublished": "2020-03-31T12:00:00Z", "dateModified": "2020-03-31T12:00:00Z", "mainEntityOfPage": "https://directive88.org/directorate/DIR-2020-Q1", "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"}, "publisher": {"@type": "Organization", "name": "Directive 88-Alpha", "url": "https://directive88.org/", "logo": {"@type": "ImageObject", "url": "https://directive88.org/logo-512.png", "width": 512, "height": 512}}, "image": ["https://directive88.org/og-card.jpg"], "inLanguage": "en-AU"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://directive88.org/"}, {"@type": "ListItem", "position": 2, "name": "Directorate", "item": "https://directive88.org/directorate"}, {"@type": "ListItem", "position": 3, "name": "The Quarantine Economy: Borders Close on a Connected Planet", "item": "https://directive88.org/directorate/DIR-2020-Q1"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The Quarantine Economy: Borders Close on a Connected Planet", "description": "Humanity's hyper-connected planetary travel networks enabled the rapid, unhindered transmission of a novel biological pathogen across international borders, forcing sovereign state institutions to retreat into severe internal containment, mass urban lockouts, and economic paralysis.", "datePublished": "2020-03-31T12:00:00Z", "dateModified": "2020-03-31T12:00:00Z", "mainEntityOfPage": "https://directive88.org/directorate/DIR-2020-Q1", "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"}, "publisher": {"@type": "Organization", "name": "Directive 88-Alpha", "url": "https://directive88.org/", "logo": {"@type": "ImageObject", "url": "https://directive88.org/logo-512.png", "width": 512, "height": 512}}, "image": ["https://directive88.org/og/directorate/DIR-2020-Q1.png"], "inLanguage": "en-AU"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://directive88.org/"}, {"@type": "ListItem", "position": 2, "name": "Directorate", "item": "https://directive88.org/directorate"}, {"@type": "ListItem", "position": 3, "name": "The Quarantine Economy: Borders Close on a Connected Planet", "item": "https://directive88.org/directorate/DIR-2020-Q1"}]}]}</script>
   <style>
     :root {
       --bg: #070b0a;
@@ -872,8 +874,10 @@
     }
 
     @media (max-width: 640px) {
-      body { padding: 1rem 0.65rem 2.5rem; }
-      .station-header, .dossier-summary, .dossier-detail { padding: 1rem; }
+      body { padding: 0.9rem 0.65rem 2.5rem; }
+      .station-header, .dossier-summary, .dossier-detail { padding: 0.95rem; }
+      .dossier-prose p { font-size: 0.98rem; line-height: 1.72; }
+      .util-btn, .year-pill { min-height: 44px; }
       .cited-date { margin-left: 0; }
     }
 
@@ -901,9 +905,10 @@
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>HIGH-CLEARANCE UPLINK // DIR-2020-Q1</span>
         <div class="header-utilities">
+          <button type="button" id="share-dossier-btn" class="util-btn">Share Dossier</button>
           <a href="/directorate" class="util-btn">All Briefings</a>
-          <a href="/" class="util-btn">Archive Stream</a>
-          <a href="/rss" class="util-btn">RSS Feed</a>
+          <a href="/" class="util-btn">Latest 24h &amp; Archive</a>
+          <a href="/rss" class="util-btn">RSS</a>
           <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
       </div>
@@ -991,10 +996,32 @@
           const prefs = JSON.parse(raw);
           if (prefs.theme && VALID_THEMES.includes(prefs.theme)) document.documentElement.dataset.theme = prefs.theme;
           if (prefs.size === "large") document.documentElement.dataset.size = "large";
-          if (prefs.font === "sans") document.documentElement.dataset.font = "sans";
-          if (prefs.scanlines === "off") document.documentElement.dataset.scanlines = "off";
+          if (prefs.font === "mono") delete document.documentElement.dataset.font;
+          else document.documentElement.dataset.font = "sans";
+          if (prefs.scan === "on" && prefs.theme !== "manual") delete document.documentElement.dataset.scanlines;
+          else document.documentElement.dataset.scanlines = "off";
         }
       } catch (_) {}
+      const shareBtn = document.getElementById("share-dossier-btn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const url = "https://directive88.org/directorate/DIR-2020-Q1";
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: "The Quarantine Economy: Borders Close on a Connected Planet · Directorate · Directive 88-Alpha", text: "[DIR-2020-Q1] The Quarantine Economy: Borders Close on a Connected Planet", url });
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).catch(() => {});
+          }
+          const orig = shareBtn.textContent;
+          shareBtn.textContent = "Copied!";
+          setTimeout(() => { shareBtn.textContent = orig; }, 1400);
+        });
+      }
     })();
   </script>
 </body>

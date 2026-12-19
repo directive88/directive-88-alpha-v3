@@ -29,7 +29,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Serbian Explosives Factory Blast Threatens European TNT Supply Chains", "datePublished": "2026-12-15T11:48:36Z", "dateModified": "2026-12-15T11:48:36Z", "description": "Data monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining...", "mainEntityOfPage": "https://directive88.org/entry/88.VII.50.2-05", "image": ["https://directive88.org/og-card.jpg"], "inLanguage": "en-AU", "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"}, "publisher": {"@type": "Organization", "name": "Directive 88-Alpha", "url": "https://directive88.org/", "logo": {"@type": "ImageObject", "url": "https://directive88.org/logo-512.png", "width": 512, "height": 512}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://directive88.org/"}, {"@type": "ListItem", "position": 2, "name": "2026 · Epoch VII", "item": "https://directive88.org/?epoch=VII"}, {"@type": "ListItem", "position": 3, "name": "Serbian Explosives Factory Blast Threatens European TNT Supply Chains", "item": "https://directive88.org/entry/88.VII.50.2-05"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Serbian Explosives Factory Blast Threatens European TNT Supply Chains", "datePublished": "2026-12-15T11:48:36Z", "dateModified": "2026-12-15T11:48:36Z", "description": "Data monitored by France 24 confirms that a massive explosion at an explosives factory near Belgrade has resulted in 14 fatalities, severely constraining...", "mainEntityOfPage": "https://directive88.org/entry/88.VII.50.2-05", "image": ["https://directive88.org/og-card.jpg"], "inLanguage": "en-AU", "author": {"@type": "Organization", "name": "Observer Unit 11-Gamma (Directive 88-Alpha)"}, "publisher": {"@type": "Organization", "name": "Directive 88-Alpha", "url": "https://directive88.org/", "logo": {"@type": "ImageObject", "url": "https://directive88.org/logo-512.png", "width": 512, "height": 512}}, "isBasedOn": ["https://www.france24.com/en/europe/20261215-serbian-explosives-plant-blast-threatens-already-tight-european-tnt-supply"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://directive88.org/"}, {"@type": "ListItem", "position": 2, "name": "2026 · Epoch VII", "item": "https://directive88.org/?epoch=VII"}, {"@type": "ListItem", "position": 3, "name": "Serbian Explosives Factory Blast Threatens European TNT Supply Chains", "item": "https://directive88.org/entry/88.VII.50.2-05"}]}]}</script>
   <style>
     :root {
       --bg: #070b0a;
@@ -627,9 +627,26 @@
       color: var(--text-muted);
     }
     .footer a { color: var(--accent); text-decoration: none; }
+    .cadence-group { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.65rem; }
+    .cadence-btn {
+      flex: 1 1 92px;
+      min-height: 40px;
+      padding: 0.38rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-bright);
+      background: var(--inset);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cadence-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
     @media (max-width: 640px) {
-      body { padding: 1rem 0.65rem 2.5rem; }
-      .card { padding: 1.15rem 1rem; }
+      body { padding: 0.9rem 0.65rem 2.5rem; }
+      .card { padding: 1.1rem 0.95rem; }
+      .intercept-para { font-size: 0.98rem; line-height: 1.7; }
+      .btn, .subscribe-submit, .cadence-btn { min-height: 44px; }
       .pager { grid-template-columns: 1fr; }
       .pager .pager-next { text-align: left; }
       .tax-term:hover::after,
@@ -653,7 +670,7 @@
     }
   </style>
 </head>
-<body>
+<body class="font-sans no-scanlines">
   <a class="skip-link" href="#entry-content">Skip to dossier</a>
   <main class="shell">
     <nav class="topbar" aria-label="Archive navigation">
@@ -662,7 +679,7 @@
         <a class="btn" href="../?entry=88.VII.50.2-05">Open in Archive</a>
         <a class="btn" href="/directorate">Directorate</a>
         <a class="btn" href="/rss">RSS Feed</a>
-        <a class="btn" href="../">All Records</a>
+        <a class="btn" href="../">Latest 24h</a>
       </div>
     </nav>
 
@@ -684,22 +701,29 @@
       </div>
       <div class="tags"><a class="topic-badge" href="../?topic=Geopolitics%20%26%20Conflict">Geopolitics &amp; Conflict</a></div>
       <div class="share-row">
+        <button type="button" id="copy-link-btn" class="btn">Share / Copy Link</button>
         <button type="button" id="copy-quote-btn" class="btn">Copy Quote</button>
         <button type="button" id="download-card-btn" class="btn">Card PNG</button>
-        <button type="button" id="copy-link-btn" class="btn">Copy Permalink</button>
         <a class="btn" href="../?epoch=VII">Browse 2026 · Epoch VII</a>
+        <a class="btn" href="https://github.com/directive88/directive-88-alpha-v3/issues/new?title=Factual+Correction+Report+%5B88.VII.50.2-05%5D&amp;body=Entry+ID%3A+88.VII.50.2-05%0AIssue+observed%3A+%0ASource+link%3A+" target="_blank" rel="noopener noreferrer">Report Error</a>
       </div>
     </article>
 
-    <section class="subscribe-box" aria-label="Weekly Observer Internal Log Email Signup">
+    <section class="subscribe-box" aria-label="Email Briefings Signup">
       <div class="subscribe-head">
-        <span class="subscribe-kicker">Weekly Email Dispatch</span>
-        <span class="subscribe-note">Sundays 18:00 UTC · Free · Zero Trackers</span>
+        <span class="subscribe-kicker">Email Briefings</span>
+        <span class="subscribe-note">Free · Zero Trackers · 1-Click Unsubscribe</span>
       </div>
-      <p class="subscribe-desc">Receive the weekly <strong>Observer Internal Log</strong> and top verified Sol-3 intercepts directly in your inbox.</p>
+      <p class="subscribe-desc">Get verified global news and detached <strong>[Inference]</strong> in your inbox. Choose a Sunday weekly synthesis, a daily evening digest, or both.</p>
+      <div class="cadence-group" role="radiogroup" aria-label="Email briefing cadence">
+        <button type="button" class="cadence-btn active" data-cadence="weekly" role="radio" aria-checked="true">Weekly (Sun 18:00 UTC)</button>
+        <button type="button" class="cadence-btn" data-cadence="daily" role="radio" aria-checked="false">Daily (22:00 UTC)</button>
+        <button type="button" class="cadence-btn" data-cadence="both" role="radio" aria-checked="false">Both</button>
+      </div>
       <form id="entry-subscribe-form" class="subscribe-form" novalidate>
         <input type="text" name="website" id="entry-subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="email" id="entry-subscribe-email" class="subscribe-input" placeholder="operator@domain.com" required autocomplete="email" aria-label="Email address for weekly Observer Internal Log">
+        <input type="hidden" name="cadence" id="entry-subscribe-cadence" value="weekly">
+        <input type="email" id="entry-subscribe-email" class="subscribe-input" placeholder="you@domain.com" required autocomplete="email" aria-label="Email address for Directive 88-Alpha briefings">
         <button type="submit" id="entry-subscribe-submit" class="subscribe-submit">Subscribe Free</button>
       </form>
       <div id="entry-subscribe-status" class="subscribe-status" aria-live="polite"></div>
@@ -727,9 +751,9 @@
           if (p.theme && ["phosphor", "amber", "slate", "violet", "dark", "manual"].includes(p.theme)) {
             document.documentElement.dataset.theme = p.theme;
           }
-          if (p.size === "large") document.body.classList.add("text-large");
-          if (p.font === "sans") document.body.classList.add("font-sans");
-          if (p.scan === "off" || p.theme === "manual") document.body.classList.add("no-scanlines");
+          document.body.classList.toggle("text-large", p.size === "large");
+          document.body.classList.toggle("font-sans", p.font !== "mono");
+          document.body.classList.toggle("no-scanlines", p.scan !== "on" || p.theme === "manual");
         }
       } catch (_) {}
 
@@ -854,7 +878,21 @@
         link.click();
       }
 
-      if (linkBtn) linkBtn.addEventListener("click", () => copyStr(canonical, linkBtn, "Copied!"));
+      if (linkBtn) linkBtn.addEventListener("click", async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `${cardData.title} · Directive 88-Alpha`,
+              text: `[${cardData.id}] ${cardData.title}`,
+              url: canonical,
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        copyStr(canonical, linkBtn, "Copied!");
+      });
       if (quoteBtn) quoteBtn.addEventListener("click", () => copyStr(quoteText, quoteBtn, "Quoted!"));
       if (cardBtn) cardBtn.addEventListener("click", () => {
         downloadCardPng(cardData);
@@ -887,39 +925,52 @@
       const subForm = document.getElementById("entry-subscribe-form");
       const subEmail = document.getElementById("entry-subscribe-email");
       const subHp = document.getElementById("entry-subscribe-hp");
+      const subCadence = document.getElementById("entry-subscribe-cadence");
       const subBtn = document.getElementById("entry-subscribe-submit");
       const subStatus = document.getElementById("entry-subscribe-status");
+      document.querySelectorAll(".cadence-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.dataset.cadence || "weekly";
+          if (subCadence) subCadence.value = chosen;
+          document.querySelectorAll(".cadence-btn").forEach((other) => {
+            const active = other === btn;
+            other.classList.toggle("active", active);
+            other.setAttribute("aria-checked", String(active));
+          });
+        });
+      });
       if (subForm && subEmail && subBtn && subStatus) {
         subForm.addEventListener("submit", async (ev) => {
           ev.preventDefault();
           const email = subEmail.value.trim();
+          const cadence = (subCadence && subCadence.value) || "weekly";
           if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
             subStatus.className = "subscribe-status err";
-            subStatus.textContent = "ERROR // Please enter a valid email address.";
+            subStatus.textContent = "Please enter a valid email address.";
             return;
           }
           subBtn.disabled = true;
-          subBtn.textContent = "Linking...";
+          subBtn.textContent = "Subscribing...";
           subStatus.className = "subscribe-status";
-          subStatus.textContent = "Transmitting orbital relay registration...";
+          subStatus.textContent = "Confirming your briefing preference...";
           try {
             const resp = await fetch("/api/subscribe", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email, website: subHp ? subHp.value : "", source: "entry" }),
+              body: JSON.stringify({ email, cadence, website: subHp ? subHp.value : "", source: "entry" }),
             });
             const data = await resp.json().catch(() => ({}));
             if (resp.ok && data.ok) {
               subStatus.className = "subscribe-status ok";
-              subStatus.textContent = data.message || "Uplink confirmed. Weekly transmissions queued.";
+              subStatus.textContent = data.message || "Confirmed. Check your inbox for your welcome dispatch.";
               subEmail.value = "";
             } else {
               subStatus.className = "subscribe-status err";
-              subStatus.textContent = data.error || "Transmission rejected. Please try again.";
+              subStatus.textContent = data.error || "Could not subscribe right now. Please try again.";
             }
           } catch (_) {
             subStatus.className = "subscribe-status err";
-            subStatus.textContent = "Relay unreachable. Please try again shortly.";
+            subStatus.textContent = "Service temporarily unreachable. Please try again shortly.";
           } finally {
             subBtn.disabled = false;
             subBtn.textContent = "Subscribe Free";

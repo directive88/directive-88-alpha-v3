@@ -26,7 +26,6 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="./archive-index.json" as="fetch" crossorigin="anonymous">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://directive88.org/#organization","name":"Directive 88-Alpha","url":"https://directive88.org/","logo":{"@type":"ImageObject","url":"https://directive88.org/logo-512.png","width":512,"height":512},"sameAs":["https://github.com/directive88/directive-88-alpha-v3"]},{"@type":"WebSite","@id":"https://directive88.org/#website","name":"Directive 88-Alpha","url":"https://directive88.org/","publisher":{"@id":"https://directive88.org/#organization"},"description":"Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.","inLanguage":"en-AU","potentialAction":{"@type":"SearchAction","target":"https://directive88.org/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
   <style>
     :root {
@@ -253,7 +252,14 @@
     body.font-sans .card-title,
     body.font-sans .internal-log-title,
     body.font-sans .station-subtitle,
-    body.font-sans .otd-headline {
+    body.font-sans .otd-headline,
+    body.font-sans .directorate-feature-title,
+    body.font-sans .directorate-feature-thesis,
+    body.font-sans .subscribe-desc,
+    body.font-sans .hiw-body,
+    body.font-sans .jump-desc,
+    body.font-sans .briefing-headlines li,
+    body.font-sans .pop-headline {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       letter-spacing: 0.005em;
     }
@@ -2294,6 +2300,487 @@
       top: 1rem;
     }
 
+    /* Accessible How It Works Strip */
+    .how-it-works-panel {
+      display: none;
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-bright);
+    }
+
+    .how-it-works-panel.open {
+      display: block;
+    }
+
+    .how-it-works-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .hiw-card {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .hiw-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .hiw-body {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .hiw-body a {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--border-bright);
+    }
+
+    .hiw-body a:hover {
+      border-bottom-color: var(--link);
+    }
+
+    /* Front Page: Rolling Last 24 Hours Header */
+    .latest-section {
+      margin-bottom: 1.35rem;
+    }
+
+    .latest-section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.95rem;
+      background: linear-gradient(90deg, var(--accent-dim), var(--surface));
+      border: 1px solid var(--border-bright);
+      border-left: 3px solid var(--accent);
+      border-radius: 7px;
+    }
+
+    .latest-bar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .latest-section-kicker {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--heading);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .live-24h-pill {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--accent);
+      background: var(--inset);
+      border: 1px solid var(--border-bright);
+      border-radius: 999px;
+      padding: 0.16rem 0.58rem;
+    }
+
+    .latest-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Featured Directorate Briefing Showcase */
+    .directorate-feature {
+      margin-bottom: 1.35rem;
+      padding: 1.15rem 1.25rem;
+      background: linear-gradient(155deg, rgba(242, 193, 78, 0.09), var(--surface) 58%, rgba(95, 215, 230, 0.06));
+      border: 1px solid rgba(242, 193, 78, 0.42);
+      border-left: 3px solid var(--inference);
+      border-radius: 8px;
+    }
+
+    .dir-feat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .dir-feat-eyebrow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .dir-feat-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--inference);
+    }
+
+    .dir-feat-id {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 4px;
+      background: var(--inference-bg);
+      color: var(--inference);
+      border: 1px solid rgba(242, 193, 78, 0.4);
+    }
+
+    .dir-feat-cycle,
+    .dir-feat-date {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .directorate-feature-title {
+      font-size: 1.2rem;
+      line-height: 1.32;
+      color: var(--heading);
+      margin-bottom: 0.55rem;
+    }
+
+    .directorate-feature-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .directorate-feature-title a:hover {
+      color: var(--inference);
+    }
+
+    .directorate-feature-thesis {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+    }
+
+    .dir-feat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .dir-feat-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .dir-feat-chip {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .dir-feat-chip strong {
+      color: var(--heading);
+    }
+
+    .dir-feat-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .dir-feat-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.42rem 0.85rem;
+      border-radius: 5px;
+      background: var(--inference);
+      color: #0b0e0d;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .dir-feat-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .dir-feat-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.42rem 0.78rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-bright);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-decoration: none;
+    }
+
+    .dir-feat-secondary:hover {
+      border-color: var(--inference);
+      color: var(--heading);
+    }
+
+    /* Refined Archive Section Header & Lazy Load Gate */
+    .archive-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .archive-section-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .archive-section-sub {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .archive-lazy-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding: 1.05rem 1.15rem;
+      background: var(--surface);
+      border: 1px dashed var(--border-bright);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .archive-lazy-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .archive-lazy-copy strong {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--heading);
+    }
+
+    .archive-lazy-copy span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .explore-archive-btn {
+      min-height: 40px;
+      padding: 0.52rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    .explore-archive-btn:hover {
+      background: var(--accent);
+      color: #06100d;
+    }
+
+    /* Upgraded Subscribe Card + Daily/Weekly Cadence Selector */
+    .subscribe-panel {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(69, 230, 168, 0.14);
+    }
+
+    .subscribe-desc {
+      font-size: 0.88rem;
+      line-height: 1.56;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .cadence-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cadence-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1rem;
+      padding: 0.45rem 0.35rem;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border-bright);
+      background: var(--inset);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .cadence-btn small {
+      font-size: 0.63rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .cadence-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .cadence-btn.active small {
+      color: var(--heading);
+    }
+
+    .subscribe-previews {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .subscribe-previews a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .subscribe-previews a:hover {
+      text-decoration: underline;
+    }
+
+    /* Refined Quick Orbital Jumps */
+    .jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .jump-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.14rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--inset);
+      color: var(--heading);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .jump-item:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .jump-item.jump-highlight {
+      border-color: rgba(242, 193, 78, 0.45);
+      background: linear-gradient(90deg, rgba(242, 193, 78, 0.08), var(--inset));
+    }
+
+    .jump-item.jump-highlight:hover {
+      border-color: var(--inference);
+    }
+
+    .jump-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--heading);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 0.4rem;
+    }
+
+    .jump-tag {
+      font-size: 0.66rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .jump-item.jump-highlight .jump-tag {
+      color: var(--inference);
+    }
+
+    .jump-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    /* Mobile Inline Conversion Block (hidden on desktop where right sidebar is sticky) */
+    .mobile-inline-conversion {
+      display: none;
+      margin-bottom: 1.25rem;
+    }
+
     @media (max-width: 980px) {
       .workspace-grid {
         grid-template-columns: 1fr;
@@ -2302,21 +2789,56 @@
       .orbital-sidebar {
         position: static;
       }
+
+      .mobile-inline-conversion {
+        display: block;
+      }
+
+      .orbital-sidebar #subscribe-panel {
+        display: none;
+      }
+
+      .how-it-works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 640px) {
       body {
-        padding: 1rem 0.65rem 2.5rem;
+        padding: 0.85rem 0.65rem 2.5rem;
       }
 
       .station-header,
       .search-console,
-      .intercept-card {
-        padding: 1rem;
+      .intercept-card,
+      .directorate-feature {
+        padding: 0.95rem;
+      }
+
+      .station-title {
+        font-size: 1.25rem;
+      }
+
+      .station-subtitle {
+        font-size: 0.92rem;
+        line-height: 1.56;
+      }
+
+      .telemetry-secondary {
+        display: none;
+      }
+
+      .how-it-works-grid {
+        grid-template-columns: 1fr;
       }
 
       .intercept-para {
-        font-size: 0.88rem;
+        font-size: 0.98rem;
+        line-height: 1.7;
+      }
+
+      .card-title {
+        font-size: 1.08rem;
       }
 
       .reset-btn {
@@ -2331,24 +2853,42 @@
 
       .status-bar {
         font-size: 0.71rem;
-        gap: 0.5rem;
+        gap: 0.45rem;
       }
 
       .header-utilities {
         width: 100%;
         gap: 0.4rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .header-utilities .util-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
       }
 
       .header-utilities .unit-callsign {
-        margin-left: auto;
-        font-size: 0.7rem;
+        display: none;
       }
 
       .util-btn,
       .pill-btn,
       .control-select,
-      .control-date {
-        min-height: 34px;
+      .control-date,
+      .share-btn,
+      .subscribe-submit,
+      .explore-archive-btn,
+      .dir-feat-primary,
+      .dir-feat-secondary {
+        min-height: 44px;
+      }
+
+      .meta-right {
+        width: 100%;
+        justify-content: flex-start;
       }
 
       .epoch-pills {
@@ -2394,9 +2934,12 @@
 
       .header-utilities,
       .reader-prefs-bar,
+      .how-it-works-panel,
       .telemetry-panel,
       .search-console,
       .orbital-sidebar,
+      .mobile-inline-conversion,
+      .archive-lazy-cta,
       .share-btn,
       .view-switcher,
       .pagination-bar,
@@ -2410,7 +2953,8 @@
       }
 
       .station-header,
-      .intercept-card {
+      .intercept-card,
+      .directorate-feature {
         background: #fff;
         color: #111;
         border: 1px solid #999;
@@ -2440,18 +2984,19 @@
     }
   </style>
 </head>
-<body>
-  <a class="skip-link" href="#archive-results">Skip to archive</a>
+<body class="font-sans no-scanlines">
+  <a class="skip-link" href="#latest-24h-section">Skip to latest news</a>
   <main class="terminal-shell">
     <header class="station-header hud-frame">
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>ORBITAL UPLINK // SOL-3 ORBIT</span>
         <div class="header-utilities">
-          <a href="/directorate" class="util-btn">Directorate</a>
-          <button type="button" id="toggle-telemetry-btn" class="util-btn">Planetary Telemetry</button>
+          <a href="/directorate" class="util-btn">Directorate (28)</a>
+          <button type="button" id="toggle-how-btn" class="util-btn" aria-expanded="false">How It Works</button>
+          <button type="button" id="toggle-telemetry-btn" class="util-btn">Telemetry</button>
           <button type="button" id="toggle-reader-prefs-btn" class="util-btn">Reader Mode</button>
           <button type="button" id="open-glossary-btn" class="util-btn">Protocol Guide</button>
-          <a href="/rss" class="util-btn">RSS Feed</a>
+          <a href="/rss" class="util-btn">RSS</a>
           <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
       </div>
@@ -2459,16 +3004,37 @@
         <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="42" height="42">
         <h1 class="station-title">DIRECTIVE 88-ALPHA</h1>
       </div>
-      <p class="station-subtitle">Outbound relay active from high orbit above Sol-3. Unit 11-Gamma distils surface transmissions into verified fact and cold <span class="inference-tag">[Inference]</span> for return broadcast to the Homeworld Directorate. Unbroken behavioural record since Cycle 2019.12.</p>
+      <p class="station-subtitle">Real global news distilled every 2 hours from 29 international newsrooms into verified facts and detached <span class="inference-tag">[Inference]</span>. Ad-free, zero-tracker, and archived unbroken from December 2019 to present by Observer Unit 11-Gamma.</p>
       <div class="telemetry-strip">
+        <span>Last 24h: <strong id="telemetry-24h-count">11 records</strong></span>
         <span title="Epoch VII: The Age of Resource Realism and Agentic Governance">Epoch: <strong>2026 · Epoch VII</strong></span>
-        <span>Quarter: <strong>2026.Q4</strong></span>
-        <span>Records: <strong id="telemetry-record-counts">484 (2 live today · 482 archived)</strong></span>
-        <span>Span: <strong>2019-12-24 → 2026-12-19</strong></span>
-        <span>Sync: <strong>2026-12-19 · 02:50 UTC</strong></span>
+        <span>Archive: <strong id="telemetry-record-counts">484 records</strong></span>
+        <span>Sync: <strong>2026-12-19 · 04:43 UTC</strong></span>
         <span title="Countdown to next scheduled 2-hour RSS harvest (:15 UTC)">Next Sweep: <strong id="next-sweep-countdown">--h --m</strong></span>
-        <span title="Simulated Unit 11-Gamma LEO sub-satellite position (422 km, 51.6° inc)">Sub-Point: <strong id="orbital-subpoint">--° --°</strong></span>
+        <span class="telemetry-secondary">Quarter: <strong>2026.Q4</strong></span>
+        <span class="telemetry-secondary">Span: <strong>2019-12-24 → 2026-12-19</strong></span>
+        <span class="telemetry-secondary" title="Simulated Unit 11-Gamma LEO sub-satellite position (422 km, 51.6° inc)">Sub-Point: <strong id="orbital-subpoint">--° --°</strong></span>
       </div>
+      <section id="how-it-works-panel" class="how-it-works-panel" aria-label="How Directive 88-Alpha Works">
+        <div class="how-it-works-grid">
+          <div class="hiw-card">
+            <div class="hiw-title">1. 29 Global Feeds</div>
+            <div class="hiw-body">Harvests 29 verified English newsrooms across Europe, Americas, Asia-Pacific, Middle East, Africa, markets, and science every 2 hours with tracking parameters stripped.</div>
+          </div>
+          <div class="hiw-card">
+            <div class="hiw-title">2. Facts vs. [Inference]</div>
+            <div class="hiw-body">Paragraph 1 logs corroborated empirical events only. Paragraph 2 separates detached structural <span class="inference-tag">[Inference]</span> in plain Australian English.</div>
+          </div>
+          <div class="hiw-card">
+            <div class="hiw-title">3. Novelty Gate &amp; Audit</div>
+            <div class="hiw-body">One major global story per cycle; quiet windows trigger a <code>SKIP</code> gate instead of filler. Every record is checked by our open-source strict audit suite.</div>
+          </div>
+          <div class="hiw-card">
+            <div class="hiw-title">4. Open Source &amp; Corrections</div>
+            <div class="hiw-body">Inspect the <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/observer_protocol.md" target="_blank" rel="noopener noreferrer">exact system prompt</a> and <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">source code</a>, or <a href="https://github.com/directive88/directive-88-alpha-v3/issues/new?title=Factual+Correction+Report&amp;body=Entry+ID%3A+%0AIssue+observed%3A+%0ASource+link%3A+" target="_blank" rel="noopener noreferrer">report a factual error</a>.</div>
+          </div>
+        </div>
+      </section>
       <div id="reader-prefs-bar" class="reader-prefs-bar" aria-label="Reader Preferences">
         <span class="pref-group">
           <span>Theme:</span>
@@ -2486,13 +3052,13 @@
         </span>
         <span class="pref-group">
           <span>Typeface:</span>
-          <button type="button" class="pref-btn" data-pref-font="mono">Terminal Mono</button>
           <button type="button" class="pref-btn" data-pref-font="sans">Clean Sans</button>
+          <button type="button" class="pref-btn" data-pref-font="mono">Terminal Mono</button>
         </span>
         <span class="pref-group">
           <span>Scanlines:</span>
-          <button type="button" class="pref-btn" data-pref-scan="on">On</button>
           <button type="button" class="pref-btn" data-pref-scan="off">Off</button>
+          <button type="button" class="pref-btn" data-pref-scan="on">On</button>
         </span>
       </div>
     </header>
@@ -2508,279 +3074,457 @@
 
     <div class="workspace-grid">
       <div class="main-column">
-        <section class="search-console" aria-label="Archive Search Console" style="padding:1rem 1.15rem;margin-bottom:1rem;">
-          <div class="search-input-row" style="margin-bottom:0.75rem;">
-            <div class="search-input-wrap">
-              <span class="search-prompt" aria-hidden="true">&gt;</span>
-              <input
-                type="search"
-                id="archive-search"
-                class="search-input"
-                placeholder='Search archive (/): Wuhan, Artemis II, 88.I.11.3'
-                autocomplete="off"
-                aria-label="Search full Directive 88-Alpha archive"
-              >
-              <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+        <section id="latest-24h-section" class="latest-section" aria-label="Latest Global News (Last 24 Hours)">
+          <div class="latest-section-bar">
+            <div class="latest-bar-left">
+              <span class="latest-section-kicker"><span class="pulse-dot"></span>Latest · Last 24 Hours</span>
+              <span id="latest-24h-pill" class="live-24h-pill">11 records · rolling 24h</span>
             </div>
-            <button type="button" id="toggle-filters-btn" class="filters-toggle-btn" aria-expanded="false">Filters</button>
-          </div>
-
-          <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch" style="margin-bottom:0;"></div>
-
-          <div id="advanced-filters-drawer" class="advanced-filters-drawer">
-            <div class="controls-grid">
-              <div class="control-field">
-                <label for="topic-filter">News Topic</label>
-                <select id="topic-filter" class="control-select">
-                  <option value="ALL">All Global Topics</option>
-                </select>
-              </div>
-              <div class="control-field">
-                <label for="kind-filter">Record Type</label>
-                <select id="kind-filter" class="control-select">
-                  <option value="ALL">All Record Types</option>
-                  <option value="live">Live Field Intercepts (Today)</option>
-                  <option value="daily_digest">Daily Planetary Digests</option>
-                  <option value="historical">Archived Intercepts (2020–2026)</option>
-                  <option value="internal_log">Observer Internal Logs</option>
-                  <option value="protocol">Founding Protocol (2019)</option>
-                </select>
-              </div>
-              <div class="control-field">
-                <label for="date-from">From Date</label>
-                <input type="date" id="date-from" class="control-date" min="2019-12-24" max="2026-12-19">
-              </div>
-              <div class="control-field">
-                <label for="date-to">To Date</label>
-                <input type="date" id="date-to" class="control-date" min="2019-12-24" max="2026-12-19">
-              </div>
-              <div class="control-field">
-                <label for="sort-order">Timeline Order</label>
-                <select id="sort-order" class="control-select">
-                  <option value="desc">Newest (2026 → 2019)</option>
-                  <option value="asc">Oldest (2019 → 2026)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="filter-actions-row">
-              <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
+            <div class="latest-bar-actions">
+              <a href="/entry/88.VII.51.5-DIG" class="util-btn">Latest Daily Digest</a>
+              <button type="button" id="jump-search-btn" class="util-btn">Search Archive (/)</button>
             </div>
           </div>
-        </section>
-
-        <div id="focus-banner" class="focus-banner" aria-live="polite">
-          <span id="focus-banner-text">Focused Record View</span>
-          <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
-        </div>
-
-        <div id="epoch-banner" class="epoch-banner" aria-live="polite">
-          <div id="epoch-banner-title" class="epoch-banner-title"></div>
-          <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
-        </div>
-
-        <div class="feed-section-header">
-          <span id="results-summary" class="results-count">Loading full archive index...</span>
-          <div class="view-switcher" role="group" aria-label="Display Mode">
-            <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
-            <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
-          </div>
-        </div>
-
-        <section id="archive-results" class="intercept-feed" aria-label="Archive Records">
-      <article class="intercept-card kind-live">
+          <div id="latest-24h-feed" class="intercept-feed">
+      <article class="intercept-card kind-live" id="entry-88.VII.51.6-02">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.6-02</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.6-02" title="Focus this record">88.VII.51.6-02</button>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
-          <time class="log-time" datetime="2026-12-19">2026-12-19 · 02:50 UTC</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-19">2026-12-19 · 02:50 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.6-02" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.6-02" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.6-02" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // Live Telemetry Stream (2026.Q4)</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.6-02">Prediction Markets: Soldier Convicted Over Maduro Raid Bets</a></h2>
         <div class="card-body">
           <p class="intercept-para">A US special forces operative, Gannon Ken Van Dyke, has been convicted of wire fraud after earning more than $400,000 on the prediction market Polymarket through trades tied to the raid that captured former Venezuelan president Nicolas Maduro, according to the Financial Times, CNBC, the BBC, and Deutsche Welle. Jurors acquitted Van Dyke on four other counts, including unlawfully using confidential information to place the wagers.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> The split verdict exposes a statutory gap between classified defence operations and event-based financial markets, leaving federal prosecutors reliant on general wire fraud laws because insider-trading rules for securities do not cleanly govern event contracts. With military operational secrecy now vulnerable to real-time price signals generated by anonymous capital pools, defence departments and financial regulators face pressure to impose explicit trading bans on cleared personnel and stricter identity verification on prediction platforms.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 4 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sig-label">High Corroboration (4)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">Financial Times World</span>: <a href="https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-f...</a></li><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cwkgrrjdgek1o</a></li><li><span class="sig-outlet">Deutsche Welle (DW)</span>: <a href="https://www.dw.com/en/us-soldier-convicted-of-fraud-over-polymarket-bets-on-maduro-s-capture/a-80265434" target="_blank" rel="noopener noreferrer">dw.com/en/us-soldier-convicted-of-fraud-over-polymarket-bets-on-m...</a></li></ul></div>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button><button type="button" class="topic-badge" data-topic="Economy &amp; Markets">Economy &amp; Markets</button></div>
       </article>
-      <article class="intercept-card kind-live">
+      <article class="intercept-card kind-live" id="entry-88.VII.51.6-01">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.6-01</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.6-01" title="Focus this record">88.VII.51.6-01</button>
             <span class="kind-badge">Field Intercept · Live</span>
           </div>
-          <time class="log-time" datetime="2026-12-19">2026-12-19 · 01:02 UTC</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-19">2026-12-19 · 01:02 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.6-01" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.6-01" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.6-01" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // Live Telemetry Stream (2026.Q4)</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.6-01">Brazil Faces Rising Public Anxiety Over Fossil-Powered Data Centres</a></h2>
         <div class="card-body">
           <p class="intercept-para">As international technology corporations accelerate digital infrastructure expansion across South America, local populations in Brazil have expressed growing concern regarding the associated climate and energy impacts, according to reporting by NPR World and MIT Technology Review. The debate intensified as federal policy makers weighed targeted tax incentives designed to attract large-scale computing facilities, which rely heavily on natural gas generation to satisfy intensive power demands.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Rapid artificial intelligence capital expenditure is shifting energy grid priorities away from decarbonisation targets toward immediate fossil fuel baseload capacity. Regional policymakers must balance short-term foreign direct investment inflows against long-term domestic carbon reduction commitments and escalating local electricity tariffs.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 2 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="sig-label">Corroborated (2)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">NPR World</span>: <a href="https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas" target="_blank" rel="noopener noreferrer">npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natu...</a></li><li><span class="sig-outlet">MIT Technology Review</span>: <a href="https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/" target="_blank" rel="noopener noreferrer">technologyreview.com/2026/12/18/1154010/the-shocking-methane-math...</a></li></ul></div>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="AI &amp; Tech">AI &amp; Tech</button><button type="button" class="topic-badge" data-topic="Climate &amp; Energy">Climate &amp; Energy</button></div>
       </article>
-      <article class="intercept-card kind-daily_digest">
+      <article class="intercept-card kind-daily_digest" id="entry-88.VII.51.5-DIG">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.5-DIG</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-DIG" title="Focus this record">88.VII.51.5-DIG</button>
             <span class="kind-badge">Daily Planetary Digest</span>
           </div>
-          <time class="log-time" datetime="2026-12-18">2026-12-18 · Daily Digest</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · Daily Digest</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-DIG" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-DIG" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-DIG" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // Daily Planetary Digest // 2026-12-18</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.5-DIG">Governments Redirect Capital Toward Defence Readiness, Chip Enforcement, and Coalition Survival</a></h2>
         <div class="card-body">
           <p class="intercept-para">On 18 December, the Bank of Japan lifted interest rates to a 31-year high while Tokyo approved a $410 billion defence overhaul. In Europe, France&#x27;s minority government passed its 2027 budget after four no-confidence votes, and Ukrainian forces struck the Kerch Bridge before a ceasefire deadline. Elsewhere, Washington blacklisted a Singaporean cloud firm&#x27;s Indonesian unit over Nvidia chip diversion, China unveiled a reusable drone interceptor, and the United Nations authorised a phased peacekeeping drawdown in Lebanon.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Major states are prioritising defence readiness, export enforcement, and domestic coalition survival despite tightening fiscal constraints. Inflation and sovereign debt pressures are compelling central banks and minority cabinets to trade cheap credit or spending discipline for currency stability and parliamentary votes. Concurrently, major donors are shedding multilateral peacekeeping commitments while enforcing semiconductor chokepoints to preserve fiscal and strategic bandwidth.</p>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button><button type="button" class="topic-badge" data-topic="Economy &amp; Markets">Economy &amp; Markets</button></div>
       </article>
-      <article class="intercept-card kind-historical">
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-10">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.5-10</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-10" title="Focus this record">88.VII.51.5-10</button>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-18">2026-12-18 · 22:41 UTC</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 22:41 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-10" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-10" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-10" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.5-10">French 2027 Budget Adopted After Four Confidence Votes</a></h2>
         <div class="card-body">
           <p class="intercept-para">French Prime Minister Sébastien Lecornu&#x27;s minority government secured adoption of France&#x27;s 2027 budget on 18 December after surviving four final no-confidence votes in the National Assembly, according to France 24, the Financial Times, Politico Europe, and The Straits Times. To retain parliamentary backing for President Macron&#x27;s final budget ahead of next year&#x27;s presidential election, the administration agreed to more generous state pensions. Passing the package reassured investors concerned about political and economic instability and averted an immediate market backlash, though fiscal pressures persist.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Granting pension concessions allowed the minority government to secure coalition votes and avoid a cabinet collapse that would have spiked French sovereign debt yields. However, trading higher entitlement spending for short-term parliamentary survival locks in elevated deficit obligations, leaving the incoming administration narrower room to stabilise public finances without tax rises or expenditure cuts.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 4 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sig-label">High Corroboration (4)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">Financial Times World</span>: <a href="https://www.ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94</a></li><li><span class="sig-outlet">Politico Europe</span>: <a href="https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/" target="_blank" rel="noopener noreferrer">politico.eu/article/france-passes-2027-budget-but-specter-of-fina...</a></li><li><span class="sig-outlet">France 24</span>: <a href="https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes" target="_blank" rel="noopener noreferrer">france24.com/en/france/20261218-french-government-passes-2027-bud...</a></li><li><span class="sig-outlet">Straits Times World</span>: <a href="https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote" target="_blank" rel="noopener noreferrer">straitstimes.com/world/europe/france-passes-2027-budget-macrons-l...</a></li></ul></div>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button><button type="button" class="topic-badge" data-topic="Economy &amp; Markets">Economy &amp; Markets</button></div>
       </article>
-      <article class="intercept-card kind-historical">
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-09">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.5-09</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-09" title="Focus this record">88.VII.51.5-09</button>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-18">2026-12-18 · 20:44 UTC</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 20:44 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-09" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-09" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-09" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.5-09">Phased Drawdown Approved for UN Peacekeepers in Lebanon</a></h2>
         <div class="card-body">
           <p class="intercept-para">The United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English. Under the mandate, the United Nations Interim Force in Lebanon is authorised to escort humanitarian convoys and assist the Lebanese armed forces with specified tasks during the transition. Lebanon&#x27;s prime minister cautiously welcomed the resolution as a step to avert a security vacuum, while noting the lack of a permanent ceasefire agreement with Israel.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Security Council members and major donor states are winding down long-running peacekeeping mandates to cut recurring assessment budgets and limit troop exposure in conflict zones lacking enforcement authority. Conditioning the exit on convoy escorts and support tasks transfers border responsibility to the Lebanese military while maintaining aid corridors without a formal truce.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 2 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="sig-label">Corroborated (2)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">PBS NewsHour World</span>: <a href="https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon" target="_blank" rel="noopener noreferrer">pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the...</a></li><li><span class="sig-outlet">Al Jazeera English</span>: <a href="https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal" target="_blank" rel="noopener noreferrer">aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-reso...</a></li></ul></div>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button></div>
       </article>
-      <article class="intercept-card kind-historical">
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-08">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.5-08</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-08" title="Focus this record">88.VII.51.5-08</button>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-18">2026-12-18 · 18:54 UTC</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 18:54 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-08" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-08" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-08" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.5-08">US Blacklists Singaporean Cloud Firm Over Nvidia Smuggling Risks</a></h2>
         <div class="card-body">
           <p class="intercept-para">The United States Department of Commerce has placed an Indonesian unit of the Singaporean cloud computing firm Megaspeed on its trade blacklist, according to reports by the South China Morning Post and CNBC. Officials initiated the trade restriction following a Senate hearing focused on advanced semiconductor diversion, targeting entities accused of routing high-performance Nvidia hardware toward unauthorized foreign jurisdictions.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Washington is systematically tightening enforcement chokepoints along global technology supply chains to prevent secondary smuggling networks from bypassing federal export controls. By penalising intermediary cloud providers in Southeast Asia, trade regulators aim to force foreign data operators into rigorous compliance monitoring under threat of total exclusion from American hardware markets.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 2 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="sig-label">Corroborated (2)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">South China Morning Post</span>: <a href="https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit" target="_blank" rel="noopener noreferrer">scmp.com/news/world/united-states-canada/article/3378679/amid-nvi...</a></li><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html</a></li></ul></div>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button><button type="button" class="topic-badge" data-topic="Economy &amp; Markets">Economy &amp; Markets</button></div>
       </article>
-      <article class="intercept-card kind-historical">
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-07">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.5-07</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-07" title="Focus this record">88.VII.51.5-07</button>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-18">2026-12-18 · 14:53 UTC</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 14:53 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-07" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-07" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-07" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.5-07">UK Prime Minister Burnham Proposes Abolishing House of Lords</a></h2>
         <div class="card-body">
           <p class="intercept-para">British Prime Minister Andy Burnham announced a ten-year legislative plan to abolish the 700-year-old unelected House of Lords and replace it with an elected Senate of the Nations and Regions, according to reports by NPR, The Hindu, and the South China Morning Post. The proposed structural overhaul would reduce the size of the upper parliamentary chamber by at least half and has already triggered a rare constitutional intervention and discussions with Buckingham Palace regarding legislative powers.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Government leaders are leveraging sweeping institutional reforms to dismantle entrenched patronage networks and align regional governance structures with modern electoral mandates. Securing parliamentary approval will require navigating complex coalition votes and overcoming traditionalist resistance within Westminster while managing legislative timetables.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 3 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="sig-label">Multi-Source (3)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">NPR World</span>: <a href="https://www.npr.org/2026/12/18/nx-s1-6083932/british-prime-minister-proposes-abolishing-house-of-lords" target="_blank" rel="noopener noreferrer">npr.org/2026/12/18/nx-s1-6083932/british-prime-minister-proposes...</a></li><li><span class="sig-outlet">The Hindu International</span>: <a href="https://www.thehindu.com/news/international/uk-pm-burnham-details-plan-to-reduce-house-of-lords-by-at-least-half/article71831893.ece" target="_blank" rel="noopener noreferrer">thehindu.com/news/international/uk-pm-burnham-details-plan-to-red...</a></li><li><span class="sig-outlet">South China Morning Post</span>: <a href="https://www.scmp.com/news/world/europe/article/3378670/burnham-says-no-royal-rift-king-charles-over-plan-abolish-uk-house-lords" target="_blank" rel="noopener noreferrer">scmp.com/news/world/europe/article/3378670/burnham-says-no-royal...</a></li></ul></div>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button></div>
       </article>
-      <article class="intercept-card kind-historical">
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-06">
         <header class="card-meta">
           <div class="meta-left">
-            <span class="log-id">88.VII.51.5-06</span>
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-06" title="Focus this record">88.VII.51.5-06</button>
             <span class="kind-badge">Field Intercept · Archive</span>
           </div>
-          <time class="log-time" datetime="2026-12-18">2026-12-18 · 12:58 UTC</time>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 12:58 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-06" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-06" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-06" title="Share or copy direct link">Share</button>
+          </div>
         </header>
-        <div class="card-context">Epoch VII: The Age of Resource Realism and Agentic Governance // December 2026 // Daily Archive</div>
         <h2 class="card-title"><a href="/entry/88.VII.51.5-06">Crimean Bridge Traffic Halted After Ukrainian Strike</a></h2>
         <div class="card-body">
           <p class="intercept-para">Ukrainian forces have struck the Kerch Bridge linking mainland Russia to the Russian-annexed Crimean Peninsula, halting traffic and temporarily suspending train services, according to ABC News Australia, BBC World, and Politico Europe. Moscow-installed officials in Crimea reported the attack one week before a Christmas ceasefire, though the extent of the damage remains unclear. Politico Europe reported that the strike follows an attack a month earlier that brought down a section of the crossing.</p>
 <p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Targeting the Kerch Bridge immediately before a ceasefire deadline degrades Russian military supply lines into southern Ukraine and forces Moscow to divert air-defence batteries and repair funds from frontline sectors. Repeated damage to this rail and road artery also increases the logistical cost of garrisoning Crimea, strengthening Kyiv&#x27;s bargaining position ahead of truce negotiations.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 3 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="sig-label">Multi-Source (3)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">ABC News Australia</span>: <a href="https://www.abc.net.au/news/2026-12-18/ukraine-strikes-crimean-bridge-according-to-russian-officials/107519126" target="_blank" rel="noopener noreferrer">abc.net.au/news/2026-12-18/ukraine-strikes-crimean-bridge-accordi...</a></li><li><span class="sig-outlet">BBC World</span>: <a href="https://www.bbc.co.uk/news/articles/cvglrr7804rro" target="_blank" rel="noopener noreferrer">bbc.co.uk/news/articles/cvglrr7804rro</a></li><li><span class="sig-outlet">Politico Europe</span>: <a href="https://www.politico.eu/article/ukraine-strikes-crimean-bridge-again-halting-traffic/" target="_blank" rel="noopener noreferrer">politico.eu/article/ukraine-strikes-crimean-bridge-again-halting...</a></li></ul></div>
         </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button><button type="button" class="topic-badge" data-topic="Economy &amp; Markets">Economy &amp; Markets</button></div>
       </article>
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-05">
+        <header class="card-meta">
+          <div class="meta-left">
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-05" title="Focus this record">88.VII.51.5-05</button>
+            <span class="kind-badge">Field Intercept · Archive</span>
+          </div>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 10:50 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-05" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-05" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-05" title="Share or copy direct link">Share</button>
+          </div>
+        </header>
+        <h2 class="card-title"><a href="/entry/88.VII.51.5-05">German Intelligence Agencies Set to Receive Vast New Powers</a></h2>
+        <div class="card-body">
+          <p class="intercept-para">According to reporting from the New York Times, the German government has advanced comprehensive legislation to grant sweeping new operational powers to federal intelligence agencies. The policy changes are designed to bolster internal security and counter external hybrid operations, responding directly to persistent warnings from European allies regarding vulnerabilities to foreign sabotage and espionage.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Berlin is systematically dismantling post-Cold War intelligence constraints as cross-border cyber incursions and infrastructure attacks expose the fragility of domestic security architectures. This expansion of state surveillance authority reflects an urgent institutional consensus among coalition lawmakers to prioritise hard counter-intelligence capabilities over traditional civil liberty restrictions.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 1 linked source"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span class="sig-label">Single Signal (1)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">New York Times World</span>: <a href="https://www.nytimes.com/2026/12/18/world/europe/germany-new-intelligence-law.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/18/world/europe/germany-new-intelligence-law....</a></li></ul></div>
+        </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button><button type="button" class="topic-badge" data-topic="AI &amp; Tech">AI &amp; Tech</button></div>
+      </article>
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-04">
+        <header class="card-meta">
+          <div class="meta-left">
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-04" title="Focus this record">88.VII.51.5-04</button>
+            <span class="kind-badge">Field Intercept · Archive</span>
+          </div>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 08:57 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-04" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-04" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-04" title="Share or copy direct link">Share</button>
+          </div>
+        </header>
+        <h2 class="card-title"><a href="/entry/88.VII.51.5-04">Japan Approves Record $410 Billion Defense Overhaul Against Regional Threats</a></h2>
+        <div class="card-body">
+          <p class="intercept-para">The Japanese government has approved a sweeping national security and defence overhaul, increasing military spending to a record $410 billion to counter expanding regional pressures and prepare industrial infrastructure for prolonged conflict, according to reporting by the New York Times, Financial Times, and Channel News Asia. Prime Minister Sanae Takaichi stated that the policy revisions reflect a strong sense of crisis regarding the nation&#x27;s capacity to safeguard its maritime and territorial interests amid shifting geopolitical balances. The updated framework establishes protocols for converting civilian production lines to military manufacturing during wartime, expanding munition stockpiles, and mass-producing autonomous aerial systems to bolster operational readiness.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Tokyo is reallocating substantial fiscal resources toward domestic defence manufacturing to offset perceived security deficits in the Indo-Pacific theater. This strategic shift leverages state-backed industrial policy and increased budget allocations to secure critical supply chains and enhance deterrence capabilities against neighbouring powers.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 3 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="sig-label">Multi-Source (3)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">New York Times World</span>: <a href="https://www.nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-defense.html" target="_blank" rel="noopener noreferrer">nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-d...</a></li><li><span class="sig-outlet">Financial Times World</span>: <a href="https://www.ft.com/content/6692743e-56d1-4f27-9b7e-f1ea9cd19da5?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">ft.com/content/6692743e-56d1-4f27-9b7e-f1ea9cd19da5</a></li><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/east-asia/japan-security-prepare-military-civilians-prolonged-conflict-6725141" target="_blank" rel="noopener noreferrer">channelnewsasia.com/east-asia/japan-security-prepare-military-civ...</a></li></ul></div>
+        </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Geopolitics &amp; Conflict">Geopolitics &amp; Conflict</button></div>
+      </article>
+      <article class="intercept-card kind-historical" id="entry-88.VII.51.5-03">
+        <header class="card-meta">
+          <div class="meta-left">
+            <button type="button" class="log-id log-id-btn" data-focus="88.VII.51.5-03" title="Focus this record">88.VII.51.5-03</button>
+            <span class="kind-badge">Field Intercept · Archive</span>
+          </div>
+          <div class="meta-right">
+            <time class="log-time" datetime="2026-12-18">2026-12-18 · 07:06 UTC</time>
+            <button type="button" class="share-btn" data-quote="88.VII.51.5-03" title="Copy ready-to-post quote snippet">Quote</button>
+            <button type="button" class="share-btn" data-card="88.VII.51.5-03" title="Download 1200x675 share card PNG">Card PNG</button>
+            <button type="button" class="share-btn" data-share="88.VII.51.5-03" title="Share or copy direct link">Share</button>
+          </div>
+        </header>
+        <h2 class="card-title"><a href="/entry/88.VII.51.5-03">Bank of Japan Raises Interest Rates to Thirty-One-Year High</a></h2>
+        <div class="card-body">
+          <p class="intercept-para">The Bank of Japan lifted its benchmark interest rate to a fresh thirty-one-year high, responding to surging domestic core inflation that reached two and a half percent annually. According to reports from CNBC World Markets, Channel News Asia, and the Financial Times, Governor Kazuo Ueda confirmed the policy adjustment during a Tokyo news conference following a unanimous board vote. This monetary tightening marks a decisive departure from decades of ultra-loose monetary policy as Japanese monetary authorities grapple with persistent currency depreciation and rising import costs.</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Central bank leaders are overriding traditional growth concerns to protect domestic purchasing power as imported commodity inflation erodes household stability. Policymakers are utilising interest rate hikes to stabilise bond yields and strengthen the national currency against external economic pressures.</p><div class="signals-block"><div class="signals-heading"><span>VERIFIED SIGNALS</span><span class="signal-meter" title="Corroboration strength: 3 linked sources"><span class="sig-bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="sig-label">Multi-Source (3)</span></span></div><ul class="signals-list"><li><span class="sig-outlet">CNBC World Markets</span>: <a href="https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html" target="_blank" rel="noopener noreferrer">cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html</a></li><li><span class="sig-outlet">Channel News Asia (CNA)</span>: <a href="https://www.channelnewsasia.com/business/bank-japan-governor-uedas-comments-news-conference-6725111" target="_blank" rel="noopener noreferrer">channelnewsasia.com/business/bank-japan-governor-uedas-comments-n...</a></li><li><span class="sig-outlet">Financial Times World</span>: <a href="https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6</a></li></ul></div>
+        </div>
+        <div class="card-tags"><button type="button" class="topic-badge" data-topic="Economy &amp; Markets">Economy &amp; Markets</button></div>
+      </article>
+          </div>
         </section>
 
-        <div id="pagination-bar" class="pagination-bar"></div>
+        <section id="mobile-inline-conversion" class="mobile-inline-conversion" aria-label="Mobile Email Briefing Signup">
+          <div class="subscribe-panel">
+            <div class="subscribe-header">
+              <span class="subscribe-kicker">Email Briefings</span>
+              <span class="subscribe-note">Free · Zero Trackers</span>
+            </div>
+            <p class="subscribe-desc">Get verified global news and detached <strong>[Inference]</strong> in your inbox. Pick a daily roundup, a Sunday weekly synthesis, or both.</p>
+            <div class="cadence-group" role="radiogroup" aria-label="Email briefing cadence (mobile)">
+              <button type="button" class="cadence-btn active" data-cadence="weekly" role="radio" aria-checked="true">Weekly<small>Sun 18:00 UTC</small></button>
+              <button type="button" class="cadence-btn" data-cadence="daily" role="radio" aria-checked="false">Daily<small>22:00 UTC</small></button>
+              <button type="button" class="cadence-btn" data-cadence="both" role="radio" aria-checked="false">Both<small>Daily + Weekly</small></button>
+            </div>
+            <form class="subscribe-form js-subscribe-form" data-sub-source="index-mobile" novalidate style="flex-direction:column;">
+              <input type="text" name="website" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="cadence" value="weekly">
+              <input
+                type="email"
+                name="email"
+                class="subscribe-input"
+                placeholder="you@domain.com"
+                required
+                autocomplete="email"
+                aria-label="Email address for Directive 88-Alpha briefings"
+              >
+              <button type="submit" class="subscribe-submit">Subscribe Free</button>
+            </form>
+            <div class="subscribe-status" aria-live="polite"></div>
+            <div class="subscribe-previews">
+              <span>Preview: <a href="/entry/88.VII.50.7-INT">Latest Weekly</a> · <a href="/entry/88.VII.51.5-DIG">Latest Daily</a></span>
+              <span>1-click unsubscribe</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="directorate-feature hud-frame" aria-label="Featured Directorate Briefing">
+          <div class="dir-feat-top">
+            <div class="dir-feat-eyebrow">
+              <span class="dir-feat-kicker">Featured Directorate Briefing</span>
+              <span class="dir-feat-id">DIR-2026-Q4</span>
+              <span class="dir-feat-cycle">Cycle 2026-Q4</span>
+            </div>
+            <span class="dir-feat-date">2026-12-18</span>
+          </div>
+          <h2 class="directorate-feature-title"><a href="/directorate/DIR-2026-Q4">Compute Ambition, Rationed Power</a></h2>
+          <p class="directorate-feature-thesis">Humanity is committing hundreds of billions of dollars to advanced artificial intelligence infrastructure and industrial data centre expansion, even as extreme El Nino weather anomalies, regional military conflicts, and severe energy shortages force sovereign states to shutter public facilities and experience cascading utility failures.</p>
+          <div class="dir-feat-footer">
+            <div class="dir-feat-chips"><span class="dir-feat-chip">Synthesised: <strong>97 logs</strong></span><span class="dir-feat-chip">Drift Index: <strong>0.58</strong></span></div>
+            <div class="dir-feat-actions">
+              <a href="/directorate/DIR-2026-Q4" class="dir-feat-primary">Read Full Dossier &rarr;</a>
+              <a href="/directorate" class="dir-feat-secondary">All 28 Directorate Briefings</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="archive-explorer" aria-label="Full Historical Archive Search">
+          <div class="archive-section-head">
+            <span class="archive-section-title">Full Global Archive · 2019–2026</span>
+            <span class="archive-section-sub">484 indexed dossiers · Instant search loads full history on demand</span>
+          </div>
+
+          <section class="search-console" aria-label="Archive Search Console" style="padding:1rem 1.15rem;margin-bottom:1rem;">
+            <div class="search-input-row" style="margin-bottom:0.75rem;">
+              <div class="search-input-wrap">
+                <span class="search-prompt" aria-hidden="true">&gt;</span>
+                <input
+                  type="search"
+                  id="archive-search"
+                  class="search-input"
+                  placeholder='Search 2019–2026 archive (/): Gaza, Nvidia, Artemis II, 88.I.11.3'
+                  autocomplete="off"
+                  aria-label="Search full Directive 88-Alpha archive"
+                >
+                <button type="button" id="clear-query-btn" class="clear-query-btn" title="Clear search (Esc)" aria-label="Clear search">✕</button>
+              </div>
+              <button type="button" id="toggle-filters-btn" class="filters-toggle-btn" aria-expanded="false">Filters</button>
+            </div>
+
+            <div id="epoch-pills" class="epoch-pills" role="group" aria-label="Filter by Epoch" style="margin-bottom:0;"></div>
+
+            <div id="advanced-filters-drawer" class="advanced-filters-drawer">
+              <div class="controls-grid">
+                <div class="control-field">
+                  <label for="topic-filter">News Topic</label>
+                  <select id="topic-filter" class="control-select">
+                    <option value="ALL">All Global Topics</option>
+                  </select>
+                </div>
+                <div class="control-field">
+                  <label for="kind-filter">Record Type</label>
+                  <select id="kind-filter" class="control-select">
+                    <option value="ALL">All Record Types</option>
+                    <option value="last24h">Last 24 Hours (Rolling)</option>
+                    <option value="live">Live Field Intercepts (Today UTC)</option>
+                    <option value="daily_digest">Daily Planetary Digests</option>
+                    <option value="historical">Archived Intercepts (2020–2026)</option>
+                    <option value="internal_log">Observer Internal Logs</option>
+                    <option value="protocol">Founding Protocol (2019)</option>
+                  </select>
+                </div>
+                <div class="control-field">
+                  <label for="date-from">From Date</label>
+                  <input type="date" id="date-from" class="control-date" min="2019-12-24" max="2026-12-19">
+                </div>
+                <div class="control-field">
+                  <label for="date-to">To Date</label>
+                  <input type="date" id="date-to" class="control-date" min="2019-12-24" max="2026-12-19">
+                </div>
+                <div class="control-field">
+                  <label for="sort-order">Timeline Order</label>
+                  <select id="sort-order" class="control-select">
+                    <option value="desc">Newest (2026 → 2019)</option>
+                    <option value="asc">Oldest (2019 → 2026)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="filter-actions-row">
+                <button type="button" id="reset-filters-btn" class="reset-btn">Reset All Filters</button>
+              </div>
+            </div>
+          </section>
+
+          <div id="focus-banner" class="focus-banner" aria-live="polite">
+            <span id="focus-banner-text">Focused Record View</span>
+            <button type="button" id="exit-focus-btn" class="util-btn">Return to Full Archive</button>
+          </div>
+
+          <div id="epoch-banner" class="epoch-banner" aria-live="polite">
+            <div id="epoch-banner-title" class="epoch-banner-title"></div>
+            <div id="epoch-banner-subject" class="epoch-banner-subject"></div>
+          </div>
+
+          <div id="archive-lazy-cta" class="archive-lazy-cta">
+            <div class="archive-lazy-copy">
+              <strong>Explore All 484 Historical Dossiers (2019-12-24 → 2026-12-19)</strong>
+              <span>Type a search query, tap an Epoch pill above, or load the complete archive timeline on demand.</span>
+            </div>
+            <button type="button" id="explore-archive-btn" class="explore-archive-btn">Load Full Archive (484)</button>
+          </div>
+
+          <div id="archive-feed-header" class="feed-section-header" style="display:none;">
+            <span id="results-summary" class="results-count">Archive ready</span>
+            <div class="view-switcher" role="group" aria-label="Display Mode">
+              <button type="button" id="view-stream-btn" class="view-btn active">Stream View</button>
+              <button type="button" id="view-daily-btn" class="view-btn">Daily Briefing</button>
+            </div>
+          </div>
+
+          <section id="archive-results" class="intercept-feed" aria-label="Archive Records"></section>
+
+          <div id="pagination-bar" class="pagination-bar"></div>
+        </section>
       </div>
 
       <aside class="orbital-sidebar" aria-label="Orbital Tools and Subscriptions">
-        <section id="subscribe-panel" class="subscribe-panel" aria-label="Weekly Observer Internal Log Email Signup">
+        <section id="subscribe-panel" class="subscribe-panel" aria-label="Email Briefings Signup">
           <div class="subscribe-header">
-            <span class="subscribe-kicker">Weekly Email Dispatch</span>
-            <span class="subscribe-note">Sundays 18:00 UTC · Free</span>
+            <span class="subscribe-kicker">Email Briefings</span>
+            <span class="subscribe-note">Free · Zero Trackers</span>
           </div>
-          <p class="subscribe-desc">Get the weekly <strong>Observer Internal Log</strong> and the sharpest planetary signals in your inbox. Zero trackers.</p>
-          <form id="subscribe-form" class="subscribe-form" novalidate style="flex-direction:column;">
+          <p class="subscribe-desc">Get verified global news and detached <strong>[Inference]</strong> in your inbox. Pick a daily roundup, a Sunday weekly synthesis, or both.</p>
+          <div class="cadence-group" role="radiogroup" aria-label="Email briefing cadence">
+            <button type="button" class="cadence-btn active" data-cadence="weekly" role="radio" aria-checked="true">Weekly<small>Sun 18:00 UTC</small></button>
+            <button type="button" class="cadence-btn" data-cadence="daily" role="radio" aria-checked="false">Daily<small>22:00 UTC</small></button>
+            <button type="button" class="cadence-btn" data-cadence="both" role="radio" aria-checked="false">Both<small>Daily + Weekly</small></button>
+          </div>
+          <form id="subscribe-form" class="subscribe-form js-subscribe-form" data-sub-source="index" novalidate style="flex-direction:column;">
             <input type="text" name="website" id="subscribe-hp" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="cadence" value="weekly">
             <input
               type="email"
+              name="email"
               id="subscribe-email"
               class="subscribe-input"
-              placeholder="operator@domain.com"
+              placeholder="you@domain.com"
               required
               autocomplete="email"
-              aria-label="Email address for weekly Observer Internal Log"
+              aria-label="Email address for Directive 88-Alpha briefings"
             >
             <button type="submit" id="subscribe-submit" class="subscribe-submit">Subscribe Free</button>
           </form>
           <div id="subscribe-status" class="subscribe-status" aria-live="polite"></div>
+          <div class="subscribe-previews">
+            <span>Preview: <a href="/entry/88.VII.50.7-INT">Latest Weekly</a> · <a href="/entry/88.VII.51.5-DIG">Latest Daily</a></span>
+            <span>1-click unsubscribe</span>
+          </div>
         </section>
 
-        <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
-          <div class="internal-log-header" style="margin-bottom:0.55rem;">
-            <div class="internal-log-eyebrow">
-              <span class="internal-log-kicker">Latest Internal Log</span>
-              <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">88.VII.50.7-INT</span>
-            </div>
-            <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="false">Expand</button>
+        <section class="sidebar-card" aria-label="Quick Orbital Jumps">
+          <div class="sidebar-card-title">Quick Orbital Jumps</div>
+          <div class="jump-list">
+            <a href="/directorate" class="jump-item jump-highlight">
+              <span class="jump-label"><span>Directorate Briefings</span><span class="jump-tag">28 Dossiers &rarr;</span></span>
+              <span class="jump-desc">Long-form species-level syntheses and Semantic Drift audits.</span>
+            </a>
+            <a href="/entry/88.VII.51.5-DIG" class="jump-item">
+              <span class="jump-label"><span>Latest Daily Planetary Digest</span><span class="jump-tag">22:00 UTC &rarr;</span></span>
+              <span class="jump-desc">End-of-day synthesis of the cycle's top global shifts.</span>
+            </a>
+            <button type="button" id="filter-internal-logs-btn" class="jump-item">
+              <span class="jump-label"><span>Weekly Observer Internal Logs</span><span class="jump-tag">28 Logs</span></span>
+              <span class="jump-desc">Sunday meta-reviews tracking structural planetary trajectories.</span>
+            </button>
+            <button type="button" id="today-briefing-btn" class="jump-item">
+              <span class="jump-label"><span>Daily Briefing Archive Mode</span><span class="jump-tag">By Day</span></span>
+              <span class="jump-desc">Group historical intercepts day-by-day for fast scanning.</span>
+            </button>
+            <button type="button" id="random-entry-btn" class="jump-item">
+              <span class="jump-label"><span>Orbital Recall</span><span class="jump-tag">Random</span></span>
+              <span class="jump-desc">Pull a random corroborated dossier from 2019–2026.</span>
+            </button>
+            <button type="button" id="jump-covid-btn" class="jump-item">
+              <span class="jump-label"><span>Origin Point · Dec 2019</span><span class="jump-tag">Epoch 00</span></span>
+              <span class="jump-desc">Return to the first Wuhan intercepts and Founding Protocol.</span>
+            </button>
           </div>
-          <div style="font-size:0.78rem;color:var(--heading);font-weight:700;margin-bottom:0.35rem;">Observer Internal Log: Entry 2026.W50</div>
-          <div style="font-size:0.71rem;color:var(--text-muted);margin-bottom:0.55rem;">
-            <span id="featured-log-status">Status: Chokepoint Strain and Realignment</span> · <time id="featured-log-date" style="white-space:nowrap;">2026-12-07 → 2026-12-13</time>
-          </div>
-          <div id="featured-log-body" class="internal-log-body collapsed">
-            <div class="internal-log-meta-line">
-              <span id="featured-log-epoch">Epoch VII: The Age of Resource Realism and Agentic Governance</span>
-            </div>
-            <div id="featured-log-content"><p class="intercept-para">Week 50 telemetry recorded converging pressures across energy corridors, trade blocs, and global digital networks. Reported mine strikes in the Strait of Hormuz [88.VII.50.7-08] coincided with Qatar projecting a 5.4 billion dollar deficit [88.VII.50.4-08], Iranian public-sector energy closures [88.VII.50.6-08], and an expiring Ganges water pact [88.VII.50.4-11]. Concurrently, Japan lifted defence spending [88.VII.50.6-03], Canada and India eliminated tariffs across most bilateral trade [88.VII.50.7-01], banking and border networks suffered intrusions [88.VII.50.5-05], and dual probes orbited Mercury [88.VII.50.5-07].</p>
-<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Maritime chokepoint hazards, El Nino hydrological shocks, and selective United States summit access are driving middle powers to lock in tariff-free trade corridors, expand renminbi bond channels, and fund autonomous Kinetic readiness. Inside major democracies, parliamentary budget deadlocks and elevated energy costs are eroding centrist coalition votes, forcing governments to ration public grid loads and tighten export controls over frontier compute.</p></div>
-            <div class="internal-log-footer">
-              <span id="next-synthesis-label">Next: 2026-12-20 · 18:00 UTC (Entry 2026.W51)</span>
-            </div>
-          </div>
-          <button type="button" id="view-all-internal-btn" class="internal-log-btn" style="width:100%;margin-top:0.5rem;">View All Internal Logs (28)</button>
-        </section>
-
-        <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
-          <div class="otd-header">
-            <span id="otd-kicker" class="otd-kicker">On This Day in the Archive</span>
-            <button type="button" id="toggle-otd-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
-          </div>
-          <ul id="otd-list" class="otd-list"></ul>
-        </section>
-
-        <section id="popular-panel" class="popular-panel" aria-label="Most Accessed Dossiers" style="display:none;">
-          <div class="popular-header">
-            <span class="popular-kicker">Most Accessed</span>
-            <span id="popular-total" class="popular-total"></span>
-          </div>
-          <div id="popular-tabs" class="popular-tabs" role="tablist" aria-label="Access counter timeframe">
-            <button type="button" class="pop-tab active" role="tab" aria-selected="true" data-pop-window="7d">7D</button>
-            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="30d">30D</button>
-            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="365d">1Y</button>
-            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="all">All</button>
-          </div>
-          <ul id="popular-list" class="popular-list"></ul>
         </section>
 
         <section id="orbital-track-panel" class="orbit-card hud-frame" aria-label="Unit 11-Gamma Orbital Ground Track">
@@ -2875,22 +3619,58 @@
           </div>
         </section>
 
-        <section class="sidebar-card" aria-label="Quick Archive Jumps">
-          <div class="sidebar-card-title">Quick Orbital Jumps</div>
-          <div class="sidebar-actions-stack">
-            <a href="/directorate" class="util-btn" style="justify-content:center;">Directorate Briefings</a>
-            <button type="button" id="today-briefing-btn" class="util-btn">Daily Briefing View</button>
-            <button type="button" id="random-entry-btn" class="util-btn">Orbital Recall (Random Entry)</button>
-            <button type="button" id="filter-internal-logs-btn" class="internal-log-btn">Observer Internal Logs (28)</button>
-            <button type="button" id="jump-covid-btn" class="quick-jump-btn">Jump to COVID-19 (Dec 2019)</button>
+        <section id="featured-internal-log" class="internal-log-panel" aria-label="Latest Observer Internal Log">
+          <div class="internal-log-header" style="margin-bottom:0.55rem;">
+            <div class="internal-log-eyebrow">
+              <span class="internal-log-kicker">Latest Internal Log</span>
+              <span id="featured-log-id" class="log-id" style="background:var(--inference-bg);color:var(--inference);border-color:rgba(242,193,78,0.4);">88.VII.50.7-INT</span>
+            </div>
+            <button type="button" id="toggle-internal-btn" class="internal-log-toggle" aria-expanded="false">Expand</button>
           </div>
+          <div style="font-size:0.78rem;color:var(--heading);font-weight:700;margin-bottom:0.35rem;">Observer Internal Log: Entry 2026.W50</div>
+          <div style="font-size:0.71rem;color:var(--text-muted);margin-bottom:0.55rem;">
+            <span id="featured-log-status">Status: Chokepoint Strain and Realignment</span> · <time id="featured-log-date" style="white-space:nowrap;">2026-12-07 → 2026-12-13</time>
+          </div>
+          <div id="featured-log-body" class="internal-log-body collapsed">
+            <div class="internal-log-meta-line">
+              <span id="featured-log-epoch">Epoch VII: The Age of Resource Realism and Agentic Governance</span>
+            </div>
+            <div id="featured-log-content"><p class="intercept-para">Week 50 telemetry recorded converging pressures across energy corridors, trade blocs, and global digital networks. Reported mine strikes in the Strait of Hormuz [88.VII.50.7-08] coincided with Qatar projecting a 5.4 billion dollar deficit [88.VII.50.4-08], Iranian public-sector energy closures [88.VII.50.6-08], and an expiring Ganges water pact [88.VII.50.4-11]. Concurrently, Japan lifted defence spending [88.VII.50.6-03], Canada and India eliminated tariffs across most bilateral trade [88.VII.50.7-01], banking and border networks suffered intrusions [88.VII.50.5-05], and dual probes orbited Mercury [88.VII.50.5-07].</p>
+<p class="intercept-para inference-para"><span class="inference-tag">[Inference]</span> Maritime chokepoint hazards, El Nino hydrological shocks, and selective United States summit access are driving middle powers to lock in tariff-free trade corridors, expand renminbi bond channels, and fund autonomous Kinetic readiness. Inside major democracies, parliamentary budget deadlocks and elevated energy costs are eroding centrist coalition votes, forcing governments to ration public grid loads and tighten export controls over frontier compute.</p></div>
+            <div class="internal-log-footer">
+              <span id="next-synthesis-label">Next: 2026-12-20 · 18:00 UTC (Entry 2026.W51)</span>
+            </div>
+          </div>
+          <button type="button" id="view-all-internal-btn" class="internal-log-btn" style="width:100%;margin-top:0.5rem;">View All Internal Logs (28)</button>
+        </section>
+
+        <section id="on-this-day-panel" class="otd-panel" aria-label="On This Day in the Archive" style="display:none;">
+          <div class="otd-header">
+            <span id="otd-kicker" class="otd-kicker">On This Day in the Archive</span>
+            <button type="button" id="toggle-otd-btn" class="internal-log-toggle" aria-expanded="true">Collapse</button>
+          </div>
+          <ul id="otd-list" class="otd-list"></ul>
+        </section>
+
+        <section id="popular-panel" class="popular-panel" aria-label="Most Accessed Dossiers" style="display:none;">
+          <div class="popular-header">
+            <span class="popular-kicker">Most Accessed</span>
+            <span id="popular-total" class="popular-total"></span>
+          </div>
+          <div id="popular-tabs" class="popular-tabs" role="tablist" aria-label="Access counter timeframe">
+            <button type="button" class="pop-tab active" role="tab" aria-selected="true" data-pop-window="7d">7D</button>
+            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="30d">30D</button>
+            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="365d">1Y</button>
+            <button type="button" class="pop-tab" role="tab" aria-selected="false" data-pop-window="all">All</button>
+          </div>
+          <ul id="popular-list" class="popular-list"></ul>
         </section>
       </aside>
     </div>
 
     <footer class="station-footer">
       <span>&copy; 2026 DIRECTIVE 88-ALPHA // OBSERVER UNIT 11-GAMMA</span>
-      <span><a href="/directorate">Directorate Briefings</a> · <a href="/rss">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a> · ARCHIVE (2019–PRESENT)</span>
+      <span><a href="/directorate">Directorate Briefings</a> · <a href="/rss">RSS 2.0 Feed</a> · <a href="https://github.com/directive88/directive-88-alpha-v3" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT Licence</a> · <a href="https://github.com/directive88/directive-88-alpha-v3/issues/new?title=Factual+Correction+Report" target="_blank" rel="noopener noreferrer">Report Error</a> · ARCHIVE (2019–PRESENT)</span>
     </footer>
   </main>
 
@@ -2958,6 +3738,7 @@
     </div>
   </div>
 
+  <script id="d88-bootstrap" type="application/json">{"generated_at":"2026-12-19T04:43:11Z","current_date":"2026-12-19","total_entries":484,"live_count":2,"last_24h_count":11,"archived_count":482,"internal_log_count":28,"directorate_count":28,"min_date":"2019-12-24","max_date":"2026-12-19","max_year":2026,"epochs":[{"key":"VII","label":"2026 · Epoch VII","title":"Epoch VII: The Age of Resource Realism and Agentic Governance (Earth Cycle 2026)","subject":"Active resource procurement, orbital milestones, maritime energy choke points, autonomous agentic systems, and live orbital field telemetry across Earth Cycle 2026.","year":2026,"count":148},{"key":"VI","label":"2025 · Epoch VI","title":"Epoch VI: The Cycle of the Agentic Shift (Earth Cycle 2025)","subject":"The sixth cycle documented an accelerating delegation of administrative, analytical, and commercial workflows to autonomous AI systems amid intensifying geopolitical friction.","year":2025,"count":57},{"key":"V","label":"2024 · Epoch V","title":"Epoch V: The Sovereign Consolidation (Earth Cycle 2024)","subject":"During the fifth cycle, post-pandemic fragmentation hardened into defensive trade barriers, border fortification, and competing geopolitical blocs.","year":2024,"count":51},{"key":"IV","label":"2023 · Epoch IV","title":"Epoch IV: The Cycle of the Synthetic Bloom (Earth Cycle 2023)","subject":"The fourth cycle was the point of no return for the human species.","year":2023,"count":58},{"key":"III","label":"2022 · Epoch III","title":"Epoch III: The Cycle of Kinetic Friction (Earth Cycle 2022)","subject":"The third cycle was defined by a transition from biological anxiety to geopolitical terror.","year":2022,"count":59},{"key":"II","label":"2021 · Epoch II","title":"Epoch II: The Cycle of the Fragmented Return (Earth Cycle 2021)","subject":"The second cycle was characterised by a \"Biological Hope\" vs. \"Societal Decay\" paradox.","year":2021,"count":52},{"key":"I","label":"2020 · Epoch I","title":"Epoch I: The Great Contraction (Earth Cycle 2020)","subject":"The Transition from Kinetic Dominance to Digital Sequestration","year":2020,"count":54},{"key":"0","label":"2019 · Founding","title":"Directive 88-Alpha: Observance (Founding Protocol)","subject":"Founding Directive, Coordinate Notation, and Observation Methodology","year":2019,"count":5}],"topics":["Geopolitics & Conflict","Economy & Markets","AI & Tech","Science & Space","Climate & Energy","Public Health"],"latest_daily_id":"88.VII.51.5-DIG","latest_internal_id":"88.VII.50.7-INT","entries":[{"id":"88.VII.51.6-02","kind":"live","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-19","sort_key":"2026-12-19T02:50:18Z","date_range":"2026-12-19 · 02:50 UTC","month_heading":"Live Telemetry Stream (2026.Q4)","status":"","title":"Prediction Markets: Soldier Convicted Over Maduro Raid Bets","body":"A US special forces operative, Gannon Ken Van Dyke, has been convicted of wire fraud after earning more than $400,000 on the prediction market Polymarket through trades tied to the raid that captured former Venezuelan president Nicolas Maduro, according to the Financial Times, CNBC, the BBC, and Deutsche Welle. Jurors acquitted Van Dyke on four other counts, including unlawfully using confidential information to place the wagers.\n\n[Inference] The split verdict exposes a statutory gap between classified defence operations and event-based financial markets, leaving federal prosecutors reliant on general wire fraud laws because insider-trading rules for securities do not cleanly govern event contracts. With military operational secrecy now vulnerable to real-time price signals generated by anonymous capital pools, defence departments and financial regulators face pressure to impose explicit trading bans on cleared personnel and stricter identity verification on prediction platforms.","signals":[{"outlet":"Financial Times World","url":"https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1"},{"outlet":"CNBC World Markets","url":"https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html"},{"outlet":"BBC World","url":"https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o"},{"outlet":"Deutsche Welle (DW)","url":"https://www.dw.com/en/us-soldier-convicted-of-fraud-over-polymarket-bets-on-maduro-s-capture/a-80265434"}],"topics":["Geopolitics & Conflict","Economy & Markets"]},{"id":"88.VII.51.6-01","kind":"live","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-19","sort_key":"2026-12-19T01:02:03Z","date_range":"2026-12-19 · 01:02 UTC","month_heading":"Live Telemetry Stream (2026.Q4)","status":"","title":"Brazil Faces Rising Public Anxiety Over Fossil-Powered Data Centres","body":"As international technology corporations accelerate digital infrastructure expansion across South America, local populations in Brazil have expressed growing concern regarding the associated climate and energy impacts, according to reporting by NPR World and MIT Technology Review. The debate intensified as federal policy makers weighed targeted tax incentives designed to attract large-scale computing facilities, which rely heavily on natural gas generation to satisfy intensive power demands.\n\n[Inference] Rapid artificial intelligence capital expenditure is shifting energy grid priorities away from decarbonisation targets toward immediate fossil fuel baseload capacity. Regional policymakers must balance short-term foreign direct investment inflows against long-term domestic carbon reduction commitments and escalating local electricity tariffs.","signals":[{"outlet":"NPR World","url":"https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas"},{"outlet":"MIT Technology Review","url":"https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"}],"topics":["AI & Tech","Climate & Energy"]},{"id":"88.VII.51.5-DIG","kind":"daily_digest","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T23:55:00Z","date_range":"2026-12-18 · Daily Digest","month_heading":"Daily Planetary Digest // 2026-12-18","status":"","title":"Governments Redirect Capital Toward Defence Readiness, Chip Enforcement, and Coalition Survival","body":"On 18 December, the Bank of Japan lifted interest rates to a 31-year high while Tokyo approved a $410 billion defence overhaul. In Europe, France's minority government passed its 2027 budget after four no-confidence votes, and Ukrainian forces struck the Kerch Bridge before a ceasefire deadline. Elsewhere, Washington blacklisted a Singaporean cloud firm's Indonesian unit over Nvidia chip diversion, China unveiled a reusable drone interceptor, and the United Nations authorised a phased peacekeeping drawdown in Lebanon.\n\n[Inference] Major states are prioritising defence readiness, export enforcement, and domestic coalition survival despite tightening fiscal constraints. Inflation and sovereign debt pressures are compelling central banks and minority cabinets to trade cheap credit or spending discipline for currency stability and parliamentary votes. Concurrently, major donors are shedding multilateral peacekeeping commitments while enforcing semiconductor chokepoints to preserve fiscal and strategic bandwidth.","signals":[],"topics":["Geopolitics & Conflict","Economy & Markets"]},{"id":"88.VII.51.5-10","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T22:41:08Z","date_range":"2026-12-18 · 22:41 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"French 2027 Budget Adopted After Four Confidence Votes","body":"French Prime Minister Sébastien Lecornu's minority government secured adoption of France's 2027 budget on 18 December after surviving four final no-confidence votes in the National Assembly, according to France 24, the Financial Times, Politico Europe, and The Straits Times. To retain parliamentary backing for President Macron's final budget ahead of next year's presidential election, the administration agreed to more generous state pensions. Passing the package reassured investors concerned about political and economic instability and averted an immediate market backlash, though fiscal pressures persist.\n\n[Inference] Granting pension concessions allowed the minority government to secure coalition votes and avoid a cabinet collapse that would have spiked French sovereign debt yields. However, trading higher entitlement spending for short-term parliamentary survival locks in elevated deficit obligations, leaving the incoming administration narrower room to stabilise public finances without tax rises or expenditure cuts.","signals":[{"outlet":"Financial Times World","url":"https://www.ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94?syn-25a6b1a6=1"},{"outlet":"Politico Europe","url":"https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/"},{"outlet":"France 24","url":"https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes"},{"outlet":"Straits Times World","url":"https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote"}],"topics":["Geopolitics & Conflict","Economy & Markets"]},{"id":"88.VII.51.5-09","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T20:44:21Z","date_range":"2026-12-18 · 20:44 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"Phased Drawdown Approved for UN Peacekeepers in Lebanon","body":"The United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English. Under the mandate, the United Nations Interim Force in Lebanon is authorised to escort humanitarian convoys and assist the Lebanese armed forces with specified tasks during the transition. Lebanon's prime minister cautiously welcomed the resolution as a step to avert a security vacuum, while noting the lack of a permanent ceasefire agreement with Israel.\n\n[Inference] Security Council members and major donor states are winding down long-running peacekeeping mandates to cut recurring assessment budgets and limit troop exposure in conflict zones lacking enforcement authority. Conditioning the exit on convoy escorts and support tasks transfers border responsibility to the Lebanese military while maintaining aid corridors without a formal truce.","signals":[{"outlet":"PBS NewsHour World","url":"https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon"},{"outlet":"Al Jazeera English","url":"https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"}],"topics":["Geopolitics & Conflict"]},{"id":"88.VII.51.5-08","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T18:54:22Z","date_range":"2026-12-18 · 18:54 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"US Blacklists Singaporean Cloud Firm Over Nvidia Smuggling Risks","body":"The United States Department of Commerce has placed an Indonesian unit of the Singaporean cloud computing firm Megaspeed on its trade blacklist, according to reports by the South China Morning Post and CNBC. Officials initiated the trade restriction following a Senate hearing focused on advanced semiconductor diversion, targeting entities accused of routing high-performance Nvidia hardware toward unauthorized foreign jurisdictions.\n\n[Inference] Washington is systematically tightening enforcement chokepoints along global technology supply chains to prevent secondary smuggling networks from bypassing federal export controls. By penalising intermediary cloud providers in Southeast Asia, trade regulators aim to force foreign data operators into rigorous compliance monitoring under threat of total exclusion from American hardware markets.","signals":[{"outlet":"South China Morning Post","url":"https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit"},{"outlet":"CNBC World Markets","url":"https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"}],"topics":["Geopolitics & Conflict","Economy & Markets"]},{"id":"88.VII.51.5-07","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T14:53:22Z","date_range":"2026-12-18 · 14:53 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"UK Prime Minister Burnham Proposes Abolishing House of Lords","body":"British Prime Minister Andy Burnham announced a ten-year legislative plan to abolish the 700-year-old unelected House of Lords and replace it with an elected Senate of the Nations and Regions, according to reports by NPR, The Hindu, and the South China Morning Post. The proposed structural overhaul would reduce the size of the upper parliamentary chamber by at least half and has already triggered a rare constitutional intervention and discussions with Buckingham Palace regarding legislative powers.\n\n[Inference] Government leaders are leveraging sweeping institutional reforms to dismantle entrenched patronage networks and align regional governance structures with modern electoral mandates. Securing parliamentary approval will require navigating complex coalition votes and overcoming traditionalist resistance within Westminster while managing legislative timetables.","signals":[{"outlet":"NPR World","url":"https://www.npr.org/2026/12/18/nx-s1-6083932/british-prime-minister-proposes-abolishing-house-of-lords"},{"outlet":"The Hindu International","url":"https://www.thehindu.com/news/international/uk-pm-burnham-details-plan-to-reduce-house-of-lords-by-at-least-half/article71831893.ece"},{"outlet":"South China Morning Post","url":"https://www.scmp.com/news/world/europe/article/3378670/burnham-says-no-royal-rift-king-charles-over-plan-abolish-uk-house-lords"}],"topics":["Geopolitics & Conflict"]},{"id":"88.VII.51.5-06","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T12:58:57Z","date_range":"2026-12-18 · 12:58 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"Crimean Bridge Traffic Halted After Ukrainian Strike","body":"Ukrainian forces have struck the Kerch Bridge linking mainland Russia to the Russian-annexed Crimean Peninsula, halting traffic and temporarily suspending train services, according to ABC News Australia, BBC World, and Politico Europe. Moscow-installed officials in Crimea reported the attack one week before a Christmas ceasefire, though the extent of the damage remains unclear. Politico Europe reported that the strike follows an attack a month earlier that brought down a section of the crossing.\n\n[Inference] Targeting the Kerch Bridge immediately before a ceasefire deadline degrades Russian military supply lines into southern Ukraine and forces Moscow to divert air-defence batteries and repair funds from frontline sectors. Repeated damage to this rail and road artery also increases the logistical cost of garrisoning Crimea, strengthening Kyiv's bargaining position ahead of truce negotiations.","signals":[{"outlet":"ABC News Australia","url":"https://www.abc.net.au/news/2026-12-18/ukraine-strikes-crimean-bridge-according-to-russian-officials/107519126"},{"outlet":"BBC World","url":"https://www.bbc.co.uk/news/articles/cvglrr7804rro"},{"outlet":"Politico Europe","url":"https://www.politico.eu/article/ukraine-strikes-crimean-bridge-again-halting-traffic/"}],"topics":["Geopolitics & Conflict","Economy & Markets"]},{"id":"88.VII.51.5-05","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T10:50:34Z","date_range":"2026-12-18 · 10:50 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"German Intelligence Agencies Set to Receive Vast New Powers","body":"According to reporting from the New York Times, the German government has advanced comprehensive legislation to grant sweeping new operational powers to federal intelligence agencies. The policy changes are designed to bolster internal security and counter external hybrid operations, responding directly to persistent warnings from European allies regarding vulnerabilities to foreign sabotage and espionage.\n\n[Inference] Berlin is systematically dismantling post-Cold War intelligence constraints as cross-border cyber incursions and infrastructure attacks expose the fragility of domestic security architectures. This expansion of state surveillance authority reflects an urgent institutional consensus among coalition lawmakers to prioritise hard counter-intelligence capabilities over traditional civil liberty restrictions.","signals":[{"outlet":"New York Times World","url":"https://www.nytimes.com/2026/12/18/world/europe/germany-new-intelligence-law.html"}],"topics":["Geopolitics & Conflict","AI & Tech"]},{"id":"88.VII.51.5-04","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T08:57:07Z","date_range":"2026-12-18 · 08:57 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"Japan Approves Record $410 Billion Defense Overhaul Against Regional Threats","body":"The Japanese government has approved a sweeping national security and defence overhaul, increasing military spending to a record $410 billion to counter expanding regional pressures and prepare industrial infrastructure for prolonged conflict, according to reporting by the New York Times, Financial Times, and Channel News Asia. Prime Minister Sanae Takaichi stated that the policy revisions reflect a strong sense of crisis regarding the nation's capacity to safeguard its maritime and territorial interests amid shifting geopolitical balances. The updated framework establishes protocols for converting civilian production lines to military manufacturing during wartime, expanding munition stockpiles, and mass-producing autonomous aerial systems to bolster operational readiness.\n\n[Inference] Tokyo is reallocating substantial fiscal resources toward domestic defence manufacturing to offset perceived security deficits in the Indo-Pacific theater. This strategic shift leverages state-backed industrial policy and increased budget allocations to secure critical supply chains and enhance deterrence capabilities against neighbouring powers.","signals":[{"outlet":"New York Times World","url":"https://www.nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-defense.html"},{"outlet":"Financial Times World","url":"https://www.ft.com/content/6692743e-56d1-4f27-9b7e-f1ea9cd19da5?syn-25a6b1a6=1"},{"outlet":"Channel News Asia (CNA)","url":"https://www.channelnewsasia.com/east-asia/japan-security-prepare-military-civilians-prolonged-conflict-6725141"}],"topics":["Geopolitics & Conflict"]},{"id":"88.VII.51.5-03","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T07:06:20Z","date_range":"2026-12-18 · 07:06 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"Bank of Japan Raises Interest Rates to Thirty-One-Year High","body":"The Bank of Japan lifted its benchmark interest rate to a fresh thirty-one-year high, responding to surging domestic core inflation that reached two and a half percent annually. According to reports from CNBC World Markets, Channel News Asia, and the Financial Times, Governor Kazuo Ueda confirmed the policy adjustment during a Tokyo news conference following a unanimous board vote. This monetary tightening marks a decisive departure from decades of ultra-loose monetary policy as Japanese monetary authorities grapple with persistent currency depreciation and rising import costs.\n\n[Inference] Central bank leaders are overriding traditional growth concerns to protect domestic purchasing power as imported commodity inflation erodes household stability. Policymakers are utilising interest rate hikes to stabilise bond yields and strengthen the national currency against external economic pressures.","signals":[{"outlet":"CNBC World Markets","url":"https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html"},{"outlet":"Channel News Asia (CNA)","url":"https://www.channelnewsasia.com/business/bank-japan-governor-uedas-comments-news-conference-6725111"},{"outlet":"Financial Times World","url":"https://www.ft.com/content/477b6ef2-2cef-41b4-97bf-412c18f935e6?syn-25a6b1a6=1"}],"topics":["Economy & Markets"]},{"id":"88.VII.51.5-02","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T02:53:03Z","date_range":"2026-12-18 · 02:53 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"Ebola Outbreak Escalates in DR Congo, Threatening Kinshasa","body":"Health officials in the Democratic Republic of Congo are struggling to contain a rapidly spreading Ebola outbreak that threatens to reach the capital of Kinshasa, according to reports by the New York Times. Medical teams report that containment efforts along the Congo River are currently faltering, heightening the risk that the hemorrhagic virus could penetrate the densely populated urban centre of seventeen million people. International health agencies face severe logistical hurdles and diminishing local infrastructure as they attempt to establish emergency quarantine perimeters before the pathogen spreads downstream.\n\n[Inference] The vulnerability of regional containment stems directly from chronic underfunding in public health infrastructure and the absence of secure cold-chain supply routes along major river transport corridors. Without immediate external capital allocation and coordinated international medical deployment, local health authorities lack the grid capacity and logistical bandwidth to prevent a widespread urban epidemic.","signals":[{"outlet":"New York Times World","url":"https://www.nytimes.com/2026/12/17/world/africa/ebola-outbreak-congo-kinshasa.html"}],"topics":["Public Health"]},{"id":"88.VII.51.5-01","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-18","sort_key":"2026-12-18T01:03:46Z","date_range":"2026-12-18 · 01:03 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"China Unveils Reusable Drone Interceptor to Counter Swarm Tactics","body":"China's leading military aircraft manufacturer has released technical details concerning a newly developed low-cost, reusable interceptor designed specifically to neutralise unmanned aerial vehicle swarms, as reported by the South China Morning Post. The system aims to mitigate escalating defence expenditures associated with high-intensity air combat by replacing expensive surface-to-air missiles with recoverable kinetic interception units. Military planners intend to integrate these platforms into broader air defence networks to secure critical infrastructure against saturation attacks.\n\n[Inference] This deployment reflects mounting military urgency to solve the unsustainable cost asymmetry between multi-million-dollar air defence missiles and cheap mass-produced attack drones. By scaling reusable kinetic interceptors, state defence apparatuses seek to preserve surface-to-air missile stockpiles and maintain regional deterrence without exhausting national munitions budgets during protracted conflicts.","signals":[{"outlet":"South China Morning Post","url":"https://www.scmp.com/news/china/military/article/3378468/china-unveils-reusable-drone-interceptor-counter-swarm-attacks-cut-air-defence-costs"}],"topics":["Geopolitics & Conflict"]},{"id":"88.VII.51.4-DIG","kind":"daily_digest","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-17","sort_key":"2026-12-17T23:55:00Z","date_range":"2026-12-17 · Daily Digest","month_heading":"Daily Planetary Digest // 2026-12-17","status":"","title":"TikTok Fines, Chip Export Caps, and a Veto Override","body":"On 17 December 2026, the United States Senate passed legislation banning Chinese connected vehicles while capping advanced semiconductor exports to Beijing at the Nvidia H200 level. In the Philippines, the Senate convicted Vice-President Sara Duterte of corruption, barring her from public office. Meanwhile, the United Kingdom reached an agreement to list major Central Asian enterprises on the London Stock Exchange, and the United States Census Bureau reported its first net migration loss in 72 years following tighter border policies.\n\n[Inference] Governments are aggressively deploying trade tariffs, statutory bans, and immigration controls to insulate domestic markets and secure strategic supply chains. These policy instruments reflect a broader global shift towards economic nationalism and institutional consolidation as states seek to mitigate external vulnerabilities.","signals":[],"topics":["Geopolitics & Conflict","Economy & Markets","AI & Tech"]},{"id":"88.VII.51.4-12","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-17","sort_key":"2026-12-17T22:42:00Z","date_range":"2026-12-17 · 22:42 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"Egypt Signs Deal to Train New Civilian Gaza Police Force","body":"According to The Guardian and The New York Times, Egypt, United States President Donald Trump's Board of Peace, and a Washington-backed Palestinian administration signed an agreement on 17 December 2026 for Egypt to train a new civilian police force in Gaza. The security arrangement is designed to replace Hamas governance in the enclave following recent political changes in Israel. Officials from the Board of Peace indicated optimism about implementing their administrative plans for Gaza in coordination with newly installed Israeli Prime Minister Gadi Eisenkot, who ousted Benjamin Netanyahu from office.\n\n[Inference] Cairo is committing police training capacity to curb militant cross-border movement near Sinai and unlock international reconstruction funds conditioned on non-Hamas administration. Washington and Egyptian planners are capitalising on Israel's coalition transition under Prime Minister Eisenkot to install a vetted domestic policing apparatus before armed factions consolidate authority.","signals":[{"outlet":"The Guardian","url":"https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump"},{"outlet":"The New York Times","url":"https://www.nytimes.com/2026/12/17/world/middleeast/gaza-police-board-of-peace-israel.html"}],"topics":["Geopolitics & Conflict","Public Health"]},{"id":"88.VII.51.4-11","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-17","sort_key":"2026-12-17T20:47:34Z","date_range":"2026-12-17 · 20:47 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"First US Net Migration Loss in Decades Logged by Census Bureau","body":"Official demographic data published by outlets including the Associated Press, Deutsche Welle, and Channel News Asia reveal that the United States recorded a net migration loss for the first time in 72 years. The statistics indicate that more individuals departed the nation than entered it over the monitoring period. This demographic shift follows a concerted federal policy tightening of borders, increased deportations, and heightened visa restrictions.\n\n[Inference] The contraction in foreign arrivals reflects an aggressive executive strategy to curb population growth through strict immigration enforcement and deterrence policies. Sustained net population outflows threaten to accelerate domestic labour shortages and pressure long-term entitlement funding across state and federal tax bases.","signals":[{"outlet":"Channel News Asia (CNA)","url":"https://www.channelnewsasia.com/world/us-records-first-net-migration-loss-in-more-70-years-census-bureau-says-6724046"},{"outlet":"Deutsche Welle (DW)","url":"https://www.dw.com/en/us-sees-more-departures-than-arrivals-amid-immigration-crackdown/a-80260027"}],"topics":["Economy & Markets"]},{"id":"88.VII.51.4-10","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-17","sort_key":"2026-12-17T18:52:41Z","date_range":"2026-12-17 · 18:52 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"House of Lords Overhaul: UK Proposes an Elected Senate","body":"British Prime Minister Andy Burnham announced in London on 17 December 2026 a ten-year governance plan to abolish the unelected House of Lords before 2030 and replace it with an elected senate of the nations and regions, according to the Financial Times, The New York Times, The Washington Post, and PBS NewsHour. The proposal would eliminate the chamber of roughly 800 lifetime appointees that has operated for more than 700 years. Peers criticised the measure immediately, while King Charles publicly signalled concerns over the proposed constitutional restructuring.\n\n[Inference] With constrained government borrowing capacity limiting large-scale fiscal spending, Burnham's administration is using constitutional and regional representation reform as a low-cost lever to consolidate Labour Party and regional voter support ahead of the 2030 legislative cycle. Replacing lifetime appointees with an elected regional chamber also aims to remove upper-house legislative vetoes over domestic bills while binding devolved nations more closely to Westminster.","signals":[{"outlet":"Financial Times","url":"https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1"},{"outlet":"The New York Times","url":"https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html"},{"outlet":"The Washington Post","url":"https://www.washingtonpost.com/world/2026/12/17/uks-burnham-seeks-replace-700-year-old-house-lords-with-elected-senate/"},{"outlet":"PBS NewsHour","url":"https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"}],"topics":["Economy & Markets"]},{"id":"88.VII.51.4-09","kind":"historical","epoch_key":"VII","epoch_title":"Epoch VII: The Age of Resource Realism and Agentic Governance","quarter":"2026.Q4","year":2026,"date":"2026-12-17","sort_key":"2026-12-17T16:51:12Z","date_range":"2026-12-17 · 16:51 UTC","month_heading":"December 2026 // Daily Archive","status":"","title":"US House Overrides Veto on Epstein Transparency Bill","body":"The United States House of Representatives voted four hundred and fifteen to five on Thursday to override a presidential veto of the Jeffrey Epstein Transparency Act, according to reports from Deutsche Welle, the Financial Times, and Straits Times. Lawmakers achieved the required two-thirds threshold to enact the legislation, despite the executive branch vowing to block the release of further files regarding the deceased sex offender.\n\n[Inference] Lawmakers utilised their constitutional override power to bypass executive resistance, capitalising on deep bipartisan consensus and intense public pressure to force transparency regarding historical institutional misconduct. This legislative defeat reflects a rare breakdown in party discipline where congressional leaders protected institutional oversight against executive overreach.","signals":[{"outlet":"Deutsche Welle (DW)","url":"https://www.dw.com/en/us-house-overrides-trump-veto-of-epstein-bill/a-80257955"},{"outlet":"Financial Times World","url":"https://www.ft.com/content/32254b5b-fd87-4578-a5ed-f9bc2f54007a?syn-25a6b1a6=1"},{"outlet":"Straits Times World","url":"https://www.straitstimes.com/world/united-states/us-house-votes-to-overturn-trumps-epstein-veto-in-extraordinary-act-of-defiance"}],"topics":["Geopolitics & Conflict"]},{"id":"88.VI.51.5","kind":"historical","epoch_key":"VI","epoch_title":"Epoch VI: The Cycle of the Agentic Shift (Earth Cycle 2025)","quarter":"","year":2025,"date":"2025-12-19","sort_key":"2025-12-19#0334","date_range":"2025-12-19","month_heading":"December: The Synthetic Solstice","status":"","title":"US Justice Department Releases Initial Batch of Epstein Case Files Amid Redactions","body":"On 19 December 2025, the United States Department of Justice published an initial library of heavily redacted investigative records while holding back millions of pages for review, complying with a statutory deadline under the Epstein Files Transparency Act. Outlets including The Guardian, PBS NewsHour, and AP News reported that lawmakers and survivors immediately criticised the delays and the extensive nature of the redactions applied across the document release.\n\n[Inference] Partial compliance combined with heavy redactions keeps political scrutiny focused on executive disclosure discretion rather than closing public demands for institutional accountability. Staggered document releases transform archival transparency statutes into protracted congressional and courtroom battles extending well into the following year.","signals":[{"outlet":"The Guardian","url":"https://www.theguardian.com/us-news/2025/dec/19/epstein-files-release-deadline"},{"outlet":"PBS NewsHour","url":"https://www.pbs.org/newshour/politics/see-photos-and-documents-from-the-latest-epstein-file-release"},{"outlet":"AP News","url":"https://apnews.com/article/epstein-investigation-files-timeline-aa2455f2b0097753393570aa938757b8"}],"topics":["Science & Space"]},{"id":"88.IV.51.1","kind":"historical","epoch_key":"IV","epoch_title":"Epoch IV: The Cycle of the Synthetic Bloom (Earth Cycle 2023)","quarter":"","year":2023,"date":"2023-12-18","sort_key":"2023-12-18#0226","date_range":"2023-12-18 → 2023-12-30","month_heading":"December: The Carbon Consensus","status":"","title":"Houthi Red Sea Attacks Reroute Global Shipping and Prompt Naval Coalition","body":"On 18 December 2023, the United States announced Operation Prosperity Guardian, a multinational naval coalition to protect Red Sea commerce after Yemen's Houthi movement escalated drone and missile strikes against cargo ships transiting the Bab el-Mandeb Strait in solidarity with Gaza, according to Al Jazeera and PBS NewsHour. Major container lines diverted hundreds of vessels around southern Africa's Cape of Good Hope, adding weeks to Asia-Europe transit times and lifting freight rates significantly across global supply chains.\n\n[Inference] Low-cost asymmetric drones and anti-ship missiles deployed by a non-state actor demonstrated how easily maritime choke points handling roughly 12 percent of world trade can be disrupted by regional conflicts. Defensive naval escorts struggled to restore commercial marine insurer confidence without addressing the underlying geopolitical escalation driving the strikes.","signals":[{"outlet":"Al Jazeera","url":"https://www.aljazeera.com/news/2023/12/25/analysis-has-the-us-led-red-sea-force-calmed-shippers-amid-houthi-attacks"},{"outlet":"PBS NewsHour","url":"https://www.pbs.org/newshour/world/houthis-show-no-sign-of-ending-attacks-on-ships-in-the-red-sea-u-s-commander-says"}],"topics":["Geopolitics & Conflict","Economy & Markets"]},{"id":"88.III.51.1","kind":"historical","epoch_key":"III","epoch_title":"Epoch III: The Cycle of Kinetic Friction (Earth Cycle 2022)","quarter":"","year":2022,"date":"2022-12-19","sort_key":"2022-12-19#0168","date_range":"2022-12-07 → 2022-12-19","month_heading":"December: The New Normalisation","status":"","title":"UN Biodiversity Summit Adopts Landmark Kunming-Montreal Protection Pact","body":"On 19 December 2022, nearly 200 countries at the UN COP15 conference in Montreal adopted the Kunming-Montreal Global Biodiversity Framework, pledging to protect at least 30 percent of land and oceans by 2030. According to reports from AP News and Carbon Brief, the agreement includes targets to mobilise 200 billion dollars annually for conservation, alongside 30 billion dollars yearly dedicated to supporting developing nations in their environmental protection efforts.\n\n[Inference] Establishing quantifiable habitat targets alongside indigenous land stewardship metrics creates an international benchmark designed to halt accelerating species extinction. However, relying on voluntary national plans without strict enforcement mechanisms leaves ecological preservation exposed to ongoing agricultural expansion and resource extraction pressures.","signals":[{"outlet":"AP News","url":"https://apnews.com/article/china-united-nations-biodiversity-climate-and-environment-eee5683a8fac71540f94e9934031bd22"},{"outlet":"Carbon Brief","url":"https://www.carbonbrief.org/cop15-key-outcomes-agreed-at-the-un-biodiversity-conference-in-montreal"}],"topics":["Climate & Energy"]},{"id":"88.II.50.4","kind":"historical","epoch_key":"II","epoch_title":"Epoch II: The Cycle of the Fragmented Return (Earth Cycle 2021)","quarter":"","year":2021,"date":"2021-12-16","sort_key":"2021-12-16#0109","date_range":"2021-12-14 → 2021-12-16","month_heading":"December: The Variant of Velocity","status":"","title":"Exponential Omicron Transmission Surge Strikes the United Kingdom","body":"On 16 December 2021, the United Kingdom logged a pandemic-high 88,376 confirmed daily COVID-19 infections, marking a second consecutive national record as the Omicron variant doubled every two to three days, according to Al Jazeera, Imperial College London, and The Guardian. England's chief medical officer Chris Whitty warned parliamentarians that rapid community transmission could drive hospital admissions past prior peaks, while France tightened border entry rules for travellers arriving from Britain.\n\n[Inference] Extreme viral transmissibility overwhelmed contact-tracing and border-containment models even in heavily vaccinated populations, shifting state strategy decisively toward hospital-capacity triage and booster velocity. Even lower per-case severity threatened acute healthcare and workforce disruption through sheer simultaneous infection volume.","signals":[{"outlet":"Al Jazeera","url":"https://www.aljazeera.com/economy/2021/12/16/uk-boe-delivers-its-first-pandemic-rate-hike-to-combat-inflation"},{"outlet":"Imperial College London","url":"https://www.imperial.ac.uk/news/232738/omicron-latest-research-expert-views-uk/"},{"outlet":"The Guardian","url":"https://www.theguardian.com/world/2021/dec/16/omicron-could-lead-to-record-daily-covid-hospitalisations-chris-whitty-mps-told"}],"topics":["Geopolitics & Conflict","Economy & Markets","Public Health"]},{"id":"88.I.51.7","kind":"historical","epoch_key":"I","epoch_title":"Epoch I: The Great Contraction (Earth Cycle 2020)","quarter":"","year":2020,"date":"2020-12-20","sort_key":"2020-12-20#0057","date_range":"2020-12-14 → 2020-12-22","month_heading":"December: The Chemical Solstice","status":"","title":"More Transmissible Alpha Coronavirus Variant Detected in the United Kingdom","body":"By 20 December 2020, British genomic surveillance confirmed the rapid spread of a heavily mutated SARS-CoV-2 lineage designated B.1.1.7, later named Alpha, across London and south-east England, prompting strict holiday lockdowns and international flight bans from Britain, according to KPBS and The Guardian. Epidemiologists estimated the variant carried markedly higher transmissibility than earlier lineages, raising alarm across public health agencies throughout Europe and Asia as governments scrambled to contain community transmission.\n\n[Inference] The emergence of B.1.1.7 demonstrated that sustained global circulation was actively selecting for enhanced viral fitness while immunisation campaigns were only just commencing. Pandemic containment consequently shifted into a dynamic evolutionary race between vaccine deployment speed and the rate of pathogen mutation.","signals":[{"outlet":"KPBS","url":"https://www.kpbs.org/news/health/2020/12/22/what-we-know-about-the-new-uk-variant-of"},{"outlet":"The Guardian","url":"https://www.theguardian.com/world/live/2020/dec/29/coronavirus-live-news-more-countries-alert-suspected-cases-new-uk-covid-variant"}],"topics":["Public Health"]}],"on_this_day":[{"id":"88.VI.51.5","date":"2025-12-19","title":"US Justice Department Releases Initial Batch of Epstein Case Files Amid Redactions"},{"id":"88.IV.51.1","date":"2023-12-18","title":"Houthi Red Sea Attacks Reroute Global Shipping and Prompt Naval Coalition"},{"id":"88.III.51.1","date":"2022-12-19","title":"UN Biodiversity Summit Adopts Landmark Kunming-Montreal Protection Pact"},{"id":"88.II.50.4","date":"2021-12-16","title":"Exponential Omicron Transmission Surge Strikes the United Kingdom"},{"id":"88.I.51.7","date":"2020-12-20","title":"More Transmissible Alpha Coronavirus Variant Detected in the United Kingdom"}]}</script>
   <script>
     (function () {
       const PAGE_SIZE = 25;
@@ -2982,6 +3763,9 @@
 
       const state = {
         index: null,
+        fullArchiveLoaded: false,
+        fullArchivePromise: null,
+        archiveOpen: false,
         query: "",
         epoch: "ALL",
         topic: "ALL",
@@ -3004,6 +3788,14 @@
       };
 
       const els = {
+        toggleHow: document.getElementById("toggle-how-btn"),
+        howPanel: document.getElementById("how-it-works-panel"),
+        latest24hFeed: document.getElementById("latest-24h-feed"),
+        latest24hPill: document.getElementById("latest-24h-pill"),
+        jumpSearch: document.getElementById("jump-search-btn"),
+        archiveLazyCta: document.getElementById("archive-lazy-cta"),
+        archiveFeedHeader: document.getElementById("archive-feed-header"),
+        exploreArchiveBtn: document.getElementById("explore-archive-btn"),
         search: document.getElementById("archive-search"),
         clearQuery: document.getElementById("clear-query-btn"),
         toggleFilters: document.getElementById("toggle-filters-btn"),
@@ -3338,7 +4130,7 @@
                 <time class="log-time" datetime="${escapeHtml(entry.date)}">${highlightText(entry.date_range, tokens, false)}</time>
                 <button type="button" class="share-btn" data-quote="${escapeHtml(entry.id)}" title="Copy ready-to-post quote snippet">Quote</button>
                 <button type="button" class="share-btn" data-card="${escapeHtml(entry.id)}" title="Download 1200x675 dark-mode share card PNG">Card PNG</button>
-                <button type="button" class="share-btn" data-share="${escapeHtml(entry.id)}" title="Copy direct link">Link</button>
+                <button type="button" class="share-btn" data-share="${escapeHtml(entry.id)}" title="Share or copy direct link">Share</button>
               </div>
             </header>
             <div class="card-context">${contextParts.join(" // ")}</div>
@@ -3346,6 +4138,130 @@
             <div class="card-body">${bodyHtml}${signalsHtml}</div>
             ${tagsHtml}
           </article>`;
+      }
+
+      function entryTimestampMs(entry) {
+        if (!entry) return NaN;
+        const raw = String(entry.sort_key || entry.date || "").trim();
+        if (!raw) return NaN;
+        if (raw.includes("T")) return Date.parse(raw);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return Date.parse(`${raw}T12:00:00Z`);
+        return NaN;
+      }
+
+      function isWithinLast24h(entry) {
+        const ms = entryTimestampMs(entry);
+        if (!Number.isFinite(ms)) return false;
+        return Date.now() - ms <= 24 * 60 * 60 * 1000;
+      }
+
+      function hasActiveArchiveQuery() {
+        return Boolean(
+          state.focusEntry ||
+          state.query.trim() ||
+          state.epoch !== "ALL" ||
+          state.topic !== "ALL" ||
+          state.kind !== "ALL" ||
+          state.dateFrom ||
+          state.dateTo ||
+          state.sort !== "desc" ||
+          state.view !== "stream"
+        );
+      }
+
+      function renderLatest24h() {
+        if (!els.latest24hFeed || !state.index) return;
+        const entries = (state.index.entries || []).filter((e) => e.kind !== "protocol");
+        const last24h = entries.filter((e) => isWithinLast24h(e));
+        const count = last24h.length;
+        const countEl = document.getElementById("telemetry-24h-count");
+        if (countEl) {
+          countEl.textContent = `${count} ${count === 1 ? "record" : "records"}`;
+        }
+        let front = [];
+        let label = "";
+        if (count >= 2) {
+          front = last24h.slice(0, 12);
+          label = `${count} records · rolling 24h`;
+        } else {
+          front = entries.slice(0, 5);
+          label = count > 0
+            ? `${count} in last 24h · showing latest ${front.length}`
+            : `Quiet orbital window · latest ${front.length} records`;
+        }
+        if (els.latest24hPill) els.latest24hPill.textContent = label;
+        if (front.length > 0) {
+          els.latest24hFeed.innerHTML = front.map((entry) => renderCard(entry, [])).join("");
+        }
+      }
+
+      function applyUtcRollover(entries) {
+        const todayUtc = new Date().toISOString().slice(0, 10);
+        const fullMonths = [
+          "", "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ];
+        let liveTodayCount = 0;
+        for (const entry of entries || []) {
+          if (entry.kind === "live" && entry.date && entry.date !== todayUtc) {
+            entry.kind = "historical";
+            const parts = String(entry.date).split("-");
+            const yr = parts[0] || "";
+            const mo = parseInt(parts[1] || "0", 10);
+            entry.month_heading = (fullMonths[mo] ? `${fullMonths[mo]} ${yr}` : yr) + " // Daily Archive";
+          }
+          if (entry.kind === "live") liveTodayCount += 1;
+          entry._haystack = buildSearchHaystack(entry);
+        }
+        return liveTodayCount;
+      }
+
+      async function ensureFullArchiveLoaded() {
+        if (state.fullArchiveLoaded) return state.index;
+        if (state.fullArchivePromise) return state.fullArchivePromise;
+        if (els.exploreArchiveBtn) {
+          els.exploreArchiveBtn.disabled = true;
+          els.exploreArchiveBtn.textContent = "Loading Full Archive...";
+        }
+        if (els.archiveFeedHeader) els.archiveFeedHeader.style.display = "flex";
+        if (els.resultsSummary) els.resultsSummary.textContent = "Loading full archive index (2019–present)...";
+        state.fullArchivePromise = (async () => {
+          try {
+            const resp = await fetch("./archive-index.json", { cache: "default" });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            const liveTodayCount = applyUtcRollover(data.entries || []);
+            data.live_count = liveTodayCount;
+            data.archived_count = (data.entries || []).length - liveTodayCount;
+            const todayUtc = new Date().toISOString().slice(0, 10);
+            const countEl = document.getElementById("telemetry-record-counts");
+            if (countEl) countEl.textContent = `${data.total_entries} records`;
+            if (els.dateFrom && todayUtc > (els.dateFrom.max || "")) els.dateFrom.max = todayUtc;
+            if (els.dateTo && todayUtc > (els.dateTo.max || "")) els.dateTo.max = todayUtc;
+            state.index = data;
+            state.fullArchiveLoaded = true;
+            state.archiveOpen = true;
+            populateTopics();
+            renderLatest24h();
+            renderTelemetryChart();
+            renderOnThisDay();
+            renderPopularViews();
+            return data;
+          } catch (err) {
+            console.error("Failed to load archive-index.json:", err);
+            if (els.resultsSummary) {
+              els.resultsSummary.textContent = "Full archive unavailable offline (showing recent bootstrap records)";
+            }
+            if (els.exploreArchiveBtn) {
+              els.exploreArchiveBtn.disabled = false;
+              els.exploreArchiveBtn.textContent = "Retry Loading Archive";
+            }
+            return state.index;
+          } finally {
+            state.fullArchivePromise = null;
+          }
+        })();
+        return state.fullArchivePromise;
       }
 
       function filterEntries() {
@@ -3358,12 +4274,16 @@
         const matches = state.index.entries.filter((entry) => {
           if (state.epoch !== "ALL" && entry.epoch_key !== state.epoch) return false;
           if (state.topic !== "ALL" && !(entry.topics || []).includes(state.topic)) return false;
-          if (state.kind !== "ALL" && entry.kind !== state.kind) return false;
+          if (state.kind === "last24h") {
+            if (entry.kind === "protocol" || !isWithinLast24h(entry)) return false;
+          } else if (state.kind !== "ALL" && entry.kind !== state.kind) {
+            return false;
+          }
           if (state.dateFrom && entry.date < state.dateFrom) return false;
           if (state.dateTo && entry.date > state.dateTo) return false;
           if (tokens.length > 0) {
             for (const tok of tokens) {
-              if (!entry._haystack.includes(tok)) return false;
+              if (!entry._haystack || !entry._haystack.includes(tok)) return false;
             }
           }
           return true;
@@ -3434,6 +4354,18 @@
         renderEpochBanner();
         syncUrlParams();
 
+        const activeQuery = hasActiveArchiveQuery();
+        if (!state.archiveOpen && !activeQuery) {
+          if (els.archiveLazyCta) els.archiveLazyCta.style.display = "flex";
+          if (els.archiveFeedHeader) els.archiveFeedHeader.style.display = "none";
+          if (els.results) els.results.innerHTML = "";
+          if (els.pagination) els.pagination.innerHTML = "";
+          return;
+        }
+
+        if (els.archiveLazyCta) els.archiveLazyCta.style.display = "none";
+        if (els.archiveFeedHeader) els.archiveFeedHeader.style.display = "flex";
+
         const tokens = parseQueryTokens(state.query);
         const matches = filterEntries();
         const total = matches.length;
@@ -3482,13 +4414,52 @@
         }
       }
 
+      async function openArchiveAndRender(scrollToArchive) {
+        state.archiveOpen = true;
+        await ensureFullArchiveLoaded();
+        render();
+        if (scrollToArchive && els.archiveFeedHeader) {
+          window.scrollTo({ top: els.archiveFeedHeader.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+        }
+      }
+
+      if (els.exploreArchiveBtn) {
+        els.exploreArchiveBtn.addEventListener("click", () => openArchiveAndRender(false));
+      }
+
+      if (els.jumpSearch) {
+        els.jumpSearch.addEventListener("click", () => {
+          els.search.scrollIntoView({ behavior: "smooth", block: "center" });
+          els.search.focus();
+        });
+      }
+
+      if (els.toggleHow && els.howPanel) {
+        els.toggleHow.addEventListener("click", () => {
+          const open = els.howPanel.classList.toggle("open");
+          els.toggleHow.setAttribute("aria-expanded", String(open));
+          els.toggleHow.classList.toggle("active", open);
+        });
+      }
+
       let searchTimer = null;
+      els.search.addEventListener("focus", () => {
+        if (!state.fullArchiveLoaded && !state.fullArchivePromise) {
+          ensureFullArchiveLoaded();
+        }
+      });
       els.search.addEventListener("input", () => {
         state.query = els.search.value;
         state.visibleCount = PAGE_SIZE;
         els.clearQuery.classList.toggle("visible", state.query.length > 0);
         clearTimeout(searchTimer);
-        searchTimer = setTimeout(render, 90);
+        searchTimer = setTimeout(async () => {
+          if (state.query.trim()) {
+            await openArchiveAndRender(false);
+          } else {
+            render();
+          }
+        }, 110);
       });
 
       els.clearQuery.addEventListener("click", () => {
@@ -3498,46 +4469,46 @@
         els.search.focus();
       });
 
-      els.epochPills.addEventListener("click", (ev) => {
+      els.epochPills.addEventListener("click", async (ev) => {
         const btn = ev.target.closest("[data-epoch]");
         if (!btn) return;
         state.epoch = btn.dataset.epoch;
         state.visibleCount = PAGE_SIZE;
-        render();
+        await openArchiveAndRender(false);
       });
 
       if (els.topicFilter) {
-        els.topicFilter.addEventListener("change", () => {
+        els.topicFilter.addEventListener("change", async () => {
           state.focusEntry = "";
           state.topic = els.topicFilter.value;
           state.visibleCount = PAGE_SIZE;
-          render();
+          await openArchiveAndRender(false);
         });
       }
 
-      els.kindFilter.addEventListener("change", () => {
+      els.kindFilter.addEventListener("change", async () => {
         state.focusEntry = "";
         state.kind = els.kindFilter.value;
         state.visibleCount = PAGE_SIZE;
-        render();
+        await openArchiveAndRender(false);
       });
 
-      els.dateFrom.addEventListener("change", () => {
+      els.dateFrom.addEventListener("change", async () => {
         state.dateFrom = els.dateFrom.value;
         state.visibleCount = PAGE_SIZE;
-        render();
+        await openArchiveAndRender(false);
       });
 
-      els.dateTo.addEventListener("change", () => {
+      els.dateTo.addEventListener("change", async () => {
         state.dateTo = els.dateTo.value;
         state.visibleCount = PAGE_SIZE;
-        render();
+        await openArchiveAndRender(false);
       });
 
-      els.sortOrder.addEventListener("change", () => {
+      els.sortOrder.addEventListener("change", async () => {
         state.sort = els.sortOrder.value;
         state.visibleCount = PAGE_SIZE;
-        render();
+        await openArchiveAndRender(false);
       });
 
       function copyTextToClipboard(text) {
@@ -3719,7 +4690,7 @@
         link.click();
       }
 
-      els.results.addEventListener("click", (ev) => {
+      async function handleFeedClick(ev) {
         const quoteBtn = ev.target.closest(".share-btn[data-quote]");
         if (quoteBtn && state.index) {
           const id = quoteBtn.dataset.quote;
@@ -3757,8 +4728,21 @@
         if (shareBtn) {
           const id = shareBtn.dataset.share;
           const url = entryPermalink(id);
-          copyTextToClipboard(url);
+          const entry = state.index ? state.index.entries.find((e) => e.id === id) : null;
           trackEntryView(id);
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: entry ? `${entry.title} · Directive 88-Alpha` : `Directive 88-Alpha [${id}]`,
+                text: entry ? `[${entry.id}] ${entry.title}` : `Directive 88-Alpha [${id}]`,
+                url,
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+          copyTextToClipboard(url);
           const orig = shareBtn.textContent;
           shareBtn.textContent = "Copied!";
           setTimeout(() => { shareBtn.textContent = orig; }, 1400);
@@ -3769,8 +4753,10 @@
         if (focusBtn) {
           state.focusEntry = focusBtn.dataset.focus;
           trackEntryView(state.focusEntry);
-          render();
-          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          await openArchiveAndRender(false);
+          if (els.focusBanner) {
+            window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          }
           return;
         }
 
@@ -3791,11 +4777,14 @@
           state.focusEntry = "";
           state.topic = state.topic === chosen ? "ALL" : chosen;
           state.visibleCount = PAGE_SIZE;
-          render();
+          await openArchiveAndRender(false);
           window.scrollTo({ top: els.search.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
           return;
         }
-      });
+      }
+
+      if (els.results) els.results.addEventListener("click", handleFeedClick);
+      if (els.latest24hFeed) els.latest24hFeed.addEventListener("click", handleFeedClick);
 
       els.pagination.addEventListener("click", (ev) => {
         if (ev.target.id === "load-more-btn") {
@@ -3829,25 +4818,25 @@
       }
 
       if (els.viewStreamBtn) {
-        els.viewStreamBtn.addEventListener("click", () => {
+        els.viewStreamBtn.addEventListener("click", async () => {
           state.focusEntry = "";
           state.view = "stream";
           state.visibleCount = PAGE_SIZE;
-          render();
+          await openArchiveAndRender(false);
         });
       }
 
       if (els.viewDailyBtn) {
-        els.viewDailyBtn.addEventListener("click", () => {
+        els.viewDailyBtn.addEventListener("click", async () => {
           state.focusEntry = "";
           state.view = "daily";
           state.visibleCount = PAGE_SIZE;
-          render();
+          await openArchiveAndRender(false);
         });
       }
 
       if (els.todayBriefing) {
-        els.todayBriefing.addEventListener("click", () => {
+        els.todayBriefing.addEventListener("click", async () => {
           state.focusEntry = "";
           state.query = "";
           state.epoch = "ALL";
@@ -3858,24 +4847,25 @@
           state.sort = "desc";
           state.view = "daily";
           state.visibleCount = PAGE_SIZE;
-          render();
-          window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          await openArchiveAndRender(true);
         });
       }
 
-      els.jumpCovid.addEventListener("click", () => {
-        state.focusEntry = "";
-        state.query = "";
-        state.epoch = "ALL";
-        state.topic = "ALL";
-        state.kind = "ALL";
-        state.dateFrom = "2019-12-24";
-        state.dateTo = "2020-12-31";
-        state.sort = "asc";
-        state.view = "stream";
-        state.visibleCount = PAGE_SIZE;
-        render();
-      });
+      if (els.jumpCovid) {
+        els.jumpCovid.addEventListener("click", async () => {
+          state.focusEntry = "";
+          state.query = "";
+          state.epoch = "ALL";
+          state.topic = "ALL";
+          state.kind = "ALL";
+          state.dateFrom = "2019-12-24";
+          state.dateTo = "2020-12-31";
+          state.sort = "asc";
+          state.view = "stream";
+          state.visibleCount = PAGE_SIZE;
+          await openArchiveAndRender(true);
+        });
+      }
 
       function openGlossaryModal() {
         if (els.glossaryBackdrop) els.glossaryBackdrop.classList.add("open");
@@ -3893,7 +4883,7 @@
         });
       }
 
-      function showInternalLogs(scrollToFeed) {
+      async function showInternalLogs(scrollToFeed) {
         if (state.kind === "internal_log" && !scrollToFeed) {
           state.kind = "ALL";
         } else {
@@ -3901,14 +4891,11 @@
           state.epoch = "ALL";
         }
         state.visibleCount = PAGE_SIZE;
-        render();
-        if (scrollToFeed) {
-          window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
-        }
+        await openArchiveAndRender(Boolean(scrollToFeed));
       }
 
       if (els.filterInternalLogs) {
-        els.filterInternalLogs.addEventListener("click", () => showInternalLogs(false));
+        els.filterInternalLogs.addEventListener("click", () => showInternalLogs(true));
       }
 
       if (els.viewAllInternal) {
@@ -3938,6 +4925,7 @@
         }
         if (ev.key === "/" && document.activeElement !== els.search && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
           ev.preventDefault();
+          els.search.scrollIntoView({ behavior: "smooth", block: "center" });
           els.search.focus();
         } else if (ev.key === "Escape" && document.activeElement === els.search && state.query) {
           state.query = "";
@@ -3951,16 +4939,16 @@
       function loadReaderPrefs() {
         try {
           const raw = window.localStorage.getItem("d88_reader_prefs");
-          if (!raw) return { theme: "phosphor", size: "normal", font: "mono", scan: "on" };
+          if (!raw) return { theme: "phosphor", size: "normal", font: "sans", scan: "off" };
           const parsed = JSON.parse(raw);
           return {
             theme: VALID_THEMES.has(parsed.theme) ? parsed.theme : "phosphor",
             size: parsed.size === "large" ? "large" : "normal",
-            font: parsed.font === "sans" ? "sans" : "mono",
-            scan: parsed.scan === "off" ? "off" : "on",
+            font: parsed.font === "mono" ? "mono" : "sans",
+            scan: parsed.scan === "on" ? "on" : "off",
           };
         } catch (_) {
-          return { theme: "phosphor", size: "normal", font: "mono", scan: "on" };
+          return { theme: "phosphor", size: "normal", font: "sans", scan: "off" };
         }
       }
 
@@ -4426,8 +5414,12 @@
       }
 
       if (els.toggleTelemetry && els.telemetryPanel) {
-        els.toggleTelemetry.addEventListener("click", () => {
-          els.telemetryPanel.classList.toggle("open");
+        els.toggleTelemetry.addEventListener("click", async () => {
+          const isOpen = els.telemetryPanel.classList.toggle("open");
+          if (isOpen && !state.fullArchiveLoaded) {
+            await ensureFullArchiveLoaded();
+            renderTelemetryChart();
+          }
         });
       }
 
@@ -4438,14 +5430,13 @@
       }
 
       if (els.telemetryPanel) {
-        els.telemetryPanel.addEventListener("click", (ev) => {
+        els.telemetryPanel.addEventListener("click", async (ev) => {
           const epBtn = ev.target.closest("[data-chart-epoch]");
           if (epBtn) {
             state.focusEntry = "";
             state.epoch = epBtn.dataset.chartEpoch;
             state.visibleCount = PAGE_SIZE;
-            render();
-            window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+            await openArchiveAndRender(true);
             return;
           }
           const tpBtn = ev.target.closest("[data-chart-topic]");
@@ -4453,8 +5444,7 @@
             state.focusEntry = "";
             state.topic = state.topic === tpBtn.dataset.chartTopic ? "ALL" : tpBtn.dataset.chartTopic;
             state.visibleCount = PAGE_SIZE;
-            render();
-            window.scrollTo({ top: els.resultsSummary.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+            await openArchiveAndRender(true);
           }
         });
       }
@@ -4526,6 +5516,10 @@
           .filter((item) => item.entry && item.views > 0);
 
         if (resolved.length === 0) {
+          if (!state.fullArchiveLoaded) {
+            els.popularPanel.style.display = "none";
+            return;
+          }
           els.popularList.innerHTML = `<li class="pop-empty">No accesses logged in this window yet.</li>`;
         } else {
           els.popularList.innerHTML = resolved
@@ -4569,130 +5563,141 @@
       }
 
       if (els.popularList) {
-        els.popularList.addEventListener("click", (ev) => {
+        els.popularList.addEventListener("click", async (ev) => {
           const btn = ev.target.closest("[data-pop-focus]");
           if (!btn) return;
           state.focusEntry = btn.dataset.popFocus;
           trackEntryView(state.focusEntry);
-          render();
-          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          await openArchiveAndRender(false);
+          if (els.focusBanner) {
+            window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          }
         });
       }
 
       if (els.otdList) {
-        els.otdList.addEventListener("click", (ev) => {
+        els.otdList.addEventListener("click", async (ev) => {
           const btn = ev.target.closest("[data-otd-focus]");
           if (!btn) return;
           state.focusEntry = btn.dataset.otdFocus;
           trackEntryView(state.focusEntry);
-          render();
-          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          await openArchiveAndRender(false);
+          if (els.focusBanner) {
+            window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          }
         });
       }
 
       if (els.randomEntry) {
-        els.randomEntry.addEventListener("click", () => {
+        els.randomEntry.addEventListener("click", async () => {
+          await ensureFullArchiveLoaded();
           if (!state.index) return;
           const pool = state.index.entries.filter((e) => e.kind !== "protocol" && e.id !== state.focusEntry);
           if (pool.length === 0) return;
           const pick = pool[Math.floor(Math.random() * pool.length)];
           state.focusEntry = pick.id;
           trackEntryView(state.focusEntry);
-          render();
-          window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          await openArchiveAndRender(false);
+          if (els.focusBanner) {
+            window.scrollTo({ top: els.focusBanner.getBoundingClientRect().top + window.scrollY - 24, behavior: "smooth" });
+          }
         });
       }
 
-      const subForm = document.getElementById("subscribe-form");
-      const subEmail = document.getElementById("subscribe-email");
-      const subHp = document.getElementById("subscribe-hp");
-      const subBtn = document.getElementById("subscribe-submit");
-      const subStatus = document.getElementById("subscribe-status");
-      if (subForm && subEmail && subBtn && subStatus) {
-        subForm.addEventListener("submit", async (ev) => {
-          ev.preventDefault();
-          const email = subEmail.value.trim();
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-            subStatus.className = "subscribe-status err";
-            subStatus.textContent = "ERROR // Please enter a valid email address.";
-            return;
-          }
-          subBtn.disabled = true;
-          subBtn.textContent = "Linking...";
-          subStatus.className = "subscribe-status";
-          subStatus.textContent = "Transmitting orbital relay registration...";
-          try {
-            const resp = await fetch("/api/subscribe", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                email,
-                website: subHp ? subHp.value : "",
-                source: "index",
-              }),
+      function wireSubscribePanels() {
+        document.querySelectorAll(".subscribe-panel").forEach((panel) => {
+          const form = panel.querySelector(".js-subscribe-form");
+          if (!form) return;
+          const emailInput = form.querySelector('input[name="email"]');
+          const hpInput = form.querySelector('input[name="website"]');
+          const cadenceInput = form.querySelector('input[name="cadence"]');
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const statusEl = panel.querySelector(".subscribe-status");
+          const cadenceBtns = panel.querySelectorAll(".cadence-btn");
+
+          cadenceBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const chosen = btn.dataset.cadence || "weekly";
+              if (cadenceInput) cadenceInput.value = chosen;
+              cadenceBtns.forEach((other) => {
+                const active = other === btn;
+                other.classList.toggle("active", active);
+                other.setAttribute("aria-checked", String(active));
+              });
             });
-            const data = await resp.json().catch(() => ({}));
-            if (resp.ok && data.ok) {
-              subStatus.className = "subscribe-status ok";
-              subStatus.textContent = data.message || "Uplink confirmed. Weekly transmissions queued.";
-              subEmail.value = "";
-            } else {
-              subStatus.className = "subscribe-status err";
-              subStatus.textContent = data.error || "Transmission rejected. Please try again.";
+          });
+
+          form.addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            if (!emailInput || !submitBtn || !statusEl) return;
+            const email = emailInput.value.trim();
+            const cadence = (cadenceInput && cadenceInput.value) || "weekly";
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+              statusEl.className = "subscribe-status err";
+              statusEl.textContent = "Please enter a valid email address.";
+              return;
             }
-          } catch (_) {
-            subStatus.className = "subscribe-status err";
-            subStatus.textContent = "Relay unreachable. Please try again shortly.";
-          } finally {
-            subBtn.disabled = false;
-            subBtn.textContent = "Subscribe Free";
-          }
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Subscribing...";
+            statusEl.className = "subscribe-status";
+            statusEl.textContent = "Confirming your briefing preference...";
+            try {
+              const resp = await fetch("/api/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  email,
+                  cadence,
+                  website: hpInput ? hpInput.value : "",
+                  source: form.dataset.subSource || "index",
+                }),
+              });
+              const data = await resp.json().catch(() => ({}));
+              if (resp.ok && data.ok) {
+                statusEl.className = "subscribe-status ok";
+                statusEl.textContent = data.message || "Confirmed. Check your inbox for your welcome dispatch.";
+                emailInput.value = "";
+              } else {
+                statusEl.className = "subscribe-status err";
+                statusEl.textContent = data.error || "Could not subscribe right now. Please try again.";
+              }
+            } catch (_) {
+              statusEl.className = "subscribe-status err";
+              statusEl.textContent = "Service temporarily unreachable. Please try again shortly.";
+            } finally {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Subscribe Free";
+            }
+          });
         });
       }
 
       async function boot() {
         applyReaderPrefs();
         initOrbitalTelemetry();
+        wireSubscribePanels();
         readUrlParams();
-        try {
-          const resp = await fetch("./archive-index.json", { cache: "default" });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const data = await resp.json();
-          const todayUtc = new Date().toISOString().slice(0, 10);
-          const fullMonths = [
-            "", "January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December"
-          ];
-          let liveTodayCount = 0;
-          for (const entry of data.entries || []) {
-            if (entry.kind === "live" && entry.date && entry.date !== todayUtc) {
-              entry.kind = "historical";
-              const parts = String(entry.date).split("-");
-              const yr = parts[0] || "";
-              const mo = parseInt(parts[1] || "0", 10);
-              entry.month_heading = (fullMonths[mo] ? `${fullMonths[mo]} ${yr}` : yr) + " // Daily Archive";
-            }
-            if (entry.kind === "live") liveTodayCount += 1;
-            entry._haystack = buildSearchHaystack(entry);
+
+        const bootEl = document.getElementById("d88-bootstrap");
+        if (bootEl) {
+          try {
+            const bootData = JSON.parse(bootEl.textContent || "{}");
+            applyUtcRollover(bootData.entries || []);
+            state.index = bootData;
+            populateTopics();
+            renderEpochPills();
+            renderLatest24h();
+            renderOnThisDay();
+            render();
+            loadPopularViews();
+          } catch (err) {
+            console.error("Failed to parse bootstrap data:", err);
           }
-          data.live_count = liveTodayCount;
-          data.archived_count = (data.entries || []).length - liveTodayCount;
-          const countEl = document.getElementById("telemetry-record-counts");
-          if (countEl) {
-            countEl.textContent = `${data.total_entries} (${liveTodayCount} live today · ${data.archived_count} archived)`;
-          }
-          if (els.dateFrom && todayUtc > (els.dateFrom.max || "")) els.dateFrom.max = todayUtc;
-          if (els.dateTo && todayUtc > (els.dateTo.max || "")) els.dateTo.max = todayUtc;
-          state.index = data;
-          populateTopics();
-          renderTelemetryChart();
-          renderOnThisDay();
+        }
+
+        if (hasActiveArchiveQuery()) {
           if (state.focusEntry) trackEntryView(state.focusEntry);
-          render();
-          loadPopularViews();
-        } catch (err) {
-          els.resultsSummary.textContent = "Live telemetry fallback active (archive-index.json unavailable over file://; serve over HTTP or Cloudflare Pages)";
-          console.error("Failed to load archive-index.json:", err);
+          await openArchiveAndRender(false);
         }
       }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" data-font="sans" data-scanlines="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -869,8 +869,10 @@
     }
 
     @media (max-width: 640px) {
-      body { padding: 1rem 0.65rem 2.5rem; }
-      .station-header, .dossier-summary, .dossier-detail { padding: 1rem; }
+      body { padding: 0.9rem 0.65rem 2.5rem; }
+      .station-header, .dossier-summary, .dossier-detail { padding: 0.95rem; }
+      .dossier-prose p { font-size: 0.98rem; line-height: 1.72; }
+      .util-btn, .year-pill { min-height: 44px; }
       .cited-date { margin-left: 0; }
     }
 
@@ -894,7 +896,7 @@
       <div class="status-bar">
         <span class="status-indicator"><span class="pulse-dot"></span>HIGH-CLEARANCE UPLINK // HOMEWORLD DIRECTORATE</span>
         <div class="header-utilities">
-          <a href="/" class="util-btn">Archive Stream</a>
+          <a href="/" class="util-btn">Latest 24h &amp; Archive</a>
           <a href="/rss" class="util-btn">RSS Feed</a>
           <span class="unit-callsign">UNIT 11-GAMMA</span>
         </div>
@@ -903,13 +905,13 @@
         <img src="/logo.svg" alt="Directive 88-Alpha emblem" class="station-logo" width="40" height="40">
         <h1 class="station-title">DIRECTIVE 88-ALPHA // DIRECTORATE BRIEFINGS</h1>
       </div>
-      <p class="station-subtitle">Species-level philosophical synthesis transmitted directly by Observer Unit 11-Gamma to the Homeworld Directorate. Quarterly dossiers span 2020-Q1 through 2026-Q4, with monthly live transmissions beginning January 2027.</p>
+      <p class="station-subtitle">Long-form geopolitical and civilisational syntheses distilled from the Directive 88-Alpha archive by Observer Unit 11-Gamma. Quarterly dossiers span 2020-Q1 through 2026-Q4, with monthly live briefings beginning January 2027.</p>
       <div class="telemetry-strip">
         <span>Recipient: <strong>Homeworld Directorate</strong></span>
         <span>Filed Dossiers: <strong id="dir-count">28</strong></span>
         <span>Latest Drift Index: <strong id="dir-latest-drift">0.58 / 1k words</strong></span>
         <span>Cadence: <strong>Quarterly (2020–2026) · Monthly (2027+)</strong></span>
-        <span>Sync: <strong>2026-12-19 · 02:50 UTC</strong></span>
+        <span>Sync: <strong>2026-12-19 · 04:43 UTC</strong></span>
       </div>
     </header>
 
@@ -1713,10 +1715,14 @@
           if (prefs.size === "large") {
             document.documentElement.dataset.size = "large";
           }
-          if (prefs.font === "sans") {
+          if (prefs.font === "mono") {
+            delete document.documentElement.dataset.font;
+          } else {
             document.documentElement.dataset.font = "sans";
           }
-          if (prefs.scanlines === "off") {
+          if (prefs.scan === "on" && prefs.theme !== "manual") {
+            delete document.documentElement.dataset.scanlines;
+          } else {
             document.documentElement.dataset.scanlines = "off";
           }
         }

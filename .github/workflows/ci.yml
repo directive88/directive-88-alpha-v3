@@ -24,7 +24,7 @@ jobs:
 
       - name: Validate Python and JS syntax
         run: |
-          python3 -m py_compile agent.py synthesise_directorate.py dispatch_newsletter.py scripts/audit_archive.py
+          python3 -m py_compile agent.py site_builder/*.py synthesise_directorate.py dispatch_newsletter.py scripts/audit_archive.py
           node --check functions/api/subscribe.js functions/api/unsubscribe.js functions/api/views.js
 
       - name: Audit historical archives

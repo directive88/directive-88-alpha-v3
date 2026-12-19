@@ -1,5 +1,39 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SITE_URL = "https://directive88.org";
+const VALID_CADENCES = new Set(["weekly", "daily", "both"]);
+
+function normaliseCadence(raw) {
+  const val = typeof raw === "string" ? raw.trim().toLowerCase() : "";
+  return VALID_CADENCES.has(val) ? val : "weekly";
+}
+
+function cadenceSummary(cadence) {
+  if (cadence === "daily") {
+    return {
+      label: "Daily Planetary Digest",
+      schedule: "every evening after 22:00 UTC (whenever 3+ intercepts are logged)",
+      confirmMsg: "Confirmed. Daily Planetary Digest queued (check junk if the welcome note does not arrive shortly).",
+      subject: "Directive 88-Alpha: Daily briefing subscription confirmed",
+      heading: "Daily Briefing Confirmed",
+    };
+  }
+  if (cadence === "both") {
+    return {
+      label: "Daily Planetary Digest + Sunday Weekly Synthesis",
+      schedule: "every evening after 22:00 UTC plus the Sunday 18:00 UTC Observer Internal Log",
+      confirmMsg: "Confirmed. Daily and Weekly briefings queued (check junk if the welcome note does not arrive shortly).",
+      subject: "Directive 88-Alpha: Daily + Weekly briefings confirmed",
+      heading: "Daily + Weekly Briefings Confirmed",
+    };
+  }
+  return {
+    label: "Weekly Observer Internal Log",
+    schedule: "every Sunday after 18:00 UTC",
+    confirmMsg: "Confirmed. Weekly briefing queued (check junk if the welcome note does not arrive shortly).",
+    subject: "Directive 88-Alpha: Weekly briefing subscription confirmed",
+    heading: "Weekly Briefing Confirmed",
+  };
+}
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -19,22 +53,34 @@ function generateToken() {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function sendWelcomeEmail(env, toEmail, token) {
+async function ensureCadenceColumn(db) {
+  try {
+    await db
+      .prepare("ALTER TABLE subscribers ADD COLUMN cadence TEXT NOT NULL DEFAULT 'weekly'")
+      .run();
+  } catch {
+    // Column already exists or handled concurrently.
+  }
+}
+
+async function sendWelcomeEmail(env, toEmail, token, cadence = "weekly") {
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey) return { sent: false, reason: "RESEND_API_KEY not configured" };
 
   const fromAddress = env.EMAIL_FROM || "Directive 88-Alpha <dispatch@relay.directive88.org>";
   const replyTo = typeof env.REPLY_TO === "string" ? env.REPLY_TO.trim() : "";
   const unsubUrl = `${SITE_URL}/api/unsubscribe?token=${encodeURIComponent(token)}`;
+  const meta = cadenceSummary(cadence);
 
   const textBody = [
-    "Directive 88-Alpha: Weekly Dispatch Confirmed",
+    `Directive 88-Alpha: ${meta.heading}`,
     "",
-    "Your email address is now registered for the Directive 88-Alpha weekly Observer Internal Log, sent every Sunday after 18:00 UTC.",
+    `Your email address is now registered for the Directive 88-Alpha ${meta.label}, sent ${meta.schedule}.`,
     "",
-    "Each weekly dispatch pairs sourced global reporting from 29 international outlets with detached [Inference] analysis and top archive links from the cycle.",
+    "Each briefing pairs sourced global reporting from 29 international outlets with detached [Inference] analysis and direct archive links.",
     "",
     `Open Live Archive (2019 to present): ${SITE_URL}/`,
+    `Directorate Briefings: ${SITE_URL}/directorate`,
     `RSS 2.0 Feed: ${SITE_URL}/rss`,
     "",
     "You are receiving this confirmation because you subscribed at https://directive88.org.",
@@ -53,18 +99,21 @@ async function sendWelcomeEmail(env, toEmail, token) {
     <div style="font-size:12px;letter-spacing:0.08em;color:#1f7a5c;text-transform:uppercase;font-weight:700;margin-bottom:8px;">
       Directive 88-Alpha
     </div>
-    <h1 style="margin:0 0 14px;font-size:20px;line-height:1.3;color:#0f1916;">Weekly Dispatch Confirmed</h1>
+    <h1 style="margin:0 0 14px;font-size:20px;line-height:1.3;color:#0f1916;">${meta.heading}</h1>
     <p style="margin:0 0 12px;font-size:15px;color:#18221f;">
-      Your email address is now registered for the Directive 88-Alpha weekly <strong>Observer Internal Log</strong>, sent every Sunday after 18:00 UTC.
+      Your email address is now registered for the Directive 88-Alpha <strong>${meta.label}</strong>, sent ${meta.schedule}.
     </p>
     <p style="margin:0 0 18px;font-size:15px;color:#18221f;">
-      Each weekly dispatch pairs sourced global reporting from 29 international outlets with detached
+      Each briefing pairs sourced global reporting from 29 international outlets with detached
       <span style="font-family:Consolas,'Courier New',monospace;color:#744210;background:#fef9eb;border:1px solid #ecd69c;padding:1px 5px;font-weight:700;">[Inference]</span>
-      analysis and top archive links from the cycle.
+      analysis and direct archive links.
     </p>
     <div style="margin:20px 0;">
-      <a href="${SITE_URL}/" style="display:inline-block;background:#1f7a5c;color:#ffffff;padding:10px 18px;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">
-        Open Live Archive (2019 to present)
+      <a href="${SITE_URL}/" style="display:inline-block;background:#1f7a5c;color:#ffffff;padding:10px 18px;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;margin-right:8px;">
+        Open Live Archive
+      </a>
+      <a href="${SITE_URL}/directorate" style="display:inline-block;background:#f0f4f2;color:#135e46;border:1px solid #b8ccc4;padding:9px 14px;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">
+        Directorate Briefings
       </a>
     </div>
     <hr style="border:none;border-top:1px solid #e3ebe8;margin:22px 0 14px;">
@@ -82,7 +131,7 @@ async function sendWelcomeEmail(env, toEmail, token) {
   const emailPayload = {
     from: fromAddress,
     to: [toEmail],
-    subject: "Directive 88-Alpha: Weekly dispatch subscription confirmed",
+    subject: meta.subject,
     html: htmlBody,
     text: textBody,
     headers: {
@@ -199,58 +248,80 @@ export async function onRequestPost({ request, env, waitUntil }) {
       return jsonResponse({ ok: false, error: "Please enter a valid email address." }, 400);
     }
 
+    const cadence = normaliseCadence(body?.cadence);
+    const meta = cadenceSummary(cadence);
     const source = typeof body?.source === "string" ? body.source.slice(0, 64) : "website";
     const country = request.cf?.country || "";
     const nowIso = new Date().toISOString();
     const token = generateToken();
 
-    const existing = await env.SUBSCRIBERS_DB.prepare(
-      "SELECT id, status, unsubscribe_token FROM subscribers WHERE email = ?"
-    )
-      .bind(rawEmail)
-      .first();
+    let existing;
+    try {
+      existing = await env.SUBSCRIBERS_DB.prepare(
+        "SELECT id, status, unsubscribe_token, cadence FROM subscribers WHERE email = ?"
+      )
+        .bind(rawEmail)
+        .first();
+    } catch {
+      await ensureCadenceColumn(env.SUBSCRIBERS_DB);
+      existing = await env.SUBSCRIBERS_DB.prepare(
+        "SELECT id, status, unsubscribe_token, cadence FROM subscribers WHERE email = ?"
+      )
+        .bind(rawEmail)
+        .first();
+    }
 
     if (existing) {
       if (existing.status === "active") {
-        // Return identical confirmation payload to prevent subscriber email enumeration
+        // Allow existing active subscribers to switch cadence cleanly without leaking account status
+        if ((existing.cadence || "weekly") !== cadence) {
+          await env.SUBSCRIBERS_DB.prepare(
+            "UPDATE subscribers SET cadence = ?, source = ? WHERE id = ?"
+          )
+            .bind(cadence, source, existing.id)
+            .run();
+        }
         return jsonResponse({
           ok: true,
           status: "subscribed",
-          message: "Uplink confirmed. Weekly Observer Internal Log queued (check junk if the welcome note does not arrive shortly).",
+          cadence,
+          message: meta.confirmMsg,
         });
       }
       const nextToken = existing.unsubscribe_token || token;
       await env.SUBSCRIBERS_DB.prepare(
-        "UPDATE subscribers SET status = 'active', subscribed_at = ?, unsubscribed_at = NULL, unsubscribe_token = ?, source = ?, country = ? WHERE id = ?"
+        "UPDATE subscribers SET status = 'active', subscribed_at = ?, unsubscribed_at = NULL, unsubscribe_token = ?, source = ?, country = ?, cadence = ? WHERE id = ?"
       )
-        .bind(nowIso, nextToken, source, country, existing.id)
+        .bind(nowIso, nextToken, source, country, cadence, existing.id)
         .run();
 
-      const emailPromise = sendWelcomeEmail(env, rawEmail, nextToken);
+      const emailPromise = sendWelcomeEmail(env, rawEmail, nextToken, cadence);
       if (typeof waitUntil === "function") waitUntil(emailPromise);
       else await emailPromise;
 
       return jsonResponse({
         ok: true,
         status: "subscribed",
-        message: "Uplink confirmed. Weekly Observer Internal Log queued (check junk if the welcome note does not arrive shortly).",
+        cadence,
+        message: meta.confirmMsg,
       });
     }
 
     await env.SUBSCRIBERS_DB.prepare(
-      "INSERT INTO subscribers (email, subscribed_at, source, country, status, unsubscribe_token) VALUES (?, ?, ?, ?, 'active', ?)"
+      "INSERT INTO subscribers (email, subscribed_at, source, country, status, unsubscribe_token, cadence) VALUES (?, ?, ?, ?, 'active', ?, ?)"
     )
-      .bind(rawEmail, nowIso, source, country, token)
+      .bind(rawEmail, nowIso, source, country, token, cadence)
       .run();
 
-    const emailPromise = sendWelcomeEmail(env, rawEmail, token);
+    const emailPromise = sendWelcomeEmail(env, rawEmail, token, cadence);
     if (typeof waitUntil === "function") waitUntil(emailPromise);
     else await emailPromise;
 
     return jsonResponse({
       ok: true,
       status: "subscribed",
-      message: "Uplink confirmed. Weekly Observer Internal Log queued (check junk if the welcome note does not arrive shortly).",
+      cadence,
+      message: meta.confirmMsg,
     });
   } catch (err) {
     return jsonResponse({ ok: false, error: "Transmission failed. Please try again shortly." }, 500);

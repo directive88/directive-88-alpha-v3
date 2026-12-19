@@ -22,11 +22,10 @@ Before hitting Submit on anything, check every draft against these 8 rules:
 ## 2. Current Launch Readiness (Snapshot: December 2026)
 
 Already live and verified:
-- [x] **Archive scale & strict audit:** 473+ indexed records in `site/archive-index.json` (341 curated historical intercepts backed by 763 verified links, live Dec 2026 stream, Daily Digests, 28 Internal Logs, and Founding Protocol entries), passing `python3 scripts/audit_archive.py --strict` with 0 errors.
-- [x] **First automated Sunday Observer Internal Log live:** `src/content/internal_logs/2026-W50.md` generated and published automatically.
-- [x] **Directorate Briefings live:** 28 long-form dossiers at `https://directive88.org/directorate` (passing strict audit with 0 errors, scheduled monthly from 2027).
-- [x] **Voice & UI cleanup complete:** Legacy sci-fi jargon scrubbed into plain institutional English; retired Glossary repurposed into the **Protocol Guide** (`Protocol & Notation Guide`).
-- [x] **Email & infrastructure hardened:** Resend production sending key + weekly dispatch verified; public `README.md`, MIT `LICENSE`, custom emblem, JSON-LD, RSS 2.0 (`feed.xml`), `sitemap.xml`, GitHub rulesets/Dependabot, and Cloudflare WAF/Full Strict TLS/DMARC/SPF/CSP/HSTS active.
+- [x] **Archive scale & strict audit:** 484+ indexed records in `site/archive-index.json` (441 archived intercepts backed by 763+ verified links, rolling Last 24h front page, Daily Digests, 28 Internal Logs, and Founding Protocol entries), passing `python3 scripts/audit_archive.py --strict` with 0 errors.
+- [x] **Front page, performance & mobile UX upgraded:** Plain-English lead pitch + accessible inline **How It Works** strip, **Clean Sans + Scanlines Off** default on the Phosphor palette, rolling **Last 24 Hours** front page, **Featured Directorate Briefing** showcase, lazy-loaded `archive-index.json` (zero 740 KB fetch on initial paint), `>=44px` mobile touch targets, and inline mobile Subscribe.
+- [x] **Directorate Briefings & per-story OG cards live:** 28 long-form dossiers at `https://directive88.org/directorate` (scheduled monthly from 2027), plus pure-stdlib 1200x630 PNG Open Graph cards (`site/og/`) for all 28 Directorate dossiers and the latest 40 entries, `NewsArticle` `isBasedOn` source links, and native mobile `navigator.share`.
+- [x] **Modular renderer & dual-cadence email hardened:** Site rendering extracted from `agent.py` into stdlib-only `site_builder/`; Resend + Cloudflare D1 now support **Weekly / Daily / Both** email choices (`docs/migrations/002_add_subscriber_cadence.sql`), instant tailored welcome emails, and RFC 8058 1-click unsubscribe.
 
 ---
 
@@ -34,20 +33,22 @@ Already live and verified:
 
 > **Best Time Window (AWST / UTC+8):** **13:00 to 14:30 UTC (9:00 PM to 10:30 PM AWST)**, Tuesday to Thursday for Hacker News and major Reddit posts.
 >
-> **Holiday Calendar Note:** Tech traffic on Hacker News and dev subreddits dips around Dec 24 to Jan 1. Run Plays 0 to 2 right away, then either submit Show HN on **Tue Dec 22** or hold **Play 3 (Show HN)** for **Tue Jan 5 / Wed Jan 6, 2027** when developer traffic returns to peak.
+> **Epoch VIII (2027) Timing Hook:** Tech traffic on Hacker News and dev subreddits dips around Dec 24 to Jan 1. Run Plays 0 to 2 right away, then anchor **Play 3 (Show HN)** on **Tue Jan 5 / Wed Jan 6, 2027** right after the live automatic rollover from **Epoch VII (2026)** into **Epoch VIII (2027)** and the first monthly 2027 Directorate Briefing.
 
 ---
 
 ### Play 0 (Day 0, 20 Minutes): Pre-Flight Verification
 
 Complete these quick checks before posting anywhere:
-- [ ] **Incognito smoke test (desktop + mobile):** Open `https://directive88.org`, `https://directive88.org/directorate`, and `https://directive88.org/feed.xml`.
-- [ ] **Newsletter round-trip:** Subscribe once with a personal address, confirm the Resend welcome email arrives cleanly, and test the 1-click unsubscribe link.
+- [ ] **Apply D1 cadence migration (optional safety check):** `functions/api/subscribe.js` auto-adds `cadence` on first request, or run `docs/migrations/002_add_subscriber_cadence.sql` directly on `SUBSCRIBERS_DB` in Cloudflare D1 beforehand.
+- [ ] **Incognito smoke test (desktop + mobile):** Open `https://directive88.org`, `https://directive88.org/directorate`, `https://directive88.org/entry/88.VII.51.6-02`, and `https://directive88.org/feed.xml`. Confirm Last 24h loads instantly without fetching `archive-index.json`, and verify mobile inline Subscribe + Share sheet.
+- [ ] **Newsletter round-trip:** Subscribe once with a personal address testing Weekly/Daily/Both, confirm the Resend welcome email arrives cleanly, and test the 1-click unsubscribe link.
+- [ ] **Social card preview check:** Paste a recent `/entry/<id>` URL and `/directorate/DIR-2026-Q4` into X/Bluesky/Discord/Slack previewers to confirm the custom 1200x630 PNG OG cards render sharply.
 - [ ] **Google Search Console (and Bing Webmaster Tools):** Confirm `https://directive88.org/sitemap.xml` shows `Success` and `/entry/` + `/directorate/` pages are being indexed.
 - [ ] **GitHub repo landing check:** Confirm the repo About section links to `https://directive88.org`, has clean topics (`world-news`, `rss`, `static-site-generator`, `cloudflare-pages`, `python`), and `README.md` reflects the current institutional voice and `/directorate` briefings.
 - [ ] **Export 3 clean visual assets (no fake browser frames or marketing arrows):**
   - 1 unedited desktop screenshot of `https://directive88.org`.
-  - 1 strong recent multi-source live intercept `Card PNG` (e.g. `88.VII.51.5-01` or `88.VII.51.5-02`, or the strongest current live entry).
+  - 1 strong recent multi-source live intercept `Card PNG` (or generated `site/og/entry/*.png`).
   - 1 iconic historical milestone `Card PNG` (`88.I.11.3` March 2020 Pandemic or `88.II.12.2` Suez Canal).
 
 ---
@@ -74,26 +75,26 @@ Low stakes. Use the comments to see what strangers question or misunderstand bef
 - **Body:**
   > Normal news headlines have been wrecking my mood lately, so I threw together a personal static site (https://directive88.org) that logs world news in a flat, clinical reporting format.
   >
-  > Every 2 hours a GitHub Action grabs 29 English international RSS feeds, picks at most one major story (or emits `SKIP` if nothing significant happened), and splits it into two short paragraphs: plain sourced facts with cleaned outlet links underneath, then a separate `[Inference]` block looking at the strategic or economic incentives. It also compiles daily digests, weekly Sunday summaries, and longer Directorate briefings (`/directorate`), plus a backfilled 2019-2026 baseline (341 events with 763 verified links) so I can search back to COVID onset.
+  > Every 2 hours a GitHub Action grabs 29 English international RSS feeds, picks at most one major story (or emits `SKIP` if nothing significant happened), and splits it into two short paragraphs: plain sourced facts with cleaned outlet links underneath, then a separate `[Inference]` block looking at the strategic or economic incentives. It also compiles daily digests, weekly Sunday summaries (both available by email or RSS), and longer Directorate briefings (`/directorate`), plus a backfilled 2019-2026 baseline so I can search back to COVID onset.
   >
-  > It is still rough in a few spots. English RSS feeds still tilt toward US/UK wire framing even with Asian, European, Middle Eastern, and African outlets mixed in, and the model still occasionally slips into overly stiff phrasing that I am tuning. Everything is one Python file generating static HTML on Cloudflare Pages with zero ads or trackers, and the repo + system prompt + audit script are MIT-licensed on GitHub if anyone wants to poke at how I tried to stop it from turning into AI slop: https://github.com/directive88/directive-88-alpha-v3
+  > It is still rough in a few spots. English RSS feeds still tilt toward US/UK wire framing even with Asian, European, Middle Eastern, and African outlets mixed in, and the model still occasionally slips into overly stiff phrasing that I am tuning. Everything is Python stdlib static HTML + pure-stdlib PNG OG cards on Cloudflare Pages with zero ads or trackers, and the repo + system prompt + audit script are MIT-licensed on GitHub if anyone wants to poke at how I tried to stop it from turning into AI slop: https://github.com/directive88/directive-88-alpha-v3
 
 ---
 
-### Play 3 (Day 4 or Tue Jan 5, 13:00-14:30 UTC): Show HN
+### Play 3 (Tue Jan 5 / Wed Jan 6, 2027, 13:00-14:30 UTC): Show HN
 
-Plain prose only. Lead with the anti-slop engineering guardrails, disclose the retrospective baseline up front, and stay online for 2 hours to answer questions calmly.
+Plain prose only. Lead with the anti-slop engineering guardrails, anchor to the fresh **Epoch VIII (2027)** rollover, disclose the retrospective baseline up front, and stay online for 2 hours to answer questions calmly.
 
 - **URL:** `https://directive88.org`
 - **Title:** `Show HN: Directive 88-Alpha, a static world news archive written as orbital logs`
 - **First Comment (post within 60 seconds):**
-  > Hi HN. I built this mostly for my own morning read because I wanted world news without outrage framing, ads, or infinite feeds. It frames events as clinical dispatches and hard-splits each entry into sourced reporting (with cleaned links underneath) and a separate `[Inference]` paragraph written in plain institutional English.
+  > Hi HN. I built this mostly for my own morning read because I wanted world news without outrage framing, ads, or infinite feeds. It leads with a rolling last-24-hours briefing and hard-splits each entry into sourced reporting (with cleaned links underneath) and a separate `[Inference]` paragraph written in plain institutional English.
   >
   > Because automated news sites turn into AI slop fast, most of the work was building guardrails against the LLM: a `SKIP:` novelty gate so quiet 2-hour cycles log nothing, a regex check (`_detect_merged_story`) to reject spliced "X happens as Y does Z" headlines, URL tracking-param stripping, a strict CI audit script (`scripts/audit_archive.py --strict`) enforcing source diversity and voice hygiene, and keeping the exact system prompt public (`observer_protocol.md`) so anyone can inspect what it is told to do.
   >
-  > A couple of honest caveats: the live 2-hour RSS harvester only started in December 2026 (the Dec 2019 to Nov 2026 archive of 341 entries and 28 quarterly/monthly `/directorate` briefings was compiled retrospectively as continuous context, with 763 verified public reporting links), and because the 29 RSS feeds are English-only, coverage still skews somewhat Western despite including outlets from Asia, Europe, the Middle East, and Africa.
+  > A couple of honest caveats: the live 2-hour RSS harvester started in December 2026 (the Dec 2019 to Nov 2026 archive and 28 quarterly `/directorate` briefings were compiled retrospectively as continuous context, with 763+ verified public reporting links; live monthly Directorate dossiers and Epoch VIII began in January 2027), and because the 29 RSS feeds are English-only, coverage still skews somewhat Western despite including outlets from Asia, Europe, the Middle East, and Africa.
   >
-  > The whole thing is one Python file (`agent.py`, stdlib-only for offline `--render-only` builds) running on GitHub Actions and pushing static HTML + a client-side JSON index + RSS 2.0 to Cloudflare Pages for ~$0/mo. Repo (MIT): https://github.com/directive88/directive-88-alpha-v3
+  > Everything runs with Python stdlib for offline `--render-only` builds (`agent.py` + `site_builder/`, including pure-stdlib PNG OG cards and a lazy-loaded client search index) on GitHub Actions + Cloudflare Pages + D1 for ~$0/mo. Repo (MIT): https://github.com/directive88/directive-88-alpha-v3
 
 ---
 

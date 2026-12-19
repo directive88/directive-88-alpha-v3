@@ -21,7 +21,12 @@ on:
         default: false
         type: boolean
       send_weekly_email:
-        description: "Force-dispatch the latest Observer Internal Log to D1 email subscribers"
+        description: "Force-dispatch the latest Observer Internal Log to weekly D1 subscribers"
+        required: false
+        default: false
+        type: boolean
+      send_daily_email:
+        description: "Force-dispatch the latest Daily Planetary Digest to daily D1 subscribers"
         required: false
         default: false
         type: boolean
@@ -70,7 +75,7 @@ jobs:
             python agent.py
           fi
 
-      - name: Dispatch weekly email newsletter (when new Internal Log is ready)
+      - name: Dispatch email briefings (Weekly Internal Log & Daily Planetary Digest)
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -78,13 +83,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           REPLY_TO: ${{ vars.REPLY_TO }}
-          FORCE_EMAIL: ${{ inputs.send_weekly_email }}
+          FORCE_WEEKLY: ${{ inputs.send_weekly_email }}
+          FORCE_DAILY: ${{ inputs.send_daily_email }}
         run: |
-          if [ "$FORCE_EMAIL" = "true" ]; then
-            python dispatch_newsletter.py --force
-          else
-            python dispatch_newsletter.py
+          ARGS=()
+          if [ "$FORCE_WEEKLY" = "true" ]; then
+            ARGS+=(--force)
           fi
+          if [ "$FORCE_DAILY" = "true" ]; then
+            ARGS+=(--force-daily)
+          fi
+          python dispatch_newsletter.py "${ARGS[@]}"
 
       - name: Commit and push updated archive
         run: |
