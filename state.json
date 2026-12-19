@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-16T04:51:41Z",
-      "summary": "The United States Food and Drug Administration has approved the first blood test designed to screen healthy adults aged 50 and over for multiple cancers, according to The Straits Times and Ars Technica.",
-      "full_text": "Headline: First Multi-Cancer Blood Test Cleared by US Regulator\n\nThe United States Food and Drug Administration has approved the first blood test designed to screen healthy adults aged 50 and over for multiple cancers, according to The Straits Times and Ars Technica. Priced at US$800, the diagnostic assay extends early malignancy detection across the Primary Shell to asymptomatic older cohorts. However, medical specialists cited by Ars Technica warned that the unproven test carries substantial risks of false positives and false negatives.\n\n[Inference] Lowering federal clearance thresholds enables diagnostic manufacturers to capture direct-to-consumer revenue and unlock private insurer reimbursement schedules before multi-year mortality trials conclude. Because every false positive triggers expensive follow-up imaging and biopsies, shifting screening costs onto out-of-pocket payers or health networks prioritises biotech commercialisation speed over hospital diagnostic capacity and clinical certainty.\n\nVerified Signals:\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people\n- Ars Technica: https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/"
-    },
-    {
       "timestamp": "2026-12-16T07:02:16Z",
       "summary": "Japan posted a wider trade deficit in November as the value of imports rose 27.5 per cent from a year earlier, exceeding analyst expectations, according to the Japan Times and CNBC.",
       "full_text": "Headline: Surging Energy Imports Widen Japan's November Trade Deficit\n\nJapan posted a wider trade deficit in November as the value of imports rose 27.5 per cent from a year earlier, exceeding analyst expectations, according to the Japan Times and CNBC. The Japan Times reported that energy imports offset export gains, and CNBC noted that outbound shipments expanded 11.5 per cent, missing median forecasts and recording their slowest pace since February. The November trade data shows rising import costs outpacing export revenue across Japan's external accounts.\n\n[Inference] Because Japan relies heavily on seaborne energy imports and foreign industrial inputs, elevated resource prices immediately inflate its domestic import bill regardless of local consumption restraint. At the same time, weaker export momentum reduces foreign-exchange inflows for major conglomerates, narrowing Tokyo's fiscal and monetary room to shield households from imported inflation or support the yen without lifting borrowing yields.\n\nVerified Signals:\n- Japan Times: https://www.japantimes.co.jp/business/2026/12/16/economy/trade-deficit-november/\n- CNBC World Markets: https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-19T12:52:53Z",
       "summary": "On Friday, US Secretary of State Marco Rubio issued a formal determination clearing the Department of Homeland Security to initiate removal proceedings against thousands of Somali refugees in the United States who hav...",
       "full_text": "Headline: US Refugee Policy: Somali Removals Cleared by State Department\n\nOn Friday, US Secretary of State Marco Rubio issued a formal determination clearing the Department of Homeland Security to initiate removal proceedings against thousands of Somali refugees in the United States who have not obtained lawful permanent residence. As reported by PBS NewsHour World and BBC World, the State Department stated that the decision applies to all Somali refugees lacking permanent legal status and cited a claimed \"persistent terrorist threat\" to justify the policy shift.\n\n[Inference] By invoking a national-security determination from the State Department rather than pursuing legislative revisions to asylum statutes in Congress, the administration bypasses statutory hurdles and shifts enforcement discretion directly to immigration courts and removal officers. This measure signals a broader reallocation of federal enforcement budgets toward revoking existing humanitarian protections, consolidating executive leverage over refugee admission quotas ahead of upcoming appropriations negotiations.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/politics/somali-refugees-without-permanent-residence-can-be-deported-rubio-determines\n- BBC World: https://www.bbc.co.uk/news/articles/c60qjqldx1kxo"
+    },
+    {
+      "timestamp": "2026-12-19T14:41:07Z",
+      "summary": "Three ships were struck by drones off Romania's Black Sea coast on Saturday, prompting a security briefing with Romanian President Nicusor Dan, according to Politico Europe and The Straits Times.",
+      "full_text": "Headline: Drone Strikes Hit Three Vessels Off Romania's Black Sea Coast\n\nThree ships were struck by drones off Romania's Black Sea coast on Saturday, prompting a security briefing with Romanian President Nicusor Dan, according to Politico Europe and The Straits Times. President Dan blamed Russia for the drone attacks on maritime traffic in the Black Sea. The Straits Times reports that eighteen ships have now been hit off the coasts of Romania and Bulgaria since October 2026.\n\n[Inference] Repeated drone strikes off Romania and Bulgaria raise maritime war-risk insurance premiums and disrupt commercial shipping lanes linking Black Sea grain and energy terminals to the Bosphorus Strait. Targeting vessels near European Union and NATO member coastlines also tests allied air-defence and naval patrol thresholds while imposing defence-spending and deterrence costs without triggering formal Article 5 collective action.\n\nVerified Signals:\n- Politico Europe: https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/\n- Straits Times World: https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea"
     }
   ],
   "recent_urls": [
-    "https://www.pbs.org/newshour/world/russia-announces-3-holiday-ceasefires-in-ukraine-urges-kyiv-to-reciprocate",
-    "https://www.scmp.com/news/world/russia-central-asia/article/3378061/russia-announces-3-holiday-ceasefires-ukraine-warns-it-will-respond-if-kyiv-fights",
     "https://www.euronews.com/2026/12/14/russian-defence-ministry-confirms-holiday-ceasefires",
     "https://www.thehindu.com/news/international/us-president-trump-says-vladimir-putin-agreed-to-ukraine-holiday-ceasefires-prisoner-swap/article71815252.ece",
     "https://www.aljazeera.com/video/newsfeed/2026/12/14/finnish-president-warns-of-ai-catastrophe-at-g20",
@@ -303,7 +301,9 @@
     "https://www.straitstimes.com/world/europe/german-states-vote-to-explore-a-ban-on-the-far-right-afd-party",
     "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
     "https://www.pbs.org/newshour/politics/somali-refugees-without-permanent-residence-can-be-deported-rubio-determines",
-    "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo"
+    "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo",
+    "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/",
+    "https://www.straitstimes.com/world/europe/romanian-president-blames-russia-for-drone-strikes-on-ships-in-the-black-sea"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
