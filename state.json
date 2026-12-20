@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-17T14:55:08Z",
-      "summary": "On Thursday, 17 December 2026, the Senate of the Philippines convicted Vice-President Sara Duterte of amassing unexplained wealth in an impeachment trial, removing her from office and permanently barring her from futu...",
-      "full_text": "Headline: Philippine Senate Convicts and Removes Vice-President Sara Duterte From Office\n\nOn Thursday, 17 December 2026, the Senate of the Philippines convicted Vice-President Sara Duterte of amassing unexplained wealth in an impeachment trial, removing her from office and permanently barring her from future public posts. According to ABC News Australia, BBC World, NPR World, and Washington Post World, the verdict immediately ends the 48-year-old's bid for the 2028 presidency. Senators acting as impeachment judges found she had accumulated unaccounted assets while in office.\n\n[Inference] Convicting Duterte in a Senate impeachment trial shows that Manila's ruling legislative coalition aligned its votes and executive patronage levers to permanently disqualify its primary electoral rival before the 2028 presidential succession. Enforcing constitutional asset-disclosure sanctions removes a competing power centre from contending over national security policy, state procurement, and foreign investment commitments.\n\nVerified Signals:\n- ABC News Australia: https://www.abc.net.au/news/2026-12-17/philippines-vice-president-sara-duterte-impeachment-vote/107509604\n- BBC World: https://www.bbc.co.uk/news/articles/ck9d77qdlw15o\n- NPR World: https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial\n- Washington Post World: https://www.washingtonpost.com/world/2026/12/17/sara-duterte-convicted-philippines-impeachment-trial/"
-    },
-    {
       "timestamp": "2026-12-17T16:51:12Z",
       "summary": "The United States House of Representatives voted four hundred and fifteen to five on Thursday to override a presidential veto of the Jeffrey Epstein Transparency Act, according to reports from Deutsche Welle, the Fina...",
       "full_text": "Headline: US House Overrides Veto on Epstein Transparency Bill\n\nThe United States House of Representatives voted four hundred and fifteen to five on Thursday to override a presidential veto of the Jeffrey Epstein Transparency Act, according to reports from Deutsche Welle, the Financial Times, and Straits Times. Lawmakers achieved the required two-thirds threshold to enact the legislation, despite the executive branch vowing to block the release of further files regarding the deceased sex offender.\n\n[Inference] Lawmakers utilised their constitutional override power to bypass executive resistance, capitalising on deep bipartisan consensus and intense public pressure to force transparency regarding historical institutional misconduct. This legislative defeat reflects a rare breakdown in party discipline where congressional leaders protected institutional oversight against executive overreach.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/us-house-overrides-trump-veto-of-epstein-bill/a-80257955\n- Financial Times World: https://www.ft.com/content/32254b5b-fd87-4578-a5ed-f9bc2f54007a?syn-25a6b1a6=1\n- Straits Times World: https://www.straitstimes.com/world/united-states/us-house-votes-to-overturn-trumps-epstein-veto-in-extraordinary-act-of-defiance"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-20T17:00:27Z",
       "summary": "Ukrainian forces targeted the road and rail bridge linking mainland Russia with the annexed Crimean peninsula using 200 drones, halting rail traffic across the crossing on 20 December 2026.",
       "full_text": "Headline: Ukrainian Drones Halt Rail Traffic on Crimean Bridge\n\nUkrainian forces targeted the road and rail bridge linking mainland Russia with the annexed Crimean peninsula using 200 drones, halting rail traffic across the crossing on 20 December 2026. According to BBC World and ABC News Australia, services across the Kerch Bridge were suspended while officials inspected the structure for damage. Ukraine has repeatedly struck the crossing, which was built following Russia's 2014 annexation of Crimea and serves as a central logistical link between southern Russia and the peninsula.\n\n[Inference] Repeated long-range drone strikes against the Kerch Bridge aim to raise Russian repair and air-defence costs while constraining the rail logistics that sustain forces in Crimea and southern Ukraine. By forcing temporary closures and shifting cargo toward vulnerable ferry or overland routes, Kyiv compels Moscow to divert interceptors and engineering capacity from frontline sectors.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo\n- ABC News Australia: https://www.abc.net.au/news/2026-12-21/ukraine-hits-crimea-bridge-again/107522344"
+    },
+    {
+      "timestamp": "2026-12-20T18:54:09Z",
+      "summary": "The US Senate passed three bills on Sunday tightening controls on semiconductor exports after the Nvidia scandal, according to CNBC, the South China Morning Post, The Straits Times and The Hindu.",
+      "full_text": "Headline: Three Chip Export Control Bills Clear US Senate\n\nThe US Senate passed three bills on Sunday tightening controls on semiconductor exports after the Nvidia scandal, according to CNBC, the South China Morning Post, The Straits Times and The Hindu. Incorporating provisions from the AI Overwatch Act, Chip Security Act and MATCH Act, the package expands congressional oversight and adds restrictions covering US allies shipping chips to China. Lawmakers in the House of Representatives must pass the bills before newly elected members take office in early January, or the Senate must restart the process.\n\n[Inference] Senators are moving to codify export licensing and end-use tracking before the incoming Congress reshapes committee priorities, replacing executive trade discretion with binding statutory rules. Extending restrictions to allied transshipment hubs aims to close enforcement gaps exposed by recent diversion scandals, while accepting higher compliance costs for foreign chipmakers and potential Chinese retaliation against critical mineral exports.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378776/us-senate-passes-chip-export-restrictions-wake-nvidia-scandal\n- Straits Times World: https://www.straitstimes.com/world/united-states/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal\n- The Hindu International: https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece"
     }
   ],
   "recent_urls": [
-    "https://news.sky.com/story/europe-agrees-funds-to-kickstart-its-human-spaceflight-programme-13624052",
-    "https://www.thehindu.com/news/national/pm-modi-four-nation-tour-narendra-modi-in-brussels-after-concluding-us-visit-live-updates-december-16-2026/article71820733.ece",
-    "https://www.politico.eu/article/eu-india-sign-landmark-trade-deal/",
-    "https://www.dw.com/en/european-union-and-india-sign-landmark-trade-deal/live-80235556",
     "https://www.bbc.co.uk/news/articles/c6j9mkke711no",
     "https://www.dw.com/en/un-peacekeepers-from-nepal-killed-in-israeli-strike-in-syria/a-80243384",
     "https://www.aljazeera.com/video/newsfeed/2026/12/16/un-chief-guterres-mourns-two-peacekeepers-killed-by-israeli-fire",
@@ -303,11 +299,15 @@
     "https://www.pbs.org/newshour/world/ecuador-searches-for-the-missing-after-heavy-rains-turbocharged-by-el-nino-unleash-deadly-flooding",
     "https://news.sky.com/story/flash-flooding-fuelled-by-powerful-el-nino-kills-12-along-ecuadors-coast-13626015",
     "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo",
-    "https://www.abc.net.au/news/2026-12-21/ukraine-hits-crimea-bridge-again/107522344"
+    "https://www.abc.net.au/news/2026-12-21/ukraine-hits-crimea-bridge-again/107522344",
+    "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+    "https://www.scmp.com/news/world/united-states-canada/article/3378776/us-senate-passes-chip-export-restrictions-wake-nvidia-scandal",
+    "https://www.straitstimes.com/world/united-states/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal",
+    "https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece"
   ],
-  "last_internal_log_week": "2026-W50",
+  "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
   "last_daily_digest_date": "2026-12-19",
-  "last_dispatched_email_week": "2026-W50",
+  "last_dispatched_email_week": "2026-W51",
   "last_dispatched_daily_date": "2026-12-19"
 }
