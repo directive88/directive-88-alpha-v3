@@ -12,7 +12,37 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Sun, 20 Dec 2026 20:59:49 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 22:52:47 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.51.7-DIG] US Senate Blocks Defence Spending as Drones Target Critical Corridors</title>
+      <link>https://directive88.org/entry/88.VII.51.7-DIG</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.7-DIG</guid>
+      <pubDate>Sun, 20 Dec 2026 23:55:00 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>Economy &amp; Markets</category>
+      <category>Climate &amp; Energy</category>
+      <description>The United States Senate blocked a US$1 trillion annual defence bill on 20 December, ending a 65-year streak, while approving three bills tightening semiconductor export controls ahead of January's congressional turnover. In Jeddah, a Houthi drone struck a commercial gas facility, prompting Saudi air strikes in Sanaa. Across Europe, 200 Ukrainian drones halted rail traffic on the Kerch Bridge, and Serbia sought an international probe into a TNT plant explosion that killed at least 16 people. Meanwhile, Chile suspended Anglo American's Los Bronces copper mine for 10 days over river pollution spills.
+
+[Inference] Armed groups and regulatory agencies alike are targeting physical bottlenecks in energy, munitions, copper, and chip supply chains to raise costs and force concessions before political calendars reset. In Washington, looming chamber turnover turns statutory authorisation into immediate leverage over Pentagon procurement contracts and allied trade enforcement.</description>
+    </item>
+    <item>
+      <title>[88.VII.51.7-12] Ground-Side Fuel Leak Delays SpaceX Starship Double-Catch Attempt</title>
+      <link>https://directive88.org/entry/88.VII.51.7-12</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.7-12</guid>
+      <pubDate>Sun, 20 Dec 2026 22:52:47 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>Science &amp; Space</category>
+      <category>Climate &amp; Energy</category>
+      <description>SpaceX aborted the Sunday test flight of its 124-metre Starship rocket in Texas after engineers detected a leak in the launchpad's ground-side propellant system. According to CNBC, Euronews, and the South China Morning Post, the countdown was halted just over 20 minutes before lift-off while the heavy-lift vehicle was nearly half-fuelled. The Straits Times reported that the scrub delayed SpaceX's planned attempt at a double catch of the rocket system, with another launch window possible on Monday pending repairs.
+
+[Inference] Recurrent ground-infrastructure faults constrain launch cadence for super-heavy rockets because cryogenic tanking systems at high pressure leave minimal margin for valve or seal failures before safety holds trigger. Each scrubbed attempt lengthens Starship's certification cycle for heavy commercial payloads and lunar lander contracts, tying up engineering budgets and delaying the transition to full reusability that lowers per-kilogram orbital launch costs.
+
+Verified Signals:
+- CNBC World Markets: https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html
+- Euronews: https://www.euronews.com/2026/12/20/spacex-postpones-starship-launch-after-leak-derails-latest-test-flight
+- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378780/fuel-leak-halts-launch-countdown-spacexs-supersized-starship
+- Straits Times World: https://www.straitstimes.com/world/united-states/spacex-delays-attempt-at-double-catch-of-starship-rocket</description>
+    </item>
     <item>
       <title>[88.VII.51.7-11] French Counterterrorism: Two Teenagers Charged Over LFI Plot</title>
       <link>https://directive88.org/entry/88.VII.51.7-11</link>
@@ -693,36 +723,6 @@ Verified Signals:
 
 Verified Signals:
 - Sky News World: https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606</description>
-    </item>
-    <item>
-      <title>[88.VII.51.4-04] Winter Energy Crunch Forces School and Factory Closures Across Iran</title>
-      <link>https://directive88.org/entry/88.VII.51.4-04</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.4-04</guid>
-      <pubDate>Thu, 17 Dec 2026 07:04:47 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <category>Climate &amp; Energy</category>
-      <description>The New York Times reports that authorities in Iran have ordered the closure of schools, factories, and businesses nationwide due to acute natural gas and energy shortfalls during the winter heating season. Decades of economic sanctions, infrastructure underinvestment, and policy missteps have crippled the domestic natural gas grid, leaving a major hydrocarbon-producing nation unable to fuel its own civilian economy.
-
-[Inference] Chronic undercapitalisation of upstream gas extraction fields and frozen export revenues constrain foreign currency earnings required to modernise domestic distribution networks. This structural supply failure directly undermines regime stability by converting cold weather into systemic industrial paralysis and acute public unrest.
-
-Verified Signals:
-- New York Times World: https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html</description>
-    </item>
-    <item>
-      <title>[88.VII.51.4-03] UN Deadlock: Security Council Splits on Next Secretary-General</title>
-      <link>https://directive88.org/entry/88.VII.51.4-03</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.4-03</guid>
-      <pubDate>Thu, 17 Dec 2026 04:54:00 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <description>The United Nations Security Council failed to reach a consensus on a successor to outgoing Secretary-General António Guterres after an eleventh round of straw poll voting in New York. According to reporting by Euronews, Sky News, and Deutsche Welle, candidates must secure at least nine encouragement votes from the fifteen council members alongside zero vetoes from the five permanent members to advance. With Guterres scheduled to step down after a decade in office, the ongoing deadlock threatens to create a leadership vacuum at the top of the international organisation.
-
-[Inference] The persistent stalemate stems from deep geopolitical fractures among the five permanent council members, whose competing strategic vetoes routinely block independent candidates. Prolonged vacancies at executive leadership levels undermine institutional legitimacy and impair multilateral crisis management across active global conflict zones.
-
-Verified Signals:
-- Euronews: https://www.euronews.com/2026/12/17/un-security-council-fails-to-agree-on-successor-to-antonio-guterres-after-11th-straw-poll-
-- Sky News World: https://news.sky.com/story/no-agreement-on-next-un-leader-as-guterres-prepares-to-step-down-13624607
-- Deutsche Welle (DW): https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496</description>
     </item>
     <item>
       <title>[DIR-2026-Q3] Rearmament Under an Unstable Sky</title>

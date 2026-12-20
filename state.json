@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-17T18:52:41Z",
-      "summary": "British Prime Minister Andy Burnham announced in London on 17 December 2026 a ten-year governance plan to abolish the unelected House of Lords before 2030 and replace it with an elected senate of the nations and regio...",
-      "full_text": "Headline: House of Lords Overhaul: UK Proposes an Elected Senate\n\nBritish Prime Minister Andy Burnham announced in London on 17 December 2026 a ten-year governance plan to abolish the unelected House of Lords before 2030 and replace it with an elected senate of the nations and regions, according to the Financial Times, The New York Times, The Washington Post, and PBS NewsHour. The proposal would eliminate the chamber of roughly 800 lifetime appointees that has operated for more than 700 years. Peers criticised the measure immediately, while King Charles publicly signalled concerns over the proposed constitutional restructuring.\n\n[Inference] With constrained government borrowing capacity limiting large-scale fiscal spending, Burnham's administration is using constitutional and regional representation reform as a low-cost lever to consolidate Labour Party and regional voter support ahead of the 2030 legislative cycle. Replacing lifetime appointees with an elected regional chamber also aims to remove upper-house legislative vetoes over domestic bills while binding devolved nations more closely to Westminster.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1\n- The New York Times: https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html\n- The Washington Post: https://www.washingtonpost.com/world/2026/12/17/uks-burnham-seeks-replace-700-year-old-house-lords-with-elected-senate/\n- PBS NewsHour: https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"
-    },
-    {
       "timestamp": "2026-12-17T20:47:34Z",
       "summary": "Official demographic data published by outlets including the Associated Press, Deutsche Welle, and Channel News Asia reveal that the United States recorded a net migration loss for the first time in 72 years.",
       "full_text": "Headline: First US Net Migration Loss in Decades Logged by Census Bureau\n\nOfficial demographic data published by outlets including the Associated Press, Deutsche Welle, and Channel News Asia reveal that the United States recorded a net migration loss for the first time in 72 years. The statistics indicate that more individuals departed the nation than entered it over the monitoring period. This demographic shift follows a concerted federal policy tightening of borders, increased deportations, and heightened visa restrictions.\n\n[Inference] The contraction in foreign arrivals reflects an aggressive executive strategy to curb population growth through strict immigration enforcement and deterrence policies. Sustained net population outflows threaten to accelerate domestic labour shortages and pressure long-term entitlement funding across state and federal tax bases.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/us-records-first-net-migration-loss-in-more-70-years-census-bureau-says-6724046\n- Deutsche Welle (DW): https://www.dw.com/en/us-sees-more-departures-than-arrivals-amid-immigration-crackdown/a-80260027"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-20T20:59:49Z",
       "summary": "French prosecutors have charged two teenagers, aged 17 and 18, with terrorism offences over an alleged plot targeting multiple sites, including the Paris headquarters of Jean-Luc Melenchon's far-left France Unbowed (L...",
       "full_text": "Headline: French Counterterrorism: Two Teenagers Charged Over LFI Plot\n\nFrench prosecutors have charged two teenagers, aged 17 and 18, with terrorism offences over an alleged plot targeting multiple sites, including the Paris headquarters of Jean-Luc Melenchon's far-left France Unbowed (LFI) party, according to France 24, Channel News Asia, Politico Europe, and the South China Morning Post. Reporting citing Le Monde indicates the suspected plan involved sending poison to the party's offices before authorities intervened. Melenchon publicly thanked both French intelligence agencies and the US Federal Bureau of Investigation (FBI) for the information that enabled the arrests.\n\n[Inference] The early involvement of the FBI signals that the suspects likely communicated through US-hosted encrypted platforms or online networks under active transatlantic counterterrorism surveillance. Charging minors under specialist anti-terrorism statutes expands pre-trial detention powers and reflects heightened French judicial vigilance towards decentralised, youth-driven political violence directed at major opposition parties.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/france-holds-teens-on-terror-charges-over-suspected-plot-against-hard-left\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/france-teen-terror-charge-plot-against-left-6728326\n- Politico Europe: https://www.politico.eu/article/french-teenagers-arrested-thwarted-terror-attack-melenchon-party-hq/\n- South China Morning Post: https://www.scmp.com/news/world/europe/article/3378778/french-police-detain-2-teenagers-over-terror-plot-targeting-melenchons-far-left-party"
+    },
+    {
+      "timestamp": "2026-12-20T22:52:47Z",
+      "summary": "SpaceX aborted the Sunday test flight of its 124-metre Starship rocket in Texas after engineers detected a leak in the launchpad's ground-side propellant system.",
+      "full_text": "Headline: Ground-Side Fuel Leak Delays SpaceX Starship Double-Catch Attempt\n\nSpaceX aborted the Sunday test flight of its 124-metre Starship rocket in Texas after engineers detected a leak in the launchpad's ground-side propellant system. According to CNBC, Euronews, and the South China Morning Post, the countdown was halted just over 20 minutes before lift-off while the heavy-lift vehicle was nearly half-fuelled. The Straits Times reported that the scrub delayed SpaceX's planned attempt at a double catch of the rocket system, with another launch window possible on Monday pending repairs.\n\n[Inference] Recurrent ground-infrastructure faults constrain launch cadence for super-heavy rockets because cryogenic tanking systems at high pressure leave minimal margin for valve or seal failures before safety holds trigger. Each scrubbed attempt lengthens Starship's certification cycle for heavy commercial payloads and lunar lander contracts, tying up engineering budgets and delaying the transition to full reusability that lowers per-kilogram orbital launch costs.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html\n- Euronews: https://www.euronews.com/2026/12/20/spacex-postpones-starship-launch-after-leak-derails-latest-test-flight\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378780/fuel-leak-halts-launch-countdown-spacexs-supersized-starship\n- Straits Times World: https://www.straitstimes.com/world/united-states/spacex-delays-attempt-at-double-catch-of-starship-rocket"
     }
   ],
   "recent_urls": [
-    "https://www.nature.com/articles/d41586-026-04137-1",
-    "https://news.sky.com/story/europe-agrees-funds-to-kickstart-human-spaceflight-programme-13624052",
-    "https://www.france24.com/en/technology/20261216-google-agrees-to-1-billion-children-s-privacy-settlement-over-ai-search",
-    "https://www.aljazeera.com/economy/20261216/google-agrees-to-1bn-settlement-over-ai-use-in-schools",
     "https://www.scmp.com/news/world/united-states-canada/article/3378384/google-pay-us1-billion-let-schools-opt-out-ai-mode-us-settlement",
     "https://www.japantimes.co.jp/news/2026/12/17/world/politics/china-trump-chips-xi-dinner/",
     "https://www.pbs.org/newshour/show/trump-signals-openness-to-ai-cooperation-with-china-after-dinner-with-xi",
@@ -303,11 +299,15 @@
     "https://www.france24.com/en/france-holds-teens-on-terror-charges-over-suspected-plot-against-hard-left",
     "https://www.channelnewsasia.com/world/france-teen-terror-charge-plot-against-left-6728326",
     "https://www.politico.eu/article/french-teenagers-arrested-thwarted-terror-attack-melenchon-party-hq/",
-    "https://www.scmp.com/news/world/europe/article/3378778/french-police-detain-2-teenagers-over-terror-plot-targeting-melenchons-far-left-party"
+    "https://www.scmp.com/news/world/europe/article/3378778/french-police-detain-2-teenagers-over-terror-plot-targeting-melenchons-far-left-party",
+    "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
+    "https://www.euronews.com/2026/12/20/spacex-postpones-starship-launch-after-leak-derails-latest-test-flight",
+    "https://www.scmp.com/news/world/united-states-canada/article/3378780/fuel-leak-halts-launch-countdown-spacexs-supersized-starship",
+    "https://www.straitstimes.com/world/united-states/spacex-delays-attempt-at-double-catch-of-starship-rocket"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-19",
+  "last_daily_digest_date": "2026-12-20",
   "last_dispatched_email_week": "2026-W51",
-  "last_dispatched_daily_date": "2026-12-19"
+  "last_dispatched_daily_date": "2026-12-20"
 }
