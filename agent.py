@@ -48,9 +48,10 @@ ENV_PATH = BASE_DIR / ".env"
 
 SITE_URL = "https://directive88.org"
 # Consolidated Gemini synthesis config (env-overridable; swap Helium <-> Hydrogen in one line).
-# Synthesis passes pair gemini-helium and gemini-4-hydrogen rather than silently falling back to Flash-Lite.
+# Synthesis passes chain gemini-helium -> gemini-4-hydrogen -> gemini-3.8-flash (no silent Flash-Lite fallback).
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen")
+SECONDARY_FALLBACK_MODEL = os.environ.get("GEMINI_SECONDARY_FALLBACK_MODEL", "gemini-3.8-flash")
 THINKING_LEVEL: str = (
     os.environ.get("GEMINI_THINKING_LEVEL", "MEDIUM").strip().upper() or "MEDIUM"
 )
@@ -671,6 +672,7 @@ def _build_model_attempts_plan() -> list[tuple[str, int, int]]:
     candidates = (
         (PRIMARY_MODEL, 3, 8),
         (FALLBACK_MODEL, 3, 8),
+        (SECONDARY_FALLBACK_MODEL, 3, 8),
     )
     plan: list[tuple[str, int, int]] = []
     seen: set[str] = set()

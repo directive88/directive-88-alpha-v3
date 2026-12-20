@@ -53,8 +53,8 @@ HISTORICAL_BACKFILL_CYCLES: tuple[str, ...] = tuple(
 DIRECTORATE_TIMEOUT_MS = int(os.environ.get("DIRECTORATE_TIMEOUT_MS", "180000"))
 
 # Consolidated Gemini model config (env-overridable; one-line swap between Helium & Hydrogen).
-# Synthesis (Pass 2) pairs gemini-helium and gemini-4-hydrogen with no silent Flash-Lite fallback.
-# Triage (Pass 1) may optionally fall back to gemini-3.5-flash-lite if both primary models fail.
+# Synthesis (Pass 2) chains gemini-helium -> gemini-4-hydrogen -> gemini-3.8-flash with no silent Flash-Lite fallback.
+# Triage (Pass 1) may optionally fall back to gemini-3.5-flash-lite if all primary/fallback models fail.
 PRIMARY_MODEL = os.environ.get(
     "DIRECTORATE_PRIMARY_MODEL",
     os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium"),
@@ -62,6 +62,10 @@ PRIMARY_MODEL = os.environ.get(
 FALLBACK_MODEL = os.environ.get(
     "DIRECTORATE_FALLBACK_MODEL",
     os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen"),
+)
+SECONDARY_FALLBACK_MODEL = os.environ.get(
+    "DIRECTORATE_SECONDARY_FALLBACK_MODEL",
+    os.environ.get("GEMINI_SECONDARY_FALLBACK_MODEL", "gemini-3.8-flash"),
 )
 TRIAGE_FALLBACK_MODEL = os.environ.get(
     "DIRECTORATE_TRIAGE_FALLBACK_MODEL",
@@ -91,6 +95,7 @@ def _build_directorate_model_chain(allow_triage_fallback: bool = False) -> list[
     candidates: list[tuple[str, int, int]] = [
         (PRIMARY_MODEL, 3, 8),
         (FALLBACK_MODEL, 3, 8),
+        (SECONDARY_FALLBACK_MODEL, 3, 8),
     ]
     if allow_triage_fallback and TRIAGE_FALLBACK_MODEL:
         candidates.append((TRIAGE_FALLBACK_MODEL, 3, 8))

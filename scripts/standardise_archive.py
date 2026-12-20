@@ -40,6 +40,7 @@ GLOSSARY_ENTRY_IDS = {"88.0.52.2-04"}
 # Consolidated Gemini config mirroring agent.py (one-line swap between Helium & Hydrogen).
 PRIMARY_MODEL = os.environ.get("GEMINI_PRIMARY_MODEL", "gemini-helium")
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-4-hydrogen")
+SECONDARY_FALLBACK_MODEL = os.environ.get("GEMINI_SECONDARY_FALLBACK_MODEL", "gemini-3.8-flash")
 THINKING_LEVEL: str = (
     os.environ.get("GEMINI_THINKING_LEVEL", "LOW").strip().upper() or "LOW"
 )
@@ -563,7 +564,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         default=None,
         help=(
             f"Override primary Gemini model "
-            f"(default: {PRIMARY_MODEL}, fallback: {FALLBACK_MODEL})."
+            f"(default: {PRIMARY_MODEL}, fallbacks: {FALLBACK_MODEL}, {SECONDARY_FALLBACK_MODEL})."
         ),
     )
     parser.add_argument(
@@ -655,7 +656,7 @@ def main(argv: list[str] | None = None) -> int:
     client = genai.Client(http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
     primary = args.model or PRIMARY_MODEL
     models: list[str] = []
-    for candidate in (primary, FALLBACK_MODEL):
+    for candidate in (primary, FALLBACK_MODEL, SECONDARY_FALLBACK_MODEL):
         name = (candidate or "").strip()
         if name and name not in models:
             models.append(name)
