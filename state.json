@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-17T10:50:50Z",
-      "summary": "As reported by Channel News Asia, Financial Times, and CNBC, the United States government has formally capped artificial intelligence semiconductor exports to China at the level of Nvidia Corporation's H200 processor.",
-      "full_text": "Headline: US Caps AI Chip Exports at Nvidia H200 Tier\n\nAs reported by Channel News Asia, Financial Times, and CNBC, the United States government has formally capped artificial intelligence semiconductor exports to China at the level of Nvidia Corporation's H200 processor. Treasury Secretary Scott Bessent stated that Beijing cannot access American technological crown jewels, formalising strict export controls to protect domestic computing supremacy.\n\n[Inference] Washington aims to preserve its technological advantage by weaponising supply chain bottlenecks and export licensing controls against Beijing. This policy leverages advanced chip architecture choke points to constrain the computational scaling required for foreign military modernisation and large language model training.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/us-caps-ai-chip-sales-china-nvidias-h200-level-says-treasury-secretary-6722821\n- Financial Times World: https://www.ft.com/content/3c0ab26b-4e82-4f1a-ac42-af2f9279d9ea?syn-25a6b1a6=1\n- CNBC World Markets: https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html"
-    },
-    {
       "timestamp": "2026-12-17T12:58:19Z",
       "summary": "The European Commission has imposed a fine of 1.9 billion euros on the social media platform TikTok, citing violations of regulations governing addictive digital design features.",
       "full_text": "Headline: Two-Billion-Euro EU Fine Hits TikTok Over Addictive Design\n\nThe European Commission has imposed a fine of 1.9 billion euros on the social media platform TikTok, citing violations of regulations governing addictive digital design features. According to reports from the Australian Broadcasting Corporation, CNBC, and Politico Europe, the regulatory penalty targets interface mechanisms including infinite scrolling and automated video playback, which authorities argue negatively impact the well-being of young users.\n\n[Inference] Regulators are increasingly leveraging heavy financial penalties and structural interface bans to counter attention economy business models. This enforcement approach utilises direct statutory fines to force platform operators to modify user engagement algorithms and compliance architectures.\n\nVerified Signals:\n- ABC News Australia: https://www.abc.net.au/news/2026-12-17/tiktok-eu-fine-addictive-design/107514502\n- CNBC World Markets: https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html\n- Politico Europe: https://www.politico.eu/article/eu-slaps-e1-9-billion-fine-on-tiktok-over-addictive-design/"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-20T12:55:37Z",
       "summary": "Supporters of Hezbollah packed central Beirut's main squares near cabinet headquarters on Sunday in the largest anti-government demonstration since protests began nearly three weeks ago, according to The New York Time...",
       "full_text": "Headline: Mass Beirut Rally Tests Lebanon's Hezbollah Disarmament Plan\n\nSupporters of Hezbollah packed central Beirut's main squares near cabinet headquarters on Sunday in the largest anti-government demonstration since protests began nearly three weeks ago, according to The New York Times, The Straits Times, and the South China Morning Post. Demonstrators demanded that Lebanese authorities reverse plans to disarm the Iran-backed militia, lift a ban on its military activities, and halt prosecutions of its members.\n\n[Inference] By turning out crowds directly outside the cabinet complex, Hezbollah is raising the domestic political cost of enforcing disarmament mandates without triggering an immediate armed confrontation with the Lebanese Armed Forces. Sustaining street pressure gives the group leverage in parliamentary coalition bargaining and judicial oversight to stall prosecutions while preserving its parallel security and patronage networks inside Lebanon.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html\n- Straits Times World: https://www.straitstimes.com/world/middle-east/hezbollah-stages-biggest-beirut-rally-yet-against-governments-disarmament-push\n- Straits Times World: https://www.straitstimes.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-in-beirut\n- South China Morning Post: https://www.scmp.com/news/world/middle-east/article/3378770/hezbollah-rallies-opposition-lebanese-plans-disarmament"
+    },
+    {
+      "timestamp": "2026-12-20T14:54:21Z",
+      "summary": "Flash flooding along Ecuador's western coast has killed at least 12 people and left dozens missing following intense rainfall linked to a powerful El Nino event, according to PBS NewsHour World and Sky News World.",
+      "full_text": "Headline: El Nino Floods Kill 12 Along Ecuador's Coast\n\nFlash flooding along Ecuador's western coast has killed at least 12 people and left dozens missing following intense rainfall linked to a powerful El Nino event, according to PBS NewsHour World and Sky News World. At least nine fatalities occurred on Friday in the coastal town of San Vicente in Manabi province after hours of continuous rain caused streams to overflow, while three further deaths were reported elsewhere in the country. Search and rescue teams continue operating along the flooded coast to locate missing residents.\n\n[Inference] Extreme Pacific warming amplifies convective rainfall along the coastal plain, overwhelming municipal drainage systems and rural road bridges engineered for lower historical peak runoff. For Ecuador's fiscally constrained government, recurring flood damage forces unbudgeted emergency transfers while raising agricultural insurance losses and disrupting export corridors for coastal producers.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/ecuador-searches-for-the-missing-after-heavy-rains-turbocharged-by-el-nino-unleash-deadly-flooding\n- Sky News World: https://news.sky.com/story/flash-flooding-fuelled-by-powerful-el-nino-kills-12-along-ecuadors-coast-13626015"
     }
   ],
   "recent_urls": [
-    "https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people",
-    "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
     "https://www.japantimes.co.jp/business/2026/12/16/economy/trade-deficit-november/",
     "https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html",
     "https://news.sky.com/story/europe-agrees-funds-to-kickstart-its-human-spaceflight-programme-13624052",
@@ -303,7 +301,9 @@
     "https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html",
     "https://www.straitstimes.com/world/middle-east/hezbollah-stages-biggest-beirut-rally-yet-against-governments-disarmament-push",
     "https://www.straitstimes.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-in-beirut",
-    "https://www.scmp.com/news/world/middle-east/article/3378770/hezbollah-rallies-opposition-lebanese-plans-disarmament"
+    "https://www.scmp.com/news/world/middle-east/article/3378770/hezbollah-rallies-opposition-lebanese-plans-disarmament",
+    "https://www.pbs.org/newshour/world/ecuador-searches-for-the-missing-after-heavy-rains-turbocharged-by-el-nino-unleash-deadly-flooding",
+    "https://news.sky.com/story/flash-flooding-fuelled-by-powerful-el-nino-kills-12-along-ecuadors-coast-13626015"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
