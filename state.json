@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-17T02:52:33Z",
-      "summary": "The United States Senate has passed legislation prohibiting connected vehicles and associated technology linked to China and other foreign adversaries through at least 2042, as reported by CNBC.",
-      "full_text": "Headline: Chinese Connected Vehicles Banned Under US Senate Bill\n\nThe United States Senate has passed legislation prohibiting connected vehicles and associated technology linked to China and other foreign adversaries through at least 2042, as reported by CNBC. Lawmakers advanced the measure to address perceived vulnerabilities in national transport infrastructure and software supply chains.\n\n[Inference] Washington is utilising legislative trade barriers and procurement bans to decouple critical automotive software networks from foreign manufacturing base control. Lawmakers are responding to national security lobbying by imposing statutory limits on connected hardware imports before vehicle networks achieve deeper commercial integration.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/16/connected-vehicle-security-act-china-cars.html"
-    },
-    {
       "timestamp": "2026-12-17T04:54:00Z",
       "summary": "The United Nations Security Council failed to reach a consensus on a successor to outgoing Secretary-General António Guterres after an eleventh round of straw poll voting in New York.",
       "full_text": "Headline: UN Deadlock: Security Council Splits on Next Secretary-General\n\nThe United Nations Security Council failed to reach a consensus on a successor to outgoing Secretary-General António Guterres after an eleventh round of straw poll voting in New York. According to reporting by Euronews, Sky News, and Deutsche Welle, candidates must secure at least nine encouragement votes from the fifteen council members alongside zero vetoes from the five permanent members to advance. With Guterres scheduled to step down after a decade in office, the ongoing deadlock threatens to create a leadership vacuum at the top of the international organisation.\n\n[Inference] The persistent stalemate stems from deep geopolitical fractures among the five permanent council members, whose competing strategic vetoes routinely block independent candidates. Prolonged vacancies at executive leadership levels undermine institutional legitimacy and impair multilateral crisis management across active global conflict zones.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/17/un-security-council-fails-to-agree-on-successor-to-antonio-guterres-after-11th-straw-poll-\n- Sky News World: https://news.sky.com/story/no-agreement-on-next-un-leader-as-guterres-prepares-to-step-down-13624607\n- Deutsche Welle (DW): https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-20T04:47:31Z",
       "summary": "Serbia has formally requested international assistance to investigate an explosion at one of Europe's largest TNT production facilities, which killed at least 16 people and injured more than 1,700, according to the BB...",
       "full_text": "Headline: Serbia Requests International Probe Into Deadly TNT Plant Explosion\n\nSerbia has formally requested international assistance to investigate an explosion at one of Europe's largest TNT production facilities, which killed at least 16 people and injured more than 1,700, according to the BBC and the New York Times. The BBC reports that Serbian authorities are not ruling out any cause behind the disaster, while the New York Times cites reporting that United States officials attribute the blast to Russian intelligence operatives.\n\n[Inference] Targeting a major European TNT producer directly squeezes artillery shell and propellant supply chains that support European defence manufacturing and Ukrainian munitions transfers. By declining to endorse the sabotage allegation and instead seeking an international inquiry, Belgrade preserves domestic political cover and avoids rupturing energy and diplomatic ties with Moscow while keeping European integration channels open.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/c8r4g4v691xgo\n- New York Times World: https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html"
+    },
+    {
+      "timestamp": "2026-12-20T07:36:33Z",
+      "summary": "Australia's Department of Home Affairs has confirmed it is responding to a cyberattack affecting non-core online services, according to Deutsche Welle, BBC World, and Sky News World.",
+      "full_text": "Headline: Cyberattack Disrupts Australia's Home Affairs Online Services\n\nAustralia's Department of Home Affairs has confirmed it is responding to a cyberattack affecting non-core online services, according to Deutsche Welle, BBC World, and Sky News World. The national security department described the event as a cyber incident as it moved to contain the disruption. All three outlets noted that the attack follows a broader wave of cyberattacks targeting Australian organisations in recent weeks, including incidents that disrupted banking services. Authorities have not attributed the intrusion to a specific actor or disclosed the full scope of affected systems.\n\n[Inference] Repeated breaches across Australian banking and government agencies expose gaps in perimeter defence and third-party vendor oversight despite Canberra's expanded national cyber-security mandates. Sustaining confidence in public digital infrastructure will require higher incident-response budgets, stricter mandatory breach-reporting enforcement, and accelerated network segmentation between public-facing portals and core intelligence systems.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318\n- BBC World: https://www.bbc.co.uk/news/articles/cqp8686d0k52o\n- Sky News World: https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974"
     }
   ],
   "recent_urls": [
-    "https://www.france24.com/en/europe/20261215-tesla-surges-forward-in-ev-battle-as-its-assisted-driving-software-wins-eu-approval",
-    "https://www.dw.com/en/eu-greenlights-assisted-driving-software-for-musk-s-tesla/a-80229749",
-    "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo",
     "https://www.nytimes.com/2026/12/15/world/europe/ukraine-russia-pow-prisoner-exchange.html",
     "https://www.straitstimes.com/world/europe/ukraine-and-russia-swop-500-pows-each-in-first-day-of-major-exchange",
     "https://www.scmp.com/news/china/diplomacy/article/3378226/g20-adopts-doral-declaration-without-brazil-china-signs-after-us-trade-fight",
@@ -303,7 +300,10 @@
     "https://www.pbs.org/newshour/world/thousands-gather-for-israels-biggest-protest-yet-since-prime-minister-eisenkot-took-office",
     "https://www.france24.com/en/middle-east/20261219-netanyahu-urges-protesters-in-tel-aviv-to-fight-new-israeli-government-everywhere",
     "https://www.bbc.co.uk/news/articles/c8r4g4v691xgo",
-    "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html"
+    "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
+    "https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318",
+    "https://www.bbc.co.uk/news/articles/cqp8686d0k52o",
+    "https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
