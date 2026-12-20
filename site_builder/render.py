@@ -902,7 +902,7 @@ def render_directorate_pages(
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha RSS 2.0 Feed" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="{SITE_URL}/feed.xml">
   <script type="application/ld+json">{json_ld}</script>
   {shared_style}
   <style>

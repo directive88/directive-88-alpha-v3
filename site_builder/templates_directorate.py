@@ -19,7 +19,7 @@ DIRECTORATE_PAGE_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://directive88.org/og-card.jpg">
   <link rel="canonical" href="https://directive88.org/directorate">
-  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="./feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Directive 88-Alpha Global News Feed" href="https://directive88.org/feed.xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
