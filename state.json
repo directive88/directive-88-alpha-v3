@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-17T07:04:47Z",
-      "summary": "The New York Times reports that authorities in Iran have ordered the closure of schools, factories, and businesses nationwide due to acute natural gas and energy shortfalls during the winter heating season.",
-      "full_text": "Headline: Winter Energy Crunch Forces School and Factory Closures Across Iran\n\nThe New York Times reports that authorities in Iran have ordered the closure of schools, factories, and businesses nationwide due to acute natural gas and energy shortfalls during the winter heating season. Decades of economic sanctions, infrastructure underinvestment, and policy missteps have crippled the domestic natural gas grid, leaving a major hydrocarbon-producing nation unable to fuel its own civilian economy.\n\n[Inference] Chronic undercapitalisation of upstream gas extraction fields and frozen export revenues constrain foreign currency earnings required to modernise domestic distribution networks. This structural supply failure directly undermines regime stability by converting cold weather into systemic industrial paralysis and acute public unrest.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html"
-    },
-    {
       "timestamp": "2026-12-17T08:57:54Z",
       "summary": "Britain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange,...",
       "full_text": "Headline: Central Asian Firms Line Up Multi-Billion London Listings\n\nBritain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange, according to reporting by Sky News. The pact was negotiated to deepen capital market integration between London and resource-rich Central Asian economies seeking alternative Western financing venues. \n\n[Inference] London policymakers are aggressively leveraging domestic capital markets to secure sovereign financial flows and shore up post-Brexit financial services revenue against mounting European competition. Central Asian state entities are using foreign stock listings to reduce reliance on regional lenders, diversify export debt instruments, and attract institutional capital pools.\n\nVerified Signals:\n- Sky News World: https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-20T08:50:08Z",
       "summary": "The Saudi-led military coalition announced on 20 December 2026 that a drone launched by Yemen's Houthi movement struck a gas storage facility operated by Khazeen Gas Co in the Red Sea port city of Jeddah, as reported...",
       "full_text": "Headline: Jeddah Gas Facility Hit by Houthi Drone Strike\n\nThe Saudi-led military coalition announced on 20 December 2026 that a drone launched by Yemen's Houthi movement struck a gas storage facility operated by Khazeen Gas Co in the Red Sea port city of Jeddah, as reported by The Straits Times and Euronews. A coalition spokesperson pledged a firm response following the attack, which occurred after Houthi forces warned they would target Saudi Red Sea ports in retaliation for earlier coalition action at Yemen's Ras Isa terminal. Houthi authorities subsequently reported that Saudi air strikes killed ten people in Sanaa.\n\n[Inference] By striking commercial gas storage inside Jeddah rather than naval vessels offshore, Houthi forces raise war-risk insurance premiums and defence interception costs for Saudi energy infrastructure along the Red Sea chokepoint. Riyadh's immediate retaliatory strikes in Sanaa aim to preserve deterrence credibility and prevent sustained disruptions to export terminals and domestic fuel distribution.\n\nVerified Signals:\n- Straits Times World: https://www.straitstimes.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-in-jeddah\n- Euronews: https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say"
+    },
+    {
+      "timestamp": "2026-12-20T10:40:22Z",
+      "summary": "The United States Senate failed to advance an estimated US$1 trillion annual defence policy bill early on Sunday, halting legislation through which President Donald Trump sought a substantial increase in Pentagon spen...",
+      "full_text": "Headline: US Defence Policy: Senate Blocks $1 Trillion Bill\n\nThe United States Senate failed to advance an estimated US$1 trillion annual defence policy bill early on Sunday, halting legislation through which President Donald Trump sought a substantial increase in Pentagon spending. According to the South China Morning Post and The Straits Times, the procedural vote blocked the package from progressing and broke a 65-year streak of Congress approving the annual defence authorisation measure. No revised timetable for reconsidering the stalled bill was announced following the Senate vote.\n\n[Inference] With Democrats preparing to assume a 56-44 Senate majority in January, blocking the bill strips the outgoing administration of guaranteed statutory authority for its proposed Pentagon expansion before the chamber changes hands. Delaying the authorisation forces defence procurement contracts, troop pay schedules, and weapons acquisition ceilings into fresh committee negotiations next year, where incoming Democratic leaders can attach binding spending conditions and oversight constraints.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378755/us-breaks-65-year-streak-does-not-approve-us1-trillion-defence-budget\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-senate-blocks-defence-policy-bill-approves-renewal-of-key-surveillance-law"
     }
   ],
   "recent_urls": [
-    "https://www.scmp.com/news/china/diplomacy/article/3378226/g20-adopts-doral-declaration-without-brazil-china-signs-after-us-trade-fight",
-    "https://www.dw.com/en/g20-no-mention-of-ukraine-in-final-doral-declaration/live-80214236",
     "https://www.france24.com/en/tv-shows/business/20261215-tesla-s-self-driving-system-wins-eu-wide-approval",
     "https://www.ft.com/content/601d7694-6e50-46d6-9169-c0555e30a5d2",
     "https://www.nytimes.com/2026/12/15/world/americas/cuba-agriculture-farming-us-sanctions.html",
@@ -303,7 +301,9 @@
     "https://www.bbc.co.uk/news/articles/cqp8686d0k52o",
     "https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974",
     "https://www.straitstimes.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-in-jeddah",
-    "https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say"
+    "https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say",
+    "https://www.scmp.com/news/world/united-states-canada/article/3378755/us-breaks-65-year-streak-does-not-approve-us1-trillion-defence-budget",
+    "https://www.straitstimes.com/world/united-states/us-senate-blocks-defence-policy-bill-approves-renewal-of-key-surveillance-law"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
