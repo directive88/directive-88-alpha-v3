@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-17T08:57:54Z",
-      "summary": "Britain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange,...",
-      "full_text": "Headline: Central Asian Firms Line Up Multi-Billion London Listings\n\nBritain has reached formal agreements with Kazakhstan and Uzbekistan to list at least nine major state-owned enterprises with an estimated market value of up to sixty-five billion pounds on the London Stock Exchange, according to reporting by Sky News. The pact was negotiated to deepen capital market integration between London and resource-rich Central Asian economies seeking alternative Western financing venues. \n\n[Inference] London policymakers are aggressively leveraging domestic capital markets to secure sovereign financial flows and shore up post-Brexit financial services revenue against mounting European competition. Central Asian state entities are using foreign stock listings to reduce reliance on regional lenders, diversify export debt instruments, and attract institutional capital pools.\n\nVerified Signals:\n- Sky News World: https://news.sky.com/story/pm-strikes-agreement-with-kazakh-and-uzbek-companies-worth-up-to-65bn-13624606"
-    },
-    {
       "timestamp": "2026-12-17T10:50:50Z",
       "summary": "As reported by Channel News Asia, Financial Times, and CNBC, the United States government has formally capped artificial intelligence semiconductor exports to China at the level of Nvidia Corporation's H200 processor.",
       "full_text": "Headline: US Caps AI Chip Exports at Nvidia H200 Tier\n\nAs reported by Channel News Asia, Financial Times, and CNBC, the United States government has formally capped artificial intelligence semiconductor exports to China at the level of Nvidia Corporation's H200 processor. Treasury Secretary Scott Bessent stated that Beijing cannot access American technological crown jewels, formalising strict export controls to protect domestic computing supremacy.\n\n[Inference] Washington aims to preserve its technological advantage by weaponising supply chain bottlenecks and export licensing controls against Beijing. This policy leverages advanced chip architecture choke points to constrain the computational scaling required for foreign military modernisation and large language model training.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/us-caps-ai-chip-sales-china-nvidias-h200-level-says-treasury-secretary-6722821\n- Financial Times World: https://www.ft.com/content/3c0ab26b-4e82-4f1a-ac42-af2f9279d9ea?syn-25a6b1a6=1\n- CNBC World Markets: https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-20T10:40:22Z",
       "summary": "The United States Senate failed to advance an estimated US$1 trillion annual defence policy bill early on Sunday, halting legislation through which President Donald Trump sought a substantial increase in Pentagon spen...",
       "full_text": "Headline: US Defence Policy: Senate Blocks $1 Trillion Bill\n\nThe United States Senate failed to advance an estimated US$1 trillion annual defence policy bill early on Sunday, halting legislation through which President Donald Trump sought a substantial increase in Pentagon spending. According to the South China Morning Post and The Straits Times, the procedural vote blocked the package from progressing and broke a 65-year streak of Congress approving the annual defence authorisation measure. No revised timetable for reconsidering the stalled bill was announced following the Senate vote.\n\n[Inference] With Democrats preparing to assume a 56-44 Senate majority in January, blocking the bill strips the outgoing administration of guaranteed statutory authority for its proposed Pentagon expansion before the chamber changes hands. Delaying the authorisation forces defence procurement contracts, troop pay schedules, and weapons acquisition ceilings into fresh committee negotiations next year, where incoming Democratic leaders can attach binding spending conditions and oversight constraints.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378755/us-breaks-65-year-streak-does-not-approve-us1-trillion-defence-budget\n- The Straits Times: https://www.straitstimes.com/world/united-states/us-senate-blocks-defence-policy-bill-approves-renewal-of-key-surveillance-law"
+    },
+    {
+      "timestamp": "2026-12-20T12:55:37Z",
+      "summary": "Supporters of Hezbollah packed central Beirut's main squares near cabinet headquarters on Sunday in the largest anti-government demonstration since protests began nearly three weeks ago, according to The New York Time...",
+      "full_text": "Headline: Mass Beirut Rally Tests Lebanon's Hezbollah Disarmament Plan\n\nSupporters of Hezbollah packed central Beirut's main squares near cabinet headquarters on Sunday in the largest anti-government demonstration since protests began nearly three weeks ago, according to The New York Times, The Straits Times, and the South China Morning Post. Demonstrators demanded that Lebanese authorities reverse plans to disarm the Iran-backed militia, lift a ban on its military activities, and halt prosecutions of its members.\n\n[Inference] By turning out crowds directly outside the cabinet complex, Hezbollah is raising the domestic political cost of enforcing disarmament mandates without triggering an immediate armed confrontation with the Lebanese Armed Forces. Sustaining street pressure gives the group leverage in parliamentary coalition bargaining and judicial oversight to stall prosecutions while preserving its parallel security and patronage networks inside Lebanon.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html\n- Straits Times World: https://www.straitstimes.com/world/middle-east/hezbollah-stages-biggest-beirut-rally-yet-against-governments-disarmament-push\n- Straits Times World: https://www.straitstimes.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-in-beirut\n- South China Morning Post: https://www.scmp.com/news/world/middle-east/article/3378770/hezbollah-rallies-opposition-lebanese-plans-disarmament"
     }
   ],
   "recent_urls": [
-    "https://www.france24.com/en/tv-shows/business/20261215-tesla-s-self-driving-system-wins-eu-wide-approval",
-    "https://www.ft.com/content/601d7694-6e50-46d6-9169-c0555e30a5d2",
-    "https://www.nytimes.com/2026/12/15/world/americas/cuba-agriculture-farming-us-sanctions.html",
-    "https://news.un.org/feed/view/en/story/2026/12/1169010",
     "https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people",
     "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
     "https://www.japantimes.co.jp/business/2026/12/16/economy/trade-deficit-november/",
@@ -303,7 +299,11 @@
     "https://www.straitstimes.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-in-jeddah",
     "https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say",
     "https://www.scmp.com/news/world/united-states-canada/article/3378755/us-breaks-65-year-streak-does-not-approve-us1-trillion-defence-budget",
-    "https://www.straitstimes.com/world/united-states/us-senate-blocks-defence-policy-bill-approves-renewal-of-key-surveillance-law"
+    "https://www.straitstimes.com/world/united-states/us-senate-blocks-defence-policy-bill-approves-renewal-of-key-surveillance-law",
+    "https://www.nytimes.com/2026/12/20/world/middleeast/lebanon-hezbollah-beirut-protests.html",
+    "https://www.straitstimes.com/world/middle-east/hezbollah-stages-biggest-beirut-rally-yet-against-governments-disarmament-push",
+    "https://www.straitstimes.com/world/middle-east/hezbollah-stages-largest-anti-government-rally-yet-in-beirut",
+    "https://www.scmp.com/news/world/middle-east/article/3378770/hezbollah-rallies-opposition-lebanese-plans-disarmament"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
