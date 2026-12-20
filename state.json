@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-17T04:54:00Z",
-      "summary": "The United Nations Security Council failed to reach a consensus on a successor to outgoing Secretary-General António Guterres after an eleventh round of straw poll voting in New York.",
-      "full_text": "Headline: UN Deadlock: Security Council Splits on Next Secretary-General\n\nThe United Nations Security Council failed to reach a consensus on a successor to outgoing Secretary-General António Guterres after an eleventh round of straw poll voting in New York. According to reporting by Euronews, Sky News, and Deutsche Welle, candidates must secure at least nine encouragement votes from the fifteen council members alongside zero vetoes from the five permanent members to advance. With Guterres scheduled to step down after a decade in office, the ongoing deadlock threatens to create a leadership vacuum at the top of the international organisation.\n\n[Inference] The persistent stalemate stems from deep geopolitical fractures among the five permanent council members, whose competing strategic vetoes routinely block independent candidates. Prolonged vacancies at executive leadership levels undermine institutional legitimacy and impair multilateral crisis management across active global conflict zones.\n\nVerified Signals:\n- Euronews: https://www.euronews.com/2026/12/17/un-security-council-fails-to-agree-on-successor-to-antonio-guterres-after-11th-straw-poll-\n- Sky News World: https://news.sky.com/story/no-agreement-on-next-un-leader-as-guterres-prepares-to-step-down-13624607\n- Deutsche Welle (DW): https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496"
-    },
-    {
       "timestamp": "2026-12-17T07:04:47Z",
       "summary": "The New York Times reports that authorities in Iran have ordered the closure of schools, factories, and businesses nationwide due to acute natural gas and energy shortfalls during the winter heating season.",
       "full_text": "Headline: Winter Energy Crunch Forces School and Factory Closures Across Iran\n\nThe New York Times reports that authorities in Iran have ordered the closure of schools, factories, and businesses nationwide due to acute natural gas and energy shortfalls during the winter heating season. Decades of economic sanctions, infrastructure underinvestment, and policy missteps have crippled the domestic natural gas grid, leaving a major hydrocarbon-producing nation unable to fuel its own civilian economy.\n\n[Inference] Chronic undercapitalisation of upstream gas extraction fields and frozen export revenues constrain foreign currency earnings required to modernise domestic distribution networks. This structural supply failure directly undermines regime stability by converting cold weather into systemic industrial paralysis and acute public unrest.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/16/world/middleeast/iran-gas-economy-winter.html"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-20T07:36:33Z",
       "summary": "Australia's Department of Home Affairs has confirmed it is responding to a cyberattack affecting non-core online services, according to Deutsche Welle, BBC World, and Sky News World.",
       "full_text": "Headline: Cyberattack Disrupts Australia's Home Affairs Online Services\n\nAustralia's Department of Home Affairs has confirmed it is responding to a cyberattack affecting non-core online services, according to Deutsche Welle, BBC World, and Sky News World. The national security department described the event as a cyber incident as it moved to contain the disruption. All three outlets noted that the attack follows a broader wave of cyberattacks targeting Australian organisations in recent weeks, including incidents that disrupted banking services. Authorities have not attributed the intrusion to a specific actor or disclosed the full scope of affected systems.\n\n[Inference] Repeated breaches across Australian banking and government agencies expose gaps in perimeter defence and third-party vendor oversight despite Canberra's expanded national cyber-security mandates. Sustaining confidence in public digital infrastructure will require higher incident-response budgets, stricter mandatory breach-reporting enforcement, and accelerated network segmentation between public-facing portals and core intelligence systems.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318\n- BBC World: https://www.bbc.co.uk/news/articles/cqp8686d0k52o\n- Sky News World: https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974"
+    },
+    {
+      "timestamp": "2026-12-20T08:50:08Z",
+      "summary": "The Saudi-led military coalition announced on 20 December 2026 that a drone launched by Yemen's Houthi movement struck a gas storage facility operated by Khazeen Gas Co in the Red Sea port city of Jeddah, as reported...",
+      "full_text": "Headline: Jeddah Gas Facility Hit by Houthi Drone Strike\n\nThe Saudi-led military coalition announced on 20 December 2026 that a drone launched by Yemen's Houthi movement struck a gas storage facility operated by Khazeen Gas Co in the Red Sea port city of Jeddah, as reported by The Straits Times and Euronews. A coalition spokesperson pledged a firm response following the attack, which occurred after Houthi forces warned they would target Saudi Red Sea ports in retaliation for earlier coalition action at Yemen's Ras Isa terminal. Houthi authorities subsequently reported that Saudi air strikes killed ten people in Sanaa.\n\n[Inference] By striking commercial gas storage inside Jeddah rather than naval vessels offshore, Houthi forces raise war-risk insurance premiums and defence interception costs for Saudi energy infrastructure along the Red Sea chokepoint. Riyadh's immediate retaliatory strikes in Sanaa aim to preserve deterrence credibility and prevent sustained disruptions to export terminals and domestic fuel distribution.\n\nVerified Signals:\n- Straits Times World: https://www.straitstimes.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-in-jeddah\n- Euronews: https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say"
     }
   ],
   "recent_urls": [
-    "https://www.nytimes.com/2026/12/15/world/europe/ukraine-russia-pow-prisoner-exchange.html",
-    "https://www.straitstimes.com/world/europe/ukraine-and-russia-swop-500-pows-each-in-first-day-of-major-exchange",
     "https://www.scmp.com/news/china/diplomacy/article/3378226/g20-adopts-doral-declaration-without-brazil-china-signs-after-us-trade-fight",
     "https://www.dw.com/en/g20-no-mention-of-ukraine-in-final-doral-declaration/live-80214236",
     "https://www.france24.com/en/tv-shows/business/20261215-tesla-s-self-driving-system-wins-eu-wide-approval",
@@ -303,7 +301,9 @@
     "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
     "https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318",
     "https://www.bbc.co.uk/news/articles/cqp8686d0k52o",
-    "https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974"
+    "https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974",
+    "https://www.straitstimes.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-in-jeddah",
+    "https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say"
   ],
   "last_internal_log_week": "2026-W50",
   "current_epoch_key": "VII",
