@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-18T10:50:34Z",
-      "summary": "According to reporting from the New York Times, the German government has advanced comprehensive legislation to grant sweeping new operational powers to federal intelligence agencies.",
-      "full_text": "Headline: German Intelligence Agencies Set to Receive Vast New Powers\n\nAccording to reporting from the New York Times, the German government has advanced comprehensive legislation to grant sweeping new operational powers to federal intelligence agencies. The policy changes are designed to bolster internal security and counter external hybrid operations, responding directly to persistent warnings from European allies regarding vulnerabilities to foreign sabotage and espionage.\n\n[Inference] Berlin is systematically dismantling post-Cold War intelligence constraints as cross-border cyber incursions and infrastructure attacks expose the fragility of domestic security architectures. This expansion of state surveillance authority reflects an urgent institutional consensus among coalition lawmakers to prioritise hard counter-intelligence capabilities over traditional civil liberty restrictions.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/18/world/europe/germany-new-intelligence-law.html"
-    },
-    {
       "timestamp": "2026-12-18T12:58:57Z",
       "summary": "Ukrainian forces have struck the Kerch Bridge linking mainland Russia to the Russian-annexed Crimean Peninsula, halting traffic and temporarily suspending train services, according to ABC News Australia, BBC World, an...",
       "full_text": "Headline: Crimean Bridge Traffic Halted After Ukrainian Strike\n\nUkrainian forces have struck the Kerch Bridge linking mainland Russia to the Russian-annexed Crimean Peninsula, halting traffic and temporarily suspending train services, according to ABC News Australia, BBC World, and Politico Europe. Moscow-installed officials in Crimea reported the attack one week before a Christmas ceasefire, though the extent of the damage remains unclear. Politico Europe reported that the strike follows an attack a month earlier that brought down a section of the crossing.\n\n[Inference] Targeting the Kerch Bridge immediately before a ceasefire deadline degrades Russian military supply lines into southern Ukraine and forces Moscow to divert air-defence batteries and repair funds from frontline sectors. Repeated damage to this rail and road artery also increases the logistical cost of garrisoning Crimea, strengthening Kyiv's bargaining position ahead of truce negotiations.\n\nVerified Signals:\n- ABC News Australia: https://www.abc.net.au/news/2026-12-18/ukraine-strikes-crimean-bridge-according-to-russian-officials/107519126\n- BBC World: https://www.bbc.co.uk/news/articles/cvglrr7804rro\n- Politico Europe: https://www.politico.eu/article/ukraine-strikes-crimean-bridge-again-halting-traffic/"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-21T13:07:56Z",
       "summary": "French Foreign Minister Jean-Noel Barrot briefly entered the Gaza Strip on Monday to deliver humanitarian aid, becoming the first foreign minister to visit the territory since the war began, according to Al Jazeera En...",
       "full_text": "Headline: First Foreign Minister Enters Gaza Since War Began\n\nFrench Foreign Minister Jean-Noel Barrot briefly entered the Gaza Strip on Monday to deliver humanitarian aid, becoming the first foreign minister to visit the territory since the war began, according to Al Jazeera English and France 24. During the visit, which followed the formation of a new Israeli government, Barrot urged Israel to lift its blockade of Gaza and called for expanded aid access, greater transparency, and renewed diplomatic engagement. Both outlets reported that the trip took place as Israeli military operations and hostilities remained active inside the territory.\n\n[Inference] Granting a senior European minister physical entry tests whether Israel's new governing coalition can ease Western diplomatic pressure over border crossings and aid bottlenecks without making binding ceasefire concessions. By crossing directly into Gaza, Paris establishes a visible diplomatic precedent to press European Union partners for coordinated aid corridors and tighter scrutiny of Israel's military conduct.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade\n- France 24: https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
+    },
+    {
+      "timestamp": "2026-12-21T16:55:11Z",
+      "summary": "The European Union and the United Kingdom have approved a plan to delay 10% tariffs on electric vehicles traded between the two markets, according to reports from the Financial Times and Politico Europe.",
+      "full_text": "Headline: UK-EU Trade Adjustment Delays 10% Electric Vehicle Tariffs\n\nThe European Union and the United Kingdom have approved a plan to delay 10% tariffs on electric vehicles traded between the two markets, according to reports from the Financial Times and Politico Europe. The agreement alters post-Brexit trade rules by opening loopholes that allow carmakers to avoid the looming duties. Industry estimates cited by Politico Europe indicate that without these adjustments, roughly 70% of two-way electric vehicle trade between the UK and the EU would have faced the new 10% levies.\n\n[Inference] Domestic battery production capacity in both the UK and the EU remains too limited to satisfy strict local-content thresholds, meaning automatic tariffs would have sharply raised retail prices and eroded competitiveness against lower-cost electric vehicle imports. By postponing the 10% duties through targeted rule changes rather than reopening the broader post-Brexit trade agreement, Brussels and London shield regional assembly plants from sudden cost shocks without triggering wider parliamentary ratification battles.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/3c932902-fe96-4f42-ae8c-053b21b58246?syn-25a6b1a6=1\n- Politico Europe: https://www.politico.eu/article/uk-eu-deal-brexit-ev-tariff/"
     }
   ],
   "recent_urls": [
-    "https://www.politico.eu/article/eu-slaps-e1-9-billion-fine-on-tiktok-over-addictive-design/",
-    "https://www.abc.net.au/news/2026-12-17/philippines-vice-president-sara-duterte-impeachment-vote/107509604",
     "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o",
     "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial",
     "https://www.washingtonpost.com/world/2026/12/17/sara-duterte-convicted-philippines-impeachment-trial/",
@@ -303,7 +301,9 @@
     "https://www.dw.com/en/over-120-migrants-found-on-thai-island-in-human-trafficking-probe/a-80269129",
     "https://www.aljazeera.com/news/2026/12/21/thai-authorities-rescue-240-people-from-suspected-trafficking-network",
     "https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade",
-    "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war"
+    "https://www.france24.com/en/video/20261221-france-s-barrot-first-fm-to-enter-gaza-since-war",
+    "https://www.ft.com/content/3c932902-fe96-4f42-ae8c-053b21b58246?syn-25a6b1a6=1",
+    "https://www.politico.eu/article/uk-eu-deal-brexit-ev-tariff/"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
