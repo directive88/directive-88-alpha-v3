@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-18T18:54:22Z",
-      "summary": "The United States Department of Commerce has placed an Indonesian unit of the Singaporean cloud computing firm Megaspeed on its trade blacklist, according to reports by the South China Morning Post and CNBC.",
-      "full_text": "Headline: US Blacklists Singaporean Cloud Firm Over Nvidia Smuggling Risks\n\nThe United States Department of Commerce has placed an Indonesian unit of the Singaporean cloud computing firm Megaspeed on its trade blacklist, according to reports by the South China Morning Post and CNBC. Officials initiated the trade restriction following a Senate hearing focused on advanced semiconductor diversion, targeting entities accused of routing high-performance Nvidia hardware toward unauthorized foreign jurisdictions. \n\n[Inference] Washington is systematically tightening enforcement chokepoints along global technology supply chains to prevent secondary smuggling networks from bypassing federal export controls. By penalising intermediary cloud providers in Southeast Asia, trade regulators aim to force foreign data operators into rigorous compliance monitoring under threat of total exclusion from American hardware markets.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit\n- CNBC World Markets: https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html"
-    },
-    {
       "timestamp": "2026-12-18T20:44:21Z",
       "summary": "The United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English.",
       "full_text": "Headline: Phased Drawdown Approved for UN Peacekeepers in Lebanon\n\nThe United Nations has approved a resolution establishing conditions for a phased, yearlong drawdown of its nearly 50-year peacekeeping mission in Lebanon, according to PBS NewsHour World and Al Jazeera English. Under the mandate, the United Nations Interim Force in Lebanon is authorised to escort humanitarian convoys and assist the Lebanese armed forces with specified tasks during the transition. Lebanon's prime minister cautiously welcomed the resolution as a step to avert a security vacuum, while noting the lack of a permanent ceasefire agreement with Israel.\n\n[Inference] Security Council members and major donor states are winding down long-running peacekeeping mandates to cut recurring assessment budgets and limit troop exposure in conflict zones lacking enforcement authority. Conditioning the exit on convoy escorts and support tasks transfers border responsibility to the Lebanese military while maintaining aid corridors without a formal truce.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-21T20:49:30Z",
       "summary": "United Nations agencies warned on 21 December 2026 that famine is projected to take hold across three areas of South Sudan's Jonglei State by the end of March 2027, prompting the UN food agency to scale up emergency i...",
       "full_text": "Headline: Famine Projected Across Three South Sudan Areas by March\n\nUnited Nations agencies warned on 21 December 2026 that famine is projected to take hold across three areas of South Sudan's Jonglei State by the end of March 2027, prompting the UN food agency to scale up emergency interventions. According to UN News and Deutsche Welle, UN-backed food security experts attributed the deteriorating outlook to renewed armed fighting, restrictions on humanitarian aid access, and international funding cuts. Agencies issued urgent appeals for immediate increases in donor financing and unhindered corridor access to reach affected populations before conditions cross famine thresholds.\n\n[Inference] The acute risk in Jonglei State stems from the convergence of declining multilateral donor budgets and armed factions using access blockades as tactical leverage over territory and supply routes. Without binding funding commitments from major bilateral contributors and enforced humanitarian corridors, emergency food inventories cannot be prepositioned before seasonal logistics constraints and further displacement compound market shortages.\n\nVerified Signals:\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169040\n- Deutsche Welle: https://www.dw.com/en/un-food-agency-scales-up-efforts-to-prevent-famine-in-south-sudan/a-80273094"
+    },
+    {
+      "timestamp": "2026-12-21T22:47:54Z",
+      "summary": "The United Nations Security Council has unanimously recommended senior UN official Catherine Pollard of Guyana as interim secretary-general for two months, making her the first woman to lead the organisation.",
+      "full_text": "Headline: UN Deadlock: Security Council Names Catherine Pollard Interim Chief\n\nThe United Nations Security Council has unanimously recommended senior UN official Catherine Pollard of Guyana as interim secretary-general for two months, making her the first woman to lead the organisation. France 24, ABC News Australia, Euronews, and The Hindu report that the council acted after failing to choose a permanent successor, its first such deadlock since 1961. Under the resolution, Pollard is barred from candidacy for the permanent post during ongoing negotiations. Analysts cited by The Hindu attribute the impasse to divisions between the United States and Russia.\n\n[Inference] Permanent council members are deploying their veto leverage over the secretariat's leadership to preserve influence over peacekeeping mandates, budget allocations, and sanction-enforcement committees. Installing a term-limited technocrat barred from candidacy prevents a vacancy that would freeze operational funding approvals while buying diplomatic time for major powers to extract concessions on regional files before confirming a permanent chief.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/americas/20261221-security-council-picks-top-official-catherine-pollard-as-interim-un-chief\n- ABC News Australia: https://www.abc.net.au/news/2026-12-22/un-secretary-general-interim-catherine-pollard/107526688\n- Euronews: https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief\n- The Hindu: https://www.thehindu.com/news/international/security-council-picks-top-official-catherine-pollard-as-interim-un-chief/article71842843.ece"
     }
   ],
   "recent_urls": [
-    "https://www.straitstimes.com/world/united-states/us-house-votes-to-overturn-trumps-epstein-veto-in-extraordinary-act-of-defiance",
-    "https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1",
-    "https://www.nytimes.com/2026/12/17/world/europe/burnham-uk-abolish-house-of-lords.html",
-    "https://www.washingtonpost.com/world/2026/12/17/uks-burnham-seeks-replace-700-year-old-house-lords-with-elected-senate/",
     "https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030",
     "https://www.channelnewsasia.com/world/us-records-first-net-migration-loss-in-more-70-years-census-bureau-says-6724046",
     "https://www.dw.com/en/us-sees-more-departures-than-arrivals-amid-immigration-crackdown/a-80260027",
@@ -303,11 +299,15 @@
     "https://www.scmp.com/news/world/middle-east/article/3378899/lebanon-begins-legal-action-against-ex-president-michel-aoun-over-2020-port-blast",
     "https://www.thehindu.com/news/international/lebanon-arrests-ex-army-chief-senior-officers-over-2020-beirut-port-blast/article71842405.ece",
     "https://news.un.org/feed/view/en/story/2026/12/1169040",
-    "https://www.dw.com/en/un-food-agency-scales-up-efforts-to-prevent-famine-in-south-sudan/a-80273094"
+    "https://www.dw.com/en/un-food-agency-scales-up-efforts-to-prevent-famine-in-south-sudan/a-80273094",
+    "https://www.france24.com/en/americas/20261221-security-council-picks-top-official-catherine-pollard-as-interim-un-chief",
+    "https://www.abc.net.au/news/2026-12-22/un-secretary-general-interim-catherine-pollard/107526688",
+    "https://www.euronews.com/2026/12/21/security-council-recommends-top-official-catherine-pollard-as-caretaker-un-chief",
+    "https://www.thehindu.com/news/international/security-council-picks-top-official-catherine-pollard-as-interim-un-chief/article71842843.ece"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-20",
+  "last_daily_digest_date": "2026-12-21",
   "last_dispatched_email_week": "2026-W51",
-  "last_dispatched_daily_date": "2026-12-20"
+  "last_dispatched_daily_date": "2026-12-21"
 }
