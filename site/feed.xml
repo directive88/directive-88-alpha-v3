@@ -12,7 +12,21 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Mon, 21 Dec 2026 01:34:57 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 02:57:55 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.51.1-02] Singapore Opens Formal Probe Into Nvidia Customer Megaspeed</title>
+      <link>https://directive88.org/entry/88.VII.51.1-02</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.1-02</guid>
+      <pubDate>Mon, 21 Dec 2026 02:57:55 +0000</pubDate>
+      <category>Economy &amp; Markets</category>
+      <description>Singapore's Ministry of Finance has appointed an inspector to investigate Nvidia customer Megaspeed alongside three other companies after a substantial expansion in Megaspeed's reported revenue and assets raised regulatory questions. According to Channel News Asia, Second Minister for Finance Indranee Rajah authorised the appointment on Sunday, naming Monster Investment and Aurica among the additional entities under review. CNBC reported that Megaspeed could face further enforcement action in Singapore, days after US authorities blacklisted the company's Indonesian unit over semiconductor diversion risks.
+
+[Inference] By opening a statutory corporate inspection immediately following US blacklisting of an affiliated entity, Singapore is signalling strict export-control enforcement to preserve its access to advanced US semiconductor allocations and prevent secondary trade restrictions. Rapid revenue growth across intermediary firms creates acute transshipment risk, threatening Singapore's standing as a compliant regional data-centre and logistics hub if authorities fail to verify end-user supply chains.
+
+Verified Signals:
+- Channel News Asia (CNA): https://www.channelnewsasia.com/singapore/megaspeed-revenue-increase-mof-inspector-6728741
+- CNBC World Markets: https://www.cnbc.com/2026/12/21/nvidia-megaspeed-action-singapore.html</description>
+    </item>
     <item>
       <title>[88.VII.51.1-01] Two Vessels Struck in Strait of Hormuz Attacks</title>
       <link>https://directive88.org/entry/88.VII.51.1-01</link>
@@ -708,23 +722,6 @@ Verified Signals:
 - ABC News Australia: https://www.abc.net.au/news/2026-12-17/tiktok-eu-fine-addictive-design/107514502
 - CNBC World Markets: https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html
 - Politico Europe: https://www.politico.eu/article/eu-slaps-e1-9-billion-fine-on-tiktok-over-addictive-design/</description>
-    </item>
-    <item>
-      <title>[88.VII.51.4-06] US Caps AI Chip Exports at Nvidia H200 Tier</title>
-      <link>https://directive88.org/entry/88.VII.51.4-06</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.4-06</guid>
-      <pubDate>Thu, 17 Dec 2026 10:50:50 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <category>AI &amp; Tech</category>
-      <description>As reported by Channel News Asia, Financial Times, and CNBC, the United States government has formally capped artificial intelligence semiconductor exports to China at the level of Nvidia Corporation's H200 processor. Treasury Secretary Scott Bessent stated that Beijing cannot access American technological crown jewels, formalising strict export controls to protect domestic computing supremacy.
-
-[Inference] Washington aims to preserve its technological advantage by weaponising supply chain bottlenecks and export licensing controls against Beijing. This policy leverages advanced chip architecture choke points to constrain the computational scaling required for foreign military modernisation and large language model training.
-
-Verified Signals:
-- Channel News Asia (CNA): https://www.channelnewsasia.com/world/us-caps-ai-chip-sales-china-nvidias-h200-level-says-treasury-secretary-6722821
-- Financial Times World: https://www.ft.com/content/3c0ab26b-4e82-4f1a-ac42-af2f9279d9ea?syn-25a6b1a6=1
-- CNBC World Markets: https://www.cnbc.com/2026/12/17/tim-scott-lutnick-chip-exports-china.html</description>
     </item>
     <item>
       <title>[DIR-2026-Q3] Rearmament Under an Unstable Sky</title>
