@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-19T10:40:21Z",
-      "summary": "According to CNBC World Markets, artificial intelligence company Anthropic surged 12 per cent on 18 December 2026 to close above a $2 trillion market capitalisation for the first time.",
-      "full_text": "Headline: Anthropic Closes Above $2 Trillion Market Valuation\n\nAccording to CNBC World Markets, artificial intelligence company Anthropic surged 12 per cent on 18 December 2026 to close above a $2 trillion market capitalisation for the first time. The rally followed a record initial public offering in November 2026 on the Nasdaq exchange and an initially uneven period of early public trading. Crossing the threshold places the frontier model developer among the highest-valued listed corporations globally, reflecting sustained institutional equity appetite for commercial AI infrastructure and enterprise software providers.\n\n[Inference] Capital markets are pricing frontier model developers as core digital utilities rather than speculative software startups, betting that high switching costs and enterprise cloud integration will sustain recurring margins. The rapid post-listing rebound also lowers Anthropic's cost of equity capital, enabling it to fund multi-billion-dollar compute clusters and chip procurement contracts without relying exclusively on sovereign or venture debt.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
-    },
-    {
       "timestamp": "2026-12-19T12:52:53Z",
       "summary": "On Friday, US Secretary of State Marco Rubio issued a formal determination clearing the Department of Homeland Security to initiate removal proceedings against thousands of Somali refugees in the United States who hav...",
       "full_text": "Headline: US Refugee Policy: Somali Removals Cleared by State Department\n\nOn Friday, US Secretary of State Marco Rubio issued a formal determination clearing the Department of Homeland Security to initiate removal proceedings against thousands of Somali refugees in the United States who have not obtained lawful permanent residence. As reported by PBS NewsHour World and BBC World, the State Department stated that the decision applies to all Somali refugees lacking permanent legal status and cited a claimed \"persistent terrorist threat\" to justify the policy shift.\n\n[Inference] By invoking a national-security determination from the State Department rather than pursuing legislative revisions to asylum statutes in Congress, the administration bypasses statutory hurdles and shifts enforcement discretion directly to immigration courts and removal officers. This measure signals a broader reallocation of federal enforcement budgets toward revoking existing humanitarian protections, consolidating executive leverage over refugee admission quotas ahead of upcoming appropriations negotiations.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/politics/somali-refugees-without-permanent-residence-can-be-deported-rubio-determines\n- BBC World: https://www.bbc.co.uk/news/articles/c60qjqldx1kxo"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-22T13:03:40Z",
       "summary": "The United Nations Interim Force in Lebanon is preparing to exit southern Lebanon after nearly five decades, prompting the UN peacekeeping chief to warn on Monday of a real risk of a security vacuum.",
       "full_text": "Headline: UNIFIL Withdrawal: Real Risk of Southern Lebanon Security Vacuum\n\nThe United Nations Interim Force in Lebanon is preparing to exit southern Lebanon after nearly five decades, prompting the UN peacekeeping chief to warn on Monday of a real risk of a security vacuum. UN News reported that the warning comes as the mandate for the multilateral mission approaches expiration, while The Straits Times documented growing unease in Israeli-occupied southern Lebanon, including the border town of Shebaa, where the peacekeeping presence has long formed part of daily local life.\n\n[Inference] Ending the multilateral buffer strips border municipalities of neutral monitoring, dispute mediation, and international visibility precisely when Israeli military occupation and Hezbollah disarmament pressures are contesting local control. Without an internationally backed replacement force or a binding security pact funded by external donors, armed factions and neighbouring forces face lower political costs for unilateral border operations and territorial enforcement.\n\nVerified Signals:\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169041\n- The Straits Times: https://www.straitstimes.com/world/middle-east/israeli-occupied-south-lebanon-on-edge-as-un-force-exits-after-decades"
+    },
+    {
+      "timestamp": "2026-12-22T14:57:27Z",
+      "summary": "The death toll from explosions that caused extensive damage near the Serbian capital, Belgrade, has climbed to 20, according to reports from BBC World and ABC News Australia.",
+      "full_text": "Headline: Twenty Killed in Serbia Explosions Near Belgrade\n\nThe death toll from explosions that caused extensive damage near the Serbian capital, Belgrade, has climbed to 20, according to reports from BBC World and ABC News Australia. Serbian authorities have not ruled out sabotage while investigations into the blasts continue. US intelligence assessments hold that Russia was involved in the explosions, ABC News Australia reported. The Kremlin has continued to deny any role, calling accusations of Russian involvement baseless, according to BBC World.\n\n[Inference] Covert disruption operations inside a non-NATO European state allow Moscow to impose security and economic costs while preserving plausible deniability and avoiding a direct Article 5 response. Belgrade's refusal to attribute the blasts immediately reflects its reliance on Russian natural gas supplies and diplomatic backing in the UN Security Council, balanced against its trade ties and accession negotiations with the European Union.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cm5yy961lk41o\n- ABC News Australia: https://www.abc.net.au/news/2026-12-23/serbia-blast-russian-involvement/107530198"
     }
   ],
   "recent_urls": [
-    "https://www.scmp.com/news/world/united-states-canada/article/3378679/amid-nvidia-scandal-trump-administration-blacklists-megaspeed-unit",
-    "https://www.cnbc.com/2026/12/18/commerce-megaspeed-indonesia-lutnick-nvidia.html",
     "https://www.pbs.org/newshour/world/un-approves-conditions-for-drawdown-of-the-nearly-50-year-peacekeeping-force-in-lebanon",
     "https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal",
     "https://www.ft.com/content/a27f4008-2ba1-46a5-b9ba-357cf8f35d94?syn-25a6b1a6=1",
@@ -303,7 +301,9 @@
     "https://www.aljazeera.com/news/2026/12/22/canadian-firm-declares-force-majeure-at-pakistan-mine-after-deadly-attack",
     "https://www.pbs.org/newshour/world/pakistan-says-investigation-links-india-and-afghanistan-to-mining-camp-attack-that-killed-8-hostages",
     "https://news.un.org/feed/view/en/story/2026/12/1169041",
-    "https://www.straitstimes.com/world/middle-east/israeli-occupied-south-lebanon-on-edge-as-un-force-exits-after-decades"
+    "https://www.straitstimes.com/world/middle-east/israeli-occupied-south-lebanon-on-edge-as-un-force-exits-after-decades",
+    "https://www.bbc.co.uk/news/articles/cm5yy961lk41o",
+    "https://www.abc.net.au/news/2026-12-23/serbia-blast-russian-involvement/107530198"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
