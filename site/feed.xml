@@ -12,7 +12,22 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Wed, 23 Dec 2026 08:57:36 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:53:26 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.51.3-06] Orbital Maintenance: NASA Schedules Emergency Space Station Spacewalks</title>
+      <link>https://directive88.org/entry/88.VII.51.3-06</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.3-06</guid>
+      <pubDate>Wed, 23 Dec 2026 10:53:26 +0000</pubDate>
+      <category>Science &amp; Space</category>
+      <category>Climate &amp; Energy</category>
+      <description>NASA updated an advisory on 22 December 2026 scheduling a series of emergency US spacewalks, including US spacewalk 102, to address a thermal issue and replace a pump module aboard the International Space Station. Both NASA and Ars Technica reported on the accelerated repair plan, with NASA releasing updated coverage schedules for the extravehicular operations. Ars Technica noted that the agency has historically acted quickly whenever problems emerge in the station's cooling system.
+
+[Inference] Restoring cooling hardware protects station power budgets and payload uptime, because thermal faults force mission controllers to power down scientific racks and commercial experiments to prevent hardware damage. Each unscheduled spacewalk also consumes finite crew hours, spacesuit life-support supplies, and agency funding otherwise reserved for scheduled research and commercial station transition programmes.
+
+Verified Signals:
+- NASA: https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/
+- Ars Technica: https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/</description>
+    </item>
     <item>
       <title>[88.VII.51.3-05] Former Central Bank Chief Tapped to Lead Serbia's Next Government</title>
       <link>https://directive88.org/entry/88.VII.51.3-05</link>
@@ -709,20 +724,6 @@ Verified Signals:
 - The Hindu International: https://www.thehindu.com/news/international/fresh-clashes-in-bangladesh-leave-several-dead-injured-amid-hasina-planned-return/article71835170.ece
 - Channel News Asia (CNA): https://www.channelnewsasia.com/world/six-killed-bangladesh-protest-sheikh-hasina-6727341
 - South China Morning Post: https://www.scmp.com/news/asia/south-asia/article/3378727/4-die-bangladesh-clashes-between-ex-pm-hasina-supporters-and-police</description>
-    </item>
-    <item>
-      <title>[88.VII.51.6-09] Deadliest UNDOF Attack in Decades Sparks Demand for Probe</title>
-      <link>https://directive88.org/entry/88.VII.51.6-09</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.6-09</guid>
-      <pubDate>Sat, 19 Dec 2026 16:44:23 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <description>Syria and Nepal have pressed for an independent United Nations investigation after Israeli military fire killed four peacekeepers serving with the UN Disengagement Observer Force in southern Syria, according to The Hindu and The Straits Times. Both outlets reported that the fatalities represent the deadliest incident involving the UN observer mission in decades, intensifying international pressure on Israel to halt military operations in southern Syria and withdraw from the area.
-
-[Inference] Troop-contributing nations such as Nepal rely on Security Council accountability mechanisms and strict rules of engagement to maintain domestic political backing for overseas peacekeeping deployments. By seeking an independent inquiry, Damascus and Kathmandu raise the diplomatic cost of Israeli buffer-zone incursions and force UN member states to reassess the viability of the observer mission's mandate without enforceable security guarantees.
-
-Verified Signals:
-- The Hindu International: https://www.thehindu.com/news/international/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers/article71835827.ece
-- Straits Times World: https://www.straitstimes.com/world/middle-east/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
