@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-20T17:00:27Z",
-      "summary": "Ukrainian forces targeted the road and rail bridge linking mainland Russia with the annexed Crimean peninsula using 200 drones, halting rail traffic across the crossing on 20 December 2026.",
-      "full_text": "Headline: Ukrainian Drones Halt Rail Traffic on Crimean Bridge\n\nUkrainian forces targeted the road and rail bridge linking mainland Russia with the annexed Crimean peninsula using 200 drones, halting rail traffic across the crossing on 20 December 2026. According to BBC World and ABC News Australia, services across the Kerch Bridge were suspended while officials inspected the structure for damage. Ukraine has repeatedly struck the crossing, which was built following Russia's 2014 annexation of Crimea and serves as a central logistical link between southern Russia and the peninsula.\n\n[Inference] Repeated long-range drone strikes against the Kerch Bridge aim to raise Russian repair and air-defence costs while constraining the rail logistics that sustain forces in Crimea and southern Ukraine. By forcing temporary closures and shifting cargo toward vulnerable ferry or overland routes, Kyiv compels Moscow to divert interceptors and engineering capacity from frontline sectors.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo\n- ABC News Australia: https://www.abc.net.au/news/2026-12-21/ukraine-hits-crimea-bridge-again/107522344"
-    },
-    {
       "timestamp": "2026-12-20T18:54:09Z",
       "summary": "The US Senate passed three bills on Sunday tightening controls on semiconductor exports after the Nvidia scandal, according to CNBC, the South China Morning Post, The Straits Times and The Hindu.",
       "full_text": "Headline: Three Chip Export Control Bills Clear US Senate\n\nThe US Senate passed three bills on Sunday tightening controls on semiconductor exports after the Nvidia scandal, according to CNBC, the South China Morning Post, The Straits Times and The Hindu. Incorporating provisions from the AI Overwatch Act, Chip Security Act and MATCH Act, the package expands congressional oversight and adds restrictions covering US allies shipping chips to China. Lawmakers in the House of Representatives must pass the bills before newly elected members take office in early January, or the Senate must restart the process.\n\n[Inference] Senators are moving to codify export licensing and end-use tracking before the incoming Congress reshapes committee priorities, replacing executive trade discretion with binding statutory rules. Extending restrictions to allied transshipment hubs aims to close enforcement gaps exposed by recent diversion scandals, while accepting higher compliance costs for foreign chipmakers and potential Chinese retaliation against critical mineral exports.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378776/us-senate-passes-chip-export-restrictions-wake-nvidia-scandal\n- Straits Times World: https://www.straitstimes.com/world/united-states/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal\n- The Hindu International: https://www.thehindu.com/news/international/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal/article71839013.ece"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-23T20:49:14Z",
       "summary": "Brazilian federal police launched a coordinated operation on Wednesday across 14 cities in eight states, including Sao Paulo, Rio de Janeiro and Minas Gerais, to dismantle an alleged network suspected of planning viol...",
       "full_text": "Headline: Brazil Security: Police Raid Alleged Inauguration Attack Network\n\nBrazilian federal police launched a coordinated operation on Wednesday across 14 cities in eight states, including Sao Paulo, Rio de Janeiro and Minas Gerais, to dismantle an alleged network suspected of planning violent attacks ahead of President Luiz Inacio Lula da Silva's inauguration. According to Channel News Asia and the South China Morning Post, investigators targeted 15 suspects during the nationwide raids, which authorities stated were aimed at thwarting coordinated disruption before the swearing-in ceremony.\n\n[Inference] Pre-emptive multi-state policing demonstrates the Brazilian judiciary and federal security apparatus prioritising institutional continuity over reactive crowd control after previous post-election unrest exposed vulnerabilities in Brasilia. Neutralising organised disruption ahead of the inauguration reduces immediate political risk for incoming budget negotiations, protecting sovereign debt yields and foreign capital inflows tied to fiscal predictability.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/world/brazil-police-raid-network-suspected-planning-violent-attacks-during-lulas-inauguration-6734236\n- South China Morning Post: https://www.scmp.com/news/world/americas/article/3379175/brazil-police-say-they-foiled-attack-plot-lulas-swearing"
+    },
+    {
+      "timestamp": "2026-12-23T22:47:28Z",
+      "summary": "The United States and China have agreed to extend their Busan trade truce by six months until 10 July 2027, US Treasury Secretary Scott Bessent announced on Wednesday.",
+      "full_text": "Headline: Six-Month Extension Preserves US-China Busan Trade Truce\n\nThe United States and China have agreed to extend their Busan trade truce by six months until 10 July 2027, US Treasury Secretary Scott Bessent announced on Wednesday. Corroborating reports from the Financial Times, the South China Morning Post, the Straits Times and CNBC note that the extension follows a meeting days earlier between US President Donald Trump and Chinese leader Xi Jinping.\n\n[Inference] Extending the agreement postpones automatic tariff escalations that would raise import costs and worsen US inflation pressures while borrowing costs and core price readings remain elevated. For Beijing, a six-month reprieve preserves export access to the US market and buys time for Chinese manufacturers to redirect supply chains and buffer domestic growth against existing trade duties.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/07d20f82-4e8e-45da-98a8-cd3a722f23c5?syn-25a6b1a6=1\n- South China Morning Post: https://www.scmp.com/news/china/diplomacy/article/3379178/us-china-extend-busan-trade-truce-6-months-days-after-trump-xi-meeting\n- Straits Times World: https://www.straitstimes.com/world/united-states/us-and-china-agree-on-6-month-extension-of-busan-trade-pact\n- CNBC World Markets: https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
     }
   ],
   "recent_urls": [
-    "https://www.channelnewsasia.com/world/yemen-houthi-threaten-saudi-port-ras-isa-6727426",
-    "https://news.sky.com/story/hundreds-arrested-as-protesters-take-to-streets-of-france-for-cost-of-living-demonstrations-13625889",
-    "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005",
-    "https://www.washingtonpost.com/world/2026/12/19/france-deploys-70000-police-staunch-protests-over-high-costs/",
     "https://www.aljazeera.com/video/newsfeed/2026/12/19/police-fire-tear-gas-as-anti-government-protests-sweep-france",
     "https://www.bbc.co.uk/news/articles/cm8686eyen6vo",
     "https://www.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091",
@@ -303,11 +299,15 @@
     "https://www.washingtonpost.com/world/2026/12/23/jimmy-lai-hospitalized-us-uk-urge-democracy-advocates-release/",
     "https://news.sky.com/story/uk-calls-for-release-of-jimmy-lai-after-pro-democracy-activist-taken-to-hospital-in-hong-kong-13626962",
     "https://www.channelnewsasia.com/world/brazil-police-raid-network-suspected-planning-violent-attacks-during-lulas-inauguration-6734236",
-    "https://www.scmp.com/news/world/americas/article/3379175/brazil-police-say-they-foiled-attack-plot-lulas-swearing"
+    "https://www.scmp.com/news/world/americas/article/3379175/brazil-police-say-they-foiled-attack-plot-lulas-swearing",
+    "https://www.ft.com/content/07d20f82-4e8e-45da-98a8-cd3a722f23c5?syn-25a6b1a6=1",
+    "https://www.scmp.com/news/china/diplomacy/article/3379178/us-china-extend-busan-trade-truce-6-months-days-after-trump-xi-meeting",
+    "https://www.straitstimes.com/world/united-states/us-and-china-agree-on-6-month-extension-of-busan-trade-pact",
+    "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-22",
+  "last_daily_digest_date": "2026-12-23",
   "last_dispatched_email_week": "2026-W51",
-  "last_dispatched_daily_date": "2026-12-22"
+  "last_dispatched_daily_date": "2026-12-23"
 }
