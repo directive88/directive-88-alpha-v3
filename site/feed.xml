@@ -12,7 +12,25 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Wed, 23 Dec 2026 22:47:28 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:08:09 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.52.4-01] SpaceX Confirms Throttling Starlink Speeds in Ukraine</title>
+      <link>https://directive88.org/entry/88.VII.52.4-01</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.4-01</guid>
+      <pubDate>Thu, 24 Dec 2026 01:08:09 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>AI &amp; Tech</category>
+      <category>Science &amp; Space</category>
+      <description>SpaceX acknowledged on Wednesday that it imposed speed limits on its Starlink satellite internet service in Ukraine, citing extensive unauthorised drone use. Reports from BBC World, the Financial Times, the Washington Post, and Ars Technica confirmed the company's first public admission of the restrictions, which also affected its Starshield system. The disclosure followed US congressional inquiries and backlash over the throttling. Ars Technica reported that SpaceX stated the US Air Force agreed with the limits placed on Ukrainian drone communications.
+
+[Inference] Restricting commercial satellite terminals from weapons guidance shields SpaceX from export-control penalties and limits its legal exposure as a private contractor in an active war. Coordinating those technical throttles with the US Air Force shifts operational liability onto government oversight, protecting SpaceX's eligibility for major Pentagon launch and satellite procurement contracts under congressional scrutiny.
+
+Verified Signals:
+- BBC World: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo
+- Financial Times World: https://www.ft.com/content/c4f5faf4-5e77-45b3-b4d5-8db4944d8f69?syn-25a6b1a6=1
+- Washington Post World: https://www.washingtonpost.com/world/2026/12/23/spacex-acknowledges-limiting-starlink-ukraine-cites-unauthorized-drone-use/
+- Ars Technica: https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/</description>
+    </item>
     <item>
       <title>[88.VII.51.3-DIG] US Inflation Peak Forces Trade Truce as Airstrikes Follow Mine Attack</title>
       <link>https://directive88.org/entry/88.VII.51.3-DIG</link>
@@ -709,21 +727,6 @@ Verified Signals:
 Verified Signals:
 - Straits Times World: https://www.straitstimes.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-in-jeddah
 - Euronews: https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say</description>
-    </item>
-    <item>
-      <title>[88.VII.51.7-04] Cyberattack Disrupts Australia's Home Affairs Online Services</title>
-      <link>https://directive88.org/entry/88.VII.51.7-04</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.7-04</guid>
-      <pubDate>Sun, 20 Dec 2026 07:36:33 +0000</pubDate>
-      <category>AI &amp; Tech</category>
-      <description>Australia's Department of Home Affairs has confirmed it is responding to a cyberattack affecting non-core online services, according to Deutsche Welle, BBC World, and Sky News World. The national security department described the event as a cyber incident as it moved to contain the disruption. All three outlets noted that the attack follows a broader wave of cyberattacks targeting Australian organisations in recent weeks, including incidents that disrupted banking services. Authorities have not attributed the intrusion to a specific actor or disclosed the full scope of affected systems.
-
-[Inference] Repeated breaches across Australian banking and government agencies expose gaps in perimeter defence and third-party vendor oversight despite Canberra's expanded national cyber-security mandates. Sustaining confidence in public digital infrastructure will require higher incident-response budgets, stricter mandatory breach-reporting enforcement, and accelerated network segmentation between public-facing portals and core intelligence systems.
-
-Verified Signals:
-- Deutsche Welle (DW): https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318
-- BBC World: https://www.bbc.co.uk/news/articles/cqp8686d0k52o
-- Sky News World: https://news.sky.com/story/australias-department-for-national-security-hit-by-cyber-attack-13625974</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
