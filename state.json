@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-21T18:56:04Z",
-      "summary": "On 21 December 2026, Lebanon's judiciary launched legal proceedings against former president Michel Aoun over the 2020 Beirut port explosion, according to the Financial Times, South China Morning Post, and The Hindu.",
-      "full_text": "Headline: Former Lebanese Leaders Arrested or Charged Over 2020 Port Blast\n\nOn 21 December 2026, Lebanon's judiciary launched legal proceedings against former president Michel Aoun over the 2020 Beirut port explosion, according to the Financial Times, South China Morning Post, and The Hindu. The South China Morning Post notes this is the first such move against a former head of state, with a judge also ordering the arrest of a former prime minister. The Hindu reports that a former army chief and senior officers were detained over the warehouse fire involving ammonium nitrate fertiliser that killed more than 200 people.\n\n[Inference] Piercing political immunity for senior civilian and military officials signals weakened factional veto power over the judiciary following prolonged political and economic destabilisation. Advancing formal accountability also helps Beirut meet governance benchmarks tied to foreign reconstruction aid and sovereign debt restructuring negotiations.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/d0337b2d-c50f-4ef7-a477-2f04a6c43d6e?syn-25a6b1a6=1\n- South China Morning Post: https://www.scmp.com/news/world/middle-east/article/3378899/lebanon-begins-legal-action-against-ex-president-michel-aoun-over-2020-port-blast\n- The Hindu International: https://www.thehindu.com/news/international/lebanon-arrests-ex-army-chief-senior-officers-over-2020-beirut-port-blast/article71842405.ece"
-    },
-    {
       "timestamp": "2026-12-21T20:49:30Z",
       "summary": "United Nations agencies warned on 21 December 2026 that famine is projected to take hold across three areas of South Sudan's Jonglei State by the end of March 2027, prompting the UN food agency to scale up emergency i...",
       "full_text": "Headline: Famine Projected Across Three South Sudan Areas by March\n\nUnited Nations agencies warned on 21 December 2026 that famine is projected to take hold across three areas of South Sudan's Jonglei State by the end of March 2027, prompting the UN food agency to scale up emergency interventions. According to UN News and Deutsche Welle, UN-backed food security experts attributed the deteriorating outlook to renewed armed fighting, restrictions on humanitarian aid access, and international funding cuts. Agencies issued urgent appeals for immediate increases in donor financing and unhindered corridor access to reach affected populations before conditions cross famine thresholds.\n\n[Inference] The acute risk in Jonglei State stems from the convergence of declining multilateral donor budgets and armed factions using access blockades as tactical leverage over territory and supply routes. Without binding funding commitments from major bilateral contributors and enforced humanitarian corridors, emergency food inventories cannot be prepositioned before seasonal logistics constraints and further displacement compound market shortages.\n\nVerified Signals:\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169040\n- Deutsche Welle: https://www.dw.com/en/un-food-agency-scales-up-efforts-to-prevent-famine-in-south-sudan/a-80273094"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-24T20:48:21Z",
       "summary": "US President Donald Trump told NBC News on Thursday that he plans to sign bipartisan legislation passed by Congress that restricts the export of advanced computer chips to countries including China.",
       "full_text": "Headline: Tech Policy: Trump Backs US Chip Export Curbs\n\nUS President Donald Trump told NBC News on Thursday that he plans to sign bipartisan legislation passed by Congress that restricts the export of advanced computer chips to countries including China. Corroborated by PBS NewsHour World and The Straits Times, the statement followed Washington's announcement of a six-month extension to its broader trade truce with Beijing, and clarified that Trump would not veto the measure despite strong opposition from the Chinese government.\n\n[Inference] Separating hardware export controls from tariff negotiations allows Washington to preserve short-term consumer price stability under the trade truce while maintaining statutory limits on Chinese access to advanced artificial intelligence processors. Codifying the restrictions through bipartisan congressional legislation also insulates the policy from executive reversals and forces Chinese chipmakers to absorb higher capital expenditure for domestic lithography and foundry development.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/politics/trump-says-hell-sign-chips-export-bill-after-announcing-extension-of-trade-truce-with-china\n- Straits Times World: https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
+    },
+    {
+      "timestamp": "2026-12-24T22:50:04Z",
+      "summary": "A major winter storm sweeping across the United States and reaching into eastern Canada left more than 250,000 US homes without electricity on 24 December 2026 while delaying or grounding thousands of flights, accordi...",
+      "full_text": "Headline: Winter Storm Cuts Power to 250,000 US Homes\n\nA major winter storm sweeping across the United States and reaching into eastern Canada left more than 250,000 US homes without electricity on 24 December 2026 while delaying or grounding thousands of flights, according to Al Jazeera English, BBC World, and Deutsche Welle. Al Jazeera English reported that the cross-country system strained the US power grid ahead of the holiday period, while BBC World confirmed coastal flood warnings were issued for parts of the United States and Canada, including areas of Connecticut. Deutsche Welle reported widespread aviation disruption across major corridors during one of the busiest travel windows of the year.\n\n[Inference] Widespread outages and flight cancellations reflect limited reserve margins in ageing US power grids and tightly scheduled airline hubs during extreme weather. Recurring winter disruptions increase pressure on state utilities and federal regulators to fund transmission interconnects, grid capacity upgrades, and storm-hardened substations.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas\n- BBC World: https://www.bbc.co.uk/news/articles/c6n88g99jy72o\n- Deutsche Welle (DW): https://www.dw.com/en/storms-spark-us-holiday-travel-chaos/a-80293334"
     }
   ],
   "recent_urls": [
-    "https://www.channelnewsasia.com/world/france-teen-terror-charge-plot-against-left-6728326",
-    "https://www.politico.eu/article/french-teenagers-arrested-thwarted-terror-attack-melenchon-party-hq/",
-    "https://www.scmp.com/news/world/europe/article/3378778/french-police-detain-2-teenagers-over-terror-plot-targeting-melenchons-far-left-party",
     "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
     "https://www.euronews.com/2026/12/20/spacex-postpones-starship-launch-after-leak-derails-latest-test-flight",
     "https://www.scmp.com/news/world/united-states-canada/article/3378780/fuel-leak-halts-launch-countdown-spacexs-supersized-starship",
@@ -303,11 +300,14 @@
     "https://www.straitstimes.com/world/europe/howls-of-protest-in-europe-as-us-could-allow-brie-and-prosciutto-exports",
     "https://www.washingtonpost.com/world/2026/12/24/italian-authorities-say-us-farm-bill-allows-food-identity-theft/",
     "https://www.pbs.org/newshour/politics/trump-says-hell-sign-chips-export-bill-after-announcing-extension-of-trade-truce-with-china",
-    "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news"
+    "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news",
+    "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas",
+    "https://www.bbc.co.uk/news/articles/c6n88g99jy72o",
+    "https://www.dw.com/en/storms-spark-us-holiday-travel-chaos/a-80293334"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-23",
+  "last_daily_digest_date": "2026-12-24",
   "last_dispatched_email_week": "2026-W51",
-  "last_dispatched_daily_date": "2026-12-23"
+  "last_dispatched_daily_date": "2026-12-24"
 }
