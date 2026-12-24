@@ -12,7 +12,23 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Thu, 24 Dec 2026 18:55:10 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 20:48:21 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.52.4-10] Tech Policy: Trump Backs US Chip Export Curbs</title>
+      <link>https://directive88.org/entry/88.VII.52.4-10</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.4-10</guid>
+      <pubDate>Thu, 24 Dec 2026 20:48:21 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>Economy &amp; Markets</category>
+      <category>AI &amp; Tech</category>
+      <description>US President Donald Trump told NBC News on Thursday that he plans to sign bipartisan legislation passed by Congress that restricts the export of advanced computer chips to countries including China. Corroborated by PBS NewsHour World and The Straits Times, the statement followed Washington's announcement of a six-month extension to its broader trade truce with Beijing, and clarified that Trump would not veto the measure despite strong opposition from the Chinese government.
+
+[Inference] Separating hardware export controls from tariff negotiations allows Washington to preserve short-term consumer price stability under the trade truce while maintaining statutory limits on Chinese access to advanced artificial intelligence processors. Codifying the restrictions through bipartisan congressional legislation also insulates the policy from executive reversals and forces Chinese chipmakers to absorb higher capital expenditure for domestic lithography and foundry development.
+
+Verified Signals:
+- PBS NewsHour World: https://www.pbs.org/newshour/politics/trump-says-hell-sign-chips-export-bill-after-announcing-extension-of-trade-truce-with-china
+- Straits Times World: https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news</description>
+    </item>
     <item>
       <title>[88.VII.52.4-09] Backlash in Europe Follows US Law on Protected Food Labels</title>
       <link>https://directive88.org/entry/88.VII.52.4-09</link>
@@ -714,24 +730,6 @@ Verified Signals:
       <description>The United States Senate blocked a US$1 trillion annual defence bill on 20 December, ending a 65-year streak, while approving three bills tightening semiconductor export controls ahead of January's congressional turnover. In Jeddah, a Houthi drone struck a commercial gas facility, prompting Saudi air strikes in Sanaa. Across Europe, 200 Ukrainian drones halted rail traffic on the Kerch Bridge, and Serbia sought an international probe into a TNT plant explosion that killed at least 16 people. Meanwhile, Chile suspended Anglo American's Los Bronces copper mine for 10 days over river pollution spills.
 
 [Inference] Armed groups and regulatory agencies alike are targeting physical bottlenecks in energy, munitions, copper, and chip supply chains to raise costs and force concessions before political calendars reset. In Washington, looming chamber turnover turns statutory authorisation into immediate leverage over Pentagon procurement contracts and allied trade enforcement.</description>
-    </item>
-    <item>
-      <title>[88.VII.51.7-12] Ground-Side Fuel Leak Delays SpaceX Starship Double-Catch Attempt</title>
-      <link>https://directive88.org/entry/88.VII.51.7-12</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.7-12</guid>
-      <pubDate>Sun, 20 Dec 2026 22:52:47 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Science &amp; Space</category>
-      <category>Climate &amp; Energy</category>
-      <description>SpaceX aborted the Sunday test flight of its 124-metre Starship rocket in Texas after engineers detected a leak in the launchpad's ground-side propellant system. According to CNBC, Euronews, and the South China Morning Post, the countdown was halted just over 20 minutes before lift-off while the heavy-lift vehicle was nearly half-fuelled. The Straits Times reported that the scrub delayed SpaceX's planned attempt at a double catch of the rocket system, with another launch window possible on Monday pending repairs.
-
-[Inference] Recurrent ground-infrastructure faults constrain launch cadence for super-heavy rockets because cryogenic tanking systems at high pressure leave minimal margin for valve or seal failures before safety holds trigger. Each scrubbed attempt lengthens Starship's certification cycle for heavy commercial payloads and lunar lander contracts, tying up engineering budgets and delaying the transition to full reusability that lowers per-kilogram orbital launch costs.
-
-Verified Signals:
-- CNBC World Markets: https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html
-- Euronews: https://www.euronews.com/2026/12/20/spacex-postpones-starship-launch-after-leak-derails-latest-test-flight
-- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3378780/fuel-leak-halts-launch-countdown-spacexs-supersized-starship
-- Straits Times World: https://www.straitstimes.com/world/united-states/spacex-delays-attempt-at-double-catch-of-starship-rocket</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
