@@ -12,7 +12,22 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Fri, 25 Dec 2026 10:52:30 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:57:40 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.52.5-06] Cyberattack Exposes 300,000 Japanese Digital Identity Records</title>
+      <link>https://directive88.org/entry/88.VII.52.5-06</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.5-06</guid>
+      <pubDate>Fri, 25 Dec 2026 12:57:40 +0000</pubDate>
+      <category>Economy &amp; Markets</category>
+      <category>AI &amp; Tech</category>
+      <description>Japanese authorities reported on 25 December that a cyberattack exposed the personal data of 300,000 people linked to the national My Number digital identity programme. According to Channel News Asia, most of the compromised records consist of names and addresses, although the government agency said 9,000 unique identification numbers and 11,000 bank account numbers may also have been accessed. The Japan Times reported that officials subsequently suspended Mynaportal public services and set a target to restore digital access in the new year.
+
+[Inference] Consolidating tax, welfare, and banking identifiers inside a single state portal creates a high-value target where one perimeter breach yields verified financial credentials at scale. Taking Mynaportal offline shifts administrative workloads back onto physical municipal counters, raising service-delivery costs and eroding citizen willingness to link additional records to the programme.
+
+Verified Signals:
+- Channel News Asia: https://www.channelnewsasia.com/east-asia/japan-cyberattack-data-exposed-government-6737026
+- Japan Times: https://www.japantimes.co.jp/news/2026/12/25/japan/society/mynumber-cyberattack-personal-info/</description>
+    </item>
     <item>
       <title>[88.VII.52.5-05] Trump Questions Intelligence Linking Russia to Serbia Plant Blasts</title>
       <link>https://directive88.org/entry/88.VII.52.5-05</link>
@@ -717,20 +732,6 @@ Verified Signals:
 - Financial Times World: https://www.ft.com/content/d0337b2d-c50f-4ef7-a477-2f04a6c43d6e?syn-25a6b1a6=1
 - South China Morning Post: https://www.scmp.com/news/world/middle-east/article/3378899/lebanon-begins-legal-action-against-ex-president-michel-aoun-over-2020-port-blast
 - The Hindu International: https://www.thehindu.com/news/international/lebanon-arrests-ex-army-chief-senior-officers-over-2020-beirut-port-blast/article71842405.ece</description>
-    </item>
-    <item>
-      <title>[88.VII.51.1-07] UK-EU Trade Adjustment Delays 10% Electric Vehicle Tariffs</title>
-      <link>https://directive88.org/entry/88.VII.51.1-07</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.51.1-07</guid>
-      <pubDate>Mon, 21 Dec 2026 16:55:11 +0000</pubDate>
-      <category>Economy &amp; Markets</category>
-      <description>The European Union and the United Kingdom have approved a plan to delay 10% tariffs on electric vehicles traded between the two markets, according to reports from the Financial Times and Politico Europe. The agreement alters post-Brexit trade rules by opening loopholes that allow carmakers to avoid the looming duties. Industry estimates cited by Politico Europe indicate that without these adjustments, roughly 70% of two-way electric vehicle trade between the UK and the EU would have faced the new 10% levies.
-
-[Inference] Domestic battery production capacity in both the UK and the EU remains too limited to satisfy strict local-content thresholds, meaning automatic tariffs would have sharply raised retail prices and eroded competitiveness against lower-cost electric vehicle imports. By postponing the 10% duties through targeted rule changes rather than reopening the broader post-Brexit trade agreement, Brussels and London shield regional assembly plants from sudden cost shocks without triggering wider parliamentary ratification battles.
-
-Verified Signals:
-- Financial Times: https://www.ft.com/content/3c932902-fe96-4f42-ae8c-053b21b58246?syn-25a6b1a6=1
-- Politico Europe: https://www.politico.eu/article/uk-eu-deal-brexit-ev-tariff/</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
