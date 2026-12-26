@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-22T18:58:17Z",
-      "summary": "French President Emmanuel Macron proposed deploying a new multinational mission in Lebanon during a visit to the country, France 24 and Al Jazeera English reported.",
-      "full_text": "Headline: New Multinational Force Proposed by France for Southern Lebanon\n\nFrench President Emmanuel Macron proposed deploying a new multinational mission in Lebanon during a visit to the country, France 24 and Al Jazeera English reported. Speaking as the end of the United Nations peacekeeping mandate in southern Lebanon approaches, Macron called for Israel to withdraw from its occupation in the south and pledged continued French support for Beirut's government. The proposal directly addresses the anticipated departure of existing United Nations peacekeepers from the Lebanese-Israeli border area.\n\n[Inference] Paris is attempting to establish a replacement security mechanism outside the deadlocked UN Security Council framework so Israeli withdrawal can be tied to verifiable border enforcement rather than unilateral occupation. Backing that force alongside sovereign aid commitments also gives France direct leverage over Beirut's domestic governance and disarmament efforts while protecting European diplomatic influence across the eastern Mediterranean.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/lebanon-french-president-has-vowed-to-support-government\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/22/frances-macron-proposes-new-multinational-force-in-lebanon"
-    },
-    {
       "timestamp": "2026-12-22T20:52:02Z",
       "summary": "SpaceX completed the first full recovery of both stages of its Starship launch system at its Texas launch facility on Tuesday, catching the returning orbital upper stage with its steel launch pad arms after previously...",
       "full_text": "Headline: Starship Double-Catch Achieves Full Rocket Reusability in Texas\n\nSpaceX completed the first full recovery of both stages of its Starship launch system at its Texas launch facility on Tuesday, catching the returning orbital upper stage with its steel launch pad arms after previously recovering the booster. ABC News Australia, the South China Morning Post, CNBC, and France 24 corroborated the test flight milestone, describing it as a major breakthrough towards full rocket reusability and lower spacecraft manufacturing costs.\n\n[Inference] Eliminating the loss of upper-stage hardware directly compresses per-kilogram orbital launch costs and shifts commercial heavy-lift economics towards rapid fleet turnaround rather than disposable manufacturing lines. That capital advantage strengthens SpaceX's leverage over US defence and NASA lunar procurement contracts while widening the payload-cost gap facing European, Chinese, and rival private launch operators.\n\nVerified Signals:\n- ABC News Australia: https://www.abc.net.au/news/2026-12-23/spacex-lands-historic-starship-double-catch-mission/107530442\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3379044/spacex-scores-historic-starship-double-catch-drive-full-rocket-reusability\n- CNBC World Markets: https://www.cnbc.com/2026/12/22/spacex-wraps-starship-test-flight-with-recovery-of-booster-and-rocket.html\n- France 24: https://www.france24.com/en/technology/20261222-spacex-completes-historic-starship-double-catch"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-25T22:45:08Z",
       "summary": "Officials in southeastern Peru reported on Friday that the death toll from a mudslide triggered by heavy rains has risen to 73, with approximately 60 people still missing.",
       "full_text": "Headline: Mudslide Linked to El Nino Kills 73 in Peru\n\nOfficials in southeastern Peru reported on Friday that the death toll from a mudslide triggered by heavy rains has risen to 73, with approximately 60 people still missing. France 24 and The Straits Times both cite official reports and a local official linking the rainfall event to the El Nino weather phenomenon. Emergency crews continue search and recovery operations in the affected southeastern region while authorities work to confirm the status of missing residents.\n\n[Inference] Recurrent El Nino anomalies expose compounding structural deficits in Andean infrastructure, where rapid urbanisation on unstable slopes outpaces municipal investment in drainage channels, retaining walls, and early-warning sensor networks. For Peru's central government, financing post-disaster reconstruction alongside preventive climate adaptation competes directly against mining-sector revenue volatility and tight subnational capital budgets.\n\nVerified Signals:\n- France 24: https://www.france24.com/en/americas/20261225-death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains\n- Straits Times World: https://www.straitstimes.com/world/death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains-dozens-missing"
+    },
+    {
+      "timestamp": "2026-12-26T01:06:24Z",
+      "summary": "Russian missiles targeted Kyiv late Friday, roughly an hour after a 48-hour US-brokered Christmas ceasefire expired, according to BBC World, Straits Times, Channel News Asia, and ABC News Australia.",
+      "full_text": "Headline: Missile Strikes Hit Kyiv Following Christmas Ceasefire Expiry\n\nRussian missiles targeted Kyiv late Friday, roughly an hour after a 48-hour US-brokered Christmas ceasefire expired, according to BBC World, Straits Times, Channel News Asia, and ABC News Australia. Kyiv Mayor Vitali Klitschko reported explosions in the Ukrainian capital and urged residents to remain in shelters. The truce, which began late Wednesday, was the first of three pauses agreed by Russia and Ukraine for Christmas and New Year. Although large-scale attacks declined markedly during the pause, both sides alleged violations, and Moscow rejected Ukrainian and European calls to extend the ceasefire.\n\n[Inference] Resuming missile barrages immediately upon the deadline signals that Moscow aims to maintain winter strain on Ukrainian grid capacity and air-defence interceptor stockpiles while managing US ceasefire diplomacy through short, fixed pauses. Rejecting an extension prevents Kyiv from rotating frontline forces or locking in an open-ended freeze backed by European governments.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cqlyyvv34eydo\n- Straits Times: https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends\n- Channel News Asia: https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251\n- ABC News Australia: https://www.abc.net.au/news/2026-12-26/kyiv-missile-strikes-ukraine-christmas-ceasefire/107537706"
     }
   ],
   "recent_urls": [
-    "https://www.thehindu.com/news/international/security-council-picks-top-official-catherine-pollard-as-interim-un-chief/article71842843.ece",
-    "https://www.ft.com/content/e517cb5f-6522-4c66-af47-6707fc99d8ae?syn-25a6b1a6=1",
-    "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o",
-    "https://www.dw.com/en/us-house-approves-restrictions-on-chip-exports/a-80273290",
     "https://www.france24.com/en/americas/20261222-us-lawmakers-pass-bill-tightening-ai-chip-exports-to-china",
     "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-nuclear-forces-party-meeting-6730921",
     "https://www.thehindu.com/news/international/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027/article71843639.ece",
@@ -303,7 +299,11 @@
     "https://www.dw.com/en/sudan-s-rival-armies-clash-near-ethiopian-border-both-claim-victory/a-80296295",
     "http://www.africanews.com/2026/12/25/three-dead-as-sudan-army-says-rsf-attacked-from-ethiopia/",
     "https://www.france24.com/en/americas/20261225-death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains",
-    "https://www.straitstimes.com/world/death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains-dozens-missing"
+    "https://www.straitstimes.com/world/death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains-dozens-missing",
+    "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo",
+    "https://www.straitstimes.com/world/europe/russian-missiles-target-kyiv-after-christmas-truce-ends",
+    "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251",
+    "https://www.abc.net.au/news/2026-12-26/kyiv-missile-strikes-ukraine-christmas-ceasefire/107537706"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
