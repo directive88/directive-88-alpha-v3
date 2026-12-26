@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-23T04:58:36Z",
-      "summary": "The World Meteorological Organisation has warned that an exceptional El Nino climate pattern will peak in January and remain strong thereafter, Al Jazeera English reports.",
-      "full_text": "Headline: Exceptional El Nino Forecast to Peak in January\n\nThe World Meteorological Organisation has warned that an exceptional El Nino climate pattern will peak in January and remain strong thereafter, Al Jazeera English reports. According to the United Nations weather agency, 2026 already ranks among the hottest years on record as Pacific Ocean warming intensifies. Officials cautioned that persistent El Nino conditions could drive global average temperatures even higher in 2027, elevating extreme weather risks across multiple continents.\n\n[Inference] Stronger El Nino warming directly alters rainfall and temperature distributions across major agricultural and energy-producing regions, squeezing hydropower generation, cooling-related grid capacity, and staple crop yields at once. Higher food and electricity import bills then force emerging-market treasuries to divert scarce fiscal reserves towards fuel subsidies and emergency relief, tightening domestic borrowing conditions while increasing inflation pressure on central banks throughout 2027.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/23/un-says-exceptional-el-nino-will-peak-in-january-then-remain-strong"
-    },
-    {
       "timestamp": "2026-12-23T07:12:08Z",
       "summary": "Russian air strikes killed at least seven people across Ukraine hours before the first of three planned 48-hour holiday ceasefires was scheduled to take effect, according to Deutsche Welle and BBC World.",
       "full_text": "Headline: Seven Killed in Russian Strikes Before Ukraine Christmas Ceasefire\n\nRussian air strikes killed at least seven people across Ukraine hours before the first of three planned 48-hour holiday ceasefires was scheduled to take effect, according to Deutsche Welle and BBC World. At least one person died in Kyiv, while strikes on the southern city of Zaporizhzhia killed six people and wounded nine others, including a child, with Moscow confirming it conducted attacks as both sides also targeted bridges ahead of the truce window.\n\n[Inference] Pre-truce bombardments and bridge strikes allow Moscow to sever Ukrainian supply corridors and lock in frontline positions before fighting pauses for the Christmas, New Year, and Orthodox Christmas intervals. Demonstrating sustained long-range strike capacity also raises the cost for Kyiv to maintain transport networks and air-defence stockpiles ahead of any talks on extending the temporary truce.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/ukraine-russia-strikes-kyiv-ahead-of-christmas-ceasefire/a-80282545\n- BBC World: https://www.bbc.co.uk/news/articles/cqgkk722013zo"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-26T07:01:40Z",
       "summary": "According to The Straits Times, Boko Haram militants killed 56 Chadian soldiers and injured 145 others in a cross-border attack, the Chadian army announced in a statement issued from N'Djamena late on Friday.",
       "full_text": "Headline: Boko Haram Cross-Border Attack Kills 56 Chadian Soldiers\n\nAccording to The Straits Times, Boko Haram militants killed 56 Chadian soldiers and injured 145 others in a cross-border attack, the Chadian army announced in a statement issued from N'Djamena late on Friday. The assault ranks among the deadliest recent strikes carried out by the insurgent group against Chad's armed forces. Military officials did not immediately release further operational details regarding the exact border location or any casualties among the attackers.\n\n[Inference] High-casualty raids of this scale exploit porous frontier zones around the Lake Chad basin, where insurgent factions use cross-border sanctuaries to regroup and strike isolated forward garrisons. Losing more than 200 personnel in a single engagement strains Chad's military manpower and defence budget, forcing N'Djamena to reallocate troops and counter-insurgency funding away from domestic political stabilisation and regional peacekeeping commitments.\n\nVerified Signals:\n- The Straits Times: https://www.straitstimes.com/world/boko-haram-attack-kills-56-chadian-soldiers-army-statement-says"
+    },
+    {
+      "timestamp": "2026-12-26T08:49:47Z",
+      "summary": "Sudan's foreign minister has labelled alleged Ethiopian support for cross-border attacks by the paramilitary Rapid Support Forces (RSF) a declaration of war and requested immediate international intervention to halt f...",
+      "full_text": "Headline: Diplomatic Escalation: Sudan Labels Ethiopian Border Support Act of War\n\nSudan's foreign minister has labelled alleged Ethiopian support for cross-border attacks by the paramilitary Rapid Support Forces (RSF) a declaration of war and requested immediate international intervention to halt further escalation, Al Jazeera English reported on 26 December 2026. The diplomatic exchange followed fighting along the Sudan-Ethiopia frontier involving the Sudanese Armed Forces and the RSF. According to The Straits Times, Ethiopia's government responded from Addis Ababa on Saturday by describing the border conflict as alarming and formally denying that any attacks originated from Ethiopian territory.\n\n[Inference] Khartoum's formal accusation raises the diplomatic cost of any cross-border staging or resupply corridor used by the RSF, pressing external mediators to enforce arms-embargo and frontier-monitoring mechanisms. Addis Ababa's denial seeks to insulate cross-border trade routes and avoid a direct bilateral confrontation that would divert troops and budget from domestic security commitments.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of\n- Straits Times World: https://www.straitstimes.com/world/ethiopia-calls-sudan-border-conflict-alarming-denies-attacks-came-from-its-territory"
     }
   ],
   "recent_urls": [
-    "https://www.thehindu.com/news/international/trump-israels-eisenkot-to-discuss-iran-gaza-and-syria-in-their-first-face-to-face-talks/article71844008.ece",
-    "https://www.straitstimes.com/world/middle-east/trump-israels-eisenkot-to-meet-for-first-time-with-iran-and-gaza-on-agenda",
     "https://news.sky.com/story/greenlands-pm-says-he-feared-maduro-style-us-military-capture-13626662",
     "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
     "https://www.aljazeera.com/news/2026/12/22/canadian-firm-declares-force-majeure-at-pakistan-mine-after-deadly-attack",
@@ -303,7 +301,9 @@
     "https://www.scmp.com/news/world/americas/article/3379379/least-17-dead-ecuador-landslides-triggered-heavy-rains",
     "https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides",
     "https://www.straitstimes.com/world/ecuador-landslides-triggered-by-heavy-rains-kill-17",
-    "https://www.straitstimes.com/world/boko-haram-attack-kills-56-chadian-soldiers-army-statement-says"
+    "https://www.straitstimes.com/world/boko-haram-attack-kills-56-chadian-soldiers-army-statement-says",
+    "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of",
+    "https://www.straitstimes.com/world/ethiopia-calls-sudan-border-conflict-alarming-denies-attacks-came-from-its-territory"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
