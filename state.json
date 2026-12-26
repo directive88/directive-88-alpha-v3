@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-23T16:56:20Z",
-      "summary": "The United States recorded a three-year high in core inflation under the Personal Consumption Expenditures index for November, with headline inflation also coming in stronger than anticipated, according to CNBC World...",
-      "full_text": "Headline: Three-Year High in US Core Inflation Tightens Federal Reserve Outlook\n\nThe United States recorded a three-year high in core inflation under the Personal Consumption Expenditures index for November, with headline inflation also coming in stronger than anticipated, according to CNBC World Markets and Financial Times World. Prior to the release, economists polled by Dow Jones had projected November PCE inflation to remain flat month over month while rising 3.7 per cent year over year. Both outlets reported that the upside inflation reading reinforced a hawkish policy stance at the Federal Reserve heading into 2027.\n\n[Inference] Persistently elevated price growth forces the Federal Reserve to maintain higher benchmark interest rates for longer, driving up sovereign debt yields and corporate borrowing costs across global dollar-denominated markets. That monetary tightening constrains capital allocation into emerging-market debt and long-duration infrastructure projects while strengthening the US dollar relative to trade-exposed currencies.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/23/pce-inflation-november.html\n- Financial Times World: https://www.ft.com/content/59e770d3-5796-426e-8d5a-384eb91b2446"
-    },
-    {
       "timestamp": "2026-12-23T18:57:58Z",
       "summary": "Hong Kong authorities have transferred imprisoned pro-democracy activist Jimmy Lai to hospital while he serves a 20-year prison sentence, prompting calls from the United States and the United Kingdom for his release.",
       "full_text": "Headline: London and Washington Urge Release of Hospitalised Jimmy Lai\n\nHong Kong authorities have transferred imprisoned pro-democracy activist Jimmy Lai to hospital while he serves a 20-year prison sentence, prompting calls from the United States and the United Kingdom for his release. According to the Japan Times, the Washington Post, and Sky News, citing reporting from the Financial Times, Lai's family warned that the 79-year-old advocate could die in custody. Lai was arrested in 2020 following Hong Kong's massive 2019 pro-democracy protests.\n\n[Inference] Beijing and Hong Kong authorities treat Lai's continued detention as a domestic legal deterrent against foreign-aligned dissent, meaning Western diplomatic appeals carry little leverage without credible economic penalties such as secondary sanctions, export-control tightening, or financial-market restrictions. Conversely, London and Washington sustain public pressure to defend consular obligations, preserve bilateral trade credibility, and signal institutional support for rule-of-law norms in East Asia without directly threatening core capital ties with mainland China.\n\nVerified Signals:\n- Japan Times: https://www.japantimes.co.jp/news/2026/12/23/asia-pacific/jimmy-lai-hospital-hong-kong/\n- Washington Post World: https://www.washingtonpost.com/world/2026/12/23/jimmy-lai-hospitalized-us-uk-urge-democracy-advocates-release/\n- Sky News World: https://news.sky.com/story/uk-calls-for-release-of-jimmy-lai-after-pro-democracy-activist-taken-to-hospital-in-hong-kong-13626962"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-26T20:42:46Z",
       "summary": "At least 20 women died in a stampede during a Christmas food distribution at the state government house in northeastern Nigeria's Bauchi State on Saturday, according to South China Morning Post, Deutsche Welle, and PB...",
       "full_text": "Headline: Nigeria: Nearly 40 Dead in Two Christmas Food Stampedes\n\nAt least 20 women died in a stampede during a Christmas food distribution at the state government house in northeastern Nigeria's Bauchi State on Saturday, according to South China Morning Post, Deutsche Welle, and PBS NewsHour. The crush followed a charity food event in the southern city of Calabar on Friday that killed 19 people, bringing the combined toll across both incidents to nearly 40 dead, Sky News reported. Local officials and police confirmed the casualties occurred during holiday aid handouts.\n\n[Inference] High food inflation, electricity shortages, and weakened household purchasing power have driven acute reliance on ad hoc charitable and political handouts across both northern and southern Nigeria. In the absence of robust municipal crowd-control enforcement or scalable social-transfer networks, direct physical distribution of staple goods concentrates large low-income populations at single bottlenecks where surge pressure rapidly becomes fatal.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/africa/article/3379420/20-women-killed-second-nigeria-stampede-during-christmas-food-distribution-officials\n- Deutsche Welle (DW): https://www.dw.com/en/nigeria-at-least-20-women-killed-in-second-christmas-stampede/a-80298943\n- PBS NewsHour World: https://www.pbs.org/newshour/world/20-women-killed-in-second-nigeria-stampede-during-christmas-food-distribution\n- Sky News World: https://news.sky.com/story/almost-40-people-killed-in-crushes-in-nigeria-13627546"
+    },
+    {
+      "timestamp": "2026-12-26T22:40:52Z",
+      "summary": "The Polish army reported on Saturday that a Russian drone breached Polish airspace and crashed on national territory, according to the South China Morning Post, The Straits Times and Al Jazeera English.",
+      "full_text": "Headline: Russian Drone Crashes on Polish Territory\n\nThe Polish army reported on Saturday that a Russian drone breached Polish airspace and crashed on national territory, according to the South China Morning Post, The Straits Times and Al Jazeera English. The breach occurred amid heightened tensions along NATO's eastern flank following a series of similar airspace incidents stretching from Finland to Romania. The latest violation has intensified concerns that Russia's war in Ukraine could spill over into neighbouring NATO member states.\n\n[Inference] Repeated low-altitude drone incursions test NATO eastern-flank radar coverage and force frontline states to expend high-cost air-defence interceptors and fighter-jet scramble hours against cheap expendable munitions. Each verified breach on Polish soil also raises domestic political pressure on Warsaw to seek formal NATO Article 4 consultations, widen buffer-zone interception rules or divert additional defence-budget allocations toward counter-drone networks.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/russia-central-asia/article/3379423/poland-says-russian-drone-crashed-its-territory\n- The Straits Times: https://www.straitstimes.com/world/europe/polands-army-says-airspace-breached-by-russian-drone\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/26/poland-and-finland-report-new-russian-military-airspace-violations"
     }
   ],
   "recent_urls": [
-    "https://www.france24.com/en/technology/20261222-spacex-completes-historic-starship-double-catch",
-    "http://www.africanews.com/2026/12/22/senegal-president-welcomes-2-billion-imf-bailout-loan/",
-    "https://www.aljazeera.com/economy/2026/12/23/imf-approves-2bn-loan-for-senegal-as-olympic-workers-await-pay",
     "https://www.france24.com/en/americas/20261223-us-forces-conduct-military-exercises-near-cuba-as-pressure-mounts-on-havana",
     "https://www.euronews.com/2026/12/22/us-holds-military-drills-near-cuba-as-trump-continues-to-heap-pressure-on-havana",
     "https://www.aljazeera.com/news/2026/12/23/un-says-exceptional-el-nino-will-peak-in-january-then-remain-strong",
@@ -303,11 +300,14 @@
     "https://www.scmp.com/news/world/africa/article/3379420/20-women-killed-second-nigeria-stampede-during-christmas-food-distribution-officials",
     "https://www.dw.com/en/nigeria-at-least-20-women-killed-in-second-christmas-stampede/a-80298943",
     "https://www.pbs.org/newshour/world/20-women-killed-in-second-nigeria-stampede-during-christmas-food-distribution",
-    "https://news.sky.com/story/almost-40-people-killed-in-crushes-in-nigeria-13627546"
+    "https://news.sky.com/story/almost-40-people-killed-in-crushes-in-nigeria-13627546",
+    "https://www.scmp.com/news/world/russia-central-asia/article/3379423/poland-says-russian-drone-crashed-its-territory",
+    "https://www.straitstimes.com/world/europe/polands-army-says-airspace-breached-by-russian-drone",
+    "https://www.aljazeera.com/news/2026/12/26/poland-and-finland-report-new-russian-military-airspace-violations"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-25",
+  "last_daily_digest_date": "2026-12-26",
   "last_dispatched_email_week": "2026-W51",
-  "last_dispatched_daily_date": "2026-12-25"
+  "last_dispatched_daily_date": "2026-12-26"
 }
