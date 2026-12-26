@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-23T08:57:36Z",
-      "summary": "Serbia's student-led political movement has nominated former National Bank of Serbia governor Dejan Soskic as prime minister designate, two months after winning the October election that ended Aleksandar Vucic's tenure.",
-      "full_text": "Headline: Former Central Bank Chief Tapped to Lead Serbia's Next Government\n\nSerbia's student-led political movement has nominated former National Bank of Serbia governor Dejan Soskic as prime minister designate, two months after winning the October election that ended Aleksandar Vucic's tenure. BBC World and The Straits Times reported on 23 December 2026 that the Student List selected Soskic because he is among the few movement figures with experience leading a major state institution.\n\n[Inference] Appointing a technocratic former central banker serves to stabilise sovereign bond yields, reassure foreign creditors, and preserve continuity in European Union accession talks during a volatile domestic transition. Within the coalition, selecting an experienced institutional outsider also prevents rival activist factions from fracturing over cabinet portfolios before the new government takes control of state ministries and security agencies.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/cm4ggdqgv0e1o\n- Straits Times World: https://www.straitstimes.com/world/europe/serbias-student-list-names-former-central-banker-as-pm-designate-n1-news-says"
-    },
-    {
       "timestamp": "2026-12-23T10:53:26Z",
       "summary": "NASA updated an advisory on 22 December 2026 scheduling a series of emergency US spacewalks, including US spacewalk 102, to address a thermal issue and replace a pump module aboard the International Space Station.",
       "full_text": "Headline: Orbital Maintenance: NASA Schedules Emergency Space Station Spacewalks\n\nNASA updated an advisory on 22 December 2026 scheduling a series of emergency US spacewalks, including US spacewalk 102, to address a thermal issue and replace a pump module aboard the International Space Station. Both NASA and Ars Technica reported on the accelerated repair plan, with NASA releasing updated coverage schedules for the extravehicular operations. Ars Technica noted that the agency has historically acted quickly whenever problems emerge in the station's cooling system.\n\n[Inference] Restoring cooling hardware protects station power budgets and payload uptime, because thermal faults force mission controllers to power down scientific racks and commercial experiments to prevent hardware damage. Each unscheduled spacewalk also consumes finite crew hours, spacesuit life-support supplies, and agency funding otherwise reserved for scheduled research and commercial station transition programmes.\n\nVerified Signals:\n- NASA: https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/\n- Ars Technica: https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-26T12:54:27Z",
       "summary": "Iraq's interior minister ordered security units to deploy on Saturday after the Iran-backed militia Kataib Hezbollah warned residents to stay away from the area near the US embassy in Baghdad, according to Al Jazeera...",
       "full_text": "Headline: Iraq Deploys Security Units Near US Embassy in Baghdad\n\nIraq's interior minister ordered security units to deploy on Saturday after the Iran-backed militia Kataib Hezbollah warned residents to stay away from the area near the US embassy in Baghdad, according to Al Jazeera English and The Straits Times. The Straits Times further reported that the armed faction urged depositors to withdraw funds from a bank it linked to Iraq's prime minister.\n\n[Inference] Pairing a warning around the US diplomatic compound with calls for a bank run allows Kataib Hezbollah to pressure the Iraqi prime minister at once through security risk and domestic financial liquidity. By forcing Baghdad to commit state security units to protect foreign facilities while fuelling withdrawal pressure against lenders tied to the executive, the militia raises the political and fiscal cost of government alignment with Washington.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/26/iraq-tightens-security-as-kataib-hezbollah-warns-people-to-avoid-us-embassy\n- The Straits Times: https://www.straitstimes.com/world/middle-east/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away"
+    },
+    {
+      "timestamp": "2026-12-26T14:41:44Z",
+      "summary": "Israeli military strikes killed between four and eight Palestinians across the Gaza Strip on Saturday, 26 December 2026, according to Gaza's civil defence agency, as reported by The Hindu International, The Straits Ti...",
+      "full_text": "Headline: Fatal Israeli Strikes Reported Across Gaza\n\nIsraeli military strikes killed between four and eight Palestinians across the Gaza Strip on Saturday, 26 December 2026, according to Gaza's civil defence agency, as reported by The Hindu International, The Straits Times, and Al Jazeera English. The Straits Times reported eight fatalities, including one child, while The Hindu International noted that two of the dead were killed by Israeli shelling west of Beit Lahia. Al Jazeera English reported at least four killed and a girl wounded, adding that total fatalities in Gaza since the ceasefire agreement signed the previous year have now exceeded 1,830.\n\n[Inference] Periodic Israeli strikes despite a formal truce preserve tactical deterrence against Hamas rearmament while addressing domestic coalition demands in Israel for active border security enforcement. Without binding international monitoring or resumed reconstruction funding, Gaza's civil authorities lack the institutional leverage and utility infrastructure required to stabilise the territory or restrain further military activity.\n\nVerified Signals:\n- The Hindu International: https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece\n- Straits Times World: https://www.straitstimes.com/world/middle-east/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/news/2026/12/22/canadian-firm-declares-force-majeure-at-pakistan-mine-after-deadly-attack",
-    "https://www.pbs.org/newshour/world/pakistan-says-investigation-links-india-and-afghanistan-to-mining-camp-attack-that-killed-8-hostages",
-    "https://news.un.org/feed/view/en/story/2026/12/1169041",
     "https://www.straitstimes.com/world/middle-east/israeli-occupied-south-lebanon-on-edge-as-un-force-exits-after-decades",
     "https://www.bbc.co.uk/news/articles/cm5yy961lk41o",
     "https://www.abc.net.au/news/2026-12-23/serbia-blast-russian-involvement/107530198",
@@ -303,7 +300,10 @@
     "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of",
     "https://www.straitstimes.com/world/ethiopia-calls-sudan-border-conflict-alarming-denies-attacks-came-from-its-territory",
     "https://www.aljazeera.com/news/2026/12/26/iraq-tightens-security-as-kataib-hezbollah-warns-people-to-avoid-us-embassy",
-    "https://www.straitstimes.com/world/middle-east/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away"
+    "https://www.straitstimes.com/world/middle-east/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away",
+    "https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece",
+    "https://www.straitstimes.com/world/middle-east/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say",
+    "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl"
   ],
   "last_internal_log_week": "2026-W51",
   "current_epoch_key": "VII",
