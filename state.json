@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-24T10:57:26Z",
-      "summary": "A suicide bomber attacked mourners attending a funeral near Peshawar in Pakistan's Khyber Pakhtunkhwa province on 24 December 2026, killing at least 12 to 15 people and wounding between 12 and more than 30 others, acc...",
-      "full_text": "Headline: Pakistan Militancy: Suicide Bomber Kills Mourners at Funeral\n\nA suicide bomber attacked mourners attending a funeral near Peshawar in Pakistan's Khyber Pakhtunkhwa province on 24 December 2026, killing at least 12 to 15 people and wounding between 12 and more than 30 others, according to differing initial reports from Al Jazeera English, The Hindu, and ABC News Australia. Provincial police attributed the bombing to Fitna-al-Khawarij, the Pakistani state designation for militants linked to the banned Tehreek-i-Taliban Pakistan.\n\n[Inference] Tehreek-i-Taliban Pakistan targets public gatherings in Khyber Pakhtunkhwa to raise the domestic security costs of Islamabad's border enforcement and cross-border airstrikes, exploiting porous terrain along the Afghan frontier where militants retain operational mobility. Repeated mass-casualty attacks force Pakistan's military and fiscal authorities to divert limited budgetary and intelligence resources toward internal counter-insurgency patrols, weakening state leverage over militant sanctuaries inside Afghanistan.\n\nVerified Signals:\n- The Hindu International: https://www.thehindu.com/news/international/several-people-killed-in-suicide-blast-in-pakistan-khyber-pakhtunkhwa/article71852116.ece\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/24/suicide-attack-kills-several-at-funeral-in-pakistan\n- ABC News Australia: https://www.abc.net.au/news/2026-12-24/funeral-mourners-killed-in-suicide-bombing-in-pakistan/107536022"
-    },
-    {
       "timestamp": "2026-12-24T13:03:09Z",
       "summary": "A Dutch court on Thursday ordered US technology company Meta Platforms to immediately halt sales of its camera-equipped smart glasses across the Netherlands, citing privacy concerns.",
       "full_text": "Headline: Privacy Ruling Halts Meta Smart Glasses Sales in Netherlands\n\nA Dutch court on Thursday ordered US technology company Meta Platforms to immediately halt sales of its camera-equipped smart glasses across the Netherlands, citing privacy concerns. ABC News Australia, BBC World, and the South China Morning Post report that the ruling represents one of the strictest national restrictions yet on consumer smart glasses, after judges found the devices posed an unacceptable privacy threat. Meta said it plans to appeal, arguing the decision rests on an incorrect assessment of its hardware and privacy safeguards.\n\n[Inference] The injunction creates a legal precedent that could push European regulators to enforce stricter recording consent rules and hardware indicator standards across the European Union market under existing data protection statutes. Faced with immediate retail revenue losses and copycat injunctions elsewhere in Europe, Meta must balance appeal costs against re-engineering expenses before expanding commercial sales of camera-equipped wearables.\n\nVerified Signals:\n- ABC News Australia: https://www.abc.net.au/news/2026-12-24/dutch-court-bans-sale-of-meta-glasses/107536098\n- BBC World: https://www.bbc.co.uk/news/articles/cqdrrd642v36o\n- South China Morning Post: https://www.scmp.com/news/world/europe/article/3379285/dutch-court-orders-meta-halt-smart-glasses-sales-over-privacy-fears"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-27T16:43:59Z",
       "summary": "At least 21 people died and 31 were injured on Saturday evening in a crowd crush at Ngoa-Ekelle Military Stadium in Yaounde, Cameroon, before a concert by French rapper Tiakola.",
       "full_text": "Headline: Twenty-One Killed Entering Cameroon Military Stadium\n\nAt least 21 people died and 31 were injured on Saturday evening in a crowd crush at Ngoa-Ekelle Military Stadium in Yaounde, Cameroon, before a concert by French rapper Tiakola. Citing the Cameroonian prime minister's office, the South China Morning Post, PBS NewsHour World, France 24, and Al Jazeera English reported that fatalities occurred as thousands pressed through stadium entrances for a stop on the performer's African tour. Cameroonian authorities opened an investigation into the deaths, one week after crowd disturbances cut short Tiakola's concert in Ivory Coast.\n\n[Inference] Repeated crowd-control failures across major West and Central African venues point to severe deficits in municipal policing ratios, automated ticketing capacity, and perimeter-gate infrastructure relative to surging urban youth demand. Until regional authorities enforce binding venue-capacity audits and mandate staggered entry protocols for commercial mass gatherings, liability costs and public scrutiny will fall on security ministries rather than private promoters.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/africa/article/3379464/least-21-killed-cameroon-crowd-crush-french-rappers-show\n- PBS NewsHour World: https://www.pbs.org/newshour/world/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon\n- France 24: https://www.france24.com/en/africa/20261227-at-least-nine-people-killed-in-stadium-crush-before-french-rapper-s-cameroon-concert\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/27/crowd-crush-kills-at-least-21-before-rapper-tiakolas-concert-in-cameroon"
+    },
+    {
+      "timestamp": "2026-12-27T18:50:07Z",
+      "summary": "Ukrainian forces struck a Russian plant on Sunday using exclusively domestically manufactured ballistic missiles, marking the first reported use of homegrown ballistic weapons against Russian territory.",
+      "full_text": "Headline: First Homegrown Ukrainian Ballistic Missiles Strike Russian Plant\n\nUkrainian forces struck a Russian plant on Sunday using exclusively domestically manufactured ballistic missiles, marking the first reported use of homegrown ballistic weapons against Russian territory. According to Deutsche Welle and The New York Times, Ukrainian President Volodymyr Zelenskyy described Sunday's attack as the first time Ukraine hit Russia using only domestically built missile and ballistic technologies. The New York Times noted that the strike follows sustained Ukrainian efforts to narrow its long-range missile gap with Russia.\n\n[Inference] Relying on domestically engineered ballistic missiles bypasses export-control restrictions imposed by Western suppliers on deep strikes inside Russian territory, giving Kyiv independent targeting authority over defence plants and supply depots. The capability also lowers dependence on foreign munitions deliveries by anchoring long-range deterrence in domestic manufacturing capacity and national defence budgets.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714\n- New York Times World: https://www.nytimes.com/2026/12/27/world/europe/ukraine-ballistic-missiles.html"
     }
   ],
   "recent_urls": [
-    "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-    "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo",
     "https://www.ft.com/content/c4f5faf4-5e77-45b3-b4d5-8db4944d8f69?syn-25a6b1a6=1",
     "https://www.washingtonpost.com/world/2026/12/23/spacex-acknowledges-limiting-starlink-ukraine-cites-unauthorized-drone-use/",
     "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/",
@@ -303,11 +301,13 @@
     "https://www.scmp.com/news/world/africa/article/3379464/least-21-killed-cameroon-crowd-crush-french-rappers-show",
     "https://www.pbs.org/newshour/world/at-least-21-killed-in-stampede-ahead-of-french-rapper-tiakolas-concert-in-cameroon",
     "https://www.france24.com/en/africa/20261227-at-least-nine-people-killed-in-stadium-crush-before-french-rapper-s-cameroon-concert",
-    "https://www.aljazeera.com/news/2026/12/27/crowd-crush-kills-at-least-21-before-rapper-tiakolas-concert-in-cameroon"
+    "https://www.aljazeera.com/news/2026/12/27/crowd-crush-kills-at-least-21-before-rapper-tiakolas-concert-in-cameroon",
+    "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714",
+    "https://www.nytimes.com/2026/12/27/world/europe/ukraine-ballistic-missiles.html"
   ],
-  "last_internal_log_week": "2026-W51",
+  "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VII",
   "last_daily_digest_date": "2026-12-26",
-  "last_dispatched_email_week": "2026-W51",
+  "last_dispatched_email_week": "2026-W52",
   "last_dispatched_daily_date": "2026-12-26"
 }
