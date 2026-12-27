@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-24T14:56:18Z",
-      "summary": "A Russian military court in Moscow has charged former UK defence secretary Sir Ben Wallace in absentia with assisting terrorist activity, according to the Financial Times and Sky News.",
-      "full_text": "Headline: Terrorism Charges Filed Against Former UK Defence Secretary in Moscow\n\nA Russian military court in Moscow has charged former UK defence secretary Sir Ben Wallace in absentia with assisting terrorist activity, according to the Financial Times and Sky News. Wallace told Sky News he had been summoned to appear at a military court hearing in Moscow on 24 December 2026 after Russian authorities initiated formal legal proceedings against him. Both outlets reported the charges as active Russian court action against the former British cabinet official, without specifying any underlying incident cited by prosecutors.\n\n[Inference] The prosecution mirrors Western sanctions, asset freezes, and International Criminal Court arrest warrants by attempting to attach personal criminal liability to a former NATO-state policymaker. While an in-absentia indictment carries no direct enforcement authority in the United Kingdom, it raises extradition-related travel risk in Russia-aligned jurisdictions and reinforces domestic messaging framing European defence leadership as hostile state actors.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/900c0e89-e095-4477-be4b-9501f0d013c0?syn-25a6b1a6=1\n- Sky News World: https://news.sky.com/story/sir-ben-wallace-says-he-was-summoned-to-appear-in-a-russian-court-today-on-terrorism-charges-13627177"
-    },
-    {
       "timestamp": "2026-12-24T16:54:31Z",
       "summary": "At least three oil tankers struck naval mines in the Strait of Hormuz off the coast of Oman on Thursday, 24 December 2026, according to Al Jazeera English and The Straits Times.",
       "full_text": "Headline: Naval Mines Strike Three Oil Tankers Off Oman Coast\n\nAt least three oil tankers struck naval mines in the Strait of Hormuz off the coast of Oman on Thursday, 24 December 2026, according to Al Jazeera English and The Straits Times. Iranian military officials reported the multiple vessel strikes in the strategic waterway, while India's shipping minister stated in an online post that two Indian crew members remain missing from the affected tanker MT Al Tarf, which was carrying 13 Indian seafarers.\n\n[Inference] Placing unattributed naval mines inside the Strait of Hormuz directly threatens an energy chokepoint carrying a large share of seaborne crude and liquefied natural gas exports without triggering the immediate diplomatic retaliation of overt missile launches. Higher war-risk insurance premiums, elevated tanker freight rates, and costly naval minesweeping escorts will force importing states across Asia and Europe to price supply disruptions into forward energy contracts.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast\n- Straits Times World: https://www.straitstimes.com/world/middle-east/two-indian-sailors-missing-after-tanker-struck-off-oman"
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-27T20:42:23Z",
       "summary": "The Caribbean Community (CARICOM) offered on 27 December 2026 to act as an intermediary between the United States and Cuba after bilateral tensions escalated sharply.",
       "full_text": "Headline: Caribbean Mediation: CARICOM Offers to Facilitate US-Cuba Talks\n\nThe Caribbean Community (CARICOM) offered on 27 December 2026 to act as an intermediary between the United States and Cuba after bilateral tensions escalated sharply. The South China Morning Post, PBS NewsHour, Al Jazeera, and The Hindu reported that the regional trade bloc expressed readiness to facilitate a diplomatic process to de-escalate the standoff. CARICOM leaders urged external actors to avoid steps that could destabilise the region as Washington intensifies pressure on Havana and weighs potential military options.\n\n[Inference] CARICOM members face direct exposure to any naval blockade or conflict in the Caribbean, which would raise maritime insurance rates, interrupt tourism earnings, and disrupt regional fuel supply routes. By stepping forward as a formal mediator, regional governments aim to increase the diplomatic cost of unilateral US military action and shield their fiscal balances from a broader trade and migration shock.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/americas/article/3379467/group-caribbean-nations-offers-mediate-tensions-between-us-and-cuba-escalate\n- PBS NewsHour World: https://www.pbs.org/newshour/world/as-tensions-between-the-u-s-and-cuba-escalate-group-of-caribbean-nations-offers-to-mediate\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions\n- The Hindu International: https://www.thehindu.com/news/international/a-group-of-caribbean-nations-offers-to-mediate-as-tensions-between-us-cuba-escalate/article71862885.ece"
+    },
+    {
+      "timestamp": "2026-12-27T22:43:22Z",
+      "summary": "On 27 December 2026, US President Donald Trump announced that he will not sign congressional legislation tightening export controls on advanced semiconductors and artificial intelligence chips, instead allowing the me...",
+      "full_text": "Headline: US Chip Export-Control Bill Set to Pass Unsigned\n\nOn 27 December 2026, US President Donald Trump announced that he will not sign congressional legislation tightening export controls on advanced semiconductors and artificial intelligence chips, instead allowing the measure to become law automatically after 10 days without a presidential signature or veto. Reporting from the Financial Times, CNBC, France 24, and the South China Morning Post confirmed that the announcement reverses Trump's earlier commitment to sign the China-focused bill. Trump criticised the statute as misguided and dangerous, citing national security concerns and potential strain on diplomatic relations while declining to block congressional passage.\n\n[Inference] Allowing the bill to take effect unsigned lets the White House preserve domestic congressional support against technology transfers while deflecting direct bilateral responsibility in upcoming trade negotiations with Beijing. By withholding his signature, the administration retains political leverage to seek selective licensing exemptions or delayed enforcement timelines for major US semiconductor manufacturers exposed to Chinese revenue losses.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1\n- CNBC World Markets: https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html\n- France 24: https://www.france24.com/en/technology/20261227-trump-bill-ai-chip-export-restrictions\n- South China Morning Post: https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law"
     }
   ],
   "recent_urls": [
-    "https://www.dw.com/en/catherine-pollard-sworn-in-as-un-s-first-female-interim-leader/a-80290283",
-    "https://www.scmp.com/news/world/article/3379186/catherine-pollard-sworn-interim-un-chief-amid-deadlock",
-    "https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general",
-    "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites",
     "https://www.straitstimes.com/world/middle-east/saudi-led-coalition-intercepts-houthi-missile-as-group-claims-attacks-on-kingdom",
     "https://www.bbc.co.uk/news/articles/c9m228j70d4go",
     "https://news.sky.com/story/two-day-ukraine-russia-ceasefire-begins-as-both-sides-warn-they-will-respond-to-violations-13627170",
@@ -303,11 +299,15 @@
     "https://www.scmp.com/news/world/americas/article/3379467/group-caribbean-nations-offers-mediate-tensions-between-us-and-cuba-escalate",
     "https://www.pbs.org/newshour/world/as-tensions-between-the-u-s-and-cuba-escalate-group-of-caribbean-nations-offers-to-mediate",
     "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions",
-    "https://www.thehindu.com/news/international/a-group-of-caribbean-nations-offers-to-mediate-as-tensions-between-us-cuba-escalate/article71862885.ece"
+    "https://www.thehindu.com/news/international/a-group-of-caribbean-nations-offers-to-mediate-as-tensions-between-us-cuba-escalate/article71862885.ece",
+    "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1",
+    "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+    "https://www.france24.com/en/technology/20261227-trump-bill-ai-chip-export-restrictions",
+    "https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-26",
+  "last_daily_digest_date": "2026-12-27",
   "last_dispatched_email_week": "2026-W52",
-  "last_dispatched_daily_date": "2026-12-26"
+  "last_dispatched_daily_date": "2026-12-27"
 }
