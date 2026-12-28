@@ -12,7 +12,24 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Mon, 28 Dec 2026 02:56:19 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 05:15:29 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.52.1-03] Megaspeed Charged in Singapore Over $162m Nvidia Server Transfers</title>
+      <link>https://directive88.org/entry/88.VII.52.1-03</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.1-03</guid>
+      <pubDate>Mon, 28 Dec 2026 05:15:29 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>Economy &amp; Markets</category>
+      <description>Singapore prosecutors have charged cloud-computing firm Megaspeed with two offences over an alleged conspiracy to transfer 576 Nvidia-powered servers worth $161.84 million, according to BBC World, CNBC World Markets, Al Jazeera English, and ABC News Australia. Authorities allege the servers constituted proceeds of crime linked to suspected smuggling of advanced semiconductors into China. Singapore is the first jurisdiction to bring criminal charges against the company at the centre of the Nvidia chip-smuggling investigation.
+
+[Inference] Singapore's enforcement action protects its status as a trusted semiconductor and cloud-computing hub by demonstrating compliance with US export-control regimes before Washington imposes secondary sanctions or restricts hardware allocations. Prosecuting intermediary firms under domestic financial-crime statutes also closes transshipment loopholes that allow restricted artificial-intelligence processors to bypass bilateral trade barriers through Southeast Asian data-centre operators.
+
+Verified Signals:
+- BBC World: https://www.bbc.co.uk/news/articles/c6wyy9080x2mo
+- CNBC World Markets: https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html
+- Al Jazeera English: https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips
+- ABC News Australia: https://www.abc.net.au/news/2026-12-28/singapore-charges-megaspeed-cloud-firm-nvidia-chip-smuggling/107540558</description>
+    </item>
     <item>
       <title>[88.VII.52.1-02] Ousted Bangladesh Premier Heads to Border Despite Death Sentence</title>
       <link>https://directive88.org/entry/88.VII.52.1-02</link>
@@ -719,22 +736,6 @@ Verified Signals:
 - The Hindu International: https://www.thehindu.com/news/international/several-people-killed-in-suicide-blast-in-pakistan-khyber-pakhtunkhwa/article71852116.ece
 - Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/24/suicide-attack-kills-several-at-funeral-in-pakistan
 - ABC News Australia: https://www.abc.net.au/news/2026-12-24/funeral-mourners-killed-in-suicide-bombing-in-pakistan/107536022</description>
-    </item>
-    <item>
-      <title>[88.VII.52.4-04] Two-Day Christmas Ceasefire Takes Effect Across Ukraine</title>
-      <link>https://directive88.org/entry/88.VII.52.4-04</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.4-04</guid>
-      <pubDate>Thu, 24 Dec 2026 08:58:28 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <description>A two-day Christmas ceasefire between Russia and Ukraine took effect on 24 December, marking the first nationwide halt in fighting since the spring, according to BBC World, Sky News World, Straits Times World, and France 24. Brokered by the United States as the first of three planned holiday truces, the pause follows heavy Russian aerial bombardment hours earlier that killed at least 20 civilians across Ukraine. Both Moscow and Kyiv warned they would respond to any violations of the truce terms, while five European powers and the European Union urged an extension into a continuous two-week ceasefire lasting until 8 January.
-
-[Inference] The brief pause lets Ukraine conduct emergency repairs on damaged power grids and bridges while Moscow preserves air-defence and missile stocks after pre-truce strikes. Participating without conceding territory also demonstrates compliance with Washington's mediation demands, protecting Kyiv's access to future US weapons packages and shielding Moscow from tighter secondary tariffs.
-
-Verified Signals:
-- BBC World: https://www.bbc.co.uk/news/articles/c9m228j70d4go
-- Sky News World: https://news.sky.com/story/two-day-ukraine-russia-ceasefire-begins-as-both-sides-warn-they-will-respond-to-violations-13627170
-- Straits Times World: https://www.straitstimes.com/world/europe/christmas-truce-takes-effect-in-war-weary-ukraine
-- France 24: https://www.france24.com/en/europe/20261224-live-ukrainian-drone-strikes-kill-two-people-in-russia-overnight-say-governors</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
