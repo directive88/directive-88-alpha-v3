@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-25T10:52:30Z",
-      "summary": "US President Donald Trump questioned on Thursday whether Russia was responsible for deadly explosions earlier this month at the Prva Iskra explosives plant in Serbia, according to the South China Morning Post, The Str...",
-      "full_text": "Headline: Trump Questions Intelligence Linking Russia to Serbia Plant Blasts\n\nUS President Donald Trump questioned on Thursday whether Russia was responsible for deadly explosions earlier this month at the Prva Iskra explosives plant in Serbia, according to the South China Morning Post, The Straits Times, and The New York Times. US and allied intelligence agencies suspect Russian operatives carried out the blasts at the Serbian defence facility, a finding that has prompted scrutiny within Belgrade over its longstanding diplomatic and security alignment with Moscow. The New York Times reported that Serbia, like Armenia and Moldova, now faces acute questions regarding the risks of its historical partnership with Russia.\n\n[Inference] Covert sabotage against defence-industrial sites in traditionally aligned states provides Moscow with coercive deterrence against munitions exports and security cooperation with Western governments. Publicly disputing US intelligence assessments allows Trump to preserve diplomatic bandwidth for bilateral negotiations with the Kremlin while shifting regional security costs onto European capitals and Belgrade.\n\nVerified Signals:\n- South China Morning Post: https://www.scmp.com/news/world/united-states-canada/article/3379355/trump-questions-suspected-russian-sabotage-behind-serbia-blasts\n- The Straits Times: https://www.straitstimes.com/world/europe/trump-questions-suspected-russian-sabotage-behind-serbia-blasts\n- The New York Times: https://www.nytimes.com/2026/12/25/world/europe/serbia-blasts-russia-armenia-moldova.html"
-    },
-    {
       "timestamp": "2026-12-25T12:57:40Z",
       "summary": "Japanese authorities reported on 25 December that a cyberattack exposed the personal data of 300,000 people linked to the national My Number digital identity programme.",
       "full_text": "Headline: Cyberattack Exposes 300,000 Japanese Digital Identity Records\n\nJapanese authorities reported on 25 December that a cyberattack exposed the personal data of 300,000 people linked to the national My Number digital identity programme. According to Channel News Asia, most of the compromised records consist of names and addresses, although the government agency said 9,000 unique identification numbers and 11,000 bank account numbers may also have been accessed. The Japan Times reported that officials subsequently suspended Mynaportal public services and set a target to restore digital access in the new year.\n\n[Inference] Consolidating tax, welfare, and banking identifiers inside a single state portal creates a high-value target where one perimeter breach yields verified financial credentials at scale. Taking Mynaportal offline shifts administrative workloads back onto physical municipal counters, raising service-delivery costs and eroding citizen willingness to link additional records to the programme.\n\nVerified Signals:\n- Channel News Asia: https://www.channelnewsasia.com/east-asia/japan-cyberattack-data-exposed-government-6737026\n- Japan Times: https://www.japantimes.co.jp/news/2026/12/25/japan/society/mynumber-cyberattack-personal-info/"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-28T18:56:50Z",
       "summary": "Russian military forces launched overnight strikes across Ukraine on 28 December 2026, killing several civilians and triggering power blackouts in Kyiv days before the second of three planned holiday ceasefires is due...",
       "full_text": "Headline: Kyiv Blackouts Follow Fatal Russian Strikes Before Holiday Truce\n\nRussian military forces launched overnight strikes across Ukraine on 28 December 2026, killing several civilians and triggering power blackouts in Kyiv days before the second of three planned holiday ceasefires is due to take effect. PBS NewsHour World, Euronews, and France 24 reported at least four fatalities from the attacks, while Al Jazeera English reported eight people killed. The bombardment disrupted electricity supply across the Ukrainian capital ahead of the scheduled truce window.\n\n[Inference] Degrading Ukraine's electrical grid capacity immediately before a temporary pause forces Kyiv to divert emergency repair budgets, air-defence interceptors, and diesel reserves toward winter heating and hospital power rather than frontline logistics. Executing the barrage ahead of the ceasefire window also lets Moscow impose cumulative infrastructure costs before diplomatic observers monitor compliance with the truce.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-2nd-planned-ceasefire\n- Euronews: https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv\n- France 24: https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-of-planned-holiday-ceasefire\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+    },
+    {
+      "timestamp": "2026-12-28T22:49:14Z",
+      "summary": "The reported Palestinian death toll in the Israel-Hamas war reached 75,000 on 28 December 2026, according to Gaza's Health Ministry, as corroborated by PBS NewsHour World, The Hindu International, and Al Jazeera English.",
+      "full_text": "Headline: Gaza Death Toll Reaches 75,000 in Israel-Hamas War\n\nThe reported Palestinian death toll in the Israel-Hamas war reached 75,000 on 28 December 2026, according to Gaza's Health Ministry, as corroborated by PBS NewsHour World, The Hindu International, and Al Jazeera English. The cumulative figure covers casualties recorded since October 2023 and reflects continuing Israeli military operations in the Gaza Strip under Israel's new government. The Hindu International reported that Israel's new Foreign Minister, Yair Lapid, stated that Gaza's humanitarian crisis contributes nothing to Israel's security and that children should not have to die in war.\n\n[Inference] Crossing this threshold under a newly formed Israeli administration exposes the split between foreign-ministry rhetoric and operational military objectives tied to coalition votes and deterrence posture. Because ceasefire guarantees, border security, and reconstruction funding remain contingent on rival parliamentary factions and external mediators, diplomatic statements alone do not alter field-level military pacing.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/palestinian-death-toll-from-israel-hamas-war-has-reached-75000-gazas-health-ministry-says\n- The Hindu International: https://www.thehindu.com/news/international/palestinian-death-toll-from-the-israel-hamas-war-has-reached-75000-says-gazas-health-ministry/article71866242.ece\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza"
     }
   ],
   "recent_urls": [
-    "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
-    "https://www.ft.com/content/dac1d333-9042-486a-9dfe-6a31e3aacdf1?syn-25a6b1a6=1",
-    "https://www.channelnewsasia.com/business/core-inflation-in-japans-capital-hits-1-12-year-high-cements-case-more-boj-hikes-6736606",
     "https://www.japantimes.co.jp/business/2026/12/25/economy/tokyo-area-december-inflation/",
     "https://www.thehindu.com/news/international/congo-deaths-during-days-of-flooding-in-kinshasa/article71854619.ece",
     "https://www.aljazeera.com/video/newsfeed/2026/12/25/cars-swept-away-by-flash-floods-in-dr-congo-amid-deadly-torrential-rains",
@@ -303,11 +300,14 @@
     "https://www.pbs.org/newshour/world/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-2nd-planned-ceasefire",
     "https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv",
     "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-of-planned-holiday-ceasefire",
-    "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+    "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland",
+    "https://www.pbs.org/newshour/world/palestinian-death-toll-from-israel-hamas-war-has-reached-75000-gazas-health-ministry-says",
+    "https://www.thehindu.com/news/international/palestinian-death-toll-from-the-israel-hamas-war-has-reached-75000-says-gazas-health-ministry/article71866242.ece",
+    "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-27",
+  "last_daily_digest_date": "2026-12-28",
   "last_dispatched_email_week": "2026-W52",
-  "last_dispatched_daily_date": "2026-12-27"
+  "last_dispatched_daily_date": "2026-12-28"
 }
