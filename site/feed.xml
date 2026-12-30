@@ -12,7 +12,22 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Wed, 30 Dec 2026 14:57:54 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:21:32 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.52.3-08] Italy Cyber Surge: Attacks on Banks and Energy Rise Tenfold</title>
+      <link>https://directive88.org/entry/88.VII.52.3-08</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.3-08</guid>
+      <pubDate>Wed, 30 Dec 2026 19:21:32 +0000</pubDate>
+      <category>AI &amp; Tech</category>
+      <category>Climate &amp; Energy</category>
+      <description>Italy is experiencing a sharp wave of cyberattacks targeting its banking, energy and information technology sectors, according to The Straits Times and Channel News Asia. The Straits Times reported that attacks across those industries surged more than tenfold in the final quarter of 2026 compared with a year earlier. Channel News Asia cited sources stating that a cyberattack on an information technology provider affected dozens of Italian financial firms. Neither outlet attributed the intrusions to a specific state or criminal group.
+
+[Inference] Concentrated reliance on shared third-party software vendors turns a single compromised supplier into an entry point spanning dozens of regulated financial firms at once. Sustained intrusion volumes also force European banking and energy regulators to impose costlier vendor-access audits and isolated backup requirements to protect payment clearing and grid operations from disruption.
+
+Verified Signals:
+- Channel News Asia: https://www.channelnewsasia.com/business/exclusive-cyberattack-it-provider-affects-dozens-italian-financial-firms-sources-say-6743606
+- The Straits Times: https://www.straitstimes.com/world/europe/italy-reports-surge-in-cyberattacks-on-banks-energy-and-it-firms</description>
+    </item>
     <item>
       <title>[88.VII.52.3-07] Up to US$500 Million Settlement Forces Snap Safety Overhaul</title>
       <link>https://directive88.org/entry/88.VII.52.3-07</link>
@@ -719,21 +734,6 @@ Verified Signals:
 - PBS NewsHour World: https://www.pbs.org/newshour/world/south-korean-president-says-nuclear-submarine-plan-is-advancing-but-u-s-fuel-deal-unresolved
 - The Hindu International: https://www.thehindu.com/news/international/south-korean-begins-work-on-nuclear-submarine-seeks-fuel-from-us/article71859818.ece
 - Japan Times: https://www.japantimes.co.jp/news/2026/12/26/asia-pacific/south-korea-work-nuclear-submarine/</description>
-    </item>
-    <item>
-      <title>[88.VII.52.6-07] Fatal Israeli Strikes Reported Across Gaza</title>
-      <link>https://directive88.org/entry/88.VII.52.6-07</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.6-07</guid>
-      <pubDate>Sat, 26 Dec 2026 14:41:44 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <description>Israeli military strikes killed between four and eight Palestinians across the Gaza Strip on Saturday, 26 December 2026, according to Gaza's civil defence agency, as reported by The Hindu International, The Straits Times, and Al Jazeera English. The Straits Times reported eight fatalities, including one child, while The Hindu International noted that two of the dead were killed by Israeli shelling west of Beit Lahia. Al Jazeera English reported at least four killed and a girl wounded, adding that total fatalities in Gaza since the ceasefire agreement signed the previous year have now exceeded 1,830.
-
-[Inference] Periodic Israeli strikes despite a formal truce preserve tactical deterrence against Hamas rearmament while addressing domestic coalition demands in Israel for active border security enforcement. Without binding international monitoring or resumed reconstruction funding, Gaza's civil authorities lack the institutional leverage and utility infrastructure required to stabilise the territory or restrain further military activity.
-
-Verified Signals:
-- The Hindu International: https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece
-- Straits Times World: https://www.straitstimes.com/world/middle-east/israeli-strikes-in-gaza-kill-eight-people-palestinian-officials-say
-- Al Jazeera English: https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
