@@ -12,7 +12,22 @@
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Wed, 30 Dec 2026 05:02:03 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:13:40 +0000</lastBuildDate>
+    <item>
+      <title>[88.VII.52.3-04] Employee Credential Breach Exposes Google Gemini Code</title>
+      <link>https://directive88.org/entry/88.VII.52.3-04</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.3-04</guid>
+      <pubDate>Wed, 30 Dec 2026 07:13:40 +0000</pubDate>
+      <category>AI &amp; Tech</category>
+      <description>Google disclosed in a regulatory filing that an attacker stole code from two of its Gemini artificial intelligence models during a breach last week, according to CNBC, BBC World, and Al Jazeera English. The company stated that the intruder used a compromised employee credential to enter a testing environment and extract code from the proprietary systems. BBC World noted that the Christmas-period intrusion forms part of a wider wave of cyberattacks targeting advanced artificial intelligence developers, while Al Jazeera English reported calls for greater clarity on the breach.
+
+[Inference] Stealing frontier model code via one employee credential bypasses billions of dollars in compute and training expenditure, giving rival developers or state-backed actors a shortcut to replicate proprietary capabilities. Because testing environments often carry looser access controls than production servers, rapid development cycles in commercial artificial intelligence labs create persistent vulnerabilities that compel tighter security compliance.
+
+Verified Signals:
+- CNBC World Markets: https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html
+- BBC World: https://www.bbc.co.uk/news/articles/cw3dd82971jgo
+- Al Jazeera English: https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models</description>
+    </item>
     <item>
       <title>[88.VII.52.3-03] Red Sea Flare-Up: Houthis Claim Saudi Energy Site Strikes</title>
       <link>https://directive88.org/entry/88.VII.52.3-03</link>
@@ -717,24 +732,6 @@ Verified Signals:
 
 Verified Signals:
 - The Straits Times: https://www.straitstimes.com/world/boko-haram-attack-kills-56-chadian-soldiers-army-statement-says</description>
-    </item>
-    <item>
-      <title>[88.VII.52.6-03] Seventeen Killed in El Nino Landslides Across Northern Ecuador</title>
-      <link>https://directive88.org/entry/88.VII.52.6-03</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.6-03</guid>
-      <pubDate>Sat, 26 Dec 2026 04:53:02 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <category>Climate &amp; Energy</category>
-      <description>Torrential rains linked to the El Nino weather phenomenon triggered floods and landslides in northern Ecuador, killing at least 17 people, according to Infrastructure Minister Roberto Luque, as reported by Deutsche Welle, Al Jazeera English, the South China Morning Post, and The Straits Times. Luque confirmed the deaths occurred across two cantons in Esmeraldas province, where heavy rainfall saturated terrain, buried residents, destroyed homes, and blocked roads.
-
-[Inference] El Nino warming in the eastern Pacific concentrates extreme precipitation along Ecuador's coastal provinces, overwhelming rural road networks and unreinforced hillside settlements that lack storm-drainage infrastructure. Tight central-government fiscal constraints and high sovereign debt-service obligations limit Quito's capital expenditure on slope stabilisation and flood-control works in peripheral regions such as Esmeraldas, leaving transport links and local agriculture vulnerable to recurring seasonal disruption.
-
-Verified Signals:
-- Deutsche Welle (DW): https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630
-- South China Morning Post: https://www.scmp.com/news/world/americas/article/3379379/least-17-dead-ecuador-landslides-triggered-heavy-rains
-- Al Jazeera English: https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides
-- Straits Times World: https://www.straitstimes.com/world/ecuador-landslides-triggered-by-heavy-rains-kill-17</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>
