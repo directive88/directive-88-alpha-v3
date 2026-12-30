@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-27T06:59:43Z",
-      "summary": "Cuba's president vowed no surrender after US Ambassador to the United Nations Mike Waltz described Havana's government as shaky and the most diplomatically isolated in its history, according to Deutsche Welle, BBC Wor...",
-      "full_text": "Headline: Caribbean Standoff: Cuba Rejects US Pressure Campaign\n\nCuba's president vowed no surrender after US Ambassador to the United Nations Mike Waltz described Havana's government as shaky and the most diplomatically isolated in its history, according to Deutsche Welle, BBC World and Al Jazeera English. The exchange accompanies months of escalating US economic pressure and mounting speculation over potential military action against the Caribbean island, with Sky News World reporting the maritime seizure of tens of thousands of gallons of diesel bound for Cuba during the US force build-up.\n\n[Inference] Washington is combining maritime fuel interdiction with public diplomatic warnings to squeeze Havana's domestic energy supply and erode elite loyalty without committing ground forces. For Cuba's leadership, publicly ruling out concessions signals regime cohesion to internal security apparatuses and remaining external creditors whose support depends on perceived state durability.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/cuba-s-president-vows-no-surrender-as-us-tensions-rise/a-80299523\n- BBC World: https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/27/us-ambassador-says-cuba-is-the-most-isolated-it-has-ever-been\n- Sky News World: https://news.sky.com/story/thousands-of-gallons-of-diesel-to-cuba-seized-as-us-builds-up-forces-amid-possible-military-action-13627764"
-    },
-    {
       "timestamp": "2026-12-27T10:42:24Z",
       "summary": "The Organization for Security and Cooperation in Europe (OSCE) has resolved a diplomatic stalemate over its future leadership, with all 57 member states initiating a silence procedure on a four-year chairmanship lineu...",
       "full_text": "Headline: OSCE States Break Deadlock on Four-Year Chairmanship Lineup\n\nThe Organization for Security and Cooperation in Europe (OSCE) has resolved a diplomatic stalemate over its future leadership, with all 57 member states initiating a silence procedure on a four-year chairmanship lineup, according to PBS NewsHour World and Euronews. Under the unanimous agreement reached by the body's governing council, Norway, Azerbaijan, Austria, and Armenia are scheduled to hold the rotating chairmanship, with formal adoption pending a 31 December deadline. The compromise averts a leadership vacuum that threatened to paralyse the Cold War-era security organisation and disrupt its monitoring operations in Ukraine.\n\n[Inference] Because OSCE decisions require consensus across all 57 states, including both Russia and Western allies, selecting a politically balanced quartet of chairs prevents Moscow or rival blocs from vetoing annual operating budgets and field missions. Securing this multi-year rotation preserves the institution's legal mandate to deploy ceasefire observers and verification teams in Ukraine if hostilities pause.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/european-security-body-breaks-leadership-stalemate-that-threatened-its-monitoring-role-in-ukraine\n- Euronews: https://www.euronews.com/2026/12/27/osce-reaches-deal-for-future-chairmanship-after-diplomatic-deadlock"
@@ -181,11 +176,14 @@
       "timestamp": "2026-12-30T20:50:41Z",
       "summary": "The Kremlin announced on 30 December 2026 that the United States is working to organise a new round of Russia-Ukraine peace talks in January, as reported by Al Jazeera English, Channel News Asia, and The Hindu.",
       "full_text": "Headline: Second Round of US-Brokered Ukraine Talks Planned for January\n\nThe Kremlin announced on 30 December 2026 that the United States is working to organise a new round of Russia-Ukraine peace talks in January, as reported by Al Jazeera English, Channel News Asia, and The Hindu. According to the reports, Russian President Vladimir Putin telephoned US President Donald Trump and stated that Moscow seeks a comprehensive settlement rather than a temporary pause in hostilities. The proposed January talks would follow an initial round of US-brokered negotiations held in Abu Dhabi in November 2026, which ended without a diplomatic breakthrough as military operations continued.\n\n[Inference] By publicly rejecting a temporary pause in favour of a comprehensive settlement, Moscow seeks to lock in territorial leverage and press for sanctions relief before prolonged fighting further strains its defence budget and export revenues. For Washington, convening a second round provides a diplomatic channel to test ceasefire terms ahead of upcoming congressional debates over foreign military funding and energy-price pressures.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says\n- Channel News Asia: https://www.channelnewsasia.com/world/us-working-new-round-russia-ukraine-peace-talks-in-january-kremlin-says-6743546\n- The Hindu: https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece"
+    },
+    {
+      "timestamp": "2026-12-30T22:46:58Z",
+      "summary": "On Wednesday, the United States Federal Reserve released minutes from its December 8-9 policy meeting indicating that officials expect additional interest rate increases ahead, with some policymakers open to larger up...",
+      "full_text": "Headline: Further US Rate Hikes Signalled in Federal Reserve Minutes\n\nOn Wednesday, the United States Federal Reserve released minutes from its December 8-9 policy meeting indicating that officials expect additional interest rate increases ahead, with some policymakers open to larger upward moves. According to CNBC and the Financial Times, US equities fell following the release as technology shares came under selling pressure during thin year-end trading. Investors reacted to renewed concerns over persistently elevated borrowing costs across global financial markets.\n\n[Inference] Higher benchmark rates raise corporate debt servicing costs and lift Treasury yields, which directly compress the discounted value of future earnings for capital-intensive technology firms. By signalling willingness to tighten further before entering 2027, policymakers are prioritising inflation containment over short-term equity valuations, forcing asset managers to reprice credit and sovereign debt risks globally.\n\nVerified Signals:\n- CNBC World Markets: https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html\n- Financial Times World: https://www.ft.com/content/f68a9c97-3391-4b6b-9108-01383187b6bf?syn-25a6b1a6=1"
     }
   ],
   "recent_urls": [
-    "https://www.scmp.com/news/world/africa/article/3379420/20-women-killed-second-nigeria-stampede-during-christmas-food-distribution-officials",
-    "https://www.dw.com/en/nigeria-at-least-20-women-killed-in-second-christmas-stampede/a-80298943",
     "https://www.pbs.org/newshour/world/20-women-killed-in-second-nigeria-stampede-during-christmas-food-distribution",
     "https://news.sky.com/story/almost-40-people-killed-in-crushes-in-nigeria-13627546",
     "https://www.scmp.com/news/world/russia-central-asia/article/3379423/poland-says-russian-drone-crashed-its-territory",
@@ -303,11 +301,13 @@
     "https://www.straitstimes.com/world/europe/italy-reports-surge-in-cyberattacks-on-banks-energy-and-it-firms",
     "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says",
     "https://www.channelnewsasia.com/world/us-working-new-round-russia-ukraine-peace-talks-in-january-kremlin-says-6743546",
-    "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece"
+    "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece",
+    "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+    "https://www.ft.com/content/f68a9c97-3391-4b6b-9108-01383187b6bf?syn-25a6b1a6=1"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-29",
+  "last_daily_digest_date": "2026-12-30",
   "last_dispatched_email_week": "2026-W52",
-  "last_dispatched_daily_date": "2026-12-29"
+  "last_dispatched_daily_date": "2026-12-30"
 }
