@@ -3,11 +3,6 @@
   "current_quarter": "2026.Q4",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-28T09:10:01Z",
-      "summary": "On 28 December 2026, Sudan declared Ethiopia an aggressor state, recalled its ambassador from Addis Ababa, and announced plans to close the Gallabat-Metema border crossing over security concerns, according to Africane...",
-      "full_text": "Headline: Sudan-Ethiopia Crisis: Khartoum Moves to Close Border Crossing\n\nOn 28 December 2026, Sudan declared Ethiopia an aggressor state, recalled its ambassador from Addis Ababa, and announced plans to close the Gallabat-Metema border crossing over security concerns, according to Africanews and Al Jazeera English. The diplomatic rupture follows an escalation of fighting between rival militaries in Sudan's eastern Gedaref state, which has forced thousands of civilians to flee. Reporting from Africanews and UN News notes that UN humanitarian coordinator Denise Brown warned the clashes directly threaten more than 55,000 refugees and 150,000 displaced people already sheltered in the state.\n\n[Inference] Closing the Gallabat-Metema crossing cuts a primary overland trade and customs corridor linking eastern Sudan to Ethiopian supply routes, giving Khartoum direct leverage over commercial transit while restricting cross-border movement around contested farmland. Escalating diplomatic confrontation also enables Sudan's military authorities to consolidate domestic coalition support and shift diplomatic pressure onto regional mediators before rival armed factions expand control across Gedaref's agricultural belt.\n\nVerified Signals:\n- Africanews: http://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes/\n- Al Jazeera English: https://www.aljazeera.com/video/newsfeed/2026/12/28/sudan-recalls-ambassador-to-ethiopia-as-border-tensions-escalate\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169076"
-    },
-    {
       "timestamp": "2026-12-28T14:58:18Z",
       "summary": "Taiwan's government formally rejected remarks by US President Donald Trump referring to the self-governed island as part of China, according to the New York Times and Sky News.",
       "full_text": "Headline: Taipei Rebuts Trump's Statement Describing Taiwan as Chinese Territory\n\nTaiwan's government formally rejected remarks by US President Donald Trump referring to the self-governed island as part of China, according to the New York Times and Sky News. Trump made the comment while announcing his refusal to sign congressional legislation tightening export controls on advanced artificial intelligence chips to China, arguing the measure would harm bilateral ties with Beijing. Although the bill is set to become law without his signature, his wording on Taiwan's status drew an immediate diplomatic rebuttal from Taipei.\n\n[Inference] Trump's phrasing reflects an attempt to signal restraint to Beijing and preserve trade leverage, prioritising bilateral commercial ties over longstanding US strategic ambiguity regarding Taiwan's status. For Taipei, promptly contesting any rhetorical concession on sovereignty helps reinforce US security assurances and protects its bargaining position over advanced semiconductor supply chains.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html\n- Sky News World: https://news.sky.com/story/trump-wont-sign-ai-chip-export-bill-over-china-concerns-but-it-will-become-law-anyway-13627980"
@@ -181,12 +176,14 @@
       "timestamp": "2026-12-31T20:47:43Z",
       "summary": "The Guardian reports that tens of thousands of minority Mahamid Arab nomads have fled Niger ahead of a 31 December 2026 deadline issued by the country's ruling military junta requiring them to depart the territory.",
       "full_text": "Headline: Mahamid Arab Nomads Flee Niger Ahead of Expulsion Deadline\n\nThe Guardian reports that tens of thousands of minority Mahamid Arab nomads have fled Niger ahead of a 31 December 2026 deadline issued by the country's ruling military junta requiring them to depart the territory. Human rights organisations cited by the newspaper warned that the expulsion directive is unlawful and risks leaving large numbers of displaced herders stateless across neighbouring Sahel borders.\n\n[Inference] Expelling a pastoralist minority allows Niger's military rulers to consolidate domestic political support among settled agrarian communities competing for scarce grazing land and water access, while deflecting blame for deteriorating rural security budgets. Enforcing citizenship-based removals also strengthens the junta's administrative leverage over cross-border trade routes and informal tax collection in the Sahel frontier.\n\nVerified Signals:\n- The Guardian World: https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order"
+    },
+    {
+      "timestamp": "2026-12-31T22:45:05Z",
+      "summary": "Pakistan's military announced on 31 December 2026 that 23 soldiers and 45 militants were killed during two separate clashes in Balochistan and a second province bordering Afghanistan, according to Al Jazeera English,...",
+      "full_text": "Headline: Sixty-Eight Killed in Two-Province Pakistani Border Clashes\n\nPakistan's military announced on 31 December 2026 that 23 soldiers and 45 militants were killed during two separate clashes in Balochistan and a second province bordering Afghanistan, according to Al Jazeera English, Deutsche Welle, and The Hindu International. Al Jazeera English reported that 18 of the soldiers died in a drone attack against a security post in Balochistan near the Afghan frontier, while Deutsche Welle reported that Baloch rebels targeted the army post. The Hindu International noted that Pakistani forces killed fighters in retaliatory action during the clashes.\n\n[Inference] Low-cost drone attacks on fixed frontier posts raise the manpower and defence-budget cost of securing Balochistan's mineral and road corridors. Combined pressure across two provinces bordering Afghanistan also limits Islamabad's ability to redeploy troops, pushing the military towards heavier border surveillance and cross-frontier retaliation.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces\n- Deutsche Welle (DW): https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640\n- The Hindu International: https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece"
     }
   ],
   "recent_urls": [
-    "https://www.france24.com/en/africa/20261227-at-least-nine-people-killed-in-stadium-crush-before-french-rapper-s-cameroon-concert",
-    "https://www.aljazeera.com/news/2026/12/27/crowd-crush-kills-at-least-21-before-rapper-tiakolas-concert-in-cameroon",
-    "https://www.dw.com/en/ukraine-strikes-russia-with-domestic-ballistic-missiles-for-first-time/a-80301714",
     "https://www.nytimes.com/2026/12/27/world/europe/ukraine-ballistic-missiles.html",
     "https://www.scmp.com/news/world/americas/article/3379467/group-caribbean-nations-offers-mediate-tensions-between-us-and-cuba-escalate",
     "https://www.pbs.org/newshour/world/as-tensions-between-the-u-s-and-cuba-escalate-group-of-caribbean-nations-offers-to-mediate",
@@ -303,11 +300,14 @@
     "https://news.sky.com/story/new-year-ceasefire-between-russia-and-ukraine-takes-effect-after-two-sides-exchange-prisoners-of-war-13628815",
     "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-cuba-military-deployment-havana-us-strike",
     "https://www.straitstimes.com/world/armed-military-vehicles-soldiers-posted-in-cubas-capital-reuters-witnesses-say",
-    "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order"
+    "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
+    "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces",
+    "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640",
+    "https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VII",
-  "last_daily_digest_date": "2026-12-30",
+  "last_daily_digest_date": "2026-12-31",
   "last_dispatched_email_week": "2026-W52",
-  "last_dispatched_daily_date": "2026-12-30"
+  "last_dispatched_daily_date": "2026-12-31"
 }
