@@ -3,11 +3,6 @@
   "current_quarter": "2027.Q1",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-29T14:56:32Z",
-      "summary": "Mongolia enthroned an 11-year-old boy as the country's highest Buddhist spiritual leader during a ceremony at Gandantegchenling Monastery, according to Deutsche Welle and ABC News Australia.",
-      "full_text": "Headline: Mongolia Succession: Eleven-Year-Old Enthroned as Highest Buddhist Leader\n\nMongolia enthroned an 11-year-old boy as the country's highest Buddhist spiritual leader during a ceremony at Gandantegchenling Monastery, according to Deutsche Welle and ABC News Australia. Publicly identified only as A. Altannar, the United States-born child was recognised by the Dalai Lama as the 10th reincarnation of the Jebtsundamba Khutuktu, also known as the Bogd Gegeen. The appointment fills Mongolia's senior Buddhist throne and carries diplomatic sensitivities with neighbouring China.\n\n[Inference] Selecting a US-born child endorsed by the Dalai Lama tests Beijing's leverage over cross-border coal exports, rail transit access, and border customs clearances that anchor Mongolia's landlocked economy. Installing the 10th Jebtsundamba Khutuktu outside Chinese state approval also establishes a religious-succession precedent directly relevant to Beijing's efforts to control the next Dalai Lama designation.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/an-11-year-old-takes-mongolia-s-highest-buddhist-throne/a-80314543\n- ABC News Australia: https://www.abc.net.au/news/2026-12-29/mongolia-appoints-11yo-boy-as-new-spiritual-leader/107544070"
-    },
-    {
       "timestamp": "2026-12-29T16:55:55Z",
       "summary": "Spain's King Felipe has formally asked conservative opposition leader Alberto Nunez Feijoo to form the country's next government, Deutsche Welle reported on 29 December 2026.",
       "full_text": "Headline: Conservative Leader Feijoo Asked to Form Next Spanish Government\n\nSpain's King Felipe has formally asked conservative opposition leader Alberto Nunez Feijoo to form the country's next government, Deutsche Welle reported on 29 December 2026. The nomination places Feijoo in position to become Spain's next prime minister after the far-right Vox party pledged its parliamentary support for his leadership bid. No other corroborating international feed appeared in the latest dispatch window, making this single-source update the sole confirmed record of the royal mandate in Madrid.\n\n[Inference] Securing office through Vox's backing ties a future conservative government's survival to coalition votes over national budgets, immigration enforcement, and energy policy in the European Union's fourth-largest economy. That parliamentary arithmetic gives Vox leverage to extract policy concessions or stall legislation whenever Feijoo seeks to court centrist voters or align with Brussels fiscal rules.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/spain-s-king-felipe-asks-conservative-leader-feijoo-to-form-government/a-80316036"
@@ -181,12 +176,14 @@
       "timestamp": "2027-01-01T18:54:05Z",
       "summary": "The United Nations peacekeeping force in Lebanon has begun a phased, orderly withdrawal after nearly five decades of deployment, according to Deutsche Welle, The Hindu and UN News.",
       "full_text": "Headline: Five-Decade UN Peacekeeping Mission Begins Withdrawal From Lebanon\n\nThe United Nations peacekeeping force in Lebanon has begun a phased, orderly withdrawal after nearly five decades of deployment, according to Deutsche Welle, The Hindu and UN News. Israel and the US sought the mission's exit, whereas France campaigned for an interim extension that the UN Security Council approved in December. Under that mandate, selected operations will continue until the end of 2027 to prevent an abrupt security transition as tensions persist in Lebanon.\n\n[Inference] The drawdown reflects a Security Council compromise in which US and Israeli opposition to the mission's continued mandate forced a termination schedule, while French diplomatic pressure secured a 12-month wind-down window to preserve European influence and avoid a sudden vacuum. Phasing out the mission also eases UN peacekeeping funding pressures, shifting direct border enforcement and escalation risk onto Lebanese state forces and neighbouring armed actors.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-tensions/a-80332302\n- The Hindu International: https://www.thehindu.com/news/international/un-force-begins-orderly-withdrawal-from-lebanon/article71881411.ece\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169098"
+    },
+    {
+      "timestamp": "2027-01-01T20:46:42Z",
+      "summary": "The United Kingdom temporarily withdrew its diplomatic staff from Iran on 1 January 2027 on security grounds, the UK Foreign Office announced.",
+      "full_text": "Headline: UK Temporarily Withdraws Diplomatic Staff From Iran\n\nThe United Kingdom temporarily withdrew its diplomatic staff from Iran on 1 January 2027 on security grounds, the UK Foreign Office announced. Corroborating reports from the Financial Times, Sky News, and The Straits Times confirm the relocation occurred as concerns grew that US President Donald Trump is weighing renewed military strikes against Iran. The decision leaves London with a reduced operational footprint in Tehran despite public statements from Washington earlier the same day downplaying imminent military action.\n\n[Inference] London's decision indicates that UK security assessments attach a higher probability to renewed US strikes than public White House statements suggest, prompting pre-emptive compliance with embassy evacuation thresholds before commercial airspace closures or retaliatory detentions trap personnel. By removing staff while keeping the withdrawal framed as temporary, the UK limits domestic political liability and preserves diplomatic channels to protect British commercial shipping transiting the Strait of Hormuz if hostilities resume.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1\n- Sky News: https://news.sky.com/story/uk-staff-in-iran-temporarily-withdrawn-foreign-office-says-13629110\n- The Straits Times: https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds"
     }
   ],
   "recent_urls": [
-    "http://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes/",
-    "https://www.aljazeera.com/video/newsfeed/2026/12/28/sudan-recalls-ambassador-to-ethiopia-as-border-tensions-escalate",
-    "https://news.un.org/feed/view/en/story/2026/12/1169076",
     "https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html",
     "https://news.sky.com/story/trump-wont-sign-ai-chip-export-bill-over-china-concerns-but-it-will-become-law-anyway-13627980",
     "https://www.scmp.com/news/world/europe/article/3379595/finnish-president-says-putin-blames-technical-malfunction-missile-entering-finland",
@@ -303,7 +300,10 @@
     "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
     "https://www.dw.com/en/un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-tensions/a-80332302",
     "https://www.thehindu.com/news/international/un-force-begins-orderly-withdrawal-from-lebanon/article71881411.ece",
-    "https://news.un.org/feed/view/en/story/2026/12/1169098"
+    "https://news.un.org/feed/view/en/story/2026/12/1169098",
+    "https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1",
+    "https://news.sky.com/story/uk-staff-in-iran-temporarily-withdrawn-foreign-office-says-13629110",
+    "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VIII",
