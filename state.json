@@ -3,11 +3,6 @@
   "current_quarter": "2027.Q1",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-29T01:54:19Z",
-      "summary": "Authorities in Australia have imposed total fire bans across parts of Victoria and South Australia as extreme heat and strong winds elevate bushfire danger ratings to catastrophic levels in several districts.",
-      "full_text": "Headline: Southern Australia: Catastrophic Bushfire Risk Triggers Total Fire Bans\n\nAuthorities in Australia have imposed total fire bans across parts of Victoria and South Australia as extreme heat and strong winds elevate bushfire danger ratings to catastrophic levels in several districts. According to Al Jazeera English and ABC News Australia, emergency services issued the alerts on 29 December ahead of soaring daytime temperatures, warning residents in high-risk zones to prepare for rapidly changing weather and severe fire conditions.\n\n[Inference] Extreme seasonal fire alerts increasingly test state-level electricity grid capacity, as peak cooling demand collides with precautionary powerline shutoffs aimed at preventing spark-induced ignitions. Sustained exposure to high-severity summer events also pushes rural property insurance premiums higher and forces state treasuries to reallocate capital budgets from routine infrastructure maintenance toward aerial firefighting contracts and disaster relief reserves.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk\n- ABC News Australia: https://www.abc.net.au/news/2026-12-29/victoria-south-australia-extreme-heat-bushfire-danger/107541346"
-    },
-    {
       "timestamp": "2026-12-29T04:06:22Z",
       "summary": "Malaysian Prime Minister Anwar Ibrahim announced on 29 December that UMNO president Ahmad Zahid Hamidi will not return to the deputy premiership, offering him instead a ministerial post inside the Prime Minister's Dep...",
       "full_text": "Headline: Anwar Removes UMNO Chief From Malaysian Deputy Premiership\n\nMalaysian Prime Minister Anwar Ibrahim announced on 29 December that UMNO president Ahmad Zahid Hamidi will not return to the deputy premiership, offering him instead a ministerial post inside the Prime Minister's Department, Channel News Asia and The Hindu reported. Anwar stated that Zahid must take a fresh oath of office if he accepts the offer, because his previous resignation was accepted more than a week earlier. The reshuffle follows Barisan Nasional's 21 December decision to withdraw support from Anwar's government, which prompted Malaysia's king to intervene and urge the bloc's ministers to remain in their posts.\n\n[Inference] Removing Zahid from the deputy premiership while keeping him inside cabinet limits Barisan Nasional's leverage without forfeiting the coalition votes needed to maintain Anwar's parliamentary majority. Relying on royal mediation alongside a downgraded ministerial seat preserves cabinet continuity and deters rival coalition partners from staging similar walkouts.\n\nVerified Signals:\n- Channel News Asia (CNA): https://www.channelnewsasia.com/asia/malaysia-anwar-zahid-dpm-umno-6740501\n- The Hindu International: https://www.thehindu.com/news/international/malaysias-anwar-drops-ahmad-zahid-as-deputy-pm-offers-him-new-role/article71867380.ece"
@@ -181,11 +176,14 @@
       "timestamp": "2027-01-01T07:18:21Z",
       "summary": "Taiwanese President Lai Ching-te stated on Friday that Taiwan-made and China-made goods are distinct and must not be confused, while affirming that Taipei's ties with Washington remain strong and robust.",
       "full_text": "Headline: Lai Draws Chip Distinction After Trump's Taiwan Remarks\n\nTaiwanese President Lai Ching-te stated on Friday that Taiwan-made and China-made goods are distinct and must not be confused, while affirming that Taipei's ties with Washington remain strong and robust. As reported by The Hindu and the Japan Times, Lai was responding to a social media post earlier in the week by US President Donald Trump that referred to Taiwan as part of China and claimed that almost all semiconductors are manufactured there, sparking concern over Washington's diplomatic commitment to the island.\n\n[Inference] Taipei's rapid clarification aims to shield Taiwanese semiconductor exporters from being swept into US tariff regimes and export controls directed at mainland China. Emphasising durable bilateral ties also helps preserve foreign capital inflows and investor confidence in local chip fabrication while countering Beijing's sovereign claims over the island.\n\nVerified Signals:\n- The Hindu International: https://www.thehindu.com/news/international/taiwan-made-and-china-made-are-different-must-not-be-confused-president-lai-ching-te-after-trumps-remark/article71879005.ece\n- Japan Times: https://www.japantimes.co.jp/news/2027/01/01/asia-pacific/politics/taiwan-lai-us-trump-china/"
+    },
+    {
+      "timestamp": "2027-01-01T08:56:04Z",
+      "summary": "US President Donald Trump stated that no new military strikes against Iran are imminent, stepping back from reports that Washington was weighing renewed attacks, according to BBC World and Japan Times.",
+      "full_text": "Headline: No Imminent US Strikes Planned Against Iran, Trump Says\n\nUS President Donald Trump stated that no new military strikes against Iran are imminent, stepping back from reports that Washington was weighing renewed attacks, according to BBC World and Japan Times. Trump accused Tehran of misbehaving after Iranian officials declared their forces locked and loaded to confront fresh aggression. National security advisers had reviewed strike options at his Mar-a-Lago estate in Florida on Wednesday, and Trump maintained he could still resume strikes.\n\n[Inference] Signalling restraint after high-level military briefings lets Washington manage escalation risk in the Persian Gulf without triggering an immediate surge in crude oil prices or disrupting shipping chokepoints. Pairing a tactical pause with the open threat of force preserves US leverage over sanctions and naval blockade pressure while shielding domestic fuel costs at the start of 2027.\n\nVerified Signals:\n- BBC World: https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o\n- Japan Times: https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks/"
     }
   ],
   "recent_urls": [
-    "https://www.aljazeera.com/video/newsfeed/2026/12/28/serbias-saicic-set-to-win-presidential-vote",
-    "https://www.thehindu.com/news/international/former-bangladesh-pm-sheikh-hasina-homecoming-updates/article71863834.ece",
     "https://www.dw.com/en/sheikh-hasina-on-her-way-to-bangladesh-border-reports/a-80302475",
     "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina",
     "https://www.france24.com/en/asia-pacific/20261227-bangladesh-sheikh-hasina-return-exile-death-sentence",
@@ -303,7 +301,9 @@
     "https://www.scmp.com/news/world/europe/article/3380019/beginning-end-smoking-uks-new-cigarette-ban-takes-effect",
     "https://www.thehindu.com/news/international/britain-enacts-groundbreaking-law-to-create-a-smoke-free-generation/article71878935.ece",
     "https://www.thehindu.com/news/international/taiwan-made-and-china-made-are-different-must-not-be-confused-president-lai-ching-te-after-trumps-remark/article71879005.ece",
-    "https://www.japantimes.co.jp/news/2027/01/01/asia-pacific/politics/taiwan-lai-us-trump-china/"
+    "https://www.japantimes.co.jp/news/2027/01/01/asia-pacific/politics/taiwan-lai-us-trump-china/",
+    "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o",
+    "https://www.japantimes.co.jp/news/2027/01/01/world/politics/trump-iran-strikes-talks/"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VIII",
