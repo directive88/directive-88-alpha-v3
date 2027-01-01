@@ -3,11 +3,6 @@
   "current_quarter": "2027.Q1",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-29T16:55:55Z",
-      "summary": "Spain's King Felipe has formally asked conservative opposition leader Alberto Nunez Feijoo to form the country's next government, Deutsche Welle reported on 29 December 2026.",
-      "full_text": "Headline: Conservative Leader Feijoo Asked to Form Next Spanish Government\n\nSpain's King Felipe has formally asked conservative opposition leader Alberto Nunez Feijoo to form the country's next government, Deutsche Welle reported on 29 December 2026. The nomination places Feijoo in position to become Spain's next prime minister after the far-right Vox party pledged its parliamentary support for his leadership bid. No other corroborating international feed appeared in the latest dispatch window, making this single-source update the sole confirmed record of the royal mandate in Madrid.\n\n[Inference] Securing office through Vox's backing ties a future conservative government's survival to coalition votes over national budgets, immigration enforcement, and energy policy in the European Union's fourth-largest economy. That parliamentary arithmetic gives Vox leverage to extract policy concessions or stall legislation whenever Feijoo seeks to court centrist voters or align with Brussels fiscal rules.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/spain-s-king-felipe-asks-conservative-leader-feijoo-to-form-government/a-80316036"
-    },
-    {
       "timestamp": "2026-12-29T18:58:56Z",
       "summary": "Russian and Ukrainian officials announced plans on 29 December to conduct another large prisoner-of-war exchange in Belarus this week, according to PBS NewsHour, the Washington Post, and the South China Morning Post.",
       "full_text": "Headline: Russia-Ukraine Prisoner Swap Set for Belarus This Week\n\nRussian and Ukrainian officials announced plans on 29 December to conduct another large prisoner-of-war exchange in Belarus this week, according to PBS NewsHour, the Washington Post, and the South China Morning Post. PBS NewsHour reported that the transfer planned for Wednesday involves 700 detainees, while the Washington Post placed the broader swap at approximately 1,400 prisoners of war in Belarus. The agreement follows a mid-December exchange in which more than 2,000 captives were traded over two days, the largest swap of the nearly five-year conflict.\n\n[Inference] High-volume detainee exchanges persist during active fighting because both governments face severe infantry attrition and rising domestic recruitment costs, making returned personnel a direct substitute for fresh mobilisation waves. Participating in US-brokered transfers through Belarus also gives Moscow and Kyiv a low-cost diplomatic channel to demonstrate responsiveness to Washington's ceasefire push without conceding territorial positions or military leverage.\n\nVerified Signals:\n- PBS NewsHour World: https://www.pbs.org/newshour/world/russia-and-ukraine-set-to-swap-700-more-pows-this-week\n- Washington Post World: https://www.washingtonpost.com/world/2026/12/29/trump-hails-final-stages-ukraine-russia-prisoner-swap-holiday-ceasefire/\n- South China Morning Post: https://www.scmp.com/news/world/russia-central-asia/article/3379724/russia-and-ukraine-swap-pows-kyiv-warns-major-missile-strike-ceasefire"
@@ -181,13 +176,14 @@
       "timestamp": "2027-01-01T20:46:42Z",
       "summary": "The United Kingdom temporarily withdrew its diplomatic staff from Iran on 1 January 2027 on security grounds, the UK Foreign Office announced.",
       "full_text": "Headline: UK Temporarily Withdraws Diplomatic Staff From Iran\n\nThe United Kingdom temporarily withdrew its diplomatic staff from Iran on 1 January 2027 on security grounds, the UK Foreign Office announced. Corroborating reports from the Financial Times, Sky News, and The Straits Times confirm the relocation occurred as concerns grew that US President Donald Trump is weighing renewed military strikes against Iran. The decision leaves London with a reduced operational footprint in Tehran despite public statements from Washington earlier the same day downplaying imminent military action.\n\n[Inference] London's decision indicates that UK security assessments attach a higher probability to renewed US strikes than public White House statements suggest, prompting pre-emptive compliance with embassy evacuation thresholds before commercial airspace closures or retaliatory detentions trap personnel. By removing staff while keeping the withdrawal framed as temporary, the UK limits domestic political liability and preserves diplomatic channels to protect British commercial shipping transiting the Strait of Hormuz if hostilities resume.\n\nVerified Signals:\n- Financial Times: https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1\n- Sky News: https://news.sky.com/story/uk-staff-in-iran-temporarily-withdrawn-foreign-office-says-13629110\n- The Straits Times: https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds"
+    },
+    {
+      "timestamp": "2027-01-01T22:42:28Z",
+      "summary": "A declassified US intelligence assessment released on 1 January indicates that agencies stopped short of warning of an imminent threat from Cuban drones before the Havana airstrike, according to a letter to Congress.",
+      "full_text": "Headline: Declassified Assessment Finds No Imminent Cuban Drone Threat\n\nA declassified US intelligence assessment released on 1 January indicates that agencies stopped short of warning of an imminent threat from Cuban drones before the Havana airstrike, according to a letter to Congress. Sky News World and the Financial Times report that US intelligence chiefs described Cuba's drone programme as partly defensive and lacking advanced components. Deutsche Welle and the South China Morning Post add that the assessment identified Chinese and Russian support for Havana's drone development, with no evidence of preparations for an offensive strike.\n\n[Inference] Releasing the assessment ahead of the incoming Democratic-led Congress hands lawmakers concrete oversight leverage over White House war-powers authority and Caribbean military appropriations. Publicly documenting Chinese and Russian hardware backing also strengthens the executive branch's case for export controls and secondary sanctions against foreign defence suppliers operating in Latin America.\n\nVerified Signals:\n- Sky News World: https://news.sky.com/story/us-intelligence-did-not-believe-there-was-imminent-threat-from-cuban-drones-before-havana-airstrike-13629086\n- Financial Times World: https://www.ft.com/content/7473531f-33d5-4d9e-a89d-22665fa9ad0d?syn-25a6b1a6=1\n- Deutsche Welle (DW): https://www.dw.com/en/cuba-marks-revolution-anniversary-amid-questions-over-us-strikes/a-80332345\n- South China Morning Post: https://www.scmp.com/news/world/americas/article/3380098/cuba-and-nicaragua-depending-china-drone-systems-us-intelligence-says"
     }
   ],
   "recent_urls": [
-    "https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html",
-    "https://news.sky.com/story/trump-wont-sign-ai-chip-export-bill-over-china-concerns-but-it-will-become-law-anyway-13627980",
-    "https://www.scmp.com/news/world/europe/article/3379595/finnish-president-says-putin-blames-technical-malfunction-missile-entering-finland",
-    "https://www.straitstimes.com/world/europe/putin-blames-technical-malfunction-for-missile-entering-finland-stubb",
     "https://www.pbs.org/newshour/world/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-2nd-planned-ceasefire",
     "https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv",
     "https://www.france24.com/en/europe/20261228-russian-strikes-ukraine-kill-at-least-4-cut-power-kyiv-ahead-of-planned-holiday-ceasefire",
@@ -303,11 +299,15 @@
     "https://news.un.org/feed/view/en/story/2026/12/1169098",
     "https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1",
     "https://news.sky.com/story/uk-staff-in-iran-temporarily-withdrawn-foreign-office-says-13629110",
-    "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds"
+    "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds",
+    "https://news.sky.com/story/us-intelligence-did-not-believe-there-was-imminent-threat-from-cuban-drones-before-havana-airstrike-13629086",
+    "https://www.ft.com/content/7473531f-33d5-4d9e-a89d-22665fa9ad0d?syn-25a6b1a6=1",
+    "https://www.dw.com/en/cuba-marks-revolution-anniversary-amid-questions-over-us-strikes/a-80332345",
+    "https://www.scmp.com/news/world/americas/article/3380098/cuba-and-nicaragua-depending-china-drone-systems-us-intelligence-says"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VIII",
-  "last_daily_digest_date": "2026-12-31",
+  "last_daily_digest_date": "2027-01-01",
   "last_dispatched_email_week": "2026-W52",
-  "last_dispatched_daily_date": "2026-12-31"
+  "last_dispatched_daily_date": "2027-01-01"
 }
