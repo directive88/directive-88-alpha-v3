@@ -6,13 +6,30 @@
     <atom:link href="https://directive88.org/feed.xml" rel="self" type="application/rss+xml" />
     <description>Independent, ad-free global news archive from December 2019 to present, distilling daily world events into verified facts and clinical analysis.</description>
     <language>en-au</language>
-    <copyright>Copyright 2026 Directive 88-Alpha</copyright>
+    <copyright>Copyright 2027 Directive 88-Alpha</copyright>
     <image>
       <url>https://directive88.org/logo-512.png</url>
       <title>Directive 88-Alpha</title>
       <link>https://directive88.org/</link>
     </image>
-    <lastBuildDate>Thu, 31 Dec 2026 22:45:05 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:13:06 +0000</lastBuildDate>
+    <item>
+      <title>[88.VIII.01.5-01] Washington Lifts Canadian Auto Tariffs to 35%</title>
+      <link>https://directive88.org/entry/88.VIII.01.5-01</link>
+      <guid isPermaLink="true">https://directive88.org/entry/88.VIII.01.5-01</guid>
+      <pubDate>Fri, 01 Jan 2027 01:13:06 +0000</pubDate>
+      <category>Geopolitics &amp; Conflict</category>
+      <category>Economy &amp; Markets</category>
+      <description>United States President Donald Trump raised tariffs on Canadian passenger vehicles and automotive parts from 25% to 35% on 31 December 2026, according to the Financial Times, BBC World, CNBC, and Al Jazeera English. A White House fact sheet stated that the duties respond to Canadian actions allegedly undermining US national security. Mark Carney rebuked the decision, which threatens to disrupt North America's integrated automotive supply chain, the world's second-largest behind China, while raising vehicle prices.
+
+[Inference] Invoking national security allows the White House to bypass congressional trade approval and use steep border duties to pressure automakers into shifting assembly lines inside US territory. Because North American vehicle manufacturing relies on parts crossing the border repeatedly before final assembly, a 35% levy compounds production costs, squeezes factory margins, and invites retaliatory Canadian tariffs.
+
+Verified Signals:
+- Financial Times World: https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1
+- BBC World: https://www.bbc.co.uk/news/articles/cxr556j571y1o
+- CNBC World Markets: https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html
+- Al Jazeera English: https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent</description>
+    </item>
     <item>
       <title>[88.VII.52.4-DIG] Crude Surge, Copper Tariffs, and Interim UN Leadership</title>
       <link>https://directive88.org/entry/88.VII.52.4-DIG</link>
@@ -706,24 +723,6 @@ Verified Signals:
       <description>Israeli air strikes hit Lebanon's Bekaa Valley after killing Hezbollah's military chief near Beirut, while Tel Aviv protests against Prime Minister Gadi Eisenkot's new government injured 74 people. Ukraine struck a Russian plant with exclusively domestically built ballistic missiles for the first time. In Washington, President Donald Trump declined to sign China-focused semiconductor export-control legislation, letting it pass automatically. Separately, all 57 OSCE states advanced a four-year chairmanship lineup, and CARICOM offered to mediate US-Cuba tensions following US diesel seizures.
 
 [Inference] Governments are increasingly using unilateral capabilities to bypass partner vetoes, ceasefire limits, and export restrictions. Israel is enforcing deterrence directly across Lebanon to shore up a fragile coalition, while Ukraine's domestic missiles remove Western targeting constraints on strikes inside Russia. Simultaneously, Washington's unsigned chip bill and fuel interdictions preserve leverage over Beijing and Havana without triggering direct legislative or military commitments.</description>
-    </item>
-    <item>
-      <title>[88.VII.52.7-10] US Chip Export-Control Bill Set to Pass Unsigned</title>
-      <link>https://directive88.org/entry/88.VII.52.7-10</link>
-      <guid isPermaLink="true">https://directive88.org/entry/88.VII.52.7-10</guid>
-      <pubDate>Sun, 27 Dec 2026 22:43:22 +0000</pubDate>
-      <category>Geopolitics &amp; Conflict</category>
-      <category>Economy &amp; Markets</category>
-      <category>AI &amp; Tech</category>
-      <description>On 27 December 2026, US President Donald Trump announced that he will not sign congressional legislation tightening export controls on advanced semiconductors and artificial intelligence chips, instead allowing the measure to become law automatically after 10 days without a presidential signature or veto. Reporting from the Financial Times, CNBC, France 24, and the South China Morning Post confirmed that the announcement reverses Trump's earlier commitment to sign the China-focused bill. Trump criticised the statute as misguided and dangerous, citing national security concerns and potential strain on diplomatic relations while declining to block congressional passage.
-
-[Inference] Allowing the bill to take effect unsigned lets the White House preserve domestic congressional support against technology transfers while deflecting direct bilateral responsibility in upcoming trade negotiations with Beijing. By withholding his signature, the administration retains political leverage to seek selective licensing exemptions or delayed enforcement timelines for major US semiconductor manufacturers exposed to Chinese revenue losses.
-
-Verified Signals:
-- Financial Times World: https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1
-- CNBC World Markets: https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html
-- France 24: https://www.france24.com/en/technology/20261227-trump-bill-ai-chip-export-restrictions
-- South China Morning Post: https://www.scmp.com/news/us/politics/article/3379474/trump-says-he-wont-sign-misguided-china-chip-bill-will-let-it-become-law</description>
     </item>
     <item>
       <title>[DIR-2026-Q4] Compute Ambition, Rationed Power</title>

@@ -1,12 +1,7 @@
 {
-  "current_epoch": "Epoch VII: The Age of Resource Realism and Agentic Governance",
-  "current_quarter": "2026.Q4",
+  "current_epoch": "Epoch VIII: The Autonomous Equilibrium (Earth Cycle 2027)",
+  "current_quarter": "2027.Q1",
   "recent_intercepts": [
-    {
-      "timestamp": "2026-12-28T14:58:18Z",
-      "summary": "Taiwan's government formally rejected remarks by US President Donald Trump referring to the self-governed island as part of China, according to the New York Times and Sky News.",
-      "full_text": "Headline: Taipei Rebuts Trump's Statement Describing Taiwan as Chinese Territory\n\nTaiwan's government formally rejected remarks by US President Donald Trump referring to the self-governed island as part of China, according to the New York Times and Sky News. Trump made the comment while announcing his refusal to sign congressional legislation tightening export controls on advanced artificial intelligence chips to China, arguing the measure would harm bilateral ties with Beijing. Although the bill is set to become law without his signature, his wording on Taiwan's status drew an immediate diplomatic rebuttal from Taipei.\n\n[Inference] Trump's phrasing reflects an attempt to signal restraint to Beijing and preserve trade leverage, prioritising bilateral commercial ties over longstanding US strategic ambiguity regarding Taiwan's status. For Taipei, promptly contesting any rhetorical concession on sovereignty helps reinforce US security assurances and protects its bargaining position over advanced semiconductor supply chains.\n\nVerified Signals:\n- New York Times World: https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html\n- Sky News World: https://news.sky.com/story/trump-wont-sign-ai-chip-export-bill-over-china-concerns-but-it-will-become-law-anyway-13627980"
-    },
     {
       "timestamp": "2026-12-28T16:58:05Z",
       "summary": "Finnish President Alexander Stubb stated on Monday that Russian President Vladimir Putin attributed last week's breach of Finnish airspace by a downed Russian cruise missile to a technical malfunction.",
@@ -181,13 +176,14 @@
       "timestamp": "2026-12-31T22:45:05Z",
       "summary": "Pakistan's military announced on 31 December 2026 that 23 soldiers and 45 militants were killed during two separate clashes in Balochistan and a second province bordering Afghanistan, according to Al Jazeera English,...",
       "full_text": "Headline: Sixty-Eight Killed in Two-Province Pakistani Border Clashes\n\nPakistan's military announced on 31 December 2026 that 23 soldiers and 45 militants were killed during two separate clashes in Balochistan and a second province bordering Afghanistan, according to Al Jazeera English, Deutsche Welle, and The Hindu International. Al Jazeera English reported that 18 of the soldiers died in a drone attack against a security post in Balochistan near the Afghan frontier, while Deutsche Welle reported that Baloch rebels targeted the army post. The Hindu International noted that Pakistani forces killed fighters in retaliatory action during the clashes.\n\n[Inference] Low-cost drone attacks on fixed frontier posts raise the manpower and defence-budget cost of securing Balochistan's mineral and road corridors. Combined pressure across two provinces bordering Afghanistan also limits Islamabad's ability to redeploy troops, pushing the military towards heavier border surveillance and cross-frontier retaliation.\n\nVerified Signals:\n- Al Jazeera English: https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces\n- Deutsche Welle (DW): https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640\n- The Hindu International: https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece"
+    },
+    {
+      "timestamp": "2027-01-01T01:13:06Z",
+      "summary": "United States President Donald Trump raised tariffs on Canadian passenger vehicles and automotive parts from 25% to 35% on 31 December 2026, according to the Financial Times, BBC World, CNBC, and Al Jazeera English.",
+      "full_text": "Headline: Washington Lifts Canadian Auto Tariffs to 35%\n\nUnited States President Donald Trump raised tariffs on Canadian passenger vehicles and automotive parts from 25% to 35% on 31 December 2026, according to the Financial Times, BBC World, CNBC, and Al Jazeera English. A White House fact sheet stated that the duties respond to Canadian actions allegedly undermining US national security. Mark Carney rebuked the decision, which threatens to disrupt North America's integrated automotive supply chain, the world's second-largest behind China, while raising vehicle prices.\n\n[Inference] Invoking national security allows the White House to bypass congressional trade approval and use steep border duties to pressure automakers into shifting assembly lines inside US territory. Because North American vehicle manufacturing relies on parts crossing the border repeatedly before final assembly, a 35% levy compounds production costs, squeezes factory margins, and invites retaliatory Canadian tariffs.\n\nVerified Signals:\n- Financial Times World: https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1\n- BBC World: https://www.bbc.co.uk/news/articles/cxr556j571y1o\n- CNBC World Markets: https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html\n- Al Jazeera English: https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent"
     }
   ],
   "recent_urls": [
-    "https://www.nytimes.com/2026/12/27/world/europe/ukraine-ballistic-missiles.html",
-    "https://www.scmp.com/news/world/americas/article/3379467/group-caribbean-nations-offers-mediate-tensions-between-us-and-cuba-escalate",
-    "https://www.pbs.org/newshour/world/as-tensions-between-the-u-s-and-cuba-escalate-group-of-caribbean-nations-offers-to-mediate",
-    "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions",
     "https://www.thehindu.com/news/international/a-group-of-caribbean-nations-offers-to-mediate-as-tensions-between-us-cuba-escalate/article71862885.ece",
     "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1",
     "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
@@ -303,10 +299,14 @@
     "https://www.theguardian.com/world/2026/dec/31/minority-arabs-flee-niger-ahead-of-expulsion-order",
     "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces",
     "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640",
-    "https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece"
+    "https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece",
+    "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1",
+    "https://www.bbc.co.uk/news/articles/cxr556j571y1o",
+    "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+    "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent"
   ],
   "last_internal_log_week": "2026-W52",
-  "current_epoch_key": "VII",
+  "current_epoch_key": "VIII",
   "last_daily_digest_date": "2026-12-31",
   "last_dispatched_email_week": "2026-W52",
   "last_dispatched_daily_date": "2026-12-31"
