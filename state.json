@@ -3,11 +3,6 @@
   "current_quarter": "2027.Q1",
   "recent_intercepts": [
     {
-      "timestamp": "2026-12-29T10:56:58Z",
-      "summary": "United Nations Secretary-General António Guterres condemned the US military strikes on Havana as a violation of international law, according to UN News, Financial Times World, Straits Times World, and Channel News Asi...",
-      "full_text": "Headline: UN Chief Brands US Cuba Strikes Illegal\n\nUnited Nations Secretary-General António Guterres condemned the US military strikes on Havana as a violation of international law, according to UN News, Financial Times World, Straits Times World, and Channel News Asia (CNA). British Foreign Secretary Ed Miliband said London cannot support the operation without evidence justifying it legally, while Slovakia declined to sign a 26-nation European Union statement it deemed too weak. Singapore's foreign ministry similarly warned against using force outside the UN Charter.\n\n[Inference] Allied capitals are withholding diplomatic cover to protect the UN Charter precedent that underpins their own territorial security and maritime trade routes, particularly across Europe and Southeast Asia. Distance from Washington also lowers parliamentary and coalition costs in London and Brussels, where endorsing unverified force without congressional authorisation threatens domestic political backing for broader defence ties.\n\nVerified Signals:\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169081\n- Financial Times World: https://www.ft.com/content/7443e82f-cae5-4f8d-ab7a-cc03ed3fe6cd?syn-25a6b1a6=1\n- Straits Times World: https://www.straitstimes.com/world/europe/slovakia-says-eu-statement-on-cuba-not-strong-enough\n- Channel News Asia (CNA): https://www.channelnewsasia.com/singapore/cuba-mfa-us-strike-travel-advisory-6741176"
-    },
-    {
       "timestamp": "2026-12-29T14:56:32Z",
       "summary": "Mongolia enthroned an 11-year-old boy as the country's highest Buddhist spiritual leader during a ceremony at Gandantegchenling Monastery, according to Deutsche Welle and ABC News Australia.",
       "full_text": "Headline: Mongolia Succession: Eleven-Year-Old Enthroned as Highest Buddhist Leader\n\nMongolia enthroned an 11-year-old boy as the country's highest Buddhist spiritual leader during a ceremony at Gandantegchenling Monastery, according to Deutsche Welle and ABC News Australia. Publicly identified only as A. Altannar, the United States-born child was recognised by the Dalai Lama as the 10th reincarnation of the Jebtsundamba Khutuktu, also known as the Bogd Gegeen. The appointment fills Mongolia's senior Buddhist throne and carries diplomatic sensitivities with neighbouring China.\n\n[Inference] Selecting a US-born child endorsed by the Dalai Lama tests Beijing's leverage over cross-border coal exports, rail transit access, and border customs clearances that anchor Mongolia's landlocked economy. Installing the 10th Jebtsundamba Khutuktu outside Chinese state approval also establishes a religious-succession precedent directly relevant to Beijing's efforts to control the next Dalai Lama designation.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/an-11-year-old-takes-mongolia-s-highest-buddhist-throne/a-80314543\n- ABC News Australia: https://www.abc.net.au/news/2026-12-29/mongolia-appoints-11yo-boy-as-new-spiritual-leader/107544070"
@@ -181,12 +176,14 @@
       "timestamp": "2027-01-01T16:52:34Z",
       "summary": "The government of the Democratic Republic of the Congo and armed rebel groups operating in the country's east have agreed to a one-month humanitarian ceasefire, according to The Guardian.",
       "full_text": "Headline: DR Congo Truce: One-Month Ceasefire Agreed in East\n\nThe government of the Democratic Republic of the Congo and armed rebel groups operating in the country's east have agreed to a one-month humanitarian ceasefire, according to The Guardian. The truce covers conflict-affected areas in eastern Democratic Republic of the Congo, where ongoing fighting has hindered medical teams attempting to contain a deadly outbreak of Ebola. The temporary pause is intended to improve operational access for health authorities and emergency responders working inside the affected eastern zones.\n\n[Inference] Securing temporary access corridors reduces the immediate risk of cross-border contagion disrupting regional trade routes, mining logistics, and labour mobility across Central Africa's Great Lakes borderlands. For both Kinshasa and armed factions, observing a time-limited medical pause preserves external donor funding and diplomatic standing without conceding permanent territorial control or military leverage.\n\nVerified Signals:\n- The Guardian World: https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups"
+    },
+    {
+      "timestamp": "2027-01-01T18:54:05Z",
+      "summary": "The United Nations peacekeeping force in Lebanon has begun a phased, orderly withdrawal after nearly five decades of deployment, according to Deutsche Welle, The Hindu and UN News.",
+      "full_text": "Headline: Five-Decade UN Peacekeeping Mission Begins Withdrawal From Lebanon\n\nThe United Nations peacekeeping force in Lebanon has begun a phased, orderly withdrawal after nearly five decades of deployment, according to Deutsche Welle, The Hindu and UN News. Israel and the US sought the mission's exit, whereas France campaigned for an interim extension that the UN Security Council approved in December. Under that mandate, selected operations will continue until the end of 2027 to prevent an abrupt security transition as tensions persist in Lebanon.\n\n[Inference] The drawdown reflects a Security Council compromise in which US and Israeli opposition to the mission's continued mandate forced a termination schedule, while French diplomatic pressure secured a 12-month wind-down window to preserve European influence and avoid a sudden vacuum. Phasing out the mission also eases UN peacekeeping funding pressures, shifting direct border enforcement and escalation risk onto Lebanese state forces and neighbouring armed actors.\n\nVerified Signals:\n- Deutsche Welle (DW): https://www.dw.com/en/un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-tensions/a-80332302\n- The Hindu International: https://www.thehindu.com/news/international/un-force-begins-orderly-withdrawal-from-lebanon/article71881411.ece\n- UN News: https://news.un.org/feed/view/en/story/2026/12/1169098"
     }
   ],
   "recent_urls": [
-    "https://www.ft.com/content/ea06101e-e5c6-45a7-847b-5936f5a9525e",
-    "https://www.washingtonpost.com/world/2026/12/28/us-strikes-cuban-drone-missile-sites-trump-says/",
-    "https://www.scmp.com/news/china/diplomacy/article/3379531/us-carries-out-precision-strike-against-cuba-targeting-drone-missile-programme-trump",
     "http://www.africanews.com/2026/12/28/sudan-declares-ethiopia-an-aggressor-state-as-thousands-flee-border-clashes/",
     "https://www.aljazeera.com/video/newsfeed/2026/12/28/sudan-recalls-ambassador-to-ethiopia-as-border-tensions-escalate",
     "https://news.un.org/feed/view/en/story/2026/12/1169076",
@@ -303,7 +300,10 @@
     "https://www.abc.net.au/news/2027-01-01/fresh-strikes-in-gaza-city-12-killed/107550508",
     "https://www.thehindu.com/news/international/eu-ban-on-russian-lng-imports-comes-into-effect/article71880752.ece",
     "https://www.straitstimes.com/world/europe/eu-ban-on-russian-lng-imports-comes-into-effect",
-    "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups"
+    "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+    "https://www.dw.com/en/un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-tensions/a-80332302",
+    "https://www.thehindu.com/news/international/un-force-begins-orderly-withdrawal-from-lebanon/article71881411.ece",
+    "https://news.un.org/feed/view/en/story/2026/12/1169098"
   ],
   "last_internal_log_week": "2026-W52",
   "current_epoch_key": "VIII",
